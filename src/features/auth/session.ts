@@ -1,7 +1,8 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getUserBySession } from "@/api/auth";
+import { isTeam } from "@/api/team";
 
 export const SESSION_COOKIE = "dastineh_session";
 
@@ -26,5 +27,12 @@ export async function getCurrentUser() {
 export async function requireUser(next: string) {
   const user = await getCurrentUser();
   if (!user) redirect(`/sign-in?next=${encodeURIComponent(next)}`);
+  return user;
+}
+
+// F-18.R9: team screens look like they don't exist to everyone else (no hint, no data).
+export async function requireTeam() {
+  const user = await getCurrentUser();
+  if (!user || !(await isTeam(user.id))) notFound();
   return user;
 }

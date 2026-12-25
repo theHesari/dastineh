@@ -17,7 +17,7 @@ const listingCols = sql`w.id, w.title, w.price, w.image_url, w.image_alt, w.plac
 
 export async function searchWorks({ q, occasion, category, minPrice, maxPrice, page = 1 }: WorkQuery) {
   const terms = q ? normalizeFa(q).split(" ").filter(Boolean) : [];
-  const where = sql`where true
+  const where = sql`where w.hidden_at is null
     ${terms.reduce((acc, t) => sql`${acc} and (w.search_text like ${like(t)} or w.search_compact like ${like(t)})`, sql``)}
     ${occasion ? sql`and exists (select 1 from work_occasions o where o.work_id = w.id and o.occasion_slug = ${occasion})` : sql``}
     ${category ? sql`and w.category_slug = ${category}` : sql``}
@@ -33,14 +33,15 @@ export async function searchWorks({ q, occasion, category, minPrice, maxPrice, p
 }
 
 export async function listRecentWorks(limit: number): Promise<Listing[]> {
+  // Team-featured works first (F-18.R6), then newest.
   const rows = await sql<WorkRow[]>`select ${listingCols} from works w join artists a on a.id = w.artist_id
-    order by w.published_at desc limit ${limit}`;
+    where w.hidden_at is null order by w.featured_at desc nulls last, w.published_at desc limit ${limit}`;
   return rows.map(toListing);
 }
 
 export async function getWorksByIds(ids: string[]): Promise<Listing[]> {
   if (!ids.length) return [];
-  const rows = await sql<WorkRow[]>`select ${listingCols} from works w join artists a on a.id = w.artist_id where w.id in ${sql(ids)}`;
+  const rows = await sql<WorkRow[]>`select ${listingCols} from works w join artists a on a.id = w.artist_id where w.id in ${sql(ids)} and w.hidden_at is null`;
   return rows.map(toListing);
 }
 
@@ -49,7 +50,7 @@ type DetailRow = WorkRow & { description: string | null; materials: string | nul
 export async function getWork(id: string): Promise<WorkDetail | null> {
   const [row] = await sql<DetailRow[]>`select ${listingCols}, w.description, w.materials, w.dimensions, w.stock,
     c.slug category_slug, c.name category_name
-    from works w join artists a on a.id = w.artist_id join categories c on c.slug = w.category_slug where w.id = ${id}`;
+    from works w join artists a on a.id = w.artist_id join categories c on c.slug = w.category_slug where w.id = ${id} and w.hidden_at is null`;
   if (!row) return null;
   const occasions = await sql<Term[]>`select o.slug, o.name from work_occasions wo join occasions o on o.slug = wo.occasion_slug
     where wo.work_id = ${id} order by o.position`;
