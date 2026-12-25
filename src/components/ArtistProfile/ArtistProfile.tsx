@@ -1,0 +1,29 @@
+import { copy } from "@/copy";
+import type { ArtistDetail } from "@/types/listing";
+import { Icon } from "../Icon/Icon";
+import { ResultsGrid } from "../ResultsGrid/ResultsGrid";
+import { VerifiedBadge } from "../VerifiedBadge/VerifiedBadge";
+import styles from "./ArtistProfile.module.css";
+
+// F-07: who made it — signature (or name), craft · city, badge with explanation, their works.
+export function ArtistProfile({ artist }: { artist: ArtistDetail }) {
+  return (
+    <>
+      <header className={styles.head}>
+        <span className={styles.photo}><Icon name="user" size={40} /></span>
+        <div className={styles.info}>
+          <h1>{artist.name}</h1>
+          <p className={styles.meta}><bdi>{artist.craft}</bdi> · <bdi>{artist.city}</bdi></p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {artist.signatureUrl ? <img className={styles.signImg} src={artist.signatureUrl} alt="" /> : <span className={styles.sign}>{artist.name}</span>}
+          {artist.verified && <VerifiedBadge />}
+          {artist.bio && <p>{artist.bio}</p>}
+        </div>
+      </header>
+      <section className={styles.works} aria-labelledby="artist-works">
+        <h2 id="artist-works">{copy.common.artist.works(artist.name)}</h2>
+        <ResultsGrid works={artist.works} />
+      </section>
+    </>
+  );
+}
