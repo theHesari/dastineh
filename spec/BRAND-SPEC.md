@@ -9,7 +9,7 @@ Status: draft v0.1 (approved direction) · Last updated: 2026-12-25
 
 ## 1. Core idea — امضا (the signature)
 
-Every piece on Dastineh carries the name — and, where drawn, the signature — of the person who made it. The verified badge is separate: it says the Dastineh team has confirmed the piece is handmade. The signature is the brand's single idea; logo, badge, voice and photography all express it.
+Every piece on Dastineh carries the name — and, where drawn, the signature — of the person who made it. The verified badge is separate: it says the Dastineh team has reviewed a sample of this artist's work and confirmed it is handmade. The signature is the brand's single idea; logo, badge, voice and photography all express it.
 
 - **Brand line:** کار دست، با امضای سازنده‌اش — shown as a plain line beside the logo, above the homepage hero, so first-time visitors understand the site before they read the verses.
 - **Promise to buyers:** you will find it, and it is real.
@@ -44,7 +44,7 @@ A **skilled craftsperson who is also a good friend**: warm, honest, quietly conf
 | the person buying | خریدار; «مشتری» only when speaking to artists about *their* customers | — |
 | the cart | «سبد خرید» in the header and page title, «سبد» on buttons | — |
 | the platform team | «تیم دستینه» in user-facing copy | ادمین |
-| verified badge | «دست‌ساز تأییدشده», always with its explanation (below) | — |
+| verified badge | «دست‌ساز تأییدشده»; its explanation (below) is one tap away on product and artist pages. On product cards the badge is plain (no button inside a card link). | — |
 
 ### Reference copy
 
@@ -60,7 +60,7 @@ A **skilled craftsperson who is also a good friend**: warm, honest, quietly conf
 | Verified badge         | دست‌ساز تأییدشده — explanation: «تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.» |
 | First product CTA      | اولین کارتان را بگذارید |
 | Report link            | گزارش: این دست‌ساز نیست |
-| Search empty state     | برای «…» چیزی پیدا نکردیم. شاید این‌ها به کارتان بیاید: |
+| Search empty state     | برای «…» چیزی پیدا نکردیم. شاید این‌ها را بپسندید: |
 | Review prompt          | از این کار بگویید: چه چیزش را دوست داشتید؟ چه چیزی بهتر می‌شد؟ |
 
 ## 4. Poetry — sparingly
@@ -160,7 +160,7 @@ Two parts that can work together or apart.
 
 - A small square stamp containing «د» in **square kufic (بنایی)** — itself a handmade brick-laying craft.
 - Color: `seal` (or `paper` reversed out of `seal`).
-- Uses: app icon, favicon, and the **«دست‌ساز تأییدشده» verified badge**.
+- Uses: app icon, favicon, the **«دست‌ساز تأییدشده» verified badge** (16px allowed inside the badge chip), and the notice pages (404, payment-unavailable) at 56px.
 
 ### Rules
 

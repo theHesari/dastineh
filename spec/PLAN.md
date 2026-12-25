@@ -242,6 +242,8 @@
 
 ## Task 11: Homepage and payment-unavailable page
 
+> Superseded for `/`: the two-half homepage became the chooser (F-01) plus landings (F-02, F-03) — see [PLAN-landings.md](PLAN-landings.md).
+
 **Depends on:** Tasks 5–10
 
 **Files:**
@@ -299,6 +301,6 @@
 
 ## Later phases (each gets its own detailed plan when the previous phase is done)
 
-- **Phase 2 — Catalog and buyer journey:** PostgreSQL schema + migrations, `src/api` (listings, artists, search, occasions), browse/search/occasion pages, product and artist pages, cart grouped by artist, checkout address step → `/checkout/unavailable`, report-a-listing (UC-1, UC-2, UC-6).
+- **Phase 2 — Catalog and buyer journey:** PostgreSQL schema + migrations, `src/api` (listings, artists, search, occasions), browse and search (occasion chips filter results), product and artist pages, cart grouped by artist, checkout address step → `/checkout/unavailable`, report-a-listing (UC-1, UC-2, UC-6).
 - **Phase 3 — Artist journey:** phone sign-in with dev-mode on-screen code (Tech §4.3), onboarding → «اولین کارتان را بگذارید» (UC-3, UC-4), artist dashboard (orders, works, earnings at 15% commission), payout details only when needed (UC-5).
 - **Phase 4 — Trust and operations:** verification by sample (status flow per Product §D.1), reviews after delivery, Dastineh-managed shipping (pickup, tracking), admin/curator screens (`ink` primary), occasion pages with illustrations.

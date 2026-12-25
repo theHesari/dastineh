@@ -1,0 +1,28 @@
+# Dastineh features
+
+One spec per feature (spec-per-feature, see the SDD article). Each feature has a permanent ID; requirements are `F-XX.Rn`, use cases `F-XX.UCn`. Plans, tests and commits cite these IDs. Terms defined in a feature are referred to as `F-XX/term`.
+
+The big picture stays in [PRODUCT-SPEC.md](../PRODUCT-SPEC.md); identity in [BRAND-SPEC.md](../BRAND-SPEC.md); non-functional rules in [TECHNICAL-SPEC.md](../TECHNICAL-SPEC.md). New features start from [_TEMPLATE.md](_TEMPLATE.md).
+
+| ID | Feature | Side | Status | Phase | File |
+|---|---|---|---|---|---|
+| F-01 | Chooser and remembered path | both | built (redirect off for testing) | 1 | [F-01-chooser.md](F-01-chooser.md) |
+| F-02 | Buyer landing | buyer | built | 1 | [F-02-buyer-landing.md](F-02-buyer-landing.md) |
+| F-03 | Artist landing | artist | built | 1 | [F-03-artist-landing.md](F-03-artist-landing.md) |
+| F-04 | Search | buyer | partly built (search bar) | 2 | [F-04-search.md](F-04-search.md) |
+| F-05 | Browse by occasion and type | buyer | planned | 2 | [F-05-browse.md](F-05-browse.md) |
+| F-06 | Product page | buyer | planned | 2 | [F-06-product-page.md](F-06-product-page.md) |
+| F-07 | Artist page | buyer | partly built (artist card) | 2 | [F-07-artist-page.md](F-07-artist-page.md) |
+| F-08 | Cart | buyer | planned | 2 | [F-08-cart.md](F-08-cart.md) |
+| F-09 | Checkout and payment-unavailable | buyer | partly built | 1–2 | [F-09-checkout.md](F-09-checkout.md) |
+| F-10 | Phone sign-in | both | planned | 3 | [F-10-sign-in.md](F-10-sign-in.md) |
+| F-11 | Artist onboarding and first work | artist | partly built (form fields) | 3 | [F-11-artist-onboarding.md](F-11-artist-onboarding.md) |
+| F-12 | Artist dashboard | artist | planned | 3 | [F-12-artist-dashboard.md](F-12-artist-dashboard.md) |
+| F-13 | Verified badge (sample review) | both | partly built (badge component) | 4 | [F-13-verified-badge.md](F-13-verified-badge.md) |
+| F-14 | Reviews | buyer | planned | 4 | [F-14-reviews.md](F-14-reviews.md) |
+| F-15 | Report a listing | buyer | planned | 2 | [F-15-report-listing.md](F-15-report-listing.md) |
+| F-16 | Dastineh-managed shipping | both | planned | 4 | [F-16-managed-shipping.md](F-16-managed-shipping.md) |
+| F-17 | Commission and payouts | artist | planned | 3–4 | [F-17-commission-payouts.md](F-17-commission-payouts.md) |
+| F-18 | Admin and curation | admin | planned | 4 | [F-18-admin-curation.md](F-18-admin-curation.md) |
+| F-19 | Occasion pages | buyer | planned | 4 | [F-19-occasion-pages.md](F-19-occasion-pages.md) |
+| F-20 | System pages (404, errors) | both | partly built (404) | 1 | [F-20-system-pages.md](F-20-system-pages.md) |

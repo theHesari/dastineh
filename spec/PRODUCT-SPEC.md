@@ -76,42 +76,44 @@ The root page asks one thing: buy or sell. Each visitor then gets a landing made
 **A.4 Switching**
 - Each landing's header has a switch link; using it updates the remembered choice and opens the other landing.
 
-**Use cases**
-- UC-0a: Given a first-time visitor on `/`, When they tap the buyer door, Then they land on `/shop`, and on their next visit `/` takes them straight to `/shop`.
-- UC-0b: Given a visitor remembered as buyer, When they tap the header switch link, Then they land on `/sell`, and `/` now takes them to `/sell`.
-- UC-0c: Given a visitor with a remembered choice, When they open `/shop` or `/sell` directly, Then that page shows (no forced redirect away from a page they asked for).
+Feature specs: F-01 (chooser), F-02 (buyer landing), F-03 (artist landing).
 
 > Signature usage: product cards show the maker's **name** plus the «دست‌ساز تأییدشده» seal when verified. The maker's **drawn signature** appears on their artist page and on product pages; if an artist has none yet, their name is shown in its place.
 
 ### B. Buyer discovery
+Feature specs: F-04, F-05, F-06, F-07.
 1. Search by free text; results show only published, handmade items.
 2. Browse by category, occasion and space.
 3. Filter by price range and category at minimum.
-4. Every product card shows: photo, title, price (Toman), maker's name, and the «دست‌ساز تأییدشده» (verified handmade) badge when the maker is verified.
+4. Every product card shows: photo, title, price (Toman), maker's name · city, and the «دست‌ساز تأییدشده» (verified handmade) badge when the maker is verified.
 5. A product page shows: photos, price, description, materials, dimensions, maker's profile link, delivery estimate, and one primary "add to cart" action.
 6. Empty or no-result states always suggest a next step (other occasions, related categories).
 
 ### C. Artist onboarding and selling
+Feature specs: F-10, F-11, F-12.
 1. The sell pitch is three steps: **صفحه‌تان را بسازید · کارتان را بگذارید · سفارش‌ها را همین‌جا بگیرید** (exact copy in Brand Spec §3).
 2. Sign-up asks only for what is needed to start (name, phone number, verification code). Everything else is asked later, when needed.
 3. Profile: display name, photo, short bio, city, craft, and a **signature** (drawn or uploaded) shown on the artist's page.
-4. Add a product: photos, title, price, category, short description, stock. Optional fields stay optional.
+4. Add a product: photos, title, price, category (required); description, materials, dimensions, stock (optional, can be added later).
 5. Artist dashboard: orders, products, earnings — nothing more in v1.
 6. Payout details are requested only before the first payout, not at sign-up.
 
 ### D. Trust
+Feature specs: F-13, F-14, F-15.
 1. Verification is **optional**: any artist can list right away; artists who pass the sample review are **verified** by the Dastineh team; verified artists and their products carry the «دست‌ساز تأییدشده» badge.
    - **Evidence: a sample piece.** The artist requests verification and Dastineh's shipping picks up one sample; the team reviews it and returns it. Status shown to the artist: «در انتظار دریافت نمونه» → «در حال بررسی» → «تأیید شد» or a short reason it wasn't approved.
 2. Buyers can leave a review after delivery. The review prompt asks what they liked as well as what could be better (copy in Brand Spec §3).
 3. Users can report a listing that isn't handmade.
 
 ### E. Cart and checkout
+Feature specs: F-08, F-09.
 1. Cart groups items by artist.
 2. Checkout fits on as few steps as possible: address → payment → confirmation.
-4. **Payments are not live in v1.** Tapping «پرداخت» leads to a dedicated, calm page (styled like the 404 page) explaining that online payment is coming soon, keeping the cart intact and offering a way back. No order is created.
-3. Prices are in Toman with Persian digits.
+3. **Payments are not live in v1.** Tapping «پرداخت» leads to a dedicated, calm page (styled like the 404 page) explaining that online payment is coming soon, keeping the cart intact and offering a way back. No order is created.
+4. Prices are in Toman with Persian digits.
 
 ### F. Fees and shipping
+Feature specs: F-16, F-17.
 1. **Commission per sale.** Joining and listing are free; Dastineh takes **15%** only when a piece sells. Artists see the commission and their net amount on every order.
 2. **Dastineh-managed shipping.** Dastineh arranges pickup from the artist and delivery to the buyer; the artist marks an order «آماده‌ی ارسال» and packs it — nothing more. Buyers see one delivery estimate and one tracking view.
 
@@ -124,39 +126,8 @@ The root page asks one thing: buy or sell. Each visitor then gets a landing made
 
 ---
 
-## Use Cases (Given / When / Then)
-
-**UC-1 Buyer finds an occasion gift**
-- Given a buyer lands on the homepage in Azar,
-- When they tap «یلدا»,
-- Then they see handmade items tagged for Yalda, each with price and maker, and can add one to the cart in at most 3 taps from the homepage.
-
-**UC-2 Buyer search with no results**
-- Given a buyer searches for a term with no matches,
-- When the results page loads,
-- Then they see a short, friendly message and at least two suggested next steps — never a dead end.
-
-**UC-3 Artist starts selling**
-- Given a new visitor taps the "start selling" button,
-- When they enter their name, phone and the verification code,
-- Then they land directly on "add your first work", with no other required step in between.
-
-**UC-4 Artist publishes a first product**
-- Given an artist on "add your first work",
-- When they add at least one photo, a title, a price and a category,
-- Then they can publish; all other fields are optional and can be filled later.
-
-**UC-5 Payout details only when needed**
-- Given an artist has received their first order,
-- When earnings become payable,
-- Then they are asked for payout details — and not before.
-
-**UC-6 Reporting a non-handmade listing**
-- Given a buyer suspects an item is mass-produced,
-- When they tap "report",
-- Then they choose a reason in one step and the listing is queued for admin review.
-
----
+## Features and use cases
+Every feature has its own spec with requirements (`F-XX.Rn`) and use cases (`F-XX.UCn`): see [features/README.md](features/README.md). Earlier use cases moved there: UC-1 → F-05.UC1, UC-2 → F-04.UC1, UC-3 → F-11.UC1, UC-4 → F-11.UC2, UC-5 → F-12.UC1, UC-6 → F-15.UC1; UC-0a–c → F-01.
 
 ## Decisions log
 - 2026-12-25 — Fee model: commission per sale. Verification: sample review. Shipping: Dastineh-managed. Payments: not live in v1 (explanation page). Verification: optional badge. Commission: 15%.
