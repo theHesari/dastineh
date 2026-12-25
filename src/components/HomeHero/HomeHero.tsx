@@ -10,7 +10,8 @@ import styles from "./HomeHero.module.css";
 export function HomeHero() {
   const h = copy.home.hero;
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} aria-labelledby="home-title">
+      <h1 id="home-title" className="visually-hidden">{copy.common.name}، {copy.common.brandLine}</h1>
       <div className={`${styles.half} ${styles.buyer}`}>
         <Verse text={h.buyerVerse} poet={h.buyerPoet} mode="hero" />
         <SearchBar id="home-q" action="/search" />

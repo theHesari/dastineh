@@ -13,7 +13,7 @@ type Props = {
 
 export function ChipGroup({ label, items, selected = [], onToggle, surface = "paper", searchPath }: Props) {
   return (
-    <div role="group" aria-label={label} className={`${styles.chips} ${styles[surface]}`}>
+    <div role="group" aria-label={label} className={`${styles.chips} ${surface === "sand" ? styles.sand : ""}`}>
       {items.map((item) =>
         searchPath ? (
           <a key={item} className={styles.chip} href={`${searchPath}?q=${encodeURIComponent(item)}`}>{item}</a>

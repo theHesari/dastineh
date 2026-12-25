@@ -1,5 +1,5 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); }
-.half { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-7) var(--gutter); min-width: 0; }
+.half { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-content: start; padding: var(--s-7) var(--gutter); min-width: 0; }
 .buyer { background: var(--paper); }
 .artist { background: var(--indigo-tint); }
 @media (min-width: 760px) {

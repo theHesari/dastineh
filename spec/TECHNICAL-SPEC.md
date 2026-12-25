@@ -49,7 +49,7 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 
 ## 7. Tech Stack & Architecture
 Decisions (one line each, with reason):
-- Frontend — **React component library + Next.js** (2026-12-25): server-rendered product pages for fast first load and search visibility; components consume Brand Spec tokens.
+- Frontend — **React component library + Next.js** (2026-12-25; pinned: Next.js 16.5.3, React 19.3.1, TypeScript 5, Vitest 5, Playwright 1.66; fonts via @fontsource): server-rendered product pages for fast first load and search visibility; components consume Brand Spec tokens.
 - Backend / data store — **Node.js (TypeScript) + PostgreSQL** (2026-12-25): one language across the stack; relational data for orders, payouts, inventory.
 - Hosting — **Iranian cloud** (2026-12-25), provider TBD, leaning Liara: reachable inside Iran, satisfies §4.
 - Payment gateway — **none in v1** (2026-12-25).
