@@ -1,0 +1,10 @@
+.wrap { display: inline-grid; gap: var(--s-1); justify-items: start; }
+.badge {
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  padding: 2px var(--s-2) 2px var(--s-3); border: 0; border-radius: 999px;
+  background: var(--seal-tint); color: var(--seal);
+  font: 600 var(--text-caption) / 1.6 var(--font-ui);
+}
+button.badge { cursor: pointer; min-height: 44px; padding-block: var(--s-2); }
+button.badge:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.note { font-size: var(--text-caption); color: var(--stone); max-width: 34ch; }

@@ -1,0 +1,39 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it } from "vitest";
+import { copy } from "@/copy";
+import type { Artist, Listing } from "@/types/listing";
+import { ArtistCard } from "../ArtistCard/ArtistCard";
+import { VerifiedBadge } from "../VerifiedBadge/VerifiedBadge";
+import { ProductCard } from "./ProductCard";
+
+const artist: Artist = { id: "a", name: "مریم احمدی", craft: "سفالگر", city: "لالجین", verified: true };
+const listing = (over: Partial<Listing> = {}): Listing => ({ id: "l", title: "کاسه‌ی سفالی", price: 480000, artist, ...over });
+
+it("shows the badge only for verified artists", () => {
+  const { rerender } = render(<ProductCard listing={listing()} href="#" />);
+  expect(screen.getByText(copy.common.badge)).toBeInTheDocument();
+  rerender(<ProductCard listing={listing({ artist: { ...artist, verified: false } })} href="#" />);
+  expect(screen.queryByText(copy.common.badge)).toBeNull();
+});
+
+it("isolates the price and keeps long mixed-direction titles whole", () => {
+  const title = "کاسه‌ی Studio K ".repeat(8).trim();
+  const { container } = render(<ProductCard listing={listing({ title })} href="#" />);
+  expect(container.querySelector("bdi")).toHaveTextContent("۴۸۰٬۰۰۰");
+  expect(screen.getByText(title)).toHaveClass("title");
+  expect(screen.getByText(title)).not.toContainElement(container.querySelector("bdi"));
+});
+
+it("reveals what the badge means", async () => {
+  render(<VerifiedBadge />);
+  const toggle = screen.getByRole("button", { name: copy.common.badge });
+  await userEvent.click(toggle);
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByText(copy.common.badgeNote)).toBeVisible();
+});
+
+it("falls back to the name when an artist has no signature", () => {
+  render(<ArtistCard artist={artist} />);
+  expect(screen.getAllByText("مریم احمدی")).toHaveLength(2);
+});
