@@ -30,4 +30,5 @@ export async function signIn(page: Page, phone: string, opts: { name?: string; n
   if (opts.name) await page.getByLabel("نام شما").fill(opts.name);
   await page.getByLabel("کد تأیید").fill("12345");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"));
 }

@@ -15,7 +15,7 @@ export function ArtistProfile({ artist }: { artist: ArtistDetail }) {
         <span className={styles.photo}><Icon name="user" size={40} /></span>
         <div className={styles.info}>
           <h1>{artist.name}</h1>
-          <p className={styles.meta}><bdi>{artist.craft}</bdi> · <bdi>{artist.city}</bdi></p>
+          {(artist.craft || artist.city) && <p className={styles.meta}><bdi>{[artist.craft, artist.city].filter(Boolean).join(" · ")}</bdi></p>}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {artist.signatureUrl ? <img className={styles.signImg} src={artist.signatureUrl} alt="" /> : <span className={styles.sign}>{artist.name}</span>}
           {artist.verified && <VerifiedBadge />}

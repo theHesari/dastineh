@@ -18,3 +18,8 @@ export async function ensureArtist(user: { id: string; name: string }): Promise<
     on conflict (user_id) do update set user_id = excluded.user_id returning id`;
   return row.id;
 }
+
+export async function getArtistForUser(userId: string): Promise<ArtistDetail | null> {
+  const [row] = await sql<{ id: string }[]>`select id from artists where user_id = ${userId}`;
+  return row ? getArtist(row.id) : null;
+}

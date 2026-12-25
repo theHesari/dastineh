@@ -3,10 +3,11 @@ import { artist } from "./artist";
 import { auth } from "./auth";
 import { cart } from "./cart";
 import { checkout } from "./checkout";
+import { dashboard } from "./dashboard";
 import { common } from "./common";
 import { home } from "./home";
 import { report } from "./report";
 import { search } from "./search";
 import { sell } from "./sell";
 
-export const copy = { common, home, search, sell, artist, auth, cart, checkout, report } as const;
+export const copy = { common, home, search, sell, artist, auth, cart, checkout, dashboard, report } as const;

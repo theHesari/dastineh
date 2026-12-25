@@ -46,3 +46,8 @@ it("isolates maker name and city so Latin names keep their order", () => {
   const card = render(<ArtistCard artist={latin} />).container;
   expect([...card.querySelectorAll(".meta bdi")].map((b) => b.textContent)).toEqual(["سفالگر", "Tehran"]);
 });
+
+it("leaves out the separator when an artist has no city yet", () => {
+  const { container } = render(<ProductCard listing={listing({ artist: { ...artist, city: "" } })} href="#" />);
+  expect(container.querySelector(".who")?.textContent).toBe("مریم احمدی");
+});

@@ -1,0 +1,6 @@
+.dash { display: grid; gap: var(--s-6); }
+.head { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+.section { display: grid; gap: var(--s-5); }
+.later { color: var(--stone); font-size: var(--text-small); }
+.signOut { min-height: 44px; padding-inline: var(--s-3); border: 0; background: none; color: var(--ink); text-decoration: underline; font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
+.signOut:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }

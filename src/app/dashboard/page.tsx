@@ -1,20 +1,14 @@
 import { Suspense } from "react";
-import { requireUser } from "@/features/auth/session";
 import { SiteHeader } from "@/features/cart/SiteHeader";
+import { Dashboard } from "@/features/dashboard/Dashboard";
 
-// Placeholder until Task 5: proves the sign-in guard.
-async function Dashboard() {
-  const user = await requireUser("/dashboard");
-  return <h1>{user.name}</h1>;
-}
-
-export default function DashboardPage() {
+export default function DashboardPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <>
       <SiteHeader />
       <main className="container" style={{ paddingBlock: "var(--s-8)" }}>
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: 240 }} />}>
-          <Dashboard />
+          <Dashboard searchParams={searchParams} />
         </Suspense>
       </main>
     </>
