@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 // :visible — Next keeps recently visited pages mounted but hidden.
 const card = 'a[href^="/works/"]:visible';
 
-test("F-05.UC1: tapping «یلدا» on /shop shows the Yalda works", async ({ page }) => {
-  await page.goto("/shop");
+test("F-05.UC1: the «یلدا» filter shows the Yalda works", async ({ page }) => {
+  await page.goto("/search");
   await page.getByRole("link", { name: "یلدا" }).click();
   await expect(page).toHaveURL(/\/search\?occasion=yalda$/);
   await expect(page.locator(card)).toHaveCount(3);

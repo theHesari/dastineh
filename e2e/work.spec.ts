@@ -21,8 +21,8 @@ test("F-06.R11: empty optional fields are omitted", async ({ page }) => {
 test("F-05.UC1: from /shop, «یلدا» → a work → add to cart in three taps", async ({ page }) => {
   await page.goto("/shop");
   await page.getByRole("link", { name: "یلدا" }).click();
-  await expect(page).toHaveURL(/occasion=yalda/);
-  await expect(page.getByText("۳ کار")).toBeVisible();
+  await expect(page).toHaveURL(/\/occasions\/yalda$/);
+  await expect(page.locator('a[href^="/works/"]:visible')).toHaveCount(3);
   await page.locator('a[href^="/works/"]:visible').first().click();
   await page.getByRole("button", { name: "افزودن به سبد" }).click();
   await expect(page.getByRole("status")).toContainText("به سبد اضافه شد");

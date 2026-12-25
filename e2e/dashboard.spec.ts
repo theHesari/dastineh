@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { resetAuth, signIn } from "./helpers/auth";
 
 test.beforeEach(() => resetAuth());
+test.afterAll(() => resetAuth());
 
 test("F-12: an artist sees their works, adds one, gets a success note, and can sign out", async ({ page }) => {
   await signIn(page, "09130000030", { name: "نرگس", next: "/dashboard/works/new" });

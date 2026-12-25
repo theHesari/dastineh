@@ -1,0 +1,3 @@
+.art { width: 140px; height: 140px; stroke: var(--ink); }
+.accent { fill: var(--seal); stroke: none; }
+.accentLine { stroke: var(--seal); }

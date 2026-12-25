@@ -6,10 +6,11 @@ import { checkout } from "./checkout";
 import { dashboard } from "./dashboard";
 import { common } from "./common";
 import { home } from "./home";
+import { occasions } from "./occasions";
 import { report } from "./report";
 import { search } from "./search";
 import { team } from "./team";
 import { verification } from "./verification";
 import { sell } from "./sell";
 
-export const copy = { common, home, search, sell, artist, auth, cart, checkout, dashboard, report, team, verification } as const;
+export const copy = { common, home, search, sell, artist, auth, cart, checkout, dashboard, occasions, report, team, verification } as const;

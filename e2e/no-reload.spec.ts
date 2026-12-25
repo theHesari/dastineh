@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { resetAuth, setKnownCode } from "./helpers/auth";
 
+// Works created here must not leak into other specs' search results.
+test.afterAll(() => resetAuth());
+
 // A full page load would wipe this marker; client-side navigation keeps it.
 const mark = (page: Page) => page.evaluate(() => ((window as unknown as { __alive: boolean }).__alive = true));
 const stillAlive = async (page: Page, step: string) =>
@@ -14,8 +17,10 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await expect(page).toHaveURL(/\/shop$/);
   await stillAlive(page, "chooser door");
   await page.getByRole("link", { name: "یلدا" }).click();
-  await expect(page).toHaveURL(/occasion=yalda/);
+  await expect(page).toHaveURL(/\/occasions\/yalda$/);
   await stillAlive(page, "occasion chip");
+  await page.goto("/search?occasion=yalda");
+  await mark(page);
   await page.getByRole("searchbox").fill("کاسه");
   await page.getByRole("searchbox").press("Enter");
   await expect(page).toHaveURL(/q=/);

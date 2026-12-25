@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { db, resetAuth, setKnownCode } from "./helpers/auth";
 
 test.beforeEach(() => resetAuth());
+test.afterAll(() => resetAuth());
 
 test("F-11.UC1: from /sell a new artist lands on the first-work screen with no other step", async ({ page }) => {
   await page.goto("/sell");

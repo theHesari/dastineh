@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { resetAuth, signIn } from "./helpers/auth";
 
 test.beforeEach(() => resetAuth());
+test.afterAll(() => resetAuth());
 
 const png = () => sharp({ create: { width: 64, height: 80, channels: 3, background: "#2b3a67" } }).png().toBuffer();
 
