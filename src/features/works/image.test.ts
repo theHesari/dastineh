@@ -25,6 +25,11 @@ it("re-encodes to WebP without metadata", async () => {
   expect(out.exif).toBeUndefined();
 });
 
+it("refuses images with too many pixels (memory guard)", async () => {
+  const huge = await sharp({ create: { width: 8000, height: 6000, channels: 3, background: "#fff" } }).png({ compressionLevel: 9 }).toBuffer();
+  expect(await processImage(new File([new Uint8Array(huge)], "huge.png", { type: "image/png" }))).toEqual({ ok: false, reason: "size" });
+});
+
 it("rejects files that are not images, and oversized files", async () => {
   expect(await processImage(new File(["hello"], "x.png", { type: "image/png" }))).toEqual({ ok: false, reason: "type" });
   const big = new File([new Uint8Array(8 * 1024 * 1024 + 1)], "big.jpg", { type: "image/jpeg" });

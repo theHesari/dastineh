@@ -62,8 +62,9 @@ Signing in with an Iranian mobile number and a one-time code — no password. Th
 
 ## 10. Decisions and implementation notes (Phase 3, 2026-12-25 — implementer's calls)
 - Phone formats: `09…`, `+98 9…`, `0098 9…`, `98 9…`, any digit system, spaces/dashes ignored; stored as `09xxxxxxxxx`.
-- Code: 5 digits, 2-minute expiry, 5 wrong tries per code; a new request invalidates earlier codes. Rate limits: 3 requests per number / 10 min, 10 per IP / hour.
+- Code: 5 digits, 2-minute expiry, 5 wrong tries per code; a new request invalidates earlier codes. Rate limits: 3 requests per number / 10 min, 10 per IP / hour; wrong guesses capped at 10 per number per hour; attempts claimed atomically. Codes compared in constant time.
+- **Owner decision pending:** the per-number request limit plus "new code invalidates the old one" lets someone who knows a number keep its owner from signing in (request 3 codes every 10 minutes). Options: longer codes, not invalidating a code in its first minute, or per-device limits.
 - Codes and session tokens stored as SHA-256 hashes. Session: 30 days, `dastineh_session` (httpOnly, SameSite=Lax, Secure in production); sign-out on the dashboard.
 - Dev mode: code shown on screen only when `DEV_OTP=on` and `NODE_ENV !== "production"`.
-- New numbers enter a name on the code screen (F-11.R1). Primary is `indigo` on the artist path (`side=artist`), `seal` otherwise.
+- New numbers are asked for a name only after a correct code (no account enumeration). Primary is `indigo` on the artist path (`side=artist`), `seal` otherwise.
 - No SMS provider yet: the screen says «کد تأیید را وارد کنید.» and never claims a code was sent. **Production sign-in needs a provider before launch.**

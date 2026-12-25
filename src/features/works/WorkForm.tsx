@@ -15,21 +15,28 @@ export function WorkForm({ categories, occasions }: { categories: Term[]; occasi
   const [state, action, pending] = useActionState<PublishState, FormData>(publishWork, {});
   const f = copy.artist.form;
   const e = state.errors ?? {};
+  const v = state.values ?? {};
   return (
     <form action={action} className={styles.form}>
       <p className={styles.sub}>{f.sub}</p>
-      <UploadDrop id="w-photo" name="photo" label={f.photo} hint={f.photoHint} error={e.photo && f.errors.photo[e.photo as "required"]} />
+      {state.photo && <><input type="hidden" name="photoUrl" value={state.photo.url} /><input type="hidden" name="photoName" value={state.photo.name} /></>}
+      <UploadDrop
+        key={state.photo?.url ?? "none"}
+        id="w-photo" name="photo" label={f.photo} hint={f.photoHint} chosenName={state.photo?.name}
+        maxBytes={8 * 1024 * 1024} tooBig={f.errors.photo.size}
+        error={e.photo && f.errors.photo[e.photo as "required"]}
+      />
       <Field id="w-title" label={f.itemTitle} error={e.title && f.errors.title.required}>
-        <input id="w-title" name="title" placeholder={f.itemTitlePh} maxLength={120} />
+        <input id="w-title" name="title" placeholder={f.itemTitlePh} maxLength={120} defaultValue={v.title} />
       </Field>
-      <PriceInput id="w-price" name="price" serverError={e.price && f.priceError} />
+      <PriceInput key={v.price ?? ""} id="w-price" name="price" serverError={e.price && f.priceError} defaultValue={v.price} />
       <Field id="w-category" label={f.category} error={e.category && f.errors.category.required}>
-        <select id="w-category" name="category" defaultValue="">
+        <select key={v.category ?? ""} id="w-category" name="category" defaultValue={v.category ?? ""}>
           <option value="" disabled>{f.categoryPh}</option>
           {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
         </select>
       </Field>
-      <OptionalFields occasions={occasions} />
+      <OptionalFields occasions={occasions} values={v} checked={state.occasions ?? []} />
       <Button type="submit" variant="artist" disabled={pending}>{copy.common.buttons.publish}</Button>
     </form>
   );

@@ -37,7 +37,8 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 
 ## 5. Security & Privacy
 1. All traffic MUST use HTTPS.
-2. One-time codes MUST expire (≤ 2 minutes) and be rate-limited per number and per IP.
+2. One-time codes MUST expire (≤ 2 minutes) and be rate-limited per number and per IP. Each guess claims an attempt atomically (5 per code) and wrong guesses are capped per number across codes (10 per hour). The client IP comes from the rightmost `X-Forwarded-For` entry only when `TRUST_PROXY=1` (deployed behind our own proxy); otherwise the header is ignored.
+   - Post-sign-in redirects accept only same-site paths (no control characters or backslashes; origin re-checked).
 3. Personal data (phone, address, payout details) MUST be visible only to the owner and, where needed for an order, to the other party of that order.
 4. Payout details MUST be stored encrypted and never shown in full after entry.
 5. Uploaded images MUST be validated (type, size) and stripped of location metadata.

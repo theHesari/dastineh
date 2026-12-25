@@ -38,3 +38,24 @@ test("F-11.R4, R13: missing fields and a non-image show errors tied to their fie
   await page.getByRole("button", { name: "انتشار" }).click();
   await expect(page.getByText("عکس باید JPG، PNG یا WebP باشد.")).toBeVisible();
 });
+
+test("an oversized photo is refused right away with the size error", async ({ page }) => {
+  await signIn(page, "09130000022", { name: "مینا", next: "/dashboard/works/new" });
+  await page.getByLabel("عکس کار").setInputFiles({ name: "big.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(10 * 1024 * 1024) });
+  await expect(page.getByText("عکس خیلی بزرگ است", { exact: false })).toBeVisible();
+  await expect(page.getByText("عکس انتخاب‌شده", { exact: false })).toHaveCount(0);
+});
+
+test("a server-side error keeps what the artist entered, photo included", async ({ page }) => {
+  await signIn(page, "09130000023", { name: "رضا", next: "/dashboard/works/new" });
+  await page.getByLabel("عکس کار").setInputFiles({ name: "cup.png", mimeType: "image/png", buffer: await png() });
+  await page.getByLabel("عنوان").fill("فنجان سفالی");
+  await page.getByLabel("قیمت (تومان)").fill("۲۵۰۰۰۰");
+  await page.getByRole("button", { name: "انتشار" }).click(); // category missing
+  await expect(page.getByText("نوع کار را انتخاب کنید.")).toBeVisible();
+  await expect(page.getByLabel("عنوان")).toHaveValue("فنجان سفالی");
+  await expect(page.getByLabel("قیمت (تومان)")).toHaveValue(/۲۵۰/);
+  await page.getByLabel("نوع کار").selectOption("kitchen");
+  await page.getByRole("button", { name: "انتشار" }).click();
+  await expect(page).toHaveURL(/\/dashboard\?published=/);
+});

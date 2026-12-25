@@ -4,10 +4,10 @@ import { copy } from "@/copy";
 import { formatToman, parseToman } from "@/lib/money";
 import { Field } from "../Field/Field";
 
-type Props = { id: string; onChange?: (value: number | null) => void; name?: string; serverError?: string };
+type Props = { id: string; onChange?: (value: number | null) => void; name?: string; serverError?: string; defaultValue?: string };
 
-export function PriceInput({ id, onChange, name, serverError }: Props) {
-  const [text, setText] = useState("");
+export function PriceInput({ id, onChange, name, serverError, defaultValue = "" }: Props) {
+  const [text, setText] = useState(defaultValue);
   const [error, setError] = useState<string | null>(null);
   const f = copy.artist.form;
 

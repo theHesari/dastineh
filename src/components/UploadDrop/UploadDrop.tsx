@@ -4,14 +4,23 @@ import { copy } from "@/copy";
 import { Icon } from "../Icon/Icon";
 import styles from "./UploadDrop.module.css";
 
-type Props = { id: string; label: string; onFiles?: (files: File[]) => void; hint?: string; name?: string; error?: string };
+// maxBytes/tooBig: refuse oversized files at once (they would exceed the request limit). chosenName: kept across a server round-trip.
+type Props = {
+  id: string; label: string; onFiles?: (files: File[]) => void; hint?: string; name?: string; error?: string;
+  maxBytes?: number; tooBig?: string; chosenName?: string;
+};
 
-export function UploadDrop({ id, label, onFiles, hint, name, error }: Props) {
-  const [chosen, setChosen] = useState<string>();
-  const pick = (files: File[]) => {
-    setChosen(files[0]?.name);
-    onFiles?.(files);
+export function UploadDrop({ id, label, onFiles, hint, name, error, maxBytes, tooBig, chosenName }: Props) {
+  const [chosen, setChosen] = useState<string | undefined>(chosenName);
+  const [localError, setLocalError] = useState<string>();
+  const pick = (files: File[], input?: HTMLInputElement) => {
+    const tooLarge = maxBytes !== undefined && files.some((f) => f.size > maxBytes);
+    if (tooLarge && input) input.value = "";
+    setLocalError(tooLarge ? tooBig : undefined);
+    setChosen(tooLarge ? undefined : files[0]?.name);
+    if (!tooLarge) onFiles?.(files);
   };
+  const shownError = localError ?? error;
   return (
     <div className={styles.wrap}>
       <label
@@ -24,7 +33,7 @@ export function UploadDrop({ id, label, onFiles, hint, name, error }: Props) {
         }}
       >
         <Icon name="image" size={28} />
-        <span>{chosen ? copy.artist.form.chosen(chosen) : copy.artist.form.upload}</span>
+        <span>{chosen ? <>{copy.artist.form.chosen} <bdi>{chosen}</bdi></> : copy.artist.form.upload}</span>
       </label>
       <input
         id={id}
@@ -33,12 +42,12 @@ export function UploadDrop({ id, label, onFiles, hint, name, error }: Props) {
         accept="image/*"
         name={name}
         aria-label={label}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        onChange={(e) => pick([...(e.target.files ?? [])])}
+        aria-invalid={shownError ? true : undefined}
+        aria-describedby={shownError ? `${id}-error` : undefined}
+        onChange={(e) => pick([...(e.target.files ?? [])], e.target)}
       />
       {hint && <span className={styles.hint}>{hint}</span>}
-      {error && <span id={`${id}-error`} role="alert" className={styles.error}><Icon name="error" size={16} />{error}</span>}
+      {shownError && <span id={`${id}-error`} role="alert" className={styles.error}><Icon name="error" size={16} />{shownError}</span>}
     </div>
   );
 }

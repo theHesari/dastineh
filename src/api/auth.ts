@@ -1,13 +1,15 @@
 import "server-only";
-import { createHash, randomBytes, randomInt } from "node:crypto";
+import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { sql } from "@/db/client";
 import { toLatinDigits } from "@/lib/digits";
 import { normalizePhone } from "@/lib/phone";
 
 const CODE_TTL = "2 minutes";
 const MAX_TRIES = 5;
+const MAX_WRONG_PER_HOUR = 10;
 const SESSION_DAYS = 30;
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
+const sameHash = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 // F-10.R5: the code is shown on screen only in development with DEV_OTP=on; never in production.
 const devOtp = () => process.env.DEV_OTP === "on" && process.env.NODE_ENV !== "production";
@@ -28,23 +30,36 @@ export async function requestCode(input: string, ip: string) {
   return devOtp() ? ({ ok: true, devCode: code } as const) : ({ ok: true } as const);
 }
 
+// Each guess claims an attempt atomically before comparing, so parallel guesses can't exceed MAX_TRIES;
+// wrong guesses are also capped per number across codes (MAX_WRONG_PER_HOUR).
 export async function verifyCode(input: string, rawCode: string, name?: string) {
   const phone = normalizePhone(input) ?? "";
   const code = toLatinDigits(rawCode).trim();
-  const [otp] = await sql`select id, code_hash, attempts, expires_at < now() expired from otp_codes
-    where phone = ${phone} and not consumed order by created_at desc limit 1`;
-  if (!otp || otp.expired) return { ok: false, reason: "expired" } as const;
-  if (otp.attempts >= MAX_TRIES) return { ok: false, reason: "tries" } as const;
-  if (otp.code_hash !== hash(`${phone}:${code}`)) {
-    await sql`update otp_codes set attempts = attempts + 1 where id = ${otp.id}`;
-    return { ok: false, reason: "wrong" } as const;
+  const [{ wrong }] = await sql`select coalesce(sum(attempts), 0)::int wrong from otp_codes
+    where phone = ${phone} and created_at > now() - interval '1 hour'`;
+  if (wrong >= MAX_WRONG_PER_HOUR) return { ok: false, reason: "tries" } as const;
+  const [otp] = await sql`update otp_codes set attempts = attempts + 1
+    where id = (select id from otp_codes where phone = ${phone} and not consumed order by created_at desc limit 1)
+      and attempts < ${MAX_TRIES} and expires_at > now() and not consumed
+    returning id, code_hash`;
+  if (!otp) {
+    const [live] = await sql`select expires_at > now() fresh from otp_codes where phone = ${phone} and not consumed
+      order by created_at desc limit 1`;
+    return { ok: false, reason: live?.fresh ? "tries" : "expired" } as const;
   }
+  if (!sameHash(otp.code_hash, hash(`${phone}:${code}`))) return { ok: false, reason: "wrong" } as const;
+  const refund = sql`update otp_codes set attempts = attempts - 1`; // a correct code is not a wrong guess
   const [existing] = await sql<User[]>`select id, phone, name from users where phone = ${phone}`;
   const cleanName = name?.trim().slice(0, 60);
-  if (!existing && !cleanName) return { ok: false, reason: "name" } as const;
-  await sql`update otp_codes set consumed = true where id = ${otp.id}`;
+  if (!existing && !cleanName) {
+    await sql`${refund} where id = ${otp.id}`;
+    return { ok: false, reason: "name" } as const;
+  }
+  const [won] = await sql`${refund}, consumed = true where id = ${otp.id} and not consumed returning id`;
+  if (!won) return { ok: false, reason: "expired" } as const; // a parallel submit used it first
   if (existing) return { ok: true, userId: existing.id, isNew: false } as const;
-  const [user] = await sql<User[]>`insert into users (phone, name) values (${phone}, ${cleanName!}) returning id`;
+  const [user] = await sql<User[]>`insert into users (phone, name) values (${phone}, ${cleanName!})
+    on conflict (phone) do update set phone = excluded.phone returning id`;
   return { ok: true, userId: user.id, isNew: true } as const;
 }
 
@@ -62,10 +77,3 @@ export async function getUserBySession(token: string): Promise<User | null> {
 }
 
 export const deleteSession = (token: string) => sql`delete from sessions where token_hash = ${hash(token)}`;
-
-export const userExists = async (input: string) => {
-  const phone = normalizePhone(input);
-  if (!phone) return false;
-  const [row] = await sql`select 1 from users where phone = ${phone}`;
-  return Boolean(row);
-};

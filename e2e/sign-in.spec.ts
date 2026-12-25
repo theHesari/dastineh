@@ -14,12 +14,14 @@ test("F-10.R6: a wrong code shows an error and can be retried", async ({ page })
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000002");
-  await page.getByLabel("نام شما").fill("سارا");
+  await expect(page.getByLabel("نام شما")).toHaveCount(0); // no account hint before a correct code
   await page.getByLabel("کد تأیید").fill("99999");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await expect(page.getByText("کد درست نیست", { exact: false })).toBeVisible();
   await expect(page.getByLabel("کد تأیید")).toHaveAttribute("aria-invalid", "true");
   await page.getByLabel("کد تأیید").fill("12345");
+  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await page.getByLabel("نام شما").fill("سارا");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await expect(page).toHaveURL(/:3100\/$|\/shop$|\/sell$/);
 });
@@ -40,3 +42,11 @@ test("the dashboard sends signed-out visitors to sign-in and back", async ({ pag
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fdashboard/);
 });
+
+for (const next of ["/%09/example.com/x", "/%0A/example.com/x", "/%5Cexample.com"]) {
+  test(`next=${next} never leaves the site`, async ({ page }) => {
+    await signIn(page, "09130000004", { name: "مینا", next: decodeURIComponent(next) });
+    await expect(page).toHaveURL(/^http:\/\/localhost:3100\//);
+    await resetAuth();
+  });
+}

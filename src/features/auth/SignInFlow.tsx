@@ -30,13 +30,13 @@ export function SignInFlow({ next, side }: { next: string; side: "artist" | "buy
           <input type="hidden" name="phone" value={state.phone} />
           <p className={styles.sent}>{a.codePrompt} <bdi dir="ltr">{toPersianDigits(state.phone ?? "")}</bdi></p>
           {state.devCode && <Alert tone="warning" title={a.devCode(state.devCode)} />}
-          {state.isNew && (
+          {state.needName && (
             <Field id="name" label={a.name} error={state.error === "name" ? error : undefined}>
               <input id="name" name="name" autoComplete="name" maxLength={60} defaultValue={state.name} />
             </Field>
           )}
           <Field id="code" label={a.code} error={state.error !== "name" ? error : undefined}>
-            <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={5} required />
+            <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={5} required defaultValue={state.code} />
           </Field>
           <Button type="submit" name="intent" value="confirm" variant={variant} disabled={pending}>{a.confirm}</Button>
           <div className={styles.secondary}>

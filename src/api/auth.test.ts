@@ -44,6 +44,30 @@ it("locks a code after five wrong tries and rejects expired codes", async () => 
   expect(await verifyCode(PHONE, fresh, "x")).toEqual({ ok: false, reason: "expired" });
 });
 
+it("parallel wrong guesses never get more than five comparisons", async () => {
+  const c = await code();
+  const wrong = c === "00000" ? "11111" : "00000";
+  const results = await Promise.all(Array.from({ length: 30 }, () => verifyCode(PHONE, wrong, "x")));
+  expect(results.filter((r) => !r.ok && r.reason === "wrong").length).toBeLessThanOrEqual(5);
+  expect(await verifyCode(PHONE, c, "x")).toEqual({ ok: false, reason: "tries" });
+});
+
+it("two parallel correct submits sign in once", async () => {
+  const c = await code();
+  const results = await Promise.all([verifyCode(PHONE, c, "x"), verifyCode(PHONE, c, "x")]);
+  expect(results.filter((r) => r.ok)).toHaveLength(1);
+});
+
+it("caps wrong guesses per number across codes (10 per hour)", async () => {
+  for (let round = 0; round < 2; round++) {
+    const c = await code();
+    for (let i = 0; i < 5; i++) await verifyCode(PHONE, c === "00000" ? "11111" : "00000", "x");
+  }
+  await sql`update otp_codes set created_at = now() - interval '20 minutes' where phone = ${PHONE}`; // past the 10-minute request limit, inside the hour
+  const c = await code();
+  expect(await verifyCode(PHONE, c, "x")).toEqual({ ok: false, reason: "tries" });
+});
+
 it("rate-limits code requests per number", async () => {
   for (let i = 0; i < 3; i++) expect((await requestCode(PHONE, "2.2.2.2")).ok).toBe(true);
   expect(await requestCode(PHONE, "2.2.2.2")).toEqual({ ok: false, reason: "rate" });

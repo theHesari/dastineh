@@ -12,8 +12,9 @@ test("F-11.UC1: from /sell a new artist lands on the first-work screen with no o
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000010");
-  await page.getByLabel("نام شما").fill("نرگس");
   await page.getByLabel("کد تأیید").fill("12345");
+  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await page.getByLabel("نام شما").fill("نرگس");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "اولین کارتان را بگذارید" })).toBeVisible();
   const sql = db();

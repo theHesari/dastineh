@@ -1,32 +1,37 @@
 "use server";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { createSession, deleteSession, requestCode, userExists, verifyCode } from "@/api/auth";
+import { createSession, deleteSession, requestCode, verifyCode } from "@/api/auth";
 import { normalizePhone } from "@/lib/phone";
-import { SESSION_COOKIE, safeNext } from "./session";
+import { SESSION_COOKIE, clientIp, safeNext } from "./session";
 
 export type SignInState = {
   step: "phone" | "code";
   phone?: string;
-  isNew?: boolean;
+  needName?: boolean; // asked only after a correct code, so the form never reveals whether a number has an account
   name?: string; // kept across retries: React resets the form after each submit
+  code?: string;
   devCode?: string;
   error?: "phone" | "rate" | "wrong" | "expired" | "tries" | "name";
 };
 
-const clientIp = async () => (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
+const ip = async () => clientIp((await headers()).get("x-forwarded-for"));
 
 export async function sendCode(_prev: SignInState, form: FormData): Promise<SignInState> {
   const phone = normalizePhone(String(form.get("phone") ?? ""));
   if (!phone) return { step: "phone", error: "phone" };
-  const r = await requestCode(phone, await clientIp());
+  const r = await requestCode(phone, await ip());
   if (!r.ok) return { step: "phone", phone, error: r.reason };
-  return { step: "code", phone, isNew: !(await userExists(phone)), devCode: "devCode" in r ? r.devCode : undefined };
+  return { step: "code", phone, devCode: "devCode" in r ? r.devCode : undefined };
 }
 
 export async function confirmCode(prev: SignInState, form: FormData): Promise<SignInState> {
   const phone = String(form.get("phone") ?? "");
   const r = await verifyCode(phone, String(form.get("code") ?? ""), String(form.get("name") ?? "") || undefined);
+  if (!r.ok && r.reason === "name") {
+    // Correct code for a new number: ask for a name (an error only if they already left it empty once).
+    return { ...prev, step: "code", needName: true, code: String(form.get("code") ?? ""), error: prev.needName ? "name" : undefined };
+  }
   if (!r.ok) return { ...prev, step: "code", error: r.reason, name: String(form.get("name") ?? "") };
   const token = await createSession(r.userId);
   (await cookies()).set(SESSION_COOKIE, token, {

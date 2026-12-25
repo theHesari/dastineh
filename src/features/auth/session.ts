@@ -5,9 +5,18 @@ import { getUserBySession } from "@/api/auth";
 
 export const SESSION_COOKIE = "dastineh_session";
 
-// Only same-site paths: "/x" but never "//host" or "/\host" (no open redirect).
-export const safeNext = (next: unknown) =>
-  typeof next === "string" && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/";
+// Only same-site paths (no open redirect). Browsers drop tabs/newlines and read "\\" as "/",
+// so "/\t/evil" would become "//evil": reject control characters and backslashes, then confirm the origin.
+export function safeNext(next: unknown): string {
+  if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//") || /[\u0000-\u001f\u007f\\]/.test(next)) return "/";
+  const url = new URL(next, "http://local.invalid");
+  return url.origin === "http://local.invalid" ? url.pathname + url.search + url.hash : "/";
+}
+
+// Client address for rate limits. Behind our proxy (TRUST_PROXY=1) the rightmost X-Forwarded-For entry is the one
+// the proxy added; anything to its left is client-supplied. Without a trusted proxy, ignore the header.
+export const clientIp = (forwardedFor: string | null, trustProxy = process.env.TRUST_PROXY) =>
+  (trustProxy === "1" && forwardedFor?.split(",").pop()?.trim()) || "local";
 
 export async function getCurrentUser() {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;

@@ -27,8 +27,12 @@ export async function signIn(page: Page, phone: string, opts: { name?: string; n
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode(phone);
-  if (opts.name) await page.getByLabel("نام شما").fill(opts.name);
   await page.getByLabel("کد تأیید").fill("12345");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
+  if (opts.name) {
+    // New numbers are asked for a name only after a correct code.
+    await page.getByLabel("نام شما").fill(opts.name);
+    await page.getByRole("button", { name: "ورود", exact: true }).click();
+  }
   await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"));
 }
