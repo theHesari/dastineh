@@ -198,6 +198,13 @@ White space is a primary design material.
 - Page gutter: 16px mobile, 24–32px desktop; max content width 1200px.
 - Every page fills the screen height; the chooser's two doors fill everything below the header.
 - One content edge: header, heroes and sections share the same container (max 1200px + gutter); color bands run full width behind it.
+- Design update (owner, 2026-12-26):
+  - Header shows the seal only (home link), not the full logo.
+  - Ghost button: text + icon, no border or fill, the icon turns 45° on hover; seal text for buyers, indigo for artists. The chooser doors use it (no filled primaries on the chooser) with smaller type and more white space.
+  - Product lists read from the right (start-aligned text); the verified badge sits on the photo's top-left corner.
+  - Digits use IBM Plex Sans Arabic (digit code points only, `Dastineh Digits`); text stays Vazirmatn.
+  - `/shop` opens with about half a page of white space before the verse and search; occasions and types share one compact chip row.
+  - Product page follows Trouva's framework: photos | details side by side on wide screens, both sticky so the shorter column stays still while the longer scrolls; stacked on phones.
 - Content is centered on the page's center line, like the chooser (owner request, 2026-12-25): headings, heroes, chips, filters, card grids (centered columns, so short rows sit in the middle) and the product page (one centered column, max 640px). Form fields and cart lines stay start-aligned for reading, inside a centered block.
 - Phone header stays one row: brand line hidden, cart and sign-in as icons with hidden labels.
 - Product grids: 2 columns mobile, 3–4 desktop — never dense.

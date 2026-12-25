@@ -5,7 +5,7 @@ test("F-06: product page shows details, maker, badge and one primary", async ({ 
   await expect(page.getByRole("heading", { level: 1, name: "کاسه‌ی سفالی لعاب‌دار" })).toBeVisible();
   await expect(page.getByText("۴۸۰٬۰۰۰")).toBeVisible();
   await expect(page.getByText("سفال، لعاب")).toBeVisible();
-  await expect(page.getByRole("link", { name: /مریم احمدی/ })).toHaveAttribute("href", "/artists/maryam");
+  await expect(page.getByRole("link", { name: /مریم احمدی/ }).first()).toHaveAttribute("href", "/artists/maryam");
   await page.getByRole("button", { name: "دست‌ساز تأییدشده" }).click();
   await expect(page.getByText("تیم دستینه نمونه‌ی کار این هنرمند", { exact: false })).toBeVisible();
   await expect(page.locator('[data-variant="primary"]:visible')).toHaveCount(1);

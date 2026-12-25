@@ -7,7 +7,8 @@ import { Icon } from "../Icon/Icon";
 import { VerifiedBadge } from "../VerifiedBadge/VerifiedBadge";
 import styles from "./WorkDetail.module.css";
 
-// F-06: one primary (add to cart); empty optional fields are left out (F-06.R11).
+// F-06: two columns like Trouva's product page — photos and details; on wide screens both are sticky, so the
+// shorter column stays still while the longer one scrolls. One primary (add to cart); empty fields left out (F-06.R11).
 // addToCart and report are slots wired by the page (components stay presentational, Tech §8.1).
 export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?: React.ReactNode; report?: React.ReactNode }) {
   const w = copy.common.work;
@@ -19,13 +20,16 @@ export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?
   ].filter((f): f is [string, string] => Boolean(f[1]));
   return (
     <article className={styles.work}>
-      <div className={styles.media}>
+      <div className={styles.gallery} data-part="gallery">
+        <div className={styles.media}>
         {/* shortcut: plain img until real photos exist, then next/image (F-06.R9) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {work.image ? <img src={work.image.src} alt={work.image.alt} /> : <Icon name={work.placeholderIcon ?? "image"} size={120} />}
+        </div>
       </div>
-      <div className={styles.info}>
+      <div className={styles.info} data-part="details">
         <div className={styles.head}>
+          <Link className={styles.byline} href={`/artists/${work.artist.id}`}>{work.artist.name}</Link>
           <h1>{work.title}</h1>
           <p className={styles.price}><bdi>{formatToman(work.price)}</bdi> {copy.common.toman}</p>
           {work.artist.verified && <VerifiedBadge />}

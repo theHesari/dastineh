@@ -15,7 +15,7 @@ The root page asks one thing — buy or sell — with two equal doors. Choosing 
 - Any visitor at `/`. Doors link to `/go/shop` and `/go/sell`; switch links on F-02/F-03 use the same routes.
 
 ## 4. Requirements
-- **F-01.R1** `/` MUST show two equal doors: buyer (Hafez verse, «کارها را ببینید», `seal`) and artist (Saadi verse, «فروش را شروع کنید», `indigo`). Side by side ≥ 760px; stacked buyer-first below.
+- **F-01.R1** `/` MUST show two equal doors: buyer (Hafez verse, «کارها را ببینید», `seal` ghost button) and artist (Saadi verse, «فروش را شروع کنید», `indigo` ghost button). Side by side ≥ 760px; stacked buyer-first below.
 - **F-01.R2** The doors MUST fill the screen height below the header.
 - **F-01.R3** `/go/shop` and `/go/sell` MUST set `dastineh_path` (value `shop`|`sell`, Max-Age one year, SameSite=Lax, Path=/, Secure in production) and redirect 303 to the landing.
 - **F-01.R4** `/go/<anything else>` MUST redirect to `/` without setting the cookie.

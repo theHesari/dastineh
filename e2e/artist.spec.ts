@@ -21,6 +21,6 @@ test("F-07: unknown artist shows the not-found page", async ({ page }) => {
 
 test("the product page links to its artist", async ({ page }) => {
   await page.goto("/works/candle");
-  await page.getByRole("link", { name: /علی رضایی/ }).click();
+  await page.getByRole("link", { name: /علی رضایی/ }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: "علی رضایی" })).toBeVisible();
 });

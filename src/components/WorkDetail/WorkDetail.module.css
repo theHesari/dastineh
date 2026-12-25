@@ -1,14 +1,24 @@
-/* F-06: one centered column — photo, then the essentials, then details and the maker. */
-.work { display: grid; gap: var(--s-7); justify-items: center; max-width: 640px; margin-inline: auto; text-align: center; }
-.media { width: 100%; max-width: 480px; aspect-ratio: 4 / 5; border-radius: var(--r-card); background: var(--cream); color: var(--stone); display: grid; place-items: center; overflow: hidden; }
+/* F-06, Trouva-style: photos | details. Phones stack them; wide screens put them side by side, both sticky. */
+.work { display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); text-align: start; }
+.gallery { min-width: 0; }
+.media { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--r-card); background: var(--cream); color: var(--stone); display: grid; place-items: center; overflow: hidden; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
-.info { display: grid; gap: var(--s-6); justify-items: center; width: 100%; min-width: 0; }
-.head { display: grid; gap: var(--s-2); justify-items: center; }
+.info { display: grid; gap: var(--s-6); justify-items: start; align-content: start; min-width: 0; max-width: 480px; }
+.head { display: grid; gap: var(--s-2); justify-items: start; }
+.byline { font-size: var(--text-small); color: var(--stone); text-decoration: none; }
+.byline:hover { color: var(--ink); text-decoration: underline; }
+.byline:focus-visible, .maker:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
 .head h1 { overflow-wrap: anywhere; }
 .price { font-size: var(--text-h3); font-weight: 600; font-variant-numeric: tabular-nums; }
-.facts { display: grid; gap: var(--s-2); margin: 0; padding-block: var(--s-5); width: 100%; border-block: var(--line); }
-.facts div { display: flex; gap: var(--s-3); justify-content: center; }
+.facts { display: grid; gap: var(--s-3); margin: 0; padding-block: var(--s-5); width: 100%; border-block: var(--line); }
+.facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-3); }
 .facts dt { color: var(--stone); }
 .facts dd { margin: 0; }
 .maker { color: inherit; text-decoration: none; }
-.maker:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
+
+@media (min-width: 900px) {
+  .work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }
+  /* Both sticky: the taller column fills the row and simply scrolls; the shorter one stays in view. */
+  .gallery, .info { position: sticky; top: var(--s-6); }
+}
+.info p { margin-inline: 0; } /* the page-center rule centers paragraphs; details read from the right */

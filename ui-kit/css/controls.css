@@ -28,6 +28,14 @@
 .btn--artist-outline { background: var(--paper); color: var(--indigo); border-color: var(--indigo); }
 .btn--artist-outline:hover { background: var(--indigo-tint); }
 
+/* Ghost: text + icon, no border or fill; the icon turns on hover. Color carries the side. */
+.btn--ghost, .btn--ghost-artist { background: transparent; padding-inline: var(--s-2); }
+.btn--ghost { color: var(--seal); }
+.btn--ghost-artist { color: var(--indigo); }
+.btn--ghost:hover, .btn--ghost-artist:hover { text-decoration: underline; text-underline-offset: 6px; }
+.btn--ghost svg, .btn--ghost-artist svg { transition: transform 0.25s ease; }
+.btn--ghost:hover svg, .btn--ghost:focus-visible svg, .btn--ghost-artist:hover svg, .btn--ghost-artist:focus-visible svg { transform: rotate(45deg); }
+
 /* Neutral */
 .btn--text { background: transparent; color: var(--ink); padding-inline: var(--s-3); }
 .btn--text:hover { background: var(--cream); }

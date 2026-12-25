@@ -10,3 +10,5 @@
 .chip:hover { border-color: var(--ink); }
 .chip:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 .chip[aria-pressed="true"], .chip[aria-current="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
+.compactGroup { display: contents; }
+.compactGroup .chip { padding-inline: var(--s-3); font-size: var(--text-caption); }

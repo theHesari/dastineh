@@ -19,6 +19,13 @@
         <span class="kit-label">${B.disabled} · ${B.focus}</span>
         <div class="row">${U.button(B.publish, "primary", "disabled")}${U.button(B.addToCart, "primary is-focus")}</div>
       </div>
+      <div class="specimen stack">
+        <span class="kit-label">${B.ghost} · <span class="kit-code">ghost</span></span>
+        <div class="row">
+          <button type="button" class="btn btn--ghost"><span>${C.chooserDoors.buyer}</span>${I.arrow}</button>
+          <button type="button" class="btn btn--ghost-artist"><span>${C.chooserDoors.artist}</span>${I.arrow}</button>
+        </div>
+      </div>
       <div class="specimen indigo stack on-dark">
         <span class="kit-label" style="color:var(--paper)">${B.focus} · ${K.onDark}</span>
         <div class="row">${U.button(B.details, "artist-outline is-focus")}</div>

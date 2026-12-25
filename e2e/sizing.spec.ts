@@ -10,7 +10,7 @@ for (const [width, height] of sizes) {
     expect(Math.abs(doors.y + doors.height - height)).toBeLessThanOrEqual(1);
   });
 
-  for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/works/bowl", "main h1"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
+  for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
     test(`${path} content is centered at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
@@ -34,4 +34,45 @@ test("sell reasons never leave one alone on a row", async ({ page }) => {
   await page.goto("/sell");
   const tops = await page.locator("main h3").evaluateAll((els) => els.slice(0, 3).map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(tops).size === 1 || new Set(tops).size === 3).toBe(true);
+});
+
+test("/shop opens with half a page of white space, then verse and search, then one compact row of chips", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/shop");
+  const verse = (await page.locator("main blockquote").boundingBox())!;
+  expect(verse.y).toBeGreaterThanOrEqual(900 * 0.4);
+  const chips = page.getByRole("link", { name: "یلدا" });
+  const categories = page.getByRole("link", { name: "دکور خانه" });
+  const a = (await chips.boundingBox())!;
+  const b = (await categories.boundingBox())!;
+  expect(Math.abs(a.y - b.y)).toBeLessThan(4); // occasions and types share one row
+});
+
+test("product page: photos and details side by side; the shorter column stays still while the other scrolls", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 560 });
+  await page.goto("/works/bowl");
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  const media = page.locator("[data-part=gallery]");
+  const info = page.locator("[data-part=details]");
+  const [m0, i0] = [(await media.boundingBox())!, (await info.boundingBox())!];
+  expect(Math.abs(m0.y - i0.y)).toBeLessThan(4); // same row
+  expect(m0.x).toBeGreaterThan(i0.x); // RTL: photos on the right
+  const step = Math.max(10, Math.abs(m0.height - i0.height) - 4); // within the sticky range of the shorter column
+  const top = await page.evaluate(() => document.documentElement.scrollTop);
+  await page.evaluate((y) => window.scrollTo(0, y), top + (m0.y - 32) + step);
+  await page.waitForTimeout(200);
+  const [m1, i1] = [(await media.boundingBox())!, (await info.boundingBox())!];
+  const moved = (a: number, b: number) => Math.abs(a - b);
+  const stillMedia = moved(m1.y, 32) < 2 && moved(i1.y, 32) > step - 4;
+  const stillInfo = moved(i1.y, 32) < 2 && moved(m1.y, 32) > step - 4;
+  expect(stillMedia || stillInfo).toBe(true);
+});
+
+test("product page stacks photo above details on phones", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/works/bowl");
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  const m = (await page.locator("[data-part=gallery]").boundingBox())!;
+  const i = (await page.locator("[data-part=details]").boundingBox())!;
+  expect(m.y + m.height).toBeLessThanOrEqual(i.y + 1);
 });

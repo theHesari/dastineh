@@ -16,7 +16,7 @@ test("a new number gets a clear name step after a correct code", async ({ page }
   await setKnownCode("09130000005");
   await page.getByLabel("کد تأیید").fill("12345");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
-  await expect(page.getByText("کدتان درست بود", { exact: false })).toBeVisible();
+  await expect(page.getByText("کد تأیید شد", { exact: false })).toBeVisible();
   await expect(page.getByLabel("کد تأیید")).toHaveCount(0);
   await page.getByLabel("نام شما").fill("سپیده");
   await page.getByRole("button", { name: "ساختن حساب" }).click();
