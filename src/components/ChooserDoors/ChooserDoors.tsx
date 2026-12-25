@@ -14,13 +14,13 @@ export function ChooserDoors() {
       <div className={`${styles.half} ${styles.buyer}`}>
         <div className={styles.inner}>
           <Verse text={h.buyerVerse} poet={h.buyerPoet} mode="hero" />
-          <Button href="/go/shop" prefetch={false}>{d.buyerDoor}</Button>
+          <Button variant="ghost" icon="arrow" href="/go/shop" prefetch={false}>{d.buyerDoor}</Button>
         </div>
       </div>
       <div className={`${styles.half} ${styles.artist}`}>
         <div className={styles.inner}>
           <Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />
-          <Button variant="artist" href="/go/sell" prefetch={false}>{d.artistDoor}</Button>
+          <Button variant="ghostArtist" icon="arrow" href="/go/sell" prefetch={false}>{d.artistDoor}</Button>
         </div>
       </div>
     </section>

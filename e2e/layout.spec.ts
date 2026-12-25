@@ -35,3 +35,24 @@ test("long maker names and titles stay inside their card at 320px", async ({ pag
   });
   expect(escaped).toEqual([]);
 });
+
+test("product cards read from the right and carry the badge on the photo's top-left corner", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/search?occasion=yalda");
+  const card = page.locator('a[href="/works/bowl"]:visible');
+  const title = card.locator("span").filter({ hasText: "کاسه‌ی سفالی لعاب‌دار" }).first();
+  expect(await title.evaluate((el) => getComputedStyle(el).textAlign)).toMatch(/start|right/);
+  const media = (await card.locator("span").first().boundingBox())!;
+  const badge = (await card.getByText("دست‌ساز تأییدشده").boundingBox())!;
+  expect(badge.y - media.y).toBeLessThan(24);
+  expect(badge.x - media.x).toBeLessThan(24);
+});
+
+test("digits render in the number font (IBM Plex Sans Arabic), text stays Vazirmatn", async ({ page }) => {
+  await page.goto("/works/bowl");
+  const price = page.locator("article bdi").first();
+  await expect(price).toBeVisible();
+  expect(await price.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?Dastineh Digits"?, "?Vazirmatn Variable/);
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('16px "Dastineh Digits"', "۴۸۰"))).toBe(true);
+});

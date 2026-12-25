@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 import { Icon, type IconName } from "../Icon/Icon";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "outline" | "text" | "artist" | "artistOutline";
+export type ButtonVariant = "primary" | "outline" | "text" | "artist" | "artistOutline" | "ghost" | "ghostArtist";
 
 // badge: rendered after the label (not inside it), e.g. the cart count.
 type Common = { variant?: ButtonVariant; block?: boolean; icon?: IconName; prefetch?: boolean; badge?: ReactNode; children: ReactNode };
@@ -12,11 +12,14 @@ type Props = Common &
 
 export function Button({ variant = "primary", block, icon, prefetch, badge, children, className, ...rest }: Props) {
   const cls = [styles.btn, styles[variant], block && styles.block, className].filter(Boolean).join(" ");
+  // Ghost buttons (text + icon, no border or fill) put the icon after the label; it turns on hover.
+  const ghost = variant === "ghost" || variant === "ghostArtist";
   const inner = (
     <>
-      {icon && <Icon name={icon} />}
+      {icon && !ghost && <Icon name={icon} />}
       <span>{children}</span>
       {badge}
+      {icon && ghost && <Icon name={icon} />}
     </>
   );
   if (rest.href !== undefined) {

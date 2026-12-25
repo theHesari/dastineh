@@ -1,0 +1,23 @@
+/* Numbers in IBM Plex Sans Arabic (owner choice): only the digit code points use this face,
+   so every price, count and code switches font while the text stays Vazirmatn. Self-hosted from npm. */
+@font-face {
+  font-family: "Dastineh Digits";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
+  unicode-range: U+06F0-06F9, U+0660-0669, U+066B-066C, U+066A;
+}
+@font-face {
+  font-family: "Dastineh Digits";
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  unicode-range: U+06F0-06F9, U+0660-0669, U+066B-066C, U+066A;
+}
+@font-face {
+  font-family: "Dastineh Digits";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+}

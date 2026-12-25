@@ -34,7 +34,7 @@ test("an unknown remembered value shows the chooser", async ({ page, context }) 
   await expect(page.getByRole("link", { name: doors.artistDoor })).toBeVisible();
 });
 
-for (const [path, seal, indigo] of [["/", 1, 1], ["/shop", 1, 0], ["/sell", 0, 1]] as const) {
+for (const [path, seal, indigo] of [["/", 0, 0], ["/shop", 1, 0], ["/sell", 0, 1]] as const) {
   test(`${path} has ${seal} seal and ${indigo} indigo primary`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('[data-variant="primary"]')).toHaveCount(seal);

@@ -5,6 +5,7 @@ import { Providers } from "@/features/app/Providers";
 import "@fontsource-variable/vazirmatn";
 import "@fontsource/noto-nastaliq-urdu/600.css";
 import "@/tokens/tokens.css";
+import "@/tokens/digits.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

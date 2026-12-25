@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { copy } from "@/copy";
 import { Button } from "../Button/Button";
-import { Logo } from "../Logo/Logo";
+import { Seal } from "../Seal/Seal";
 import styles from "./SiteHeader.module.css";
 
 type Props = { switchLink?: { href: string; label: string }; cart?: React.ReactNode };
@@ -12,7 +12,7 @@ export function SiteHeader({ switchLink, cart }: Props) {
     <header className={styles.head}>
       <div className={`container ${styles.row}`}>
       <Link className={styles.brand} href="/">
-        <Logo />
+        <Seal label={copy.common.name} size={36} />
         <span className={styles.line}>{copy.common.brandLine}</span>
       </Link>
       <nav className={styles.actions}>

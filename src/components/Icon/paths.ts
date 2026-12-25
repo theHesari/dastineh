@@ -9,6 +9,8 @@ export const paths = {
   error: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5"/><path d="M12 16.2h.01"/>',
   no: '<circle cx="12" cy="12" r="8.5"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4"/>',
   back: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+  // Forward in RTL reading order points left.
+  arrow: '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
   bowl: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 19.5h6"/><path d="M7 8c1.5-1 3-1 4.5 0s3 1 4.5 0"/>',
   earring: '<circle cx="12" cy="4.5" r="1.5"/><path d="M12 6v3"/><path d="M12 9l-4.5 6.5a4.5 4.5 0 0 0 9 0z"/>',
   cloth: '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 9h16M4 15h16M8 5v14M16 5v14"/>',

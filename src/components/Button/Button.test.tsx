@@ -21,7 +21,15 @@ it("supports disabled and an icon", () => {
   expect(container.querySelector("svg")).toBeInTheDocument();
 });
 
-it.each<ButtonVariant>(["primary", "outline", "text", "artist", "artistOutline"])("%s has no axe violations", async (v) => {
+it("ghost buttons keep their icon after the label so it can turn on hover", () => {
+  const { container } = render(<Button variant="ghost" icon="arrow">کارها را ببینید</Button>);
+  const b = screen.getByRole("button");
+  expect(b).toHaveClass("ghost");
+  expect(b.lastElementChild?.tagName.toLowerCase()).toBe("svg");
+  expect(container.querySelectorAll("svg")).toHaveLength(1);
+});
+
+it.each<ButtonVariant>(["primary", "outline", "text", "artist", "artistOutline", "ghost", "ghostArtist"])("%s has no axe violations", async (v) => {
   const { container } = render(<Button variant={v}>انتشار</Button>);
   expect(await violations(container)).toEqual([]);
 });

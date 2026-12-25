@@ -28,3 +28,15 @@ test("keyboard reaches both doors with a visible outline", async ({ page }) => {
     expect(await target.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
   }
 });
+
+test("chooser doors are text-and-icon buttons whose icon turns on hover; header shows only the seal", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('[data-variant^="ghost"]')).toHaveCount(2);
+  const door = page.getByRole("link", { name: copy.home.chooser.buyerDoor });
+  const icon = door.locator("svg");
+  const before = await icon.evaluate((el) => getComputedStyle(el).transform);
+  await door.hover();
+  await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).transform)).not.toBe(before);
+  await expect(page.locator("header").getByText(copy.common.name, { exact: true })).toHaveCount(0);
+  await expect(page.locator("header").getByRole("img", { name: copy.common.name })).toBeVisible();
+});

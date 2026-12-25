@@ -8,3 +8,8 @@
   .buyer .inner { margin-inline-end: 0; }
   .artist .inner { margin-inline-start: 0; }
 }
+/* Quieter type and more air than other heroes (owner request): the chooser is just two calm doors. */
+.half :global(blockquote) p { font-size: var(--text-h3); font-weight: 600; line-height: 1.9; }
+.half :global(blockquote) cite { font-size: var(--text-caption); }
+.inner { gap: var(--s-5); }
+@media (min-width: 760px) { .half { padding-block: var(--s-9); } }
