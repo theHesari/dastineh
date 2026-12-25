@@ -56,3 +56,8 @@ The page for one work at `/works/[id]`: photos, price, the details a buyer needs
 - Delivery estimate source before F-16 exists (Phase 4): omit, or show a fixed estimate?
 - Are reviews (F-14) shown on this page?
 - Multiple photos: gallery behaviour and maximum count.
+
+## 10. Implementation notes (Phase 2)
+- F-06.R1 delivery estimate deferred until F-16 (no orders or carrier yet).
+- F-06.R7: unknown ids stream the not-found page with status 200 + `noindex` (Next 16 Cache Components); a true 404 would need a database check in the proxy.
+- F-06.R9: plain `<img>` until real photos exist; switch to `next/image` then.

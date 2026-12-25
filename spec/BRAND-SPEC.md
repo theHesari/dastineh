@@ -59,7 +59,7 @@ A **skilled craftsperson who is also a good friend**: warm, honest, quietly conf
 | Space / type shortcuts | دکور خانه · زیورآلات · ظرف و آشپزخانه |
 | Verified badge         | دست‌ساز تأییدشده — explanation: «تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.» |
 | First product CTA      | اولین کارتان را بگذارید |
-| Report link            | گزارش: این دست‌ساز نیست |
+| Report link            | این کار دست‌ساز نیست؟ گزارش بدهید |
 | Search empty state     | برای «…» چیزی پیدا نکردیم. شاید این‌ها را بپسندید: |
 | Review prompt          | از این کار بگویید: چه چیزش را دوست داشتید؟ چه چیزی بهتر می‌شد؟ |
 

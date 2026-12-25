@@ -9,7 +9,7 @@ export const home = {
     buyerVerse: "دست از طلب ندارم تا کامِ من برآید",
     buyerPoet: "حافظ",
     searchPlaceholder: "دنبال چه می‌گردید؟ مثلاً کاسه‌ی سفالی",
-    search: "جستجو",
+    search: "جست‌وجو",
     occasionsLabel: "مناسبت‌ها",
     occasions: ["یلدا", "نوروز", "هدیه"],
     spacesLabel: "نوع کار",

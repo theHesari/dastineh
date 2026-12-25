@@ -9,18 +9,18 @@ The big picture stays in [PRODUCT-SPEC.md](../PRODUCT-SPEC.md); identity in [BRA
 | F-01 | Chooser and remembered path | both | built (redirect off for testing) | 1 | [F-01-chooser.md](F-01-chooser.md) |
 | F-02 | Buyer landing | buyer | built | 1 | [F-02-buyer-landing.md](F-02-buyer-landing.md) |
 | F-03 | Artist landing | artist | built | 1 | [F-03-artist-landing.md](F-03-artist-landing.md) |
-| F-04 | Search | buyer | partly built (search bar) | 2 | [F-04-search.md](F-04-search.md) |
-| F-05 | Browse by occasion and type | buyer | planned | 2 | [F-05-browse.md](F-05-browse.md) |
-| F-06 | Product page | buyer | planned | 2 | [F-06-product-page.md](F-06-product-page.md) |
-| F-07 | Artist page | buyer | partly built (artist card) | 2 | [F-07-artist-page.md](F-07-artist-page.md) |
-| F-08 | Cart | buyer | planned | 2 | [F-08-cart.md](F-08-cart.md) |
-| F-09 | Checkout and payment-unavailable | buyer | partly built | 1–2 | [F-09-checkout.md](F-09-checkout.md) |
+| F-04 | Search | buyer | built | 2 | [F-04-search.md](F-04-search.md) |
+| F-05 | Browse by occasion and type | buyer | built | 2 | [F-05-browse.md](F-05-browse.md) |
+| F-06 | Product page | buyer | built (no delivery estimate until F-16) | 2 | [F-06-product-page.md](F-06-product-page.md) |
+| F-07 | Artist page | buyer | built | 2 | [F-07-artist-page.md](F-07-artist-page.md) |
+| F-08 | Cart | buyer | built | 2 | [F-08-cart.md](F-08-cart.md) |
+| F-09 | Checkout and payment-unavailable | buyer | partly built (cart → payment-unavailable; address step waits for payments) | 1–2 | [F-09-checkout.md](F-09-checkout.md) |
 | F-10 | Phone sign-in | both | planned | 3 | [F-10-sign-in.md](F-10-sign-in.md) |
 | F-11 | Artist onboarding and first work | artist | partly built (form fields) | 3 | [F-11-artist-onboarding.md](F-11-artist-onboarding.md) |
 | F-12 | Artist dashboard | artist | planned (works only until payments) | 3 | [F-12-artist-dashboard.md](F-12-artist-dashboard.md) |
 | F-13 | Verified badge (sample review) | both | partly built (badge component) | 4 | [F-13-verified-badge.md](F-13-verified-badge.md) |
 | F-14 | Reviews | buyer | blocked until payments | later | [F-14-reviews.md](F-14-reviews.md) |
-| F-15 | Report a listing | buyer | planned | 2 | [F-15-report-listing.md](F-15-report-listing.md) |
+| F-15 | Report a listing | buyer | built (admin queue in F-18) | 2 | [F-15-report-listing.md](F-15-report-listing.md) |
 | F-16 | Dastineh-managed shipping | both | blocked until payments | later | [F-16-managed-shipping.md](F-16-managed-shipping.md) |
 | F-17 | Commission and payouts | artist | blocked until payments | later | [F-17-commission-payouts.md](F-17-commission-payouts.md) |
 | F-18 | Admin and curation | admin | planned | 4 | [F-18-admin-curation.md](F-18-admin-curation.md) |

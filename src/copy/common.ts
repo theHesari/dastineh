@@ -13,6 +13,6 @@ export const common = {
   listSeparator: "، ",
   artist: { works: (name: string) => `کارهای ${name}` },
   cart: { added: "به سبد اضافه شد.", view: "دیدن سبد" },
-  work: { maker: "سازنده", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
+  work: { maker: "هنرمند", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
   buttons: { addToCart: "افزودن به سبد", publish: "انتشار", details: "جزئیات بیشتر" },
 } as const;

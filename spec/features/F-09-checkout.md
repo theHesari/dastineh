@@ -35,3 +35,6 @@ Turning a cart into an order. In v1 there is no payment gateway: checkout collec
 
 ## 9. Open questions
 - (decided 2026-12-25) Sign-in is required at checkout: browsing and the cart need no account; «ادامه‌ی خرید» asks for phone + code (F-10) first.
+
+## 10. Implementation notes (Phase 2)
+- With no orders and sign-in in Phase 3, the cart's «ادامه‌ی خرید» goes straight to `/checkout/unavailable`; F-09.R1–R2 (address step) wait for online payment.

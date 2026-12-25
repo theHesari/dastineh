@@ -5,7 +5,7 @@ test("F-15.UC1: report a listing in one step, once", async ({ page }) => {
   const sql = postgres(process.env.DATABASE_URL_TEST ?? "postgres://localhost/dastineh_test");
   await sql`delete from reports where work_id = 'earring'`;
   await page.goto("/works/earring");
-  await page.getByText("گزارش: این دست‌ساز نیست").click();
+  await page.getByText("این کار دست‌ساز نیست؟ گزارش بدهید").click();
   await page.getByRole("radio").first().check();
   const send = page.getByRole("button", { name: "فرستادن گزارش" });
   await send.dblclick();

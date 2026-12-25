@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 for (const width of [320, 390, 768, 1280]) {
   test(`no horizontal scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/", "/shop", "/sell", "/checkout/unavailable"]) {
+    for (const path of ["/", "/shop", "/sell", "/search?occasion=yalda", "/works/bowl", "/artists/maryam", "/cart", "/checkout/unavailable", "/missing-page"]) {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);

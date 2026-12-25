@@ -13,11 +13,11 @@ test("F-08: cart groups by artist, changes quantity, totals and keeps its conten
   await expect(page.getByRole("heading", { level: 1, name: "سبد خرید" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["مریم احمدی", "علی رضایی"]);
   await expect(page.getByTestId("cart-total")).toHaveText(/۸۷۰٬۰۰۰/);
-  await page.getByRole("button", { name: "یکی بیشتر: کاسه‌ی سفالی لعاب‌دار" }).click();
+  await page.getByRole("button", { name: "یکی بیشتر از کاسه‌ی سفالی لعاب‌دار" }).click();
   await expect(page.getByTestId("cart-total")).toHaveText(/۱٬۳۵۰٬۰۰۰/);
   await page.reload();
   await expect(page.getByTestId("cart-total")).toHaveText(/۱٬۳۵۰٬۰۰۰/);
-  await page.getByRole("button", { name: "حذف: جاشمعی مسی چکش‌کاری‌شده" }).click();
+  await page.getByRole("button", { name: "حذف جاشمعی مسی چکش‌کاری‌شده از سبد" }).click();
   await expect(page.getByTestId("cart-total")).toHaveText(/۹۶۰٬۰۰۰/);
 });
 
