@@ -1,6 +1,6 @@
 -- Catalog for Phase 2 (F-04 … F-07, F-15).
-create table categories (slug text primary key, name text not null);
-create table occasions (slug text primary key, name text not null);
+create table categories (slug text primary key, name text not null, position smallint not null);
+create table occasions (slug text primary key, name text not null, position smallint not null);
 
 create table artists (
   id text primary key,

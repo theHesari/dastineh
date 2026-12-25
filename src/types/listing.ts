@@ -9,6 +9,11 @@ export interface Artist {
   signatureUrl?: string;
 }
 
+export interface Term {
+  slug: string;
+  name: string;
+}
+
 export interface Listing {
   id: string;
   title: string;
@@ -16,4 +21,18 @@ export interface Listing {
   artist: Artist;
   image?: { src: string; alt: string };
   placeholderIcon?: IconName;
+}
+
+export interface WorkDetail extends Listing {
+  description: string | null;
+  materials: string | null;
+  dimensions: string | null;
+  stock: number;
+  category: Term;
+  occasions: Term[];
+}
+
+export interface ArtistDetail extends Artist {
+  bio: string | null;
+  works: Listing[];
 }

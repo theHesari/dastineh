@@ -1,0 +1,54 @@
+// @vitest-environment node
+import { afterAll, describe, expect, it } from "vitest";
+import { sql } from "@/db/client";
+import { normalizeFa } from "@/lib/normalize";
+import { getArtist } from "./artists";
+import { listCategories, listOccasions } from "./taxonomy";
+import { getWork, listRecentWorks, searchWorks } from "./works";
+
+afterAll(() => sql.end());
+const ids = (r: { works: { id: string }[] }) => r.works.map((w) => w.id).sort();
+
+describe("normalizeFa", () => {
+  it("treats Arabic letters, ZWNJ and spacing alike", () => {
+    expect(normalizeFa("كاسه‌ي")).toBe(normalizeFa("کاسه ی"));
+  });
+});
+
+describe("searchWorks", () => {
+  it("finds by text written with Arabic letters", async () => {
+    expect(ids(await searchWorks({ q: "كاسه" }))).toEqual(["bowl"]);
+  });
+  it("filters by occasion, category and price", async () => {
+    expect(ids(await searchWorks({ occasion: "yalda" }))).toEqual(["bowl", "candle", "cloth"]);
+    expect(ids(await searchWorks({ category: "decor" }))).toEqual(["candle", "cloth"]);
+    expect(ids(await searchWorks({ minPrice: 400000, maxPrice: 1000000 }))).toEqual(["bowl", "cloth"]);
+  });
+  it("returns newest first with page counts", async () => {
+    const r = await searchWorks({});
+    expect(r.works[0].id).toBe("candle");
+    expect(r).toMatchObject({ total: 4, page: 1, pages: 1 });
+  });
+  it("stays valid past the last page and for unknown filters", async () => {
+    expect(await searchWorks({ page: 99 })).toMatchObject({ works: [], total: 4, pages: 1 });
+    expect((await searchWorks({ occasion: "unknown" })).works).toEqual([]);
+  });
+});
+
+describe("details", () => {
+  it("loads a work with artist, category and occasions", async () => {
+    const w = await getWork("bowl");
+    expect(w).toMatchObject({ title: "کاسه‌ی سفالی لعاب‌دار", price: 480000, artist: { id: "maryam", verified: true } });
+    expect(w?.occasions.map((o) => o.slug).sort()).toEqual(["gift", "yalda"]);
+    expect(await getWork("missing")).toBeNull();
+  });
+  it("loads an artist with their works", async () => {
+    expect((await getArtist("ali"))?.works.map((w) => w.id)).toEqual(["candle"]);
+    expect(await getArtist("missing")).toBeNull();
+  });
+  it("lists recent works and taxonomy", async () => {
+    expect((await listRecentWorks(2)).map((w) => w.id)).toEqual(["candle", "cloth"]);
+    expect((await listOccasions()).map((o) => o.slug)).toEqual(["yalda", "nowruz", "gift"]);
+    expect(await listCategories()).toHaveLength(3);
+  });
+});

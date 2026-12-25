@@ -13,8 +13,8 @@ const placement: Record<string, { category: string; occasions: string[] }> = {
 };
 
 export const seed = async (sql: Sql) => {
-  for (const [slug, name] of categories) await sql`insert into categories ${sql({ slug, name })}`;
-  for (const [slug, name] of occasions) await sql`insert into occasions ${sql({ slug, name })}`;
+  for (const [position, [slug, name]] of categories.entries()) await sql`insert into categories ${sql({ slug, name, position })}`;
+  for (const [position, [slug, name]] of occasions.entries()) await sql`insert into occasions ${sql({ slug, name, position })}`;
   for (const [i, l] of listings.entries()) {
     const { id, name, craft, city, verified } = l.artist;
     await sql`insert into artists ${sql({ id, name, craft, city, verified })} on conflict do nothing`;

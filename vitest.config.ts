@@ -4,11 +4,17 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "server-only": fileURLToPath(new URL("./src/test/server-only-stub.ts", import.meta.url)),
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     globalSetup: ["./vitest.globalSetup.ts"],
+    env: { DATABASE_URL: process.env.DATABASE_URL_TEST ?? "postgres://localhost/dastineh_test" },
     include: ["src/**/*.test.{ts,tsx}", "tests/**/*.test.ts"],
     css: { modules: { classNameStrategy: "non-scoped" } },
   },
