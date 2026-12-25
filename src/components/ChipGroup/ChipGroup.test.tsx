@@ -11,3 +11,9 @@ it("toggles chips and names the group", async () => {
   await userEvent.click(screen.getByRole("button", { name: "یلدا" }));
   expect(onToggle).toHaveBeenCalledWith("یلدا");
 });
+
+it("shows its label as visible text tied to the group", () => {
+  render(<ChipGroup label="نوع کار" items={["زیورآلات"]} />);
+  const label = screen.getByText("نوع کار");
+  expect(screen.getByRole("group", { name: "نوع کار" })).toHaveAttribute("aria-labelledby", label.id);
+});

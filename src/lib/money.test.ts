@@ -19,10 +19,11 @@ it.each([
   ["480,000", 480000],
   [" ۴۸۰ ۰۰۰ ", 480000],
   ["۴۸۰،۰۰۰", 480000],
+  ["\u200f۴۸۰٬۰۰۰\u200e", 480000],
 ])("parses %s", (input, expected) => {
   expect(parseToman(input)).toBe(expected);
 });
 
-it.each(["چهارصد", "", "-5", "12.5", "1000000001"])("rejects %s", (input) => {
+it.each(["چهارصد", "", "-5", "12.5", "1000000001", "۰"])("rejects %s", (input) => {
   expect(parseToman(input)).toBeNull();
 });

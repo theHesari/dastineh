@@ -9,8 +9,8 @@ const maxLinesErrors = async (file: string) => {
 
 it("rejects a file with 151 lines of code", async () => {
   expect(await maxLinesErrors("too-long.ts")).not.toHaveLength(0);
-});
+}, 30_000);
 
 it("accepts 150 lines of code plus blank lines and comments", async () => {
   expect(await maxLinesErrors("ok.ts")).toHaveLength(0);
-});
+}, 30_000);

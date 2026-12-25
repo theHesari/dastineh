@@ -20,9 +20,9 @@ it("shows the badge only for verified artists", () => {
 it("isolates the price and keeps long mixed-direction titles whole", () => {
   const title = "کاسه‌ی Studio K ".repeat(8).trim();
   const { container } = render(<ProductCard listing={listing({ title })} href="#" />);
-  expect(container.querySelector("bdi")).toHaveTextContent("۴۸۰٬۰۰۰");
+  expect(container.querySelector(".price bdi")).toHaveTextContent("۴۸۰٬۰۰۰");
   expect(screen.getByText(title)).toHaveClass("title");
-  expect(screen.getByText(title)).not.toContainElement(container.querySelector("bdi"));
+  expect(screen.getByText(title)).not.toContainElement(container.querySelector(".price bdi"));
 });
 
 it("reveals what the badge means", async () => {
@@ -36,4 +36,13 @@ it("reveals what the badge means", async () => {
 it("falls back to the name when an artist has no signature", () => {
   render(<ArtistCard artist={artist} />);
   expect(screen.getAllByText("مریم احمدی")).toHaveLength(2);
+});
+
+it("isolates maker name and city so Latin names keep their order", () => {
+  const latin = { ...artist, name: "Studio K", city: "Tehran" };
+  const { container } = render(<ProductCard listing={listing({ artist: latin })} href="#" />);
+  const isolated = [...container.querySelectorAll(".maker bdi")].map((b) => b.textContent);
+  expect(isolated).toEqual(["Studio K", "Tehran"]);
+  const card = render(<ArtistCard artist={latin} />).container;
+  expect([...card.querySelectorAll(".meta bdi")].map((b) => b.textContent)).toEqual(["سفالگر", "Tehran"]);
 });

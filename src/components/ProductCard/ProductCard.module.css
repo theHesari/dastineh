@@ -8,5 +8,6 @@
 .title { font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
 .card:hover .title { color: var(--seal); }
 .maker { font-size: var(--text-small); color: var(--stone); display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.who { min-width: 0; overflow-wrap: anywhere; }
 .price { font-variant-numeric: tabular-nums; }
 .price small { font-size: var(--text-caption); color: var(--stone); }

@@ -1,4 +1,5 @@
 "use client";
+import { useId } from "react";
 import styles from "./ChipGroup.module.css";
 
 type Props = {
@@ -12,8 +13,11 @@ type Props = {
 };
 
 export function ChipGroup({ label, items, selected = [], onToggle, surface = "paper", searchPath }: Props) {
+  const labelId = useId();
   return (
-    <div role="group" aria-label={label} className={`${styles.chips} ${surface === "sand" ? styles.sand : ""}`}>
+    <div role="group" aria-labelledby={labelId} className={`${styles.group} ${surface === "sand" ? styles.sand : ""}`}>
+      <span id={labelId} className={styles.label}>{label}</span>
+      <div className={styles.chips}>
       {items.map((item) =>
         searchPath ? (
           <a key={item} className={styles.chip} href={`${searchPath}?q=${encodeURIComponent(item)}`}>{item}</a>
@@ -23,6 +27,7 @@ export function ChipGroup({ label, items, selected = [], onToggle, surface = "pa
         </button>
         ),
       )}
+      </div>
     </div>
   );
 }

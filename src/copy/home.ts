@@ -1,5 +1,6 @@
 export const home = {
   hero: {
+    title: "دستینه، کار دست، با امضای سازنده‌اش",
     buyerVerse: "دست از طلب ندارم تا کامِ من برآید",
     buyerPoet: "حافظ",
     searchPlaceholder: "دنبال چه می‌گردید؟ مثلاً کاسه‌ی سفالی",

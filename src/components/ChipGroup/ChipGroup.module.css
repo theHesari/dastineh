@@ -1,3 +1,5 @@
+.group { display: grid; gap: var(--s-3); }
+.label { font-size: var(--text-caption); color: var(--stone); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .chip {
   display: inline-flex; align-items: center; min-height: 44px; padding: var(--s-1) var(--s-4);

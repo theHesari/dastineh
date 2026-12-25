@@ -18,3 +18,20 @@ test("text stays visible when fonts are blocked", async ({ page }) => {
   await expect(verse).toBeVisible();
   expect((await verse.boundingBox())!.height).toBeGreaterThan(0);
 });
+
+test("long maker names and titles stay inside their card at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+  const escaped = await page.evaluate(() => {
+    const long = "عبدالرحمنبنمحمدسفالگرلالجینیبزرگ";
+    return [...document.querySelectorAll('a[href^="/works/"]')].flatMap((card) => {
+      card.querySelectorAll("bdi, span").forEach((n) => { if (n.childElementCount === 0 && !/\d|[۰-۹]/.test(n.textContent ?? "")) n.textContent = long; });
+      const box = card.getBoundingClientRect();
+      return [...card.querySelectorAll("*")].filter((n) => {
+        const r = n.getBoundingClientRect();
+        return r.width > 0 && (r.left < box.left - 1 || r.right > box.right + 1);
+      }).map((n) => n.className || n.tagName);
+    });
+  });
+  expect(escaped).toEqual([]);
+});

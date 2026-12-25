@@ -7,8 +7,9 @@ export const formatToman = (amount: number) => toman.format(amount);
 
 // Accepts Persian, Arabic-Indic or Latin digits, with ٬ , ، or spaces as separators.
 export const parseToman = (input: string): number | null => {
-  const raw = toLatinDigits(input).replace(/[\s٬,،]/g, "");
+  // Also strips invisible bidi marks that come with text pasted from other Persian sites.
+  const raw = toLatinDigits(input).replace(/[\s٬,،\u200e\u200f\u061c\u200c]/g, "");
   if (!/^\d+$/.test(raw)) return null;
   const value = Number(raw);
-  return value <= MAX_TOMAN ? value : null;
+  return value >= 1 && value <= MAX_TOMAN ? value : null;
 };

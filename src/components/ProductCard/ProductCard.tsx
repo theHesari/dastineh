@@ -16,7 +16,7 @@ export function ProductCard({ listing, href }: { listing: Listing; href: string 
       </span>
       <span className={styles.title}>{title}</span>
       <span className={styles.maker}>
-        {artist.name} · {artist.city}
+        <span className={styles.who}><bdi>{artist.name}</bdi> · <bdi>{artist.city}</bdi></span>
         {artist.verified && <VerifiedBadge explain={false} />}
       </span>
       <span className={styles.price}>
