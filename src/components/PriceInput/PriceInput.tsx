@@ -4,9 +4,9 @@ import { copy } from "@/copy";
 import { formatToman, parseToman } from "@/lib/money";
 import { Field } from "../Field/Field";
 
-type Props = { id: string; onChange: (value: number | null) => void };
+type Props = { id: string; onChange?: (value: number | null) => void; name?: string; serverError?: string };
 
-export function PriceInput({ id, onChange }: Props) {
+export function PriceInput({ id, onChange, name, serverError }: Props) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const f = copy.artist.form;
@@ -15,12 +15,12 @@ export function PriceInput({ id, onChange }: Props) {
     const value = parseToman(text);
     setError(text.trim() && value === null ? f.priceError : null);
     if (value !== null) setText(formatToman(value));
-    onChange(value);
+    onChange?.(value);
   };
 
   return (
-    <Field id={id} label={f.price} error={error}>
-      <input id={id} inputMode="numeric" placeholder={f.pricePlaceholder} value={text} onChange={(e) => setText(e.target.value)} onBlur={commit} />
+    <Field id={id} label={f.price} error={error ?? serverError}>
+      <input id={id} name={name} inputMode="numeric" placeholder={f.pricePlaceholder} value={text} onChange={(e) => setText(e.target.value)} onBlur={commit} />
     </Field>
   );
 }

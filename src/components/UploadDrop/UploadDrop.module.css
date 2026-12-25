@@ -8,3 +8,4 @@
 .drop svg { color: var(--ink); }
 .wrap:focus-within .drop { outline: var(--focus-dark); outline-offset: 2px; }
 .hint { font-size: var(--text-caption); color: var(--stone); }
+.error { display: flex; gap: var(--s-1); align-items: center; font-size: var(--text-caption); color: var(--error); }

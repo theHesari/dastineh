@@ -1,0 +1,12 @@
+.form { display: grid; gap: var(--s-5); max-width: 560px; }
+.form > button { justify-self: start; }
+.sub { color: var(--stone); font-size: var(--text-small); }
+.more { border-top: var(--line); padding-top: var(--s-4); }
+.more summary { display: flex; align-items: center; min-height: 44px; color: var(--indigo); font-size: var(--text-small); font-weight: 600; cursor: pointer; }
+.more summary:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.moreBody { display: grid; gap: var(--s-4); padding-top: var(--s-3); }
+.occasions { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: 0; padding: 0; border: 0; }
+.occasions legend { width: 100%; margin-bottom: var(--s-1); font-size: var(--text-small); font-weight: 600; }
+.optional { color: var(--stone); font-weight: 400; font-size: var(--text-caption); }
+.check { display: inline-flex; gap: var(--s-2); align-items: center; min-height: 44px; }
+.check input { width: 20px; height: 20px; accent-color: var(--indigo); }

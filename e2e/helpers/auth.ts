@@ -15,6 +15,7 @@ export async function setKnownCode(phone: string, code = "12345") {
 export async function resetAuth(phonePrefix = "0913") {
   const sql = db();
   await sql`delete from otp_codes`;
+  await sql`delete from works where artist_id in (select a.id from artists a join users u on u.id = a.user_id where u.phone like ${phonePrefix + "%"})`;
   await sql`delete from artists where user_id in (select id from users where phone like ${phonePrefix + "%"})`;
   await sql`delete from users where phone like ${phonePrefix + "%"}`;
   await sql.end();

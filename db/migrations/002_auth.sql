@@ -25,6 +25,9 @@ create table sessions (
   expires_at timestamptz not null
 );
 
+-- Photo alt text from the artist (F-11.R8); falls back to the title.
+alter table works add column image_alt text;
+
 alter table artists add column user_id text unique references users(id);
 alter table artists alter column craft drop not null;
 alter table artists alter column city drop not null;

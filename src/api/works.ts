@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "@/db/client";
 import { normalizeFa } from "@/lib/normalize";
+import type { NewWork } from "@/types/work";
 import type { Listing, Term, WorkDetail } from "@/types/listing";
 import { toListing, type WorkRow } from "./rows";
 
@@ -11,7 +12,7 @@ const like = (t: string) => `%${t.replace(/[%_\\]/g, "\\$&")}%`;
 
 export type WorkQuery = { q?: string; occasion?: string; category?: string; minPrice?: number; maxPrice?: number; page?: number };
 
-const listingCols = sql`w.id, w.title, w.price, w.image_url, w.placeholder_icon, w.published_at,
+const listingCols = sql`w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon, w.published_at,
   a.id artist_id, a.name artist_name, a.craft, a.city, a.verified, a.signature_url`;
 
 export async function searchWorks({ q, occasion, category, minPrice, maxPrice, page = 1 }: WorkQuery) {
@@ -56,4 +57,20 @@ export async function getWork(id: string): Promise<WorkDetail | null> {
     ...toListing(row), description: row.description, materials: row.materials, dimensions: row.dimensions,
     stock: row.stock, category: { slug: row.category_slug, name: row.category_name }, occasions: [...occasions],
   };
+}
+
+// F-11: publish immediately (Tech §6.1). The artist id comes from the session, never from the form.
+export async function createWork(artistId: string, w: NewWork, imageUrl: string): Promise<string> {
+  const [artist] = await sql<{ name: string }[]>`select name from artists where id = ${artistId}`;
+  const searchText = normalizeFa(`${w.title} ${artist?.name ?? ""}`);
+  const id = crypto.randomUUID();
+  await sql.begin(async (tx) => {
+    await tx`insert into works ${sql({
+      id, artist_id: artistId, title: w.title, price: w.price, category_slug: w.category, description: w.description,
+      materials: w.materials, dimensions: w.dimensions, stock: w.stock, image_url: imageUrl, image_alt: w.alt,
+      search_text: searchText, search_compact: searchText.replace(/ /g, ""),
+    })}`;
+    for (const o of w.occasions) await tx`insert into work_occasions ${sql({ work_id: id, occasion_slug: o })}`;
+  });
+  return id;
 }
