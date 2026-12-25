@@ -56,3 +56,12 @@ test("digits render in the number font (IBM Plex Sans Arabic), text stays Vazirm
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "Dastineh Digits"', "۴۸۰"))).toBe(true);
 });
+
+test("phones show product cards in two columns", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/search?occasion=yalda");
+  const cards = page.locator('a[href^="/works/"]:visible');
+  await expect(cards).toHaveCount(3);
+  const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+  expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+});

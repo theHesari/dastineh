@@ -198,6 +198,7 @@ White space is a primary design material.
 - Page gutter: 16px mobile, 24–32px desktop; max content width 1200px.
 - Every page fills the screen height; the chooser's two doors fill everything below the header.
 - One content edge: header, heroes and sections share the same container (max 1200px + gutter); color bands run full width behind it.
+- Spacing rhythm (impeccable layout + polish pass, 2026-12-26): every inner page uses `.page-pad` — `--page-top` (64px phones, 128px wide) of air under the header and `--stack` (48px / 64px) between groups; tight gaps inside a group, generous between groups. Headings are semibold on a quieter scale (H1 22→28px). Secondary actions use ghost buttons. Text selection, caret and scrollbars use the palette.
 - Design update (owner, 2026-12-26):
   - Header shows the seal only (home link), not the full logo.
   - Ghost button: text + icon, no border or fill, the icon turns 45° on hover; seal text for buyers, indigo for artists. The chooser doors use it (no filled primaries on the chooser) with smaller type and more white space.

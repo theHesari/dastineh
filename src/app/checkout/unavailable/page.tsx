@@ -14,7 +14,7 @@ export default function PaymentUnavailable() {
         actions={
           <>
             <Button href="/cart">{p.back}</Button>
-            <Button variant="text" href="/">{p.browse}</Button>
+            <Button variant="ghost" icon="arrow" href="/">{p.browse}</Button>
           </>
         }
       />

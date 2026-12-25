@@ -31,7 +31,7 @@ export async function SearchResults({ searchParams }: { searchParams: Promise<Ra
       <FilterBar params={params} occasions={occasions} categories={categories} />
       {result.works.length ? (
         <>
-          <p aria-live="polite">{copy.search.results(result.total)}</p>
+          <p aria-live="polite" className="caption">{copy.search.results(result.total)}</p>
           <ResultsGrid works={result.works} />
           <Pager params={params} page={result.page} pages={result.pages} />
         </>

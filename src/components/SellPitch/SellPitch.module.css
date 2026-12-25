@@ -1,5 +1,6 @@
 .band { background: var(--indigo-tint); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); justify-items: center; text-align: center; padding-block: var(--s-8); }
+/* Generous air above the hero (owner request), then verse, steps, one action. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); justify-items: center; text-align: center; padding-block: clamp(96px, 24svh, 240px) var(--s-9); }
 .section { display: grid; gap: var(--s-6); padding-block: var(--section); text-align: center; }
 .why { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

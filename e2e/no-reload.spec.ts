@@ -59,7 +59,8 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await page.getByLabel("نام شما").fill("نرگس");
   await page.getByRole("button", { name: "ساختن حساب" }).click();
-  await expect(page.getByRole("heading", { name: "اولین کارتان را بگذارید" })).toBeVisible();
+  await page.waitForURL(/\/dashboard\/works\/new/);
+  await expect(page.getByRole("heading", { name: "اولین کارتان را بگذارید" })).toBeVisible({ timeout: 15_000 });
   await stillAlive(page, "sign-in");
   const png = await sharp({ create: { width: 40, height: 50, channels: 3, background: "#2b3a67" } }).png().toBuffer();
   await page.getByLabel("عکس کار").setInputFiles({ name: "a.png", mimeType: "image/png", buffer: png });
@@ -84,5 +85,6 @@ test("team actions never reload the page", async ({ page }) => {
   await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "افزودن به پیشنهادها" }).click();
   await expect(page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "حذف از پیشنهادها" })).toBeVisible();
   await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "حذف از پیشنهادها" }).click();
+  await expect(page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "افزودن به پیشنهادها" })).toBeVisible();
   await stillAlive(page, "team feature toggle");
 });

@@ -27,7 +27,7 @@ export function ArtistProfile({ artist }: { artist: ArtistDetail }) {
         {artist.works.length ? (
           <ResultsGrid works={artist.works} />
         ) : (
-          <EmptyState text={copy.common.artist.noWorks(artist.name)} actions={<Button variant="outline" href="/shop">{copy.common.artist.browseAll}</Button>} />
+          <EmptyState text={copy.common.artist.noWorks(artist.name)} actions={<Button variant="ghost" icon="arrow" href="/shop">{copy.common.artist.browseAll}</Button>} />
         )}
       </section>
     </>

@@ -1,13 +1,12 @@
-.bar { display: grid; gap: var(--s-5); justify-items: center; }
+.bar { display: grid; gap: var(--s-4); justify-items: center; }
+.chipRow { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; max-width: 760px; }
+.divider { width: 1px; height: 20px; background: var(--dust); margin-inline: var(--s-2); }
 .price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; }
-.label { width: 100%; font-size: var(--text-caption); color: var(--stone); }
+.label { font-size: var(--text-caption); color: var(--stone); margin-inline-end: var(--s-2); }
 .input {
-  width: 9rem; min-height: 44px; padding: var(--s-1) var(--s-3); border: 1px solid var(--dust); border-radius: var(--r-control);
+  width: 8rem; min-height: 44px; padding: var(--s-1) var(--s-3); border: 1px solid var(--dust); border-radius: var(--r-control);
   background: var(--paper); color: var(--ink); font: 400 var(--text-small) / 1.6 var(--font-ui);
 }
 .input::placeholder { color: var(--stone); }
-.input:focus-visible, .apply:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
-.apply {
-  min-height: 44px; padding: var(--s-1) var(--s-4); border: 1px solid var(--ink); border-radius: var(--r-control);
-  background: var(--paper); color: var(--ink); font: 600 var(--text-small) / 1.5 var(--font-ui); cursor: pointer;
-}
+.input:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+@media (max-width: 599px) { .divider { display: none; } }

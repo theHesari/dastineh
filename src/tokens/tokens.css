@@ -34,10 +34,11 @@
   /* Type */
   --font-ui: "Dastineh Digits", "Vazirmatn Variable", "Tahoma", "Segoe UI", sans-serif; /* digits face first: see digits.css */
   --font-mark: "Noto Nastaliq Urdu", "Vazirmatn Variable", serif; /* wordmark concept only */
-  --text-display: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
-  --text-h1: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
-  --text-h2: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem);
-  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  /* Quieter scale (owner request: smooth and clean like the chooser); steps stay obvious. */
+  --text-display: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  --text-h1: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-h2: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-h3: clamp(1.0625rem, 1.04rem + 0.15vw, 1.125rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-caption: 0.8125rem;
@@ -54,6 +55,8 @@
   --s-8: 64px;
   --s-9: 96px;
   --section: var(--s-8);
+  --page-top: var(--s-8); /* air between the header and a page's first line */
+  --stack: var(--s-7); /* between groups on a page */
   --gutter: var(--s-4);
   --max: 1200px;
 
@@ -69,6 +72,8 @@
 @media (min-width: 900px) {
   :root {
     --section: var(--s-9);
+    --page-top: 128px;
+    --stack: var(--s-8);
     --gutter: var(--s-6);
   }
 }

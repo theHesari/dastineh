@@ -13,7 +13,7 @@ export function ErrorNotice({ retry }: { retry: () => void }) {
       actions={
         <>
           <Button onClick={() => retry()}>{copy.cart.retry}</Button>
-          <Button variant="text" href="/">{copy.common.notFound.home}</Button>
+          <Button variant="ghost" icon="arrow" href="/">{copy.common.notFound.home}</Button>
         </>
       }
     />

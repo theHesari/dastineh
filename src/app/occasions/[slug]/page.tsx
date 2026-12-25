@@ -37,7 +37,7 @@ export default function OccasionPage({ params }: { params: Params }) {
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main className="container page-center" style={{ gap: "var(--s-6)", paddingBlock: "var(--s-8)" }}>
+      <main className="container page-center page-pad">
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: "60vh" }} />}>
           <Occasion params={params} />
         </Suspense>

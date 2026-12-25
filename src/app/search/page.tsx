@@ -7,7 +7,7 @@ export default function SearchPage({ searchParams }: { searchParams: Promise<Rec
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main className="container page-center" style={{ gap: "var(--s-6)", paddingBlock: "var(--s-7)" }}>
+      <main className="container page-center page-pad">
         <h1>{copy.search.title}</h1>
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: "50vh" }} />}>
           <SearchResults searchParams={searchParams} />

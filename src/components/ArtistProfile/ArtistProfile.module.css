@@ -1,8 +1,8 @@
-.head { display: grid; gap: var(--s-4); justify-items: center; text-align: center; padding-bottom: var(--s-7); border-bottom: var(--line); }
+.head { display: grid; gap: var(--s-5); justify-items: center; text-align: center; padding-bottom: var(--stack); border-bottom: var(--line); }
 .photo { width: 96px; height: 96px; flex: none; border-radius: 50%; background: var(--sand); color: var(--stone); display: grid; place-items: center; }
-.info { display: grid; gap: var(--s-2); justify-items: center; min-width: 0; }
+.info { display: grid; gap: var(--s-3); justify-items: center; min-width: 0; }
 .info h1 { overflow-wrap: anywhere; }
 .meta { color: var(--stone); }
 .sign { font-family: var(--font-mark); font-size: 1.5rem; line-height: 2; overflow-wrap: anywhere; }
 .signImg { height: 48px; width: auto; }
-.works { display: grid; gap: var(--s-5); padding-top: var(--s-7); }
+.works { display: grid; gap: var(--s-6); padding-top: var(--stack); }

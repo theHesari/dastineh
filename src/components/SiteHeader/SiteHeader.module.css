@@ -4,7 +4,8 @@
 .brand:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 .line { font-size: var(--text-small); color: var(--stone); }
 .actions { display: flex; align-items: center; gap: var(--s-1) var(--s-3); }
-.switch { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); font-size: var(--text-small); line-height: 1.4; color: var(--indigo); }
+.switch { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); font-size: var(--text-small); line-height: 1.4; color: var(--indigo); text-decoration: none; }
+.switch:hover { text-decoration: underline; }
 .switch:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 
 /* Phone: one row — brand line hidden, cart and sign-in as icons with hidden labels, switch link may wrap. */

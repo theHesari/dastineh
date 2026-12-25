@@ -22,7 +22,7 @@ export default function NewWorkPage() {
   return (
     <>
       <SiteHeader />
-      <main className="container page-center" style={{ gap: "var(--s-6)", paddingBlock: "var(--s-8)" }}>
+      <main className="container page-center page-pad">
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: 240 }} />}>
           <NewWork />
         </Suspense>
