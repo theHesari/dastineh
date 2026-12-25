@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { copy } from "@/copy";
 import { Button } from "../Button/Button";
+import { CartLink } from "../CartLink/CartLink";
 import { Logo } from "../Logo/Logo";
 import styles from "./SiteHeader.module.css";
 
@@ -17,7 +18,7 @@ export function SiteHeader({ switchLink }: Props) {
       </Link>
       <nav className={styles.actions}>
         {switchLink && <Link className={styles.switch} href={switchLink.href} prefetch={false}>{switchLink.label}</Link>}
-        <Button variant="text" icon="cart" href="/cart">{copy.common.nav.cart}</Button>
+        <CartLink />
         <Button variant="text" icon="user" href="/sign-in">{copy.common.nav.signIn}</Button>
       </nav>
       </div>

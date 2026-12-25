@@ -1,0 +1,11 @@
+.cart { display: grid; gap: var(--s-6); }
+.group { display: grid; gap: var(--s-3); padding-bottom: var(--s-5); border-bottom: var(--line); }
+.group h2 { font-size: var(--text-h3); }
+.lines { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-4); align-items: center; }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.price { font-variant-numeric: tabular-nums; justify-self: end; }
+.remove { justify-self: end; min-height: 44px; padding-inline: var(--s-3); border: 0; background: transparent; color: var(--seal); font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
+.remove:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.summary { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; }
+.total { font-size: var(--text-h3); font-weight: 600; }
