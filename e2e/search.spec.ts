@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+
+// :visible — Next keeps recently visited pages mounted but hidden.
+const card = 'a[href^="/works/"]:visible';
+
+test("F-05.UC1: tapping «یلدا» on /shop shows the Yalda works", async ({ page }) => {
+  await page.goto("/shop");
+  await page.getByRole("link", { name: "یلدا" }).click();
+  await expect(page).toHaveURL(/\/search\?occasion=yalda$/);
+  await expect(page.locator(card)).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "یلدا" })).toHaveAttribute("aria-current", "true");
+});
+
+test("F-04.R1: text search with Arabic letters finds the work", async ({ page }) => {
+  await page.goto("/shop");
+  await page.getByRole("searchbox").fill("كاسه");
+  await page.getByRole("searchbox").press("Enter");
+  await expect(page.locator(card)).toHaveCount(1);
+  await expect(page.getByRole("searchbox")).toHaveValue("كاسه");
+});
+
+test("filters combine in the URL and keep the query", async ({ page }) => {
+  await page.goto("/search?occasion=yalda");
+  await page.getByRole("link", { name: "دکور خانه" }).click();
+  await expect(page).toHaveURL(/occasion=yalda/);
+  await expect(page).toHaveURL(/category=decor/);
+  await expect(page.locator(card)).toHaveCount(2);
+});
+
+test("price range filters by Toman, accepting Persian digits", async ({ page }) => {
+  await page.goto("/search?min=۴۰۰٬۰۰۰&max=۱٬۰۰۰٬۰۰۰");
+  await expect(page.locator(card)).toHaveCount(2);
+});
+
+test("F-04.UC1: zero results shows the message and at least two next steps", async ({ page }) => {
+  await page.goto("/search?q=گلدان");
+  await expect(page.getByText("برای «گلدان» چیزی پیدا نکردیم.", { exact: false })).toBeVisible();
+  await expect(page.locator(card)).toHaveCount(0);
+  expect(await page.locator("main a[href^='/search?']").count()).toBeGreaterThanOrEqual(2);
+});
+
+test("unknown filters and a page past the end never fail", async ({ page }) => {
+  for (const url of ["/search?occasion=unknown", "/search?page=99", "/search?category="]) {
+    const res = await page.goto(url);
+    expect(res!.status()).toBe(200);
+  }
+});

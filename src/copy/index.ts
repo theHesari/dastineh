@@ -3,6 +3,7 @@ import { artist } from "./artist";
 import { checkout } from "./checkout";
 import { common } from "./common";
 import { home } from "./home";
+import { search } from "./search";
 import { sell } from "./sell";
 
-export const copy = { common, home, sell, artist, checkout } as const;
+export const copy = { common, home, search, sell, artist, checkout } as const;

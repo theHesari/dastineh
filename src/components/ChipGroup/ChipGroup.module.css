@@ -9,4 +9,4 @@
 .sand .chip { border-color: var(--stone); }
 .chip:hover { border-color: var(--ink); }
 .chip:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
-.chip[aria-pressed="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
+.chip[aria-pressed="true"], .chip[aria-current="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
