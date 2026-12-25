@@ -51,3 +51,9 @@ None yet. New copy needed (translation-quality review): all admin screen labels 
 - Is the strip «تازه از کارگاه‌ها» newest-published or curated (F-02 open question)?
 - Are admin screens Persian RTL like the rest of the site (assumed yes, not stated)?
 - Can the team add and remove occasions, or only edit the existing three? Is there an audit log of team decisions?
+
+## 10. Decisions and implementation notes (Phase 4, implementer's calls)
+- One role, `team`, granted with `npm run team:add -- <phone>` (the person signs in once first). `/team/*` shows not-found to everyone else.
+- Queues on TanStack Table v9 (sortable). Reports: dismiss, or hide the work (closes its reports; reversible). Hidden works vanish from every public read; a work is "published" unless hidden.
+- Occasions: rename, reorder, on/off — never delete. Featured works lead the `/shop` strip; there is no way to pay for it.
+- No audit log yet (who did what is kept only for verification: `updated_by`).

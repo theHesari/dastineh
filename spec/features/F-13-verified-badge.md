@@ -56,3 +56,9 @@ An optional way for an artist to show buyers their work is really handmade. The 
 - Who pays the sample's pickup and return shipping?
 - Brand §3 says the badge is "always with its explanation", but cards show it without one (R8); confirm cards are an allowed exception.
 - The badge's seal is 16px, but Brand §6 sets the seal's UI minimum at 24px.
+
+## 10. Decisions and implementation notes (Phase 4, implementer's calls)
+- The artist requests from the dashboard («درخواست تأیید»). Until F-16 exists the team arranges pickup and return offline and moves the status by hand.
+- After «تأیید نشد» (with the team's reason) the artist may request again; the team can withdraw an approved badge with a reason.
+- `artists.verified` follows the status in one transaction (row-locked), so badge and status never disagree.
+- Cards show the plain badge (no button inside a link); the explanation is on product and artist pages.

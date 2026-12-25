@@ -18,10 +18,10 @@ test("F-18.R2: the team moves a request to reviewing, declines with a reason, th
   await page.getByRole("link", { name: "درخواست‌های تأیید" }).click();
   const row = page.getByRole("row", { name: /هنرمند آزمایشی/ });
   await expect(row).toContainText("در انتظار دریافت نمونه");
-  await row.getByRole("button", { name: "نمونه رسید" }).click();
+  await row.getByRole("button", { name: "ثبت دریافت نمونه" }).click();
   await expect(row).toContainText("در حال بررسی");
-  await row.getByLabel("دلیل (برای هنرمند)").fill("نمونه با عکس‌ها یکی نبود.");
-  await row.getByRole("button", { name: "تأیید نشود" }).click();
+  await row.getByLabel("دلیل (به هنرمند نشان داده می‌شود)").fill("نمونه با عکس‌ها یکی نبود.");
+  await row.getByRole("button", { name: "عدم تأیید" }).click();
   await expect(row).toContainText("نمونه با عکس‌ها یکی نبود.");
   await row.getByRole("button", { name: "تأیید", exact: true }).click();
   await expect(row).toContainText("تأیید شد");

@@ -48,3 +48,7 @@ A page for each seasonal occasion (یلدا، نوروز، هدیه) that gather
 - Route for occasion pages, and whether F-02's chips link here or to search (F-02.R2 currently links to `/search?q=…`).
 - Plan Phase 2 already lists "occasion pages"; is Phase 2 a plain occasion listing with Phase 4 adding the verse and illustration?
 - Is هدیه seasonal like the others, or always on?
+
+## 10. Decisions and implementation notes (Phase 4)
+- Route `/occasions/[slug]`; the `/shop` occasion chips link here, search filters stay filters. Inactive occasions show not-found.
+- Hero: the approved verse (Nowruz only) or the occasion's name as a plain heading. Concept line art (pomegranate, sabzeh, gift) in `ink` with `seal` as the single accent, until the illustrator's files arrive.

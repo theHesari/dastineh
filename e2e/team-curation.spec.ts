@@ -24,7 +24,7 @@ test("F-18.R5–R6: the team renames and switches off occasions and features a w
   await gift.getByLabel("فعال").uncheck();
   await gift.getByRole("button", { name: "ذخیره" }).click();
   await expect(page.getByRole("row", { name: /gift/ }).getByLabel("فعال")).not.toBeChecked();
-  await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "پیشنهاد شود" }).click();
+  await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "افزودن به پیشنهادها" }).click();
   await expect(page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "حذف از پیشنهادها" })).toBeVisible();
   await page.goto("/shop");
   await expect(page.getByRole("link", { name: "شب یلدا" })).toBeVisible();

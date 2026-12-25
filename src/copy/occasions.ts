@@ -4,5 +4,5 @@ export const occasions = {
     nowruz: { text: "برآمد باد صبح و بوی نوروز\nبه کام دوستان و بخت پیروز", poet: "سعدی، غزلیات" },
   } as Record<string, { text: string; poet: string } | undefined>,
   others: "مناسبت‌های دیگر",
-  empty: "هنوز کاری برای این مناسبت نگذاشته‌اند.",
+  empty: "هنوز کاری برای این مناسبت نیست.",
 } as const;

@@ -47,3 +47,6 @@ Calm full-page messages for when something is missing or goes wrong: the not-fou
 - Should the error page offer «try again» as well as a way back?
 - With remembering on (F-01.R8), `/` redirects to the remembered landing; is that the intended "home" target for not-found?
 - The Notice shows the seal at 56px; Brand §6 lists the seal's uses as app icon, favicon and the verified badge only. Confirm the seal is allowed here.
+
+## 10. Implementation notes (Phase 4)
+- `src/app/error.tsx`: same Notice layout, «تلاش دوباره» (primary, calls Next's `retry()`) and a text link home; covered by a component test.
