@@ -14,7 +14,7 @@ export function SellPitch() {
         <h1 id="sell-title" className="visually-hidden">{h.title}</h1>
         <Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />
         <Steps items={h.steps} />
-        <div><Button variant="artist" href="/sign-in">{h.startSelling}</Button></div>
+        <div><Button variant="artist" href="/sign-in?next=%2Fdashboard%2Fworks%2Fnew&side=artist">{h.startSelling}</Button></div>
         </div>
       </section>
       <section className={`container ${styles.section}`} aria-labelledby="sell-why">
