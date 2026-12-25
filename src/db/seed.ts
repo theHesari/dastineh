@@ -12,6 +12,11 @@ const placement: Record<string, { category: string; occasions: string[] }> = {
   candle: { category: "decor", occasions: ["yalda", "nowruz"] },
 };
 
+// Sample details for one work, to exercise the product page (F-06).
+const details: Record<string, Record<string, string>> = {
+  bowl: { description: "کاسه‌ای سفالی با لعاب فیروزه‌ای که در کارگاهی در لالجین ساخته و پخته شده است.", materials: "سفال، لعاب", dimensions: "قطر ۱۸ سانتی‌متر، ارتفاع ۸ سانتی‌متر" },
+};
+
 export const seed = async (sql: Sql) => {
   for (const [position, [slug, name]] of categories.entries()) await sql`insert into categories ${sql({ slug, name, position })}`;
   for (const [position, [slug, name]] of occasions.entries()) await sql`insert into occasions ${sql({ slug, name, position })}`;
@@ -22,6 +27,7 @@ export const seed = async (sql: Sql) => {
     await sql`insert into works ${sql({
       id: l.id, artist_id: id, title: l.title, price: l.price, category_slug: p.category,
       placeholder_icon: l.placeholderIcon ?? null, search_text: normalizeFa(`${l.title} ${name}`),
+      ...(details[l.id] ?? {}),
       published_at: new Date(Date.UTC(2026, 11, 20 + i)),
     })}`;
     for (const o of p.occasions) await sql`insert into work_occasions ${sql({ work_id: l.id, occasion_slug: o })}`;
