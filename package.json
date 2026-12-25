@@ -10,14 +10,17 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
-    "verify": "npm run lint && npm run typecheck && npm test"
+    "verify": "npm run lint && npm run typecheck && npm test",
+    "db:reset": "tsx --tsconfig tsconfig.json scripts/db.mts"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "next": "16.5.3",
+    "postgres": "^4.3.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -32,6 +35,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "jsdom": "^29.1.1",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"
