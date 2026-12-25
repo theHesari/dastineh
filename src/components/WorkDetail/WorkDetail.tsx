@@ -15,7 +15,7 @@ export function WorkDetail({ work, report }: { work: Work; report?: React.ReactN
     [w.category, work.category.name],
     [w.materials, work.materials],
     [w.dimensions, work.dimensions],
-    [w.occasions, work.occasions.map((o) => o.name).join("، ") || null],
+    [w.occasions, work.occasions.map((o) => o.name).join(copy.common.listSeparator) || null],
   ].filter((f): f is [string, string] => Boolean(f[1]));
   return (
     <article className={styles.work}>

@@ -10,6 +10,7 @@ export const common = {
     body: "شاید نشانی را اشتباه نوشته‌اید یا این صفحه هنوز ساخته نشده.",
     home: "بازگشت به صفحه‌ی اصلی",
   },
+  listSeparator: "، ",
   cart: { added: "به سبد اضافه شد.", view: "دیدن سبد" },
   work: { maker: "سازنده", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
   buttons: { addToCart: "افزودن به سبد", publish: "انتشار", details: "جزئیات بیشتر" },
