@@ -1,0 +1,6 @@
+.alert { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); border-radius: var(--r-control); font-size: var(--text-small); }
+.alert svg { margin-top: 3px; }
+.alert strong { display: block; }
+.success { background: var(--success-bg); color: var(--success); }
+.warning { background: var(--warning-bg); color: var(--warning); }
+.error { background: var(--error-bg); color: var(--error); }

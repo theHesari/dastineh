@@ -1,0 +1,8 @@
+.steps { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { display: flex; gap: var(--s-3); align-items: center; counter-increment: step; color: var(--ink); }
+.steps li::before {
+  content: counter(step, persian); width: 32px; height: 32px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid currentColor; font-size: var(--text-small); font-weight: 600;
+}
+.indigo li::before { color: var(--indigo); }
+.seal li::before { color: var(--seal); }

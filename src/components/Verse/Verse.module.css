@@ -1,0 +1,4 @@
+.verse { margin: 0; display: grid; gap: var(--s-2); }
+.verse cite { font-style: normal; font-size: var(--text-small); color: var(--stone); }
+.hero p { font-size: var(--text-h1); font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: balance; }
+.quiet p { font-size: var(--text-verse); line-height: 2; color: var(--stone); }
