@@ -1,0 +1,243 @@
+# Dastineh (دستینه) — Brand Specification
+
+> The single source of truth for Dastineh's identity: idea, character, voice, poetry, color, logo, type and graphic elements.
+> Design elements and components (next phase) MUST follow this document. Product scope: [Product Spec](PRODUCT-SPEC.md).
+
+Status: draft v0.1 (approved direction) · Last updated: 2026-12-25
+
+---
+
+## 1. Core idea — امضا (the signature)
+
+Every piece on Dastineh carries the name — and, where drawn, the signature — of the person who made it. The verified badge is separate: it says the Dastineh team has confirmed the piece is handmade. The signature is the brand's single idea; logo, badge, voice and photography all express it.
+
+- **Brand line:** کار دست، با امضای سازنده‌اش — shown as a plain line beside the logo, above the homepage hero, so first-time visitors understand the site before they read the verses.
+- **Promise to buyers:** you will find it, and it is real.
+- **Promise to artists:** you will be seen, and starting is easy.
+
+## 2. Character
+
+A **skilled craftsperson who is also a good friend**: warm, honest, quietly confident.
+
+| Dastineh is          | Dastineh is not                 |
+| -------------------- | ------------------------------- |
+| warm, human          | loud, pushy (Basalam/Divar)     |
+| honest, plain-spoken | cold, exclusive (concept store) |
+| calm, uncluttered    | busy, ad-filled                 |
+| respectful of craft  | precious or pretentious         |
+
+## 3. Voice and copy
+
+- Short sentences. One idea per sentence.
+- Polite, conversational Persian; address users with **«شما»**.
+- Plain words over clever ones. No jargon, no hype, no exclamation-mark marketing.
+- Persian digits (۱۲۳) and Toman everywhere in the UI.
+- Buttons: **imperative** for invitations and marketing CTAs («فروش را شروع کنید»), **verbal noun** for transactional actions («افزودن به سبد»، «انتشار»، «پرداخت»).
+- Promise only what is true. Say artists will be **seen**, never that they will get orders or income.
+- Use the Persian comma «،» and semicolon «؛»; ezafe after silent ه is written «‌ی» (صفحه‌ی هنرمند).
+
+### Glossary (one word per concept)
+| Concept | Use | Avoid |
+|---|---|---|
+| the maker | هنرمند (everywhere in the UI) | سازنده (reads as "manufacturer"), except inside the brand line |
+| a listed item | کار, always with context: «کارهای من»، «کار تازه بگذارید» | اثر (too gallery-like), محصول (in the artist dashboard) |
+| the person buying | خریدار; «مشتری» only when speaking to artists about *their* customers | — |
+| the cart | «سبد خرید» in the header and page title, «سبد» on buttons | — |
+| the platform team | «تیم دستینه» in user-facing copy | ادمین |
+| verified badge | «دست‌ساز تأییدشده», always with its explanation (below) | — |
+
+### Reference copy
+
+| Where                  | Copy                                                          |
+| ---------------------- | ------------------------------------------------------------- |
+| Buyer hero             | Verse headline (see §4), then the search field with placeholder «دنبال چه می‌گردید؟» |
+| Buyer hero examples | placeholder may add an example: «دنبال چه می‌گردید؟ مثلاً کاسه‌ی سفالی» |
+| Artist hero            | Verse headline (see §4), then the three steps and «فروش را شروع کنید» |
+| Selling steps          | صفحه‌تان را بسازید · کارتان را بگذارید · سفارش‌ها را همین‌جا بگیرید |
+| Selling line (sell page) | خودتان را معرفی کنید. کارهایتان را بگذارید. اینجا کار دست دیده می‌شود، نه تبلیغ. |
+| Occasion shortcuts     | یلدا · نوروز · هدیه |
+| Space / type shortcuts | دکور خانه · زیورآلات · ظرف و آشپزخانه |
+| Verified badge         | دست‌ساز تأییدشده — explanation: «تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.» |
+| First product CTA      | اولین کارتان را بگذارید |
+| Report link            | گزارش: این دست‌ساز نیست |
+| Search empty state     | برای «…» چیزی پیدا نکردیم. شاید این‌ها به کارتان بیاید: |
+| Review prompt          | از این کار بگویید: چه چیزش را دوست داشتید؟ چه چیزی بهتر می‌شد؟ |
+
+## 4. Poetry — sparingly
+
+Persian poetry gives Dastineh its cultural voice. It is seasoning, not the meal.
+
+**Rules**
+
+1. **At most one verse per section**, and most pages have none. The homepage hero's two halves may each carry one verse; no page carries more than two.
+2. **Hero sections are where verses belong.** A verse replaces the slogan as the hero headline — never a cliché marketing sentence. The same verse never appears in two places.
+3. Never in transactional flows: sign-up forms, add-product, cart, checkout, payment, error messages, settings.
+4. Never inside buttons, labels, or navigation.
+5. Every verse MUST be checked word-for-word against [ganjoor.net](https://ganjoor.net) before it ships, and is written exactly as Ganjoor spells it (e.g. «چشمهٔ»), even where UI copy uses «‌ی». All verses in the table below were verified on 2026-12-25.
+6. In hero sections, typeset as the headline (Display/H1 style, `ink`) with the poet's name beneath in `stone`. Everywhere else, typeset as a quiet accent (Verse style, `stone`).
+
+**Approved verses and where they belong**
+| Placement | Verse | Poet | Why |
+|---|---|---|---|
+| Homepage hero — buyer half | دست از طلب ندارم تا کامِ من برآید | حافظ (غزل ۲۳۳) — first hemistich only; never add the second | Keep seeking — you will find it here |
+| Homepage hero — artist half | هنر چشمهٔ زاینده است و دولت پاینده | سعدی (گلستان، باب هفتم) | Craft is a lasting source of livelihood |
+| About / "why no ads" | مشک آن است که ببوید، نه آن که عطار بگوید | سعدی (گلستان، باب هشتم) | Good work speaks for itself — no ads needed |
+| Nowruz occasion page (seasonal) | برآمد باد صبح و بوی نوروز / به کام دوستان و بخت پیروز | سعدی (غزلیات، ۳۱۳) — opening beyt only | Seasonal warmth |
+
+Adding a verse outside this table requires updating this spec first.
+
+## 5. Color palette
+
+White space is the dominant "color". The accent is rare so it means something.
+
+### Tokens
+
+| Token         | Persian name | Hex       | Role                                                                |
+| ------------- | ------------ | --------- | ------------------------------------------------------------------- |
+| `paper`       | کاغذ         | `#FFFFFF` | Main background                                                     |
+| `cream`       | کرم          | `#FAF6F0` | Section and card surfaces                                           |
+| `sand`        | کاهگل        | `#EDE3D6` | Highlight surfaces, empty states                                    |
+| `ink`         | مرکب         | `#1F1A17` | Body text, headings, icons                                          |
+| `stone`       | سنگ          | `#6B625A` | Secondary text: captions, hints, meta                               |
+| `dust`        | خاک          | `#8C837A` | Borders, dividers — **never text**                                  |
+| `seal`        | مُهر         | `#A8362A` | Buyer-side primary action, the seal, links                          |
+| `seal-dark`   | مهر تیره     | `#8A2B21` | Hover / pressed for `seal`                                          |
+| `seal-tint`   | —            | `#F6E7E4` | Selected/soft background for `seal` content                         |
+| `indigo`      | نیل          | `#2B3A67` | Artist-side primary action and accents                              |
+| `indigo-tint` | —            | `#E8EBF3` | Soft background for artist-side content                             |
+| `success`     | —            | `#2F6B3F` | Success text/icons (bg `#E8F1EA`)                                   |
+| `warning`     | —            | `#8A5A00` | Warning text/icons (bg `#FBF1DE`)                                   |
+| `error`       | انار         | `#9B2C5A` | Error text/icons (bg `#F7E8EE`) — deliberately distinct from `seal` |
+
+### Verified contrast (WCAG 2.x)
+
+| Foreground on background              | Ratio              | Allowed for                                      |
+| ------------------------------------- | ------------------ | ------------------------------------------------ |
+| ink on paper / cream / sand           | 17.2 / 16.0 / 13.6 | all text                                         |
+| stone on paper / cream / sand         | 6.0 / 5.5 / 4.7    | all text                                         |
+| seal on paper / cream / sand          | 6.5 / 6.1 / 5.1    | all text, links                                  |
+| indigo on paper / cream / sand        | 11.0 / 10.3 / 8.7  | all text, artist-side links                      |
+| paper on seal                         | 6.5                | button labels                                    |
+| paper on seal-dark                    | 8.6                | button labels                                    |
+| paper on indigo                       | 11.0               | button labels                                    |
+| paper on ink                          | 17.2               | all text (footer, reversed logo)                 |
+| seal on seal-tint                     | 5.4                | all text                                         |
+| ink / stone on seal-tint              | 14.3 / 5.0         | all text                                         |
+| indigo on indigo-tint                 | 9.3                | all text                                         |
+| ink / stone on indigo-tint            | 14.5 / 5.0         | all text                                         |
+| success / warning / error on paper    | 6.4 / 5.9 / 7.2    | all text (inline messages)                       |
+| success / warning / error on their bg | 5.5 / 5.3 / 6.1    | all text                                         |
+| dust on paper / cream                 | 3.7 / 3.5          | **borders and non-text only**                    |
+| stone on sand                         | 4.7                | component borders on sand (dust fails here: 2.9) |
+| ink on seal                           | 2.7                | **forbidden**                                    |
+| ink on indigo                         | 1.6                | **forbidden**                                    |
+
+### Usage rules
+
+1. **One `seal` primary button per screen.** Secondary actions use outline or text style.
+2. **`seal` = buyer side, `indigo` = artist side.** The artist dashboard and seller flows use `indigo` as their primary color; never mix both as primaries on one screen.
+   - **Single exception — the homepage hero:** two equal halves, buyer (search, `seal`) and artist («شروع کنید», `indigo`), each with its own primary. Side by side on desktop; stacked on mobile, buyer half first. Below the hero, normal rules apply.
+3. Text only in the combinations marked allowed above. New combinations need a measured ratio ≥ 4.5:1 (≥ 3:1 for text ≥ 24px or ≥ 19px bold) added to this table.
+4. Focus indicator: 2px outline with 2px offset — `ink` on light surfaces (paper, cream, sand, tints), `paper` on dark surfaces (ink, indigo, seal).
+5. Component borders (inputs, chips, cards) need ≥ 3:1 against their surface: `dust` on paper/cream, `stone` on sand. Purely decorative dividers are exempt.
+6. Admin / curator screens use `ink` as their neutral primary.
+7. Errors never rely on color alone: always icon + message.
+8. Approximate surface proportion on any page: ~70% paper/cream, ~25% ink/stone content, ≤5% seal or indigo.
+
+## 6. Logo
+
+Two parts that can work together or apart.
+
+### Wordmark — the signature
+
+- «دستینه» written as one fluid, hand-drawn stroke, loosely inspired by _shekasteh_ but **readable at a glance**.
+- Drawn by hand (not a font), then vectorised.
+- Color: `ink` on light backgrounds, `paper` on `ink`/`indigo`.
+
+### Seal — the stamp
+
+- A small square stamp containing «د» in **square kufic (بنایی)** — itself a handmade brick-laying craft.
+- Color: `seal` (or `paper` reversed out of `seal`).
+- Uses: app icon, favicon, and the **«دست‌ساز تأییدشده» verified badge**.
+
+### Rules
+
+- Lockup: seal to the right of the wordmark (RTL reading order), vertically centered.
+- Clear space: at least the height of the seal's «د» on all sides.
+- Minimum size: wordmark 80px wide on screen; seal 16px (favicon) / 24px (in UI).
+- Don't: recolor outside the palette, add effects (shadow, gradient, glow), stretch, rotate, or set the wordmark in a font.
+
+## 7. Typography
+
+- **Typeface:** Vazirmatn (open-source, Persian-first) for all UI and content. The logo is lettering, not type.
+- **Scale (mobile → desktop):**
+
+| Style   | Size      | Weight | Line height |
+| ------- | --------- | ------ | ----------- |
+| Display | 32 → 44px | 700    | 1.3         |
+| H1      | 26 → 34px | 700    | 1.35        |
+| H2      | 21 → 26px | 600    | 1.4         |
+| H3      | 18 → 20px | 600    | 1.5         |
+| Body    | 16px      | 400    | 1.8         |
+| Small   | 14px      | 400    | 1.7         |
+| Caption | 13px      | 400    | 1.6         |
+| Verse   | 15px      | 400    | 2.0         |
+
+- Body text never below 16px; nothing below 13px.
+- Persian text gets generous line height (≥ 1.7 for body) for diacritics and readability.
+- Line length: 45–75 characters for reading text.
+
+## 8. Space and layout
+
+White space is a primary design material.
+
+- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96.
+- Section spacing: 64px mobile, 96px desktop.
+- Page gutter: 16px mobile, 24–32px desktop; max content width 1200px.
+- Product grids: 2 columns mobile, 3–4 desktop — never dense.
+- One primary action per screen, placed where the eye ends (RTL: bottom/left on forms per platform convention, full-width on mobile).
+
+## 9. Graphic elements
+
+- **Signature stroke:** the tail of the wordmark's stroke, used as a thin divider or underline accent — sparingly.
+- **Seal:** the verified badge and small markers of trust.
+- **Icons:** thin (1.5px) rounded line icons, `ink` or `stone`; filled only for selected state.
+- **Corners:** 8px for inputs and buttons, 12px for cards. Soft, not bubbly.
+- **Shadows:** none or one very soft elevation for overlays; prefer borders in `dust`.
+- **No:** gradients, glows, emoji in UI labels, decorative patterns behind text.
+
+## 10. Photography
+
+- Natural light, plain or neutral backgrounds, lots of space around the object.
+- Sometimes the maker's hands at work — the human behind the signature.
+- Honest color; no heavy filters.
+- Guidance for artists: a short, illustrated photo tip set (shown only when uploading, never as a required step).
+
+## 11. Simplicity rule (brand-level)
+
+Every journey is as short as it can be. One goal and one primary action per screen; ask only for what is needed right now; buyers can add an item to the cart in ≤ 3 taps from the homepage; artists publish a first product without any tutorial.
+
+---
+
+## Acceptance Criteria for brand deliverables
+
+- [ ] Palette implemented as tokens with exactly the hex values above.
+- [ ] Every text/background pair used in any design is listed in §5 "Verified contrast" with a ratio ≥ 4.5:1 (or ≥ 3:1 for large text).
+- [ ] No screen has more than one `seal` primary button; no screen mixes `seal` and `indigo` primaries, except the homepage hero (§5 rule 2).
+- [ ] Wordmark delivered as SVG in `ink` and `paper`; seal as SVG in `ink`, `paper` and `seal`; plus app icon and favicon.
+- [ ] Wordmark is legible to 5 out of 5 Persian readers on first sight at 80px width.
+- [ ] Every verse used appears in §4, is attributed, and has been checked against Ganjoor.
+- [ ] No verse appears in transactional flows.
+- [ ] Brand guide page shows: idea, character, voice samples, palette with contrast, logo sketches, type scale, spacing, graphic elements, and two sample screens (buyer home, artist onboarding).
+
+## Logo production (decided)
+
+- Phase 1 (now): working concept SVGs of the wordmark and seal, drawn in-house, used by the brand guide and components.
+- Phase 2 (later): a calligrapher refines the signature wordmark; the files are swapped in without changing any component.
+- The 5-of-5 legibility test applies to the final (phase 2) wordmark; the concept only needs to be readable.
+
+## Occasion pages (decided)
+Occasion pages (یلدا، نوروز، هدیه) combine three layers: **typography** (the seasonal verse as hero), **a light seasonal illustration** (thin line drawing in `ink`/`stone` with at most one palette accent — e.g. a pomegranate for Yalda, sabzeh for Nowruz), and **real product photos**. Illustrations never sit behind text and never replace product photos.
+
+## Open Questions
+- Illustrator and illustration style sheet for occasion art.
