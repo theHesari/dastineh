@@ -28,3 +28,10 @@ export async function setVerification(artistId: string, status: VerificationStat
     await tx`update artists set verified = ${status === "approved"} where id = ${artistId}`;
   });
 }
+
+export type VerificationRow = { artistId: string; artistName: string; status: VerificationStatus; reason: string | null; updatedAt: Date };
+
+export const listVerifications = async (): Promise<VerificationRow[]> => [
+  ...(await sql<VerificationRow[]>`select v.artist_id "artistId", a.name "artistName", v.status, v.reason, v.updated_at "updatedAt"
+    from verifications v join artists a on a.id = v.artist_id order by v.updated_at desc`),
+];

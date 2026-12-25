@@ -1,0 +1,7 @@
+.scroll { width: 100%; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-small); text-align: start; }
+.table th, .table td { padding: var(--s-3); border-bottom: var(--line); text-align: start; vertical-align: middle; }
+.table th { color: var(--stone); font-weight: 600; white-space: nowrap; }
+.sort { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.sort:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.empty { color: var(--stone); }

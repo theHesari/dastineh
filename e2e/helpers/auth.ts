@@ -16,6 +16,7 @@ export async function resetAuth(phonePrefix = "0913") {
   const sql = db();
   await sql`delete from otp_codes`;
   await sql`delete from works where artist_id in (select a.id from artists a join users u on u.id = a.user_id where u.phone like ${phonePrefix + "%"})`;
+  await sql`delete from verifications where artist_id in (select a.id from artists a join users u on u.id = a.user_id where u.phone like ${phonePrefix + "%"})`;
   await sql`delete from artists where user_id in (select id from users where phone like ${phonePrefix + "%"})`;
   await sql`delete from users where phone like ${phonePrefix + "%"}`;
   await sql.end();
@@ -35,4 +36,19 @@ export async function signIn(page: Page, phone: string, opts: { name?: string; n
     await page.getByRole("button", { name: "ورود", exact: true }).click();
   }
   await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"));
+}
+
+export async function makeTeam(phone: string) {
+  const sql = db();
+  await sql`update users set role = 'team' where phone = ${phone}`;
+  await sql.end();
+}
+
+export async function addArtistRequest(phone: string, name: string) {
+  const sql = db();
+  const [u] = await sql`insert into users (phone, name) values (${phone}, ${name}) on conflict (phone) do update set name = excluded.name returning id`;
+  await sql`insert into artists (id, user_id, name) values (${u.id}, ${u.id}, ${name}) on conflict do nothing`;
+  await sql`insert into verifications (artist_id, status) values (${u.id}, 'requested') on conflict (artist_id) do update set status = 'requested', reason = null`;
+  await sql.end();
+  return u.id as string;
 }
