@@ -10,5 +10,15 @@ export const team = {
     withdraw: "لغو تأیید",
     reason: "دلیل (برای هنرمند)",
   },
+  reports: {
+    open: "گزارش‌های باز",
+    hidden: "کارهای پنهان",
+    work: "کار",
+    reasons: "دلیل‌ها",
+    count: "تعداد",
+    dismiss: "بستن گزارش",
+    hide: "پنهان کردن کار",
+    unhide: "نمایش دوباره",
+  },
   empty: "موردی نیست.",
 } as const;

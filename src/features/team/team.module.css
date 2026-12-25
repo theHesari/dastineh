@@ -5,3 +5,4 @@
 .input { min-height: 44px; padding: var(--s-1) var(--s-3); border: 1px solid var(--dust); border-radius: var(--r-control); background: var(--paper); color: var(--ink); font: 400 var(--text-small) / 1.5 var(--font-ui); }
 .input:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 .reason { display: block; color: var(--stone); font-size: var(--text-caption); }
+.section { display: grid; gap: var(--s-4); width: 100%; }
