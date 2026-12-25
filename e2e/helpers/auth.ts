@@ -33,7 +33,7 @@ export async function signIn(page: Page, phone: string, opts: { name?: string; n
   if (opts.name) {
     // New numbers are asked for a name only after a correct code.
     await page.getByLabel("نام شما").fill(opts.name);
-    await page.getByRole("button", { name: "ورود", exact: true }).click();
+    await page.getByRole("button", { name: "ساختن حساب" }).click();
   }
   await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"));
 }

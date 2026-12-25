@@ -10,6 +10,8 @@ export const auth = {
   codePrompt: "کد تأیید را وارد کنید.",
   devCode: (code: string) => `حالت آزمایشی: کد شما ${toPersianDigits(code)} است.`,
   name: "نام شما",
+  welcome: "کدتان درست بود. اولین بار است که وارد می‌شوید؛ نامتان را بنویسید تا حسابتان ساخته شود.",
+  createAccount: "ساختن حساب",
   confirm: "ورود",
   changePhone: "تغییر شماره",
   resend: "دریافت کد تازه",

@@ -28,17 +28,26 @@ export function SignInFlow({ next, side }: { next: string; side: "artist" | "buy
       ) : (
         <>
           <input type="hidden" name="phone" value={state.phone} />
-          <p className={styles.sent}>{a.codePrompt} <bdi dir="ltr">{toPersianDigits(state.phone ?? "")}</bdi></p>
-          {state.devCode && <Alert tone="warning" title={a.devCode(state.devCode)} />}
-          {state.needName && (
-            <Field id="name" label={a.name} error={state.error === "name" ? error : undefined}>
-              <input id="name" name="name" autoComplete="name" maxLength={60} defaultValue={state.name} />
-            </Field>
+          {state.needName ? (
+            <>
+              {/* Code already checked: keep it for the final submit, ask only for the name. */}
+              <input type="hidden" name="code" value={state.code} />
+              <p className={styles.sent} role="status">{a.welcome}</p>
+              <Field id="name" label={a.name} error={state.error === "name" ? error : undefined}>
+                <input id="name" name="name" autoComplete="name" maxLength={60} defaultValue={state.name} required autoFocus />
+              </Field>
+              <Button type="submit" name="intent" value="confirm" variant={variant} disabled={pending}>{a.createAccount}</Button>
+            </>
+          ) : (
+            <>
+              <p className={styles.sent}>{a.codePrompt} <bdi dir="ltr">{toPersianDigits(state.phone ?? "")}</bdi></p>
+              {state.devCode && <Alert tone="warning" title={a.devCode(state.devCode)} />}
+              <Field id="code" label={a.code} error={error}>
+                <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={5} required defaultValue={state.code} />
+              </Field>
+              <Button type="submit" name="intent" value="confirm" variant={variant} disabled={pending}>{a.confirm}</Button>
+            </>
           )}
-          <Field id="code" label={a.code} error={state.error !== "name" ? error : undefined}>
-            <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={5} required defaultValue={state.code} />
-          </Field>
-          <Button type="submit" name="intent" value="confirm" variant={variant} disabled={pending}>{a.confirm}</Button>
           <div className={styles.secondary}>
             <button type="submit" name="intent" value="resend" formNoValidate className={styles.link}>{a.resend}</button>
             <button type="submit" name="intent" value="change" formNoValidate className={styles.link}>{a.changePhone}</button>

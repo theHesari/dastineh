@@ -16,7 +16,7 @@ test("F-11.UC1: from /sell a new artist lands on the first-work screen with no o
   await page.getByLabel("کد تأیید").fill("12345");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await page.getByLabel("نام شما").fill("نرگس");
-  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await page.getByRole("button", { name: "ساختن حساب" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "اولین کارتان را بگذارید" })).toBeVisible();
   const sql = db();
   const [row] = await sql`select a.name from artists a join users u on u.id = a.user_id where u.phone = '09130000010'`;

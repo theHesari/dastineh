@@ -8,6 +8,21 @@ test("F-10: a new number signs up with a name and returns to next", async ({ pag
   await expect(page).toHaveURL(/\/dashboard$/);
 });
 
+test("a new number gets a clear name step after a correct code", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("شماره‌ی موبایل").fill("09130000005");
+  await page.getByRole("button", { name: "دریافت کد" }).click();
+  await page.getByLabel("کد تأیید").waitFor();
+  await setKnownCode("09130000005");
+  await page.getByLabel("کد تأیید").fill("12345");
+  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await expect(page.getByText("کدتان درست بود", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("کد تأیید")).toHaveCount(0);
+  await page.getByLabel("نام شما").fill("سپیده");
+  await page.getByRole("button", { name: "ساختن حساب" }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/sign-in"));
+});
+
 test("F-10.R6: a wrong code shows an error and can be retried", async ({ page }) => {
   await page.goto("/sign-in");
   await page.getByLabel("شماره‌ی موبایل").fill("۰۹۱۳ ۰۰۰ ۰۰۰۲");
@@ -22,7 +37,7 @@ test("F-10.R6: a wrong code shows an error and can be retried", async ({ page })
   await page.getByLabel("کد تأیید").fill("12345");
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await page.getByLabel("نام شما").fill("سارا");
-  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await page.getByRole("button", { name: "ساختن حساب" }).click();
   await expect(page).toHaveURL(/:3100\/$|\/shop$|\/sell$/);
 });
 
