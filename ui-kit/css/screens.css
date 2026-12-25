@@ -1,0 +1,52 @@
+/* Sample screens: site header, homepage hero halves, artist form, payment page. */
+.frame { border: var(--line); border-radius: var(--r-card); overflow: hidden; background: var(--paper); min-width: 0; }
+.frame__label { padding: var(--s-2) var(--s-4); border-bottom: var(--line); font-size: var(--text-caption); color: var(--stone); background: var(--cream); }
+.frames { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+.frame--phone { max-width: 390px; width: 100%; justify-self: center; }
+@media (min-width: 1000px) {
+  .frames--split { grid-template-columns: minmax(0, 1fr) 390px; align-items: start; }
+}
+
+/* Site header */
+.site-head { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; padding: var(--s-4) var(--s-5); border-bottom: var(--line); }
+.site-head__brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); min-width: 0; }
+.site-head .wordmark { font-size: 1.5rem; }
+.site-head .seal-mark { width: 32px; height: 32px; }
+.brand-line { font-size: var(--text-small); color: var(--stone); }
+.site-head__actions { display: flex; gap: var(--s-1); }
+
+/* Hero — two equal halves (BRAND-SPEC §5 rule 2 exception) */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hero__half { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-7) var(--s-5); min-width: 0; }
+.hero__half--buyer { background: var(--paper); }
+.hero__half--artist { background: var(--indigo-tint); }
+.hero__half--artist .steps { color: var(--indigo); }
+.hero__half--artist .steps li { color: var(--ink); }
+.hero__half--artist .steps li::before { color: var(--indigo); }
+.hero__group { display: grid; gap: var(--s-3); }
+.hero__group .kit-label { color: var(--stone); }
+@media (min-width: 760px) {
+  .frame--desktop .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .frame--desktop .hero__half { padding: var(--s-8) var(--s-7); }
+  .frame--desktop .strip__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Product strip under the hero */
+.strip { padding: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+.strip__grid { display: grid; gap: var(--s-5) var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Artist form screen */
+.form-screen { display: grid; gap: var(--s-5); padding: var(--s-6) var(--s-5); }
+.form-screen__head { display: grid; gap: var(--s-2); }
+.form-screen__head p { color: var(--stone); font-size: var(--text-small); }
+.progress { display: flex; gap: var(--s-1); }
+.progress span { flex: 1; height: 4px; border-radius: 2px; background: var(--indigo-tint); }
+.progress span.is-done { background: var(--indigo); }
+.more { border-top: var(--line); padding-top: var(--s-4); }
+.more summary { cursor: pointer; color: var(--indigo); font-size: var(--text-small); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+
+/* Payment-not-available page */
+.notice { display: grid; gap: var(--s-5); justify-items: center; text-align: center; padding: var(--s-8) var(--s-5); }
+.notice .seal-mark { width: 56px; height: 56px; }
+.notice p { color: var(--stone); margin-inline: auto; }
+.notice .row { justify-content: center; }

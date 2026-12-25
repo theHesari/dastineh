@@ -1,0 +1,74 @@
+/* Dastineh design tokens — the only source of color, type, space and radius.
+   Values mirror spec/BRAND-SPEC.md §5, §7, §8, §9. Light only in v1. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #FFFFFF;
+  --cream: #FAF6F0;
+  --sand: #EDE3D6;
+
+  /* Text */
+  --ink: #1F1A17;
+  --stone: #6B625A;
+  --dust: #8C837A; /* borders only — never text */
+
+  /* Buyer side */
+  --seal: #A8362A;
+  --seal-dark: #8A2B21;
+  --seal-tint: #F6E7E4;
+
+  /* Artist side */
+  --indigo: #2B3A67;
+  --indigo-dark: #1F2B4F;
+  --indigo-tint: #E8EBF3;
+
+  /* Semantic */
+  --success: #2F6B3F;
+  --success-bg: #E8F1EA;
+  --warning: #8A5A00;
+  --warning-bg: #FBF1DE;
+  --error: #9B2C5A;
+  --error-bg: #F7E8EE;
+
+  /* Type */
+  --font-ui: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+  --font-mark: "Noto Nastaliq Urdu", "Vazirmatn", serif; /* wordmark concept only */
+  --text-display: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-h1: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
+  --text-h2: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem);
+  --text-h3: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.8125rem;
+  --text-verse: 0.9375rem;
+
+  /* Space (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --section: var(--s-8);
+  --gutter: var(--s-4);
+  --max: 1200px;
+
+  /* Shape */
+  --r-control: 8px;
+  --r-card: 12px;
+  --line: 1px solid var(--dust);
+  --focus-dark: 2px solid var(--ink);
+  --focus-light: 2px solid var(--paper);
+  --shadow-overlay: 0 8px 24px rgb(31 26 23 / 0.08);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --section: var(--s-9);
+    --gutter: var(--s-6);
+  }
+}

@@ -104,6 +104,7 @@ White space is the dominant "color". The accent is rare so it means something.
 | `seal-dark`   | مهر تیره     | `#8A2B21` | Hover / pressed for `seal`                                          |
 | `seal-tint`   | —            | `#F6E7E4` | Selected/soft background for `seal` content                         |
 | `indigo`      | نیل          | `#2B3A67` | Artist-side primary action and accents                              |
+| `indigo-dark` | نیل تیره | `#1F2B4F` | Hover / pressed for `indigo` |
 | `indigo-tint` | —            | `#E8EBF3` | Soft background for artist-side content                             |
 | `success`     | —            | `#2F6B3F` | Success text/icons (bg `#E8F1EA`)                                   |
 | `warning`     | —            | `#8A5A00` | Warning text/icons (bg `#FBF1DE`)                                   |
@@ -120,6 +121,7 @@ White space is the dominant "color". The accent is rare so it means something.
 | paper on seal                         | 6.5                | button labels                                    |
 | paper on seal-dark                    | 8.6                | button labels                                    |
 | paper on indigo                       | 11.0               | button labels                                    |
+| paper on indigo-dark                  | 13.8               | button labels                                    |
 | paper on ink                          | 17.2               | all text (footer, reversed logo)                 |
 | seal on seal-tint                     | 5.4                | all text                                         |
 | ink / stone on seal-tint              | 14.3 / 5.0         | all text                                         |

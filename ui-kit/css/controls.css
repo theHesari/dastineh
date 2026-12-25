@@ -1,0 +1,91 @@
+/* Controls: buttons, fields, search, chips. Spec: BRAND-SPEC §5 rules 1–5, §9. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font: 600 var(--text-body) / 1.5 var(--font-ui);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn--block { width: 100%; }
+
+/* Buyer side */
+.btn--primary { background: var(--seal); color: var(--paper); }
+.btn--primary:hover { background: var(--seal-dark); }
+.btn--outline { background: var(--paper); color: var(--seal); border-color: var(--seal); }
+.btn--outline:hover { background: var(--seal-tint); }
+
+/* Artist side */
+.btn--artist { background: var(--indigo); color: var(--paper); }
+.btn--artist:hover { background: var(--indigo-dark); }
+.btn--artist-outline { background: var(--paper); color: var(--indigo); border-color: var(--indigo); }
+.btn--artist-outline:hover { background: var(--indigo-tint); }
+
+/* Neutral */
+.btn--text { background: transparent; color: var(--ink); padding-inline: var(--s-3); }
+.btn--text:hover { background: var(--cream); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--cream); color: var(--stone); border-color: var(--dust); cursor: not-allowed;
+}
+
+/* Focus: dark ring on light surfaces, light ring on dark surfaces */
+.btn:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.on-dark .btn:focus-visible, .on-dark :focus-visible { outline: var(--focus-light); }
+.btn.is-focus { outline: var(--focus-dark); outline-offset: 2px; }
+.on-dark .btn.is-focus { outline: var(--focus-light); }
+
+/* Text field */
+.field { display: grid; gap: var(--s-1); min-width: 0; }
+.field label { font-size: var(--text-small); font-weight: 600; }
+.field .hint { font-size: var(--text-caption); color: var(--stone); }
+.field .optional { color: var(--stone); font-weight: 400; }
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--dust);
+  border-radius: var(--r-control);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-body) / 1.6 var(--font-ui);
+}
+.input::placeholder { color: var(--stone); }
+.input:focus-visible { outline: var(--focus-dark); outline-offset: 2px; border-color: var(--ink); }
+.on-sand .input { border-color: var(--stone); }
+.field.has-error .input { border-color: var(--error); }
+.field .error-msg { display: flex; gap: var(--s-1); align-items: center; font-size: var(--text-caption); color: var(--error); }
+.field .error-msg svg { width: 16px; height: 16px; flex: none; }
+
+/* Upload drop area */
+.upload {
+  display: grid; place-items: center; gap: var(--s-2);
+  min-height: 140px; padding: var(--s-5);
+  border: 1px dashed var(--stone); border-radius: var(--r-card);
+  background: var(--cream); color: var(--stone); text-align: center; font-size: var(--text-small);
+}
+.upload svg { width: 28px; height: 28px; color: var(--ink); }
+
+/* Search */
+.search { display: flex; gap: var(--s-2); width: 100%; }
+.search .input { flex: 1; min-width: 0; }
+.search .btn { flex: none; }
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  min-height: 44px; padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--dust); border-radius: 999px;
+  background: var(--paper); color: var(--ink);
+  font: 400 var(--text-small) / 1.5 var(--font-ui); text-decoration: none; cursor: pointer;
+}
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
+.on-sand .chip { border-color: var(--stone); }
