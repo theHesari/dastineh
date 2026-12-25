@@ -1,0 +1,6 @@
+.form { display: grid; gap: var(--s-5); max-width: 420px; }
+.form > button { justify-self: start; }
+.sent { color: var(--stone); font-size: var(--text-small); }
+.secondary { display: flex; gap: var(--s-4); }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
+.link:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }

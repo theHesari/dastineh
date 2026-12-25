@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+import { resetAuth, setKnownCode, signIn } from "./helpers/auth";
+
+test.beforeEach(() => resetAuth());
+
+test("F-10: a new number signs up with a name and returns to next", async ({ page }) => {
+  await signIn(page, "09130000001", { name: "مریم", next: "/dashboard" });
+  await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test("F-10.R6: a wrong code shows an error and can be retried", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("شماره‌ی موبایل").fill("۰۹۱۳ ۰۰۰ ۰۰۰۲");
+  await page.getByRole("button", { name: "دریافت کد" }).click();
+  await page.getByLabel("کد تأیید").waitFor();
+  await setKnownCode("09130000002");
+  await page.getByLabel("نام شما").fill("سارا");
+  await page.getByLabel("کد تأیید").fill("99999");
+  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await expect(page.getByText("کد درست نیست", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("کد تأیید")).toHaveAttribute("aria-invalid", "true");
+  await page.getByLabel("کد تأیید").fill("12345");
+  await page.getByRole("button", { name: "ورود", exact: true }).click();
+  await expect(page).toHaveURL(/:3100\/$|\/shop$|\/sell$/);
+});
+
+test("an invalid phone shows the field error", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("شماره‌ی موبایل").fill("021 1234");
+  await page.getByRole("button", { name: "دریافت کد" }).click();
+  await expect(page.getByText("شماره‌ی موبایل درست نیست", { exact: false })).toBeVisible();
+});
+
+test("next must be a local path", async ({ page }) => {
+  await signIn(page, "09130000003", { name: "علی", next: "https://evil.example/x" });
+  await expect(page).toHaveURL(/localhost:3100/);
+});
+
+test("the dashboard sends signed-out visitors to sign-in and back", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fdashboard/);
+});

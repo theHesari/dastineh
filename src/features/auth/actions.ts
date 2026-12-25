@@ -1,0 +1,52 @@
+"use server";
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { createSession, deleteSession, requestCode, userExists, verifyCode } from "@/api/auth";
+import { normalizePhone } from "@/lib/phone";
+import { SESSION_COOKIE, safeNext } from "./session";
+
+export type SignInState = {
+  step: "phone" | "code";
+  phone?: string;
+  isNew?: boolean;
+  name?: string; // kept across retries: React resets the form after each submit
+  devCode?: string;
+  error?: "phone" | "rate" | "wrong" | "expired" | "tries" | "name";
+};
+
+const clientIp = async () => (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
+
+export async function sendCode(_prev: SignInState, form: FormData): Promise<SignInState> {
+  const phone = normalizePhone(String(form.get("phone") ?? ""));
+  if (!phone) return { step: "phone", error: "phone" };
+  const r = await requestCode(phone, await clientIp());
+  if (!r.ok) return { step: "phone", phone, error: r.reason };
+  return { step: "code", phone, isNew: !(await userExists(phone)), devCode: "devCode" in r ? r.devCode : undefined };
+}
+
+export async function confirmCode(prev: SignInState, form: FormData): Promise<SignInState> {
+  const phone = String(form.get("phone") ?? "");
+  const r = await verifyCode(phone, String(form.get("code") ?? ""), String(form.get("name") ?? "") || undefined);
+  if (!r.ok) return { ...prev, step: "code", error: r.reason, name: String(form.get("name") ?? "") };
+  const token = await createSession(r.userId);
+  (await cookies()).set(SESSION_COOKIE, token, {
+    httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30, secure: process.env.NODE_ENV === "production",
+  });
+  redirect(safeNext(form.get("next")));
+}
+
+export async function signOut() {
+  const jar = await cookies();
+  const token = jar.get(SESSION_COOKIE)?.value;
+  if (token) await deleteSession(token);
+  jar.delete(SESSION_COOKIE);
+  redirect("/");
+}
+
+// One action for the whole flow; the submit button's intent picks the step.
+export async function signIn(prev: SignInState, form: FormData): Promise<SignInState> {
+  const intent = form.get("intent");
+  if (intent === "change") return { step: "phone" };
+  if (intent === "send" || intent === "resend") return sendCode(prev, form);
+  return confirmCode(prev, form);
+}

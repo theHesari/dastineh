@@ -62,3 +62,10 @@ export async function getUserBySession(token: string): Promise<User | null> {
 }
 
 export const deleteSession = (token: string) => sql`delete from sessions where token_hash = ${hash(token)}`;
+
+export const userExists = async (input: string) => {
+  const phone = normalizePhone(input);
+  if (!phone) return false;
+  const [row] = await sql`select 1 from users where phone = ${phone}`;
+  return Boolean(row);
+};
