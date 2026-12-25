@@ -66,6 +66,13 @@ Decisions (one line each, with reason):
 2. **No file may exceed 150 lines of code** (blank lines and comments excluded). Enforced by ESLint `max-lines` (`max: 150, skipBlankLines: true, skipComments: true`) in CI. Generated files, lockfiles and specs are exempt. A file nearing the limit is split by responsibility, not by arbitrary cut.
 3. Dependencies point one way: components → tokens/copy/types; features → api/types/components; api → types. Never the reverse.
 
+## 9. Remembered path (chooser)
+1. The choice is stored in a first-party cookie `dastineh_path` with value `shop` or `sell` only — no personal data; `Max-Age` one year, `SameSite=Lax`, `Path=/`, `Secure` in production.
+2. Doors and switch links go through `/go/shop` and `/go/sell`, which set the cookie and redirect (303) to the landing. Any other value is ignored and redirects to `/`.
+3. A request proxy (`src/proxy.ts`) redirects `/` (307) to the remembered landing when the cookie holds a valid value; otherwise `/` serves the chooser. Only `/` is redirected; direct visits to `/shop` and `/sell` are never redirected.
+4. The chooser and both landings stay statically rendered; reading the cookie happens only in the proxy.
+5. Works without JavaScript (plain links and server redirects).
+
 ## Open Questions
 - Iranian cloud provider (ArvanCloud, Liara, …).
 - SMS/OTP provider (e.g. Kavenegar).

@@ -69,8 +69,8 @@ Persian poetry gives Dastineh its cultural voice. It is seasoning, not the meal.
 
 **Rules**
 
-1. **At most one verse per section**, and most pages have none. The homepage hero's two halves may each carry one verse; no page carries more than two.
-2. **Hero sections are where verses belong.** A verse replaces the slogan as the hero headline — never a cliché marketing sentence. The same verse never appears in two places.
+1. **At most one verse per section**, and most pages have none. The chooser's two halves may each carry one verse; no page carries more than two.
+2. **Hero sections are where verses belong.** A verse replaces the slogan as the hero headline — never a cliché marketing sentence. The same verse never appears in two places — except that a chooser door's verse greets the visitor again as the hero of the landing behind that door, so the line carries through.
 3. Never in transactional flows: sign-up forms, add-product, cart, checkout, payment, error messages, settings.
 4. Never inside buttons, labels, or navigation.
 5. Every verse MUST be checked word-for-word against [ganjoor.net](https://ganjoor.net) before it ships, and is written exactly as Ganjoor spells it (e.g. «چشمهٔ»), even where UI copy uses «‌ی». All verses in the table below were verified on 2026-12-25.
@@ -79,8 +79,8 @@ Persian poetry gives Dastineh its cultural voice. It is seasoning, not the meal.
 **Approved verses and where they belong**
 | Placement | Verse | Poet | Why |
 |---|---|---|---|
-| Homepage hero — buyer half | دست از طلب ندارم تا کامِ من برآید | حافظ (غزل ۲۳۳) — first hemistich only; never add the second | Keep seeking — you will find it here |
-| Homepage hero — artist half | هنر چشمهٔ زاینده است و دولت پاینده | سعدی (گلستان، باب هفتم) | Craft is a lasting source of livelihood |
+| Chooser buyer half + `/shop` hero | دست از طلب ندارم تا کامِ من برآید | حافظ (غزل ۲۳۳) — first hemistich only; never add the second | Keep seeking — you will find it here |
+| Chooser artist half + `/sell` hero | هنر چشمهٔ زاینده است و دولت پاینده | سعدی (گلستان، باب هفتم) | Craft is a lasting source of livelihood |
 | About / "why no ads" | مشک آن است که ببوید، نه آن که عطار بگوید | سعدی (گلستان، باب هشتم) | Good work speaks for itself — no ads needed |
 | Nowruz occasion page (seasonal) | برآمد باد صبح و بوی نوروز / به کام دوستان و بخت پیروز | سعدی (غزلیات، ۳۱۳) — opening beyt only | Seasonal warmth |
 
@@ -138,7 +138,7 @@ White space is the dominant "color". The accent is rare so it means something.
 
 1. **One `seal` primary button per screen.** Secondary actions use outline or text style.
 2. **`seal` = buyer side, `indigo` = artist side.** The artist dashboard and seller flows use `indigo` as their primary color; never mix both as primaries on one screen.
-   - **Single exception — the homepage hero:** two equal halves, buyer (search, `seal`) and artist («شروع کنید», `indigo`), each with its own primary. Side by side on desktop; stacked on mobile, buyer half first. Below the hero, normal rules apply.
+   - **Single exception — the chooser (`/`):** two equal halves, buyer door (`seal`) and artist door (`indigo`), each with its own primary. Each landing has exactly one primary: `/shop` search (`seal`), `/sell` «فروش را شروع کنید» (`indigo`). Side by side on desktop; stacked on mobile, buyer half first. Below the hero, normal rules apply.
 3. Text only in the combinations marked allowed above. New combinations need a measured ratio ≥ 4.5:1 (≥ 3:1 for text ≥ 24px or ≥ 19px bold) added to this table.
 4. Focus indicator: 2px outline with 2px offset — `ink` on light surfaces (paper, cream, sand, tints), `paper` on dark surfaces (ink, indigo, seal).
 5. Component borders (inputs, chips, cards) need ≥ 3:1 against their surface: `dust` on paper/cream, `stone` on sand. Purely decorative dividers are exempt.

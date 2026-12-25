@@ -53,11 +53,33 @@ Within seconds of landing on the homepage:
 
 ## Functional Requirements (Product-Level)
 
-### A. Homepage
-1. Two clear doors as **two equal halves** of the hero: **buy** (search + occasions) and **sell** (three-step pitch + one "start" button). Side by side on desktop, both visible without scrolling; on mobile they stack, buyer first, with the sell half reachable by a short scroll. This is the one screen allowed two primary actions (see Brand Spec §5).
-2. A single search field as the buyer's primary action.
-3. Shortcut entry points by **occasion** (e.g. یلدا، نوروز، هدیه) and by **space/type** (e.g. دکور خانه، زیورآلات). Occasions are seasonal and editable by admins.
-4. A small, curated selection of works with the maker's name visible on each.
+### A. Chooser and the two landings
+The root page asks one thing: buy or sell. Each visitor then gets a landing made for them, and Dastineh remembers the choice.
+
+**A.1 Chooser (`/`)**
+1. Two equal halves, each a door: **buyer** (Hafez verse + door button) and **artist** (Saadi verse + door button). Side by side on desktop, both visible without scrolling; stacked on mobile, buyer first. The one screen allowed two primary actions (see Brand Spec §5).
+2. Choosing a door remembers the choice and opens that landing.
+3. A returning visitor who has chosen before goes straight to their landing; the chooser is never shown to them again unless they switch.
+
+**A.2 Buyer landing (`/shop`)**
+1. Hero: the buyer verse as headline, a single search field as the primary action.
+2. Shortcut entry points by **occasion** (e.g. یلدا، نوروز، هدیه) and by **space/type** (e.g. دکور خانه، زیورآلات). Occasions are seasonal and editable by admins.
+3. A small, curated selection of works with the maker's name visible on each.
+4. A quiet link in the header to switch to the artist side.
+
+**A.3 Artist landing (`/sell`)**
+1. Hero: the artist verse as headline, the three selling steps, and one primary action «فروش را شروع کنید» (`indigo`).
+2. Why Dastineh, in three short points: no ads (work is seen on its merit), the optional verified badge via a sample piece, and Dastineh-managed shipping.
+3. Fees stated plainly: joining and listing are free; 15% only when a piece sells.
+4. A quiet link in the header to switch to the buyer side.
+
+**A.4 Switching**
+- Each landing's header has a switch link; using it updates the remembered choice and opens the other landing.
+
+**Use cases**
+- UC-0a: Given a first-time visitor on `/`, When they tap the buyer door, Then they land on `/shop`, and on their next visit `/` takes them straight to `/shop`.
+- UC-0b: Given a visitor remembered as buyer, When they tap the header switch link, Then they land on `/sell`, and `/` now takes them to `/sell`.
+- UC-0c: Given a visitor with a remembered choice, When they open `/shop` or `/sell` directly, Then that page shows (no forced redirect away from a page they asked for).
 
 > Signature usage: product cards show the maker's **name** plus the «دست‌ساز تأییدشده» seal when verified. The maker's **drawn signature** appears on their artist page and on product pages; if an artist has none yet, their name is shown in its place.
 
