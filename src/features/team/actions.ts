@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { moveOccasion, setFeatured, updateOccasion } from "@/api/curation";
 import { resolveReports, setWorkHidden } from "@/api/teamReports";
 import { setVerification, type VerificationStatus } from "@/api/verification";
 import { requireTeam } from "@/features/auth/session";
@@ -29,4 +30,24 @@ export async function unhideWork(form: FormData) {
   await requireTeam();
   await setWorkHidden(String(form.get("workId")), false);
   revalidatePath("/team/reports");
+}
+
+// F-18.R5–R6: occasions and featured works. Featuring can't be bought: only the team sets it.
+export async function saveOccasion(form: FormData) {
+  await requireTeam();
+  await updateOccasion(String(form.get("slug")), { name: String(form.get("name") ?? ""), active: form.get("active") === "on" });
+  revalidatePath("/team/occasions");
+}
+
+export async function reorderOccasion(form: FormData) {
+  await requireTeam();
+  const dir = form.get("dir");
+  if (dir === "up" || dir === "down") await moveOccasion(String(form.get("slug")), dir);
+  revalidatePath("/team/occasions");
+}
+
+export async function toggleFeatured(form: FormData) {
+  await requireTeam();
+  await setFeatured(String(form.get("workId")), form.get("featured") === "1");
+  revalidatePath("/team/occasions");
 }

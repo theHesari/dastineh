@@ -6,3 +6,4 @@
 .input:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 .reason { display: block; color: var(--stone); font-size: var(--text-caption); }
 .section { display: grid; gap: var(--s-4); width: 100%; }
+.check { display: inline-flex; gap: var(--s-1); align-items: center; min-height: 44px; }

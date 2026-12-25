@@ -20,5 +20,16 @@ export const team = {
     hide: "پنهان کردن کار",
     unhide: "نمایش دوباره",
   },
+  curation: {
+    occasions: "مناسبت‌ها",
+    works: "کارهای پیشنهادی",
+    name: "نام",
+    active: "فعال",
+    save: "ذخیره",
+    up: "بالاتر",
+    down: "پایین‌تر",
+    feature: "پیشنهاد شود",
+    unfeature: "حذف از پیشنهادها",
+  },
   empty: "موردی نیست.",
 } as const;
