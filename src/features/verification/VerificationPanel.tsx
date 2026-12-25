@@ -18,7 +18,7 @@ export function VerificationPanel({ verification }: { verification: Verification
         <p className={styles.status} role="status">
           <Icon name={icons[verification.status]} />
           <span>{v.status[verification.status]}</span>
-          {verification.reason && <span className={styles.reason}>{verification.reason}</span>}
+          {verification.reason && <span className={styles.reason}>{v.reasonBy(verification.reason)}</span>}
         </p>
       ) : (
         <p className={styles.intro}>{v.intro}</p>

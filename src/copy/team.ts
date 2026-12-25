@@ -23,8 +23,12 @@ export const team = {
   curation: {
     occasions: "مناسبت‌ها",
     works: "کارهای پیشنهادی",
+    slug: "شناسه",
     name: "نام",
     active: "فعال",
+    inactive: "غیرفعال",
+    activate: "فعال کردن",
+    deactivate: "غیرفعال کردن",
     save: "ذخیره",
     up: "انتقال به بالا",
     down: "انتقال به پایین",

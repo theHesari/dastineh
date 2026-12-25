@@ -4,7 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { getUserBySession } from "@/api/auth";
 import { isTeam } from "@/api/team";
 
-export const SESSION_COOKIE = "dastineh_session";
+export { SESSION_COOKIE } from "@/lib/sessionCookie";
+import { SESSION_COOKIE } from "@/lib/sessionCookie";
 
 // Only same-site paths (no open redirect). Browsers drop tabs/newlines and read "\\" as "/",
 // so "/\t/evil" would become "//evil": reject control characters and backslashes, then confirm the origin.

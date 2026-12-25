@@ -13,21 +13,22 @@ const t = copy.team;
 const statusText = copy.verification.status;
 
 function Decide({ row }: { row: VerificationItem }) {
-  const hidden = <input type="hidden" name="artistId" value={row.artistId} />;
+  const hidden = <><input type="hidden" name="artistId" value={row.artistId} /><input type="hidden" name="from" value={row.status} /></>;
+  const who = <span className="visually-hidden"> — {row.artistName}</span>;
   return (
     <div className={styles.actions}>
       {row.status === "requested" && (
-        <form action={decideVerification}>{hidden}<input type="hidden" name="status" value="reviewing" /><Button type="submit" variant="text">{t.verify.received}</Button></form>
+        <form action={decideVerification}>{hidden}<input type="hidden" name="status" value="reviewing" /><Button type="submit" variant="text">{t.verify.received}{who}</Button></form>
       )}
       {row.status !== "approved" && (
-        <form action={decideVerification}>{hidden}<input type="hidden" name="status" value="approved" /><Button type="submit" variant="text">{t.verify.approve}</Button></form>
+        <form action={decideVerification}>{hidden}<input type="hidden" name="status" value="approved" /><Button type="submit" variant="text">{t.verify.approve}{who}</Button></form>
       )}
       <form action={decideVerification} className={styles.decline}>
         {hidden}
         <input type="hidden" name="status" value="declined" />
-        <label className="visually-hidden" htmlFor={`reason-${row.artistId}`}>{t.verify.reason}</label>
+        <label className="visually-hidden" htmlFor={`reason-${row.artistId}`}>{t.verify.reason} — {row.artistName}</label>
         <input id={`reason-${row.artistId}`} name="reason" required maxLength={200} placeholder={t.verify.reason} className={styles.input} />
-        <Button type="submit" variant="text">{row.status === "approved" ? t.verify.withdraw : t.verify.decline}</Button>
+        <Button type="submit" variant="text">{row.status === "approved" ? t.verify.withdraw : t.verify.decline}{who}</Button>
       </form>
     </div>
   );
@@ -41,7 +42,7 @@ const columns = helper.columns([
     cell: ({ row }) => (
       <>
         {statusText[row.original.status]}
-        {row.original.reason && <span className={styles.reason}>{row.original.reason}</span>}
+        {row.original.reason && <span className={styles.reason}>{copy.verification.reasonBy(row.original.reason)}</span>}
       </>
     ),
   }),

@@ -6,5 +6,5 @@ export default defineConfig({
   workers: 1,
   use: { baseURL: "http://localhost:3100" },
   webServer: { command: "npm run build && npx next start -p 3100",
-    env: { REMEMBER_PATH: "on", DATABASE_URL: process.env.DATABASE_URL_TEST ?? "postgres://localhost/dastineh_test" }, url: "http://localhost:3100", reuseExistingServer: true, timeout: 240_000 },
+    env: { REMEMBER_PATH: "on", DATABASE_URL: process.env.DATABASE_URL_TEST ?? "postgres://localhost/dastineh_test" }, url: "http://localhost:3100", reuseExistingServer: false, timeout: 240_000 },
 });

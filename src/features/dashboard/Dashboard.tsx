@@ -30,6 +30,8 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
   }
   const success = copy.artist.alerts.success;
   const verification = await getVerification(artist.id);
+  const shown = artist.works.filter((w) => !w.hidden);
+  const hidden = artist.works.filter((w) => w.hidden);
   return (
     <div className={styles.dash}>
       <div className={styles.head}><h1>{artist.name}</h1>{signOutForm}</div>
@@ -37,14 +39,20 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
       <section className={styles.section} aria-labelledby="dash-works">
         <div className={styles.head}>
           <h2 id="dash-works">{d.myWorks}</h2>
-          {artist.works.length > 0 && <Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>}
+          {shown.length > 0 && <Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>}
         </div>
-        {artist.works.length ? (
-          <ResultsGrid works={artist.works} />
+        {shown.length ? (
+          <ResultsGrid works={shown} />
         ) : (
           <EmptyState text={d.noWorks} actions={<Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>} />
         )}
       </section>
+      {hidden.length > 0 && (
+        <section className={styles.section} aria-labelledby="dash-hidden">
+          <p id="dash-hidden" className={styles.later}>{d.hidden}</p>
+          <ul className={styles.hiddenList}>{hidden.map((w) => <li key={w.id}>{w.title}</li>)}</ul>
+        </section>
+      )}
       <VerificationPanel verification={verification} />
       <p className={styles.later}>{d.ordersLater}</p>
     </div>

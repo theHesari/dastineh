@@ -1,6 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { moveOccasion, setFeatured, updateOccasion } from "@/api/curation";
+import { moveOccasion, renameOccasion, setFeatured, setOccasionActive } from "@/api/curation";
 import { resolveReports, setWorkHidden } from "@/api/teamReports";
 import { setVerification, type VerificationStatus } from "@/api/verification";
 import { requireTeam } from "@/features/auth/session";
@@ -13,7 +13,8 @@ export async function decideVerification(form: FormData) {
   const status = String(form.get("status")) as VerificationStatus;
   const reason = String(form.get("reason") ?? "").trim().slice(0, 200);
   if (!STATUSES.includes(status) || (status === "declined" && !reason)) return;
-  await setVerification(String(form.get("artistId")), status, status === "declined" ? reason : undefined, user.id);
+  const from = String(form.get("from")) as VerificationStatus; // what this screen showed: stale screens change nothing
+  await setVerification(String(form.get("artistId")), status, status === "declined" ? reason : undefined, user.id, from);
   revalidatePath("/team/verifications");
 }
 
@@ -35,7 +36,13 @@ export async function unhideWork(form: FormData) {
 // F-18.R5–R6: occasions and featured works. Featuring can't be bought: only the team sets it.
 export async function saveOccasion(form: FormData) {
   await requireTeam();
-  await updateOccasion(String(form.get("slug")), { name: String(form.get("name") ?? ""), active: form.get("active") === "on" });
+  await renameOccasion(String(form.get("slug")), String(form.get("name") ?? ""));
+  revalidatePath("/team/occasions");
+}
+
+export async function switchOccasion(form: FormData) {
+  await requireTeam();
+  await setOccasionActive(String(form.get("slug")), form.get("active") === "1");
   revalidatePath("/team/occasions");
 }
 

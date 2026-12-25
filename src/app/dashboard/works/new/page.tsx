@@ -9,7 +9,7 @@ import { WorkForm } from "@/features/works/WorkForm";
 async function NewWork() {
   const user = await requireUser("/dashboard/works/new");
   await ensureArtist(user);
-  const [categories, occasions] = await Promise.all([listCategories(), listOccasions()]);
+  const [categories, occasions] = await Promise.all([listCategories(), listOccasions({ includeInactive: true })]);
   return (
     <>
       <h1>{copy.artist.form.title}</h1>

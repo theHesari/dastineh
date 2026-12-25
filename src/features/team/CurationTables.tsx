@@ -4,7 +4,7 @@ import { Button } from "@/components/Button/Button";
 import { DataTable } from "@/components/DataTable/DataTable";
 import type { SortedFeatures } from "@/components/DataTable/features";
 import { copy } from "@/copy";
-import { reorderOccasion, saveOccasion, toggleFeatured } from "./actions";
+import { reorderOccasion, saveOccasion, switchOccasion, toggleFeatured } from "./actions";
 import styles from "./team.module.css";
 
 export type OccasionRow = { slug: string; name: string; active: boolean };
@@ -13,20 +13,25 @@ export type CurationRow = { workId: string; title: string; artistName: string; f
 const c = copy.team.curation;
 
 function OccasionForm({ o }: { o: OccasionRow }) {
+  const who = <span className="visually-hidden"> — {o.name}</span>;
   return (
     <div className={styles.actions}>
       <form action={saveOccasion} className={styles.decline}>
         <input type="hidden" name="slug" value={o.slug} />
-        <label className="visually-hidden" htmlFor={`name-${o.slug}`}>{c.name}</label>
+        <label className="visually-hidden" htmlFor={`name-${o.slug}`}>{c.name} — {o.slug}</label>
         <input id={`name-${o.slug}`} name="name" defaultValue={o.name} maxLength={40} className={styles.input} />
-        <label className={styles.check}><input type="checkbox" name="active" defaultChecked={o.active} /> {c.active}</label>
-        <Button type="submit" variant="text">{c.save}</Button>
+        <Button type="submit" variant="text">{c.save}{who}</Button>
+      </form>
+      <form action={switchOccasion}>
+        <input type="hidden" name="slug" value={o.slug} />
+        <input type="hidden" name="active" value={o.active ? "0" : "1"} />
+        <Button type="submit" variant="text">{o.active ? c.deactivate : c.activate}{who}</Button>
       </form>
       {(["up", "down"] as const).map((dir) => (
         <form key={dir} action={reorderOccasion}>
           <input type="hidden" name="slug" value={o.slug} />
           <input type="hidden" name="dir" value={dir} />
-          <Button type="submit" variant="text">{c[dir]}</Button>
+          <Button type="submit" variant="text">{c[dir]}{who}</Button>
         </form>
       ))}
     </div>
@@ -35,7 +40,8 @@ function OccasionForm({ o }: { o: OccasionRow }) {
 
 const oh = createColumnHelper<SortedFeatures, OccasionRow>();
 const occasionColumns = oh.columns([
-  oh.accessor("slug", { header: "slug", enableSorting: false, cell: ({ row }) => <code dir="ltr">{row.original.slug}</code> }),
+  oh.accessor("slug", { header: c.slug, enableSorting: false, cell: ({ row }) => <code dir="ltr">{row.original.slug}</code> }),
+  oh.accessor("active", { header: c.active, cell: ({ row }) => (row.original.active ? c.active : c.inactive) }),
   oh.display({ id: "edit", header: c.name, cell: ({ row }) => <OccasionForm key={`${row.original.name}-${row.original.active}`} o={row.original} /> }),
 ]);
 
@@ -50,7 +56,7 @@ const workColumns = wh.columns([
       <form action={toggleFeatured}>
         <input type="hidden" name="workId" value={row.original.workId} />
         <input type="hidden" name="featured" value={row.original.featured ? "0" : "1"} />
-        <Button type="submit" variant="text">{row.original.featured ? c.unfeature : c.feature}</Button>
+        <Button type="submit" variant="text">{row.original.featured ? c.unfeature : c.feature}<span className="visually-hidden"> — {row.original.title}</span></Button>
       </form>
     ),
   }),

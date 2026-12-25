@@ -4,3 +4,4 @@
 .later { color: var(--stone); font-size: var(--text-small); }
 .signOut { min-height: 44px; padding-inline: var(--s-3); border: 0; background: none; color: var(--ink); text-decoration: underline; font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
 .signOut:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.hiddenList { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }

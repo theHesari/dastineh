@@ -20,10 +20,8 @@ test("F-18.R5–R6: the team renames and switches off occasions and features a w
   await yalda.getByLabel("نام").fill("شب یلدا");
   await yalda.getByRole("button", { name: "ذخیره" }).click();
   await expect(page.getByRole("row", { name: /yalda/ }).getByLabel("نام")).toHaveValue("شب یلدا");
-  const gift = page.getByRole("row", { name: /gift/ });
-  await gift.getByLabel("فعال").uncheck();
-  await gift.getByRole("button", { name: "ذخیره" }).click();
-  await expect(page.getByRole("row", { name: /gift/ }).getByLabel("فعال")).not.toBeChecked();
+  await page.getByRole("row", { name: /gift/ }).getByRole("button", { name: /^غیرفعال کردن/ }).click();
+  await expect(page.getByRole("row", { name: /gift/ }).getByRole("button", { name: /^فعال کردن/ })).toBeVisible();
   await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "افزودن به پیشنهادها" }).click();
   await expect(page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "حذف از پیشنهادها" })).toBeVisible();
   await page.goto("/shop");

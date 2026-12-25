@@ -19,7 +19,14 @@ export async function ensureArtist(user: { id: string; name: string }): Promise<
   return row.id;
 }
 
+// The artist's own view: includes works the team hid, flagged so the dashboard can say so (F-12).
 export async function getArtistForUser(userId: string): Promise<ArtistDetail | null> {
   const [row] = await sql<{ id: string }[]>`select id from artists where user_id = ${userId}`;
-  return row ? getArtist(row.id) : null;
+  if (!row) return null;
+  const artist = await getArtist(row.id);
+  if (!artist) return null;
+  const hidden = await sql<(WorkRow & { bio: string | null })[]>`select a.id artist_id, a.name artist_name, a.craft, a.city, a.verified,
+    a.signature_url, w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon
+    from works w join artists a on a.id = w.artist_id where a.id = ${row.id} and w.hidden_at is not null order by w.published_at desc`;
+  return { ...artist, works: [...artist.works, ...hidden.map((r) => ({ ...toListing(r), hidden: true }))] };
 }

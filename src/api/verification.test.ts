@@ -37,6 +37,14 @@ it("after a decline the artist may request again", async () => {
   expect(await requestVerification("fatemeh")).toMatchObject({ status: "requested", reason: null });
 });
 
+it("a decision made from a stale screen changes nothing", async () => {
+  await requestVerification("fatemeh");
+  await setVerification("fatemeh", "approved", undefined, undefined, "requested");
+  await setVerification("fatemeh", "reviewing", undefined, undefined, "requested"); // screen still showed "requested"
+  expect(await getVerification("fatemeh")).toMatchObject({ status: "approved" });
+  expect(await verified()).toBe(true);
+});
+
 it("parallel team decisions leave artist and verification consistent", async () => {
   await requestVerification("fatemeh");
   await Promise.all([setVerification("fatemeh", "approved"), setVerification("fatemeh", "declined", "x")]);

@@ -26,7 +26,7 @@ async function earlierPhoto(form: FormData) {
 // F-11: the artist comes from the session; the form only carries the work itself.
 export async function publishWork(_prev: PublishState, form: FormData): Promise<PublishState> {
   const user = await requireUser("/dashboard/works/new");
-  const [categories, occasions] = await Promise.all([listCategories(), listOccasions()]);
+  const [categories, occasions] = await Promise.all([listCategories(), listOccasions({ includeInactive: true })]);
   const result = validateWork(form, { categories: categories.map((c) => c.slug), occasions: occasions.map((o) => o.slug) });
   const errors: WorkErrors = result.ok ? {} : { ...result.errors };
   const file = form.get("photo");

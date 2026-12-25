@@ -3,6 +3,14 @@ import { addArtistRequest, db, makeTeam, resetAuth, signIn } from "./helpers/aut
 
 test.beforeEach(() => resetAuth());
 
+test("F-18.R9: team URLs answer exactly like missing pages (status and HTML)", async ({ request }) => {
+  for (const path of ["/team", "/team/reports", "/team/verifications", "/team/occasions"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(404);
+    expect(await res.text()).not.toMatch(/گزارش‌ها|درخواست‌های تأیید|تیم دستینه/);
+  }
+});
+
 test("F-18.R9: /team looks like it doesn't exist to signed-out visitors and non-team users", async ({ page }) => {
   await page.goto("/team");
   await expect(page.getByRole("heading", { name: "این صفحه پیدا نشد" })).toBeVisible();
@@ -23,7 +31,7 @@ test("F-18.R2: the team moves a request to reviewing, declines with a reason, th
   await row.getByLabel("دلیل (به هنرمند نشان داده می‌شود)").fill("نمونه با عکس‌ها یکی نبود.");
   await row.getByRole("button", { name: "عدم تأیید" }).click();
   await expect(row).toContainText("نمونه با عکس‌ها یکی نبود.");
-  await row.getByRole("button", { name: "تأیید", exact: true }).click();
+  await row.getByRole("button", { name: /^تأیید —/ }).click();
   await expect(row).toContainText("تأیید شد");
   const sql = db();
   const [a] = await sql`select verified from artists where id = ${artistId}`;

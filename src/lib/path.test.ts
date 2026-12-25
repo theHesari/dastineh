@@ -13,17 +13,17 @@ afterEach(() => { delete process.env.REMEMBER_PATH; });
 
 it("always shows the chooser while remembering is switched off", () => {
   delete process.env.REMEMBER_PATH;
-  expect(proxy(req("/", "dastineh_path=sell")).headers.get("location")).toBeNull();
+  expect((proxy(req("/", "dastineh_path=sell")) as Response).headers.get("location")).toBeNull();
 });
 
 it("redirects / to the remembered landing", () => {
-  const res = proxy(req("/", "dastineh_path=sell"));
+  const res = proxy(req("/", "dastineh_path=sell")) as Response;
   expect(res.status).toBe(307);
   expect(new URL(res.headers.get("location")!).pathname).toBe("/sell");
 });
 
 it.each([undefined, "dastineh_path=admin"])("shows the chooser for cookie %s", (cookie) => {
-  expect(proxy(req("/", cookie)).headers.get("location")).toBeNull();
+  expect((proxy(req("/", cookie)) as Response).headers.get("location")).toBeNull();
 });
 
 it("remembers a valid door and opens its landing", async () => {
@@ -40,6 +40,6 @@ it("ignores unknown doors", async () => {
   expect(res.headers.get("set-cookie")).toBeNull();
 });
 
-it("only proxies the root", () => {
-  expect(config.matcher).toBe("/");
+it("proxies only the root and the team area", () => {
+  expect(config.matcher).toEqual(["/", "/team", "/team/:path*"]);
 });

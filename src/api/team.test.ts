@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterAll, afterEach, expect, it } from "vitest";
 import { sql } from "@/db/client";
-import { getArtist } from "./artists";
+import { getArtist, getArtistForUser } from "./artists";
 import { listOccasions } from "./taxonomy";
 import { isTeam } from "./team";
 import { getWork, getWorksByIds, listRecentWorks, searchWorks } from "./works";
@@ -20,6 +20,17 @@ it("hidden works disappear from every public read", async () => {
   expect((await getArtist("maryam"))?.works).toEqual([]);
   expect((await listRecentWorks(10)).map((w) => w.id)).not.toContain("bowl");
   expect(await getWorksByIds(["bowl", "candle"])).toHaveLength(1);
+});
+
+it("an artist still sees their own hidden work on the dashboard, marked hidden", async () => {
+  await sql`insert into users (id, phone, name) values ('u-team', '09140000001', 'تیم')`;
+  await sql`update artists set user_id = 'u-team' where id = 'maryam'`;
+  await sql`update works set hidden_at = now() where id = 'bowl'`;
+  try {
+    expect((await getArtistForUser("u-team"))?.works).toEqual([expect.objectContaining({ id: "bowl", hidden: true })]);
+  } finally {
+    await sql`update artists set user_id = null where id = 'maryam'`;
+  }
 });
 
 it("featured works lead the recent strip", async () => {

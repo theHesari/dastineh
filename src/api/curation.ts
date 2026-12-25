@@ -9,19 +9,23 @@ export const listAllOccasions = async (): Promise<OccasionItem[]> => [
   ...(await sql<OccasionItem[]>`select slug, name, active, position from occasions order by position`),
 ];
 
-export async function updateOccasion(slug: string, { name, active }: { name: string; active: boolean }) {
+// Rename and on/off are separate, so saving a name from an old screen never flips the switch back.
+export async function renameOccasion(slug: string, name: string) {
   const clean = name.trim().slice(0, 40);
-  await sql`update occasions set active = ${active} ${clean ? sql`, name = ${clean}` : sql``} where slug = ${slug}`;
+  if (clean) await sql`update occasions set name = ${clean} where slug = ${slug}`;
 }
 
-// Swap with the neighbour above/below, in one transaction.
+export const setOccasionActive = (slug: string, active: boolean) => sql`update occasions set active = ${active} where slug = ${slug}`;
+
+// Swap with the neighbour above/below. The table lock serializes reorders (row locks in opposite order could deadlock).
 export async function moveOccasion(slug: string, dir: "up" | "down") {
   await sql.begin(async (tx) => {
-    const [me] = await tx`select position from occasions where slug = ${slug} for update`;
+    await tx`lock table occasions in share row exclusive mode`;
+    const [me] = await tx`select position from occasions where slug = ${slug}`;
     if (!me) return;
     const [other] = dir === "up"
-      ? await tx`select slug, position from occasions where position < ${me.position} order by position desc limit 1 for update`
-      : await tx`select slug, position from occasions where position > ${me.position} order by position limit 1 for update`;
+      ? await tx`select slug, position from occasions where position < ${me.position} order by position desc limit 1`
+      : await tx`select slug, position from occasions where position > ${me.position} order by position limit 1`;
     if (!other) return;
     await tx`update occasions set position = ${other.position} where slug = ${slug}`;
     await tx`update occasions set position = ${me.position} where slug = ${other.slug}`;

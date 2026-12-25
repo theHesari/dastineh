@@ -19,13 +19,18 @@ export async function requestVerification(artistId: string): Promise<Verificatio
   return v ?? (await getVerification(artistId))!;
 }
 
-// Team only (F-13.R5, F-18.R3). The row lock makes parallel decisions apply one after another.
-export async function setVerification(artistId: string, status: VerificationStatus, reason?: string, teamUserId?: string) {
-  await sql.begin(async (tx) => {
-    await tx`select 1 from verifications where artist_id = ${artistId} for update`;
+// Team only (F-13.R5, F-18.R3). With `from` (the status the team member's screen showed) the change applies
+// only if nobody changed it meanwhile — a stale screen can't undo a teammate's decision.
+export async function setVerification(artistId: string, status: VerificationStatus, reason?: string, teamUserId?: string, from?: VerificationStatus) {
+  return sql.begin(async (tx) => {
+    const [current] = await tx`select status from verifications where artist_id = ${artistId} for update`;
+    if (from && current?.status !== from) return false;
+    const [artist] = await tx`select 1 from artists where id = ${artistId}`;
+    if (!artist) return false;
     await tx`insert into verifications (artist_id, status, reason, updated_by) values (${artistId}, ${status}, ${reason ?? null}, ${teamUserId ?? null})
       on conflict (artist_id) do update set status = excluded.status, reason = excluded.reason, updated_by = excluded.updated_by, updated_at = now()`;
     await tx`update artists set verified = ${status === "approved"} where id = ${artistId}`;
+    return true;
   });
 }
 

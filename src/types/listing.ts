@@ -21,6 +21,7 @@ export interface Listing {
   artist: Artist;
   image?: { src: string; alt: string };
   placeholderIcon?: IconName;
+  hidden?: boolean; // only on the artist's own dashboard
 }
 
 export interface WorkDetail extends Listing {

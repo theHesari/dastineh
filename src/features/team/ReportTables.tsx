@@ -14,11 +14,11 @@ export type HiddenWork = { workId: string; title: string; artistName: string; hi
 
 const t = copy.team;
 const reasonText = (r: string) => copy.report.reasons[r as keyof typeof copy.report.reasons] ?? r;
-const act = (action: (f: FormData) => Promise<void>, workId: string, label: string, resolution?: string) => (
+const act = (action: (f: FormData) => Promise<void>, workId: string, label: string, title: string, resolution?: string) => (
   <form action={action}>
     <input type="hidden" name="workId" value={workId} />
     {resolution && <input type="hidden" name="resolution" value={resolution} />}
-    <Button type="submit" variant="text">{label}</Button>
+    <Button type="submit" variant="text">{label}<span className="visually-hidden"> — {title}</span></Button>
   </form>
 );
 
@@ -34,8 +34,8 @@ const openColumns = open.columns([
     header: t.columns.actions,
     cell: ({ row }) => (
       <div className={styles.actions}>
-        {act(resolveReport, row.original.workId, t.reports.dismiss, "dismissed")}
-        {act(resolveReport, row.original.workId, t.reports.hide, "hidden")}
+        {act(resolveReport, row.original.workId, t.reports.dismiss, row.original.title, "dismissed")}
+        {act(resolveReport, row.original.workId, t.reports.hide, row.original.title, "hidden")}
       </div>
     ),
   }),
@@ -46,7 +46,7 @@ const hiddenColumns = hidden.columns([
   hidden.accessor("title", { header: t.reports.work }),
   hidden.accessor("artistName", { header: t.columns.artist }),
   hidden.accessor("hidden", { header: t.columns.updated }),
-  hidden.display({ id: "actions", header: t.columns.actions, cell: ({ row }) => act(unhideWork, row.original.workId, t.reports.unhide) }),
+  hidden.display({ id: "actions", header: t.columns.actions, cell: ({ row }) => act(unhideWork, row.original.workId, t.reports.unhide, row.original.title) }),
 ]);
 
 export function ReportTables({ reports, hiddenWorks }: { reports: OpenReport[]; hiddenWorks: HiddenWork[] }) {
