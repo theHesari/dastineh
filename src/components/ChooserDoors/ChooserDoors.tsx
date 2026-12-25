@@ -12,12 +12,16 @@ export function ChooserDoors() {
     <section className={styles.doors} aria-labelledby="chooser-title">
       <h1 id="chooser-title" className="visually-hidden">{h.title}</h1>
       <div className={`${styles.half} ${styles.buyer}`}>
-        <Verse text={h.buyerVerse} poet={h.buyerPoet} mode="hero" />
-        <div><Button href="/go/shop" prefetch={false}>{d.buyerDoor}</Button></div>
+        <div className={styles.inner}>
+          <Verse text={h.buyerVerse} poet={h.buyerPoet} mode="hero" />
+          <Button href="/go/shop" prefetch={false}>{d.buyerDoor}</Button>
+        </div>
       </div>
       <div className={`${styles.half} ${styles.artist}`}>
-        <Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />
-        <div><Button variant="artist" href="/go/sell" prefetch={false}>{d.artistDoor}</Button></div>
+        <div className={styles.inner}>
+          <Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />
+          <Button variant="artist" href="/go/sell" prefetch={false}>{d.artistDoor}</Button>
+        </div>
       </div>
     </section>
   );

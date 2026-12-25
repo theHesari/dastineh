@@ -10,6 +10,7 @@ type Props = { switchLink?: { href: string; label: string } };
 export function SiteHeader({ switchLink }: Props) {
   return (
     <header className={styles.head}>
+      <div className={`container ${styles.row}`}>
       <Link className={styles.brand} href="/">
         <Logo />
         <span className={styles.line}>{copy.common.brandLine}</span>
@@ -19,6 +20,7 @@ export function SiteHeader({ switchLink }: Props) {
         <Button variant="text" icon="cart" href="/cart">{copy.common.nav.cart}</Button>
         <Button variant="text" icon="user" href="/sign-in">{copy.common.nav.signIn}</Button>
       </nav>
+      </div>
     </header>
   );
 }

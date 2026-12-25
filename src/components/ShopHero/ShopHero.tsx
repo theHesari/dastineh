@@ -7,7 +7,7 @@ import styles from "./ShopHero.module.css";
 export function ShopHero() {
   const h = copy.home.hero;
   return (
-    <section className={styles.hero} aria-labelledby="shop-title">
+    <section className={`container ${styles.hero}`} aria-labelledby="shop-title">
       <h1 id="shop-title" className="visually-hidden">{h.title}</h1>
       <Verse text={h.buyerVerse} poet={h.buyerPoet} mode="hero" />
       <SearchBar id="shop-q" action="/search" />

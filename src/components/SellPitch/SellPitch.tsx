@@ -9,13 +9,15 @@ export function SellPitch() {
   const s = copy.sell;
   return (
     <>
-      <section className={styles.hero} aria-labelledby="sell-title">
+      <section className={styles.band} aria-labelledby="sell-title">
+        <div className={`container ${styles.hero}`}>
         <h1 id="sell-title" className="visually-hidden">{h.title}</h1>
         <Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />
         <Steps items={h.steps} />
         <div><Button variant="artist" href="/sign-in">{h.startSelling}</Button></div>
+        </div>
       </section>
-      <section className={styles.section} aria-labelledby="sell-why">
+      <section className={`container ${styles.section}`} aria-labelledby="sell-why">
         <h2 id="sell-why">{s.whyTitle}</h2>
         <div className={styles.why}>
           {s.why.map((w) => (

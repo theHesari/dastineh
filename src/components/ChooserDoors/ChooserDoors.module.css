@@ -1,8 +1,10 @@
-.doors { display: grid; grid-template-columns: minmax(0, 1fr); }
-.half { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-content: center; padding: var(--s-8) var(--gutter); min-width: 0; }
+.doors { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+.half { display: grid; align-content: center; padding-block: var(--s-7); min-width: 0; }
+.inner { display: grid; gap: var(--s-6); justify-items: start; width: 100%; max-width: calc(var(--max) / 2); margin-inline: auto; padding-inline: var(--gutter); }
 .buyer { background: var(--paper); }
 .artist { background: var(--indigo-tint); }
 @media (min-width: 760px) {
-  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 60vh; }
-  .half { padding: var(--s-9) var(--s-7); }
+  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .buyer .inner { margin-inline-end: 0; }
+  .artist .inner { margin-inline-start: 0; }
 }

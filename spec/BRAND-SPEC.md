@@ -196,6 +196,9 @@ White space is a primary design material.
 - Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96.
 - Section spacing: 64px mobile, 96px desktop.
 - Page gutter: 16px mobile, 24–32px desktop; max content width 1200px.
+- Every page fills the screen height; the chooser's two doors fill everything below the header.
+- One content edge: header, heroes and sections share the same container (max 1200px + gutter); color bands run full width behind it.
+- Phone header stays one row: brand line hidden, cart and sign-in as icons with hidden labels.
 - Product grids: 2 columns mobile, 3–4 desktop — never dense.
 - One primary action per screen, placed where the eye ends (RTL: bottom/left on forms per platform convention, full-width on mobile).
 
