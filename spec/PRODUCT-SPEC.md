@@ -131,6 +131,7 @@ Every feature has its own spec with requirements (`F-XX.Rn`) and use cases (`F-X
 
 ## Decisions log
 - 2026-12-25 — Fee model: commission per sale. Verification: sample review. Shipping: Dastineh-managed. Payments: not live in v1 (explanation page). Verification: optional badge. Commission: 15%.
+- 2026-12-25 — No orders until online payment is live (reviews, shipping, payouts wait). Sign-in required at checkout.
 
 ## Open Questions
 - Shipping carrier and pickup coverage (which cities at launch).

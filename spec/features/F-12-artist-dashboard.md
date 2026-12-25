@@ -1,6 +1,6 @@
 # F-12 Artist dashboard
 
-**Status:** planned · **Phase:** 3 · **Depends on:** F-10, F-11 · **Used by:** F-13, F-16, F-17
+**Status:** planned — Phase 3 shows works only; orders and earnings wait for online payment · **Phase:** 3 (works), after payments (orders, earnings) · **Depends on:** F-10, F-11 · **Used by:** F-13, F-16, F-17
 
 ## 1. Summary
 The artist's workspace after sign-in: their orders, their works and their earnings — nothing more in v1. Each order shows Dastineh's 15% commission and the artist's net amount, so the fee is never a surprise. Payout details are asked for only when earnings first become payable; the payouts themselves are F-17.

@@ -1,6 +1,6 @@
 # F-14 Reviews
 
-**Status:** planned · **Phase:** 4 · **Depends on:** F-09, F-10, F-16 · **Used by:** F-06, F-07
+**Status:** planned — blocked until online payment (no orders in v1) · **Phase:** after payments · **Depends on:** F-09, F-10, F-16 · **Used by:** F-06, F-07
 
 ## 1. Summary
 After an order is delivered, the buyer can say what they thought of the work. The prompt asks what they liked as well as what could be better, so reviews help other buyers and are fair to the artist. It builds trust on both sides.

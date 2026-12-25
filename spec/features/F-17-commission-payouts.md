@@ -1,6 +1,6 @@
 # F-17 Commission and payouts
 
-**Status:** planned · **Phase:** 3 (commission and net shown), 4 (payouts) · **Depends on:** F-09, F-11, F-12 · **Used by:** F-03
+**Status:** planned — blocked until online payment (no orders in v1) · **Phase:** after payments · **Depends on:** F-09, F-11, F-12 · **Used by:** F-03
 
 ## 1. Summary
 Joining and listing are free; Dastineh takes 15% only when a piece sells. Artists see the commission and their net amount on every order. Payout details are asked for only when earnings first become payable, stored encrypted and never shown in full.

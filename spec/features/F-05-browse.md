@@ -49,10 +49,12 @@ Browsing the catalog without typing: by occasion (یلدا، نوروز، هدی
 - Code: `src/components/ChipGroup/` (toggle mode with `aria-pressed`), `src/components/ProductCard/`.
 
 ## 9. Open questions
-- Routes for browse lists (e.g. per occasion, per category) — none decided; F-02 chips currently go to `/search?q=` (F-04).
-- Is "type of work" (space) the same list as artist-chosen "category", or a separate grouping above it?
-- Who maintains the category list (fixed, F-18, or free text from artists — `artist.form.categoryPh` suggests free text)?
-- How does a work get an occasion tag: chosen by the artist, or assigned by the Dastineh team (F-18)?
-- Relationship between occasion browse lists here and occasion pages (F-19, Phase 4).
-- Default sort order and paging.
-- Should verified-only be a filter?
+Decided 2026-12-25 (implementer's calls, owner may change):
+- Routes: one results page. `/search?q=` (text, F-04), `/search?occasion=<slug>`, `/search?category=<slug>`; params combine. F-02 chips link with `occasion` / `category`, not `q`.
+- «نوع کار» and the artist's "category" are one list: fixed, owned by the Dastineh team (seeded; edited in F-18). Artists pick from it.
+- Occasion tags: the artist may tick occasions when adding a work; the team can adjust them (F-18).
+- Default order newest first; 24 works per page.
+- No verified-only filter for now.
+
+Still open:
+- Relationship between occasion results here and occasion pages (F-19, after Phase 4).

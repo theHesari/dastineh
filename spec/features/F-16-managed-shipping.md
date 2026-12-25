@@ -1,6 +1,6 @@
 # F-16 Managed shipping
 
-**Status:** planned · **Phase:** 4 · **Depends on:** F-09, F-12 · **Used by:** F-03, F-06, F-13, F-14, F-17
+**Status:** planned — blocked until online payment (no orders in v1) · **Phase:** after payments · **Depends on:** F-09, F-12 · **Used by:** F-03, F-06, F-13, F-14, F-17
 
 ## 1. Summary
 Dastineh arranges pickup from the artist and delivery to the buyer. The artist only marks an order «آماده‌ی ارسال» and packs it. The buyer sees one delivery estimate and one tracking view, whoever the carrier is.

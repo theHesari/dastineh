@@ -1,6 +1,6 @@
 # F-09 Checkout and payment-unavailable
 
-**Status:** partly built · **Phase:** 1 (notice page), 2 (address step) · **Depends on:** F-08 · **Used by:** F-16, F-17
+**Status:** partly built · **Phase:** 1 (notice page), 2 (address step) · **Depends on:** F-08, F-10 · **Used by:** F-16, F-17
 
 ## 1. Summary
 Turning a cart into an order. In v1 there is no payment gateway: checkout collects the delivery address, then the pay action opens a calm page explaining online payment is coming soon. No order is created and the cart stays intact.
@@ -34,4 +34,4 @@ Turning a cart into an order. In v1 there is no payment gateway: checkout collec
 - Product Spec §E · Technical Spec §4.2 · Code: `src/app/checkout/unavailable/page.tsx`, `src/components/Notice/`.
 
 ## 9. Open questions
-- Is sign-in required before checkout, or can a guest enter an address with a phone number?
+- (decided 2026-12-25) Sign-in is required at checkout: browsing and the cart need no account; «ادامه‌ی خرید» asks for phone + code (F-10) first.

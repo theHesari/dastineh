@@ -17,12 +17,12 @@ The big picture stays in [PRODUCT-SPEC.md](../PRODUCT-SPEC.md); identity in [BRA
 | F-09 | Checkout and payment-unavailable | buyer | partly built | 1–2 | [F-09-checkout.md](F-09-checkout.md) |
 | F-10 | Phone sign-in | both | planned | 3 | [F-10-sign-in.md](F-10-sign-in.md) |
 | F-11 | Artist onboarding and first work | artist | partly built (form fields) | 3 | [F-11-artist-onboarding.md](F-11-artist-onboarding.md) |
-| F-12 | Artist dashboard | artist | planned | 3 | [F-12-artist-dashboard.md](F-12-artist-dashboard.md) |
+| F-12 | Artist dashboard | artist | planned (works only until payments) | 3 | [F-12-artist-dashboard.md](F-12-artist-dashboard.md) |
 | F-13 | Verified badge (sample review) | both | partly built (badge component) | 4 | [F-13-verified-badge.md](F-13-verified-badge.md) |
-| F-14 | Reviews | buyer | planned | 4 | [F-14-reviews.md](F-14-reviews.md) |
+| F-14 | Reviews | buyer | blocked until payments | later | [F-14-reviews.md](F-14-reviews.md) |
 | F-15 | Report a listing | buyer | planned | 2 | [F-15-report-listing.md](F-15-report-listing.md) |
-| F-16 | Dastineh-managed shipping | both | planned | 4 | [F-16-managed-shipping.md](F-16-managed-shipping.md) |
-| F-17 | Commission and payouts | artist | planned | 3–4 | [F-17-commission-payouts.md](F-17-commission-payouts.md) |
+| F-16 | Dastineh-managed shipping | both | blocked until payments | later | [F-16-managed-shipping.md](F-16-managed-shipping.md) |
+| F-17 | Commission and payouts | artist | blocked until payments | later | [F-17-commission-payouts.md](F-17-commission-payouts.md) |
 | F-18 | Admin and curation | admin | planned | 4 | [F-18-admin-curation.md](F-18-admin-curation.md) |
 | F-19 | Occasion pages | buyer | planned | 4 | [F-19-occasion-pages.md](F-19-occasion-pages.md) |
 | F-20 | System pages (404, errors) | both | partly built (404) | 1 | [F-20-system-pages.md](F-20-system-pages.md) |
