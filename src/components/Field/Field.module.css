@@ -1,4 +1,4 @@
-.field { display: grid; gap: var(--s-1); min-width: 0; }
+.field { display: grid; gap: var(--s-1); min-width: 0; text-align: start; }
 .field label { font-size: var(--text-small); font-weight: 600; }
 .optional, .hint { color: var(--stone); font-weight: 400; font-size: var(--text-caption); }
 .error { display: flex; gap: var(--s-1); align-items: center; font-size: var(--text-caption); color: var(--error); }

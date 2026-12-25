@@ -6,7 +6,7 @@ export default function CartPage() {
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main className="container" style={{ gap: "var(--s-6)", paddingBlock: "var(--s-7)" }}>
+      <main className="container page-center" style={{ gap: "var(--s-6)", paddingBlock: "var(--s-7)" }}>
         <h1>{copy.cart.title}</h1>
         <CartView />
       </main>

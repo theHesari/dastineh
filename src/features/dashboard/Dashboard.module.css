@@ -1,4 +1,4 @@
-.dash { display: grid; gap: var(--s-6); }
+.dash { display: grid; gap: var(--s-6); max-width: var(--max); margin-inline: auto; }
 .head { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
 .section { display: grid; gap: var(--s-5); }
 .later { color: var(--stone); font-size: var(--text-small); }

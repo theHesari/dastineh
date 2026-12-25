@@ -25,9 +25,11 @@ export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?
         {work.image ? <img src={work.image.src} alt={work.image.alt} /> : <Icon name={work.placeholderIcon ?? "image"} size={120} />}
       </div>
       <div className={styles.info}>
-        <h1>{work.title}</h1>
-        <p className={styles.price}><bdi>{formatToman(work.price)}</bdi> {copy.common.toman}</p>
-        {work.artist.verified && <VerifiedBadge />}
+        <div className={styles.head}>
+          <h1>{work.title}</h1>
+          <p className={styles.price}><bdi>{formatToman(work.price)}</bdi> {copy.common.toman}</p>
+          {work.artist.verified && <VerifiedBadge />}
+        </div>
         {addToCart}
         {work.description && <p>{work.description}</p>}
         <dl className={styles.facts}>

@@ -24,6 +24,11 @@ a { color: var(--seal); }
 /* Every page fills the screen; main takes what the header leaves. */
 main { flex: 1; display: flex; flex-direction: column; }
 
+/* Centered pages (owner request): content sits on the page's center line, like the chooser. */
+.page-center { align-items: center; text-align: center; }
+.page-center > * { width: 100%; }
+.page-center p { margin-inline: auto; }
+
 /* The one content edge shared by header, heroes and sections. */
 .container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 

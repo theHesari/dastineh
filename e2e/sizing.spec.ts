@@ -10,14 +10,15 @@ for (const [width, height] of sizes) {
     expect(Math.abs(doors.y + doors.height - height)).toBeLessThanOrEqual(1);
   });
 
-  for (const path of ["/shop", "/sell"]) {
-    test(`${path} shares one content edge with the header at ${width}px`, async ({ page }) => {
+  for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/works/bowl", "main h1"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
+    test(`${path} content is centered at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
-      const edge = async (sel: string) => Math.round((await page.locator(sel).first().boundingBox())!.x + (await page.locator(sel).first().boundingBox())!.width);
-      const logo = await edge("header a");
-      const heading = await edge("main blockquote");
-      expect(Math.abs(logo - heading)).toBeLessThanOrEqual(1);
+      const el = page.locator(sel).first();
+      await expect(el).toBeVisible();
+      const box = (await el.boundingBox())!;
+      expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(2);
+      expect(await el.evaluate((n) => getComputedStyle(n).textAlign)).toBe("center");
     });
   }
 }

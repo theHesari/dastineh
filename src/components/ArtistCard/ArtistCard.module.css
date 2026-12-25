@@ -1,4 +1,4 @@
-.artist { display: flex; gap: var(--s-4); align-items: center; min-width: 0; }
+.artist { display: flex; gap: var(--s-4); align-items: center; justify-content: center; min-width: 0; text-align: start; }
 .photo { width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--sand); color: var(--stone); display: grid; place-items: center; }
 .info { display: grid; gap: 2px; min-width: 0; }
 .name { font-weight: 600; overflow-wrap: anywhere; }

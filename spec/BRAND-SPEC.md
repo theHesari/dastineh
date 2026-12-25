@@ -198,6 +198,7 @@ White space is a primary design material.
 - Page gutter: 16px mobile, 24–32px desktop; max content width 1200px.
 - Every page fills the screen height; the chooser's two doors fill everything below the header.
 - One content edge: header, heroes and sections share the same container (max 1200px + gutter); color bands run full width behind it.
+- Content is centered on the page's center line, like the chooser (owner request, 2026-12-25): headings, heroes, chips, filters, card grids (centered columns, so short rows sit in the middle) and the product page (one centered column, max 640px). Form fields and cart lines stay start-aligned for reading, inside a centered block.
 - Phone header stays one row: brand line hidden, cart and sign-in as icons with hidden labels.
 - Product grids: 2 columns mobile, 3–4 desktop — never dense.
 - One primary action per screen, placed where the eye ends (RTL: bottom/left on forms per platform convention, full-width on mobile).

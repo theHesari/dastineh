@@ -1,4 +1,4 @@
-.cart { display: grid; gap: var(--s-6); }
+.cart { display: grid; gap: var(--s-6); max-width: 720px; margin-inline: auto; text-align: start; }
 .group { display: grid; gap: var(--s-3); padding-bottom: var(--s-5); border-bottom: var(--line); }
 .group h2 { font-size: var(--text-h3); }
 .lines { display: grid; gap: var(--s-4); margin: 0; padding: 0; list-style: none; }

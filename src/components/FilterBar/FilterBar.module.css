@@ -1,5 +1,5 @@
-.bar { display: grid; gap: var(--s-5); }
-.price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.bar { display: grid; gap: var(--s-5); justify-items: center; }
+.price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; }
 .label { width: 100%; font-size: var(--text-caption); color: var(--stone); }
 .input {
   width: 9rem; min-height: 44px; padding: var(--s-1) var(--s-3); border: 1px solid var(--dust); border-radius: var(--r-control);

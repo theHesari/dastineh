@@ -1,1 +1,1 @@
-.empty { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-6); border-radius: var(--r-card); background: var(--sand); color: var(--ink); }
+.empty { display: grid; gap: var(--s-4); justify-items: center; text-align: center; padding: var(--s-6); border-radius: var(--r-card); background: var(--sand); color: var(--ink); }
