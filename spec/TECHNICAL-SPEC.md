@@ -73,6 +73,7 @@ Decisions (one line each, with reason):
 4. The chooser and both landings stay statically rendered; reading the cookie happens only in the proxy.
 5. Works without JavaScript (plain links and server redirects).
 6. Links to `/go/*` MUST NOT be prefetched (`prefetch={false}`): a prefetch is a GET and would silently change the remembered path.
+7. **Currently switched off** (2026-12-25, owner testing): the redirect runs only when `REMEMBER_PATH=on`. The cookie is still set. Turn on before launch.
 
 ## Open Questions
 - Iranian cloud provider (ArvanCloud, Liara, …).

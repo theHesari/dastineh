@@ -1,12 +1,20 @@
 // @vitest-environment node
 import { NextRequest } from "next/server";
-import { expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it } from "vitest";
 import { GET } from "@/app/go/[path]/route";
 import { config, proxy } from "@/proxy";
 
 const req = (url: string, cookie?: string) =>
   new NextRequest(new URL(url, "http://localhost"), { headers: cookie ? { cookie } : {} });
 const go = (path: string) => GET(req(`/go/${path}`), { params: Promise.resolve({ path }) });
+
+beforeEach(() => { process.env.REMEMBER_PATH = "on"; });
+afterEach(() => { delete process.env.REMEMBER_PATH; });
+
+it("always shows the chooser while remembering is switched off", () => {
+  delete process.env.REMEMBER_PATH;
+  expect(proxy(req("/", "dastineh_path=sell")).headers.get("location")).toBeNull();
+});
 
 it("redirects / to the remembered landing", () => {
   const res = proxy(req("/", "dastineh_path=sell"));
