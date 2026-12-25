@@ -4,7 +4,8 @@ import { cart } from "./cart";
 import { checkout } from "./checkout";
 import { common } from "./common";
 import { home } from "./home";
+import { report } from "./report";
 import { search } from "./search";
 import { sell } from "./sell";
 
-export const copy = { common, home, search, sell, artist, cart, checkout } as const;
+export const copy = { common, home, search, sell, artist, cart, checkout, report } as const;

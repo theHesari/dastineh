@@ -1,0 +1,12 @@
+.report { width: 100%; font-size: var(--text-small); }
+.report summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--stone); cursor: pointer; text-decoration: underline; }
+.report summary:focus-visible, .send:focus-visible, .reason input:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.form { display: grid; gap: var(--s-3); padding-top: var(--s-3); justify-items: start; }
+.form fieldset { display: grid; gap: var(--s-1); margin: 0; padding: 0; border: 0; }
+.form legend { margin-bottom: var(--s-2); font-weight: 600; }
+.reason { display: flex; gap: var(--s-2); align-items: center; min-height: 44px; }
+.reason input { width: 20px; height: 20px; accent-color: var(--ink); }
+.send { min-height: 44px; padding-inline: var(--s-4); border: 1px solid var(--ink); border-radius: var(--r-control); background: var(--paper); color: var(--ink); font: 600 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
+.send:disabled { color: var(--stone); border-color: var(--dust); cursor: not-allowed; }
+.failed { color: var(--error); }
+.sent { color: var(--success); font-size: var(--text-small); }
