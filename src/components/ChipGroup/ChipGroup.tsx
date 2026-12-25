@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useId } from "react";
 import styles from "./ChipGroup.module.css";
 
@@ -20,7 +21,7 @@ export function ChipGroup({ label, items, selected = [], onToggle, surface = "pa
       <div className={styles.chips}>
       {items.map((item) =>
         searchPath ? (
-          <a key={item} className={styles.chip} href={`${searchPath}?q=${encodeURIComponent(item)}`}>{item}</a>
+          <Link key={item} className={styles.chip} href={`${searchPath}?q=${encodeURIComponent(item)}`}>{item}</Link>
         ) : (
         <button key={item} type="button" className={styles.chip} aria-pressed={selected.includes(item)} onClick={() => onToggle?.(item)}>
           {item}

@@ -23,7 +23,7 @@ test("F-11.UC2: required fields publish; the work shows in search and on the art
   await card.click();
   await expect(page.getByRole("heading", { level: 1, name: "گلدان سرامیکی آبی" })).toBeVisible();
   await expect(page.getByText("سرامیک", { exact: true })).toBeVisible();
-  await expect(page.locator("main img")).toHaveAttribute("src", /^\/media\/.+\.webp$/);
+  await expect(page.locator("article img")).toHaveAttribute("src", /^\/media\/.+\.webp$/);
 });
 
 test("F-11.R4, R13: missing fields and a non-image show errors tied to their fields", async ({ page }) => {

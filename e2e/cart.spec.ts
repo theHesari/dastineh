@@ -39,7 +39,7 @@ test("F-08.R8: empty cart suggests a next step", async ({ page }) => {
 
 test("a work that no longer exists is removed with a note", async ({ page }) => {
   await page.goto("/cart");
-  await page.evaluate(() => localStorage.setItem("dastineh_cart", JSON.stringify([{ id: "gone", qty: 1 }, { id: "bowl", qty: 1 }])));
+  await page.evaluate(() => localStorage.setItem("dastineh_cart", JSON.stringify({ state: { lines: [{ id: "gone", qty: 1 }, { id: "bowl", qty: 1 }] }, version: 0 })));
   await page.reload();
   await expect(page.getByText("در دسترس نیست", { exact: false })).toBeVisible();
   await expect(page.getByTestId("cart-total")).toHaveText(/۴۸۰٬۰۰۰/);

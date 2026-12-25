@@ -1,53 +1,55 @@
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
 // Browser-only cart (F-08): no account needed until checkout. Lines are { id, qty }, qty 1–99.
 export type CartLine = { id: string; qty: number };
 
-const KEY = "dastineh_cart";
-const listeners = new Set<() => void>();
-const EMPTY: CartLine[] = [];
-let cache: { raw: string | null; lines: CartLine[] } = { raw: null, lines: EMPTY };
-
-const parse = (raw: string | null): CartLine[] => {
-  try {
-    const v = JSON.parse(raw ?? "[]");
-    return Array.isArray(v) ? v.filter((l) => typeof l?.id === "string" && Number.isInteger(l?.qty)) : [];
-  } catch {
-    return [];
-  }
-};
-
-// Stable snapshot for useSyncExternalStore: same array until storage changes.
-const read = (): CartLine[] => {
-  if (typeof localStorage === "undefined") return EMPTY;
-  const raw = localStorage.getItem(KEY);
-  if (raw !== cache.raw) cache = { raw, lines: parse(raw) };
-  return cache.lines;
-};
-
-const write = (lines: CartLine[]) => {
-  localStorage.setItem(KEY, JSON.stringify(lines));
-  listeners.forEach((l) => l());
+type CartState = {
+  lines: CartLine[];
+  add: (id: string) => void;
+  setQty: (id: string, qty: number) => void;
+  remove: (id: string) => void;
+  clear: () => void;
 };
 
 const clamp = (n: number) => Math.min(99, Math.max(1, Math.floor(n) || 1));
 
+// Stored data is untrusted (old versions, edits): keep valid lines, merge duplicates, clamp quantities.
+export function cleanLines(raw: unknown): CartLine[] {
+  const merged = new Map<string, number>();
+  for (const l of Array.isArray(raw) ? raw : []) {
+    if (typeof l?.id === "string" && Number.isFinite(l?.qty)) merged.set(l.id, (merged.get(l.id) ?? 0) + clamp(l.qty));
+  }
+  return [...merged].map(([id, qty]) => ({ id, qty: clamp(qty) }));
+}
+
+export const useCartStore = create<CartState>()(
+  persist(
+    (set) => ({
+      lines: [],
+      add: (id) =>
+        set(({ lines }) => ({
+          lines: lines.some((l) => l.id === id) ? lines.map((l) => (l.id === id ? { ...l, qty: clamp(l.qty + 1) } : l)) : [...lines, { id, qty: 1 }],
+        })),
+      setQty: (id, qty) => set(({ lines }) => ({ lines: lines.map((l) => (l.id === id ? { ...l, qty: clamp(qty) } : l)) })),
+      remove: (id) => set(({ lines }) => ({ lines: lines.filter((l) => l.id !== id) })),
+      clear: () => set({ lines: [] }),
+    }),
+    {
+      name: "dastineh_cart",
+      storage: createJSONStorage(() => localStorage),
+      partialize: ({ lines }) => ({ lines }),
+      merge: (persisted, current) => ({ ...current, lines: cleanLines((persisted as { lines?: unknown } | undefined)?.lines) }),
+      skipHydration: true, // rehydrated after mount (Providers) so server and first client render match
+    },
+  ),
+);
+
+// Imperative API for event handlers.
 export const cart = {
-  read,
-  serverSnapshot: () => EMPTY,
-  add: (id: string) => {
-    const lines = read();
-    const found = lines.find((l) => l.id === id);
-    write(found ? lines.map((l) => (l.id === id ? { ...l, qty: clamp(l.qty + 1) } : l)) : [...lines, { id, qty: 1 }]);
-  },
-  setQty: (id: string, qty: number) => write(read().map((l) => (l.id === id ? { ...l, qty: clamp(qty) } : l))),
-  remove: (id: string) => write(read().filter((l) => l.id !== id)),
-  clear: () => write([]),
-  subscribe: (listener: () => void) => {
-    listeners.add(listener);
-    const onStorage = (e: StorageEvent) => e.key === KEY && listener();
-    window.addEventListener("storage", onStorage);
-    return () => {
-      listeners.delete(listener);
-      window.removeEventListener("storage", onStorage);
-    };
-  },
+  read: () => useCartStore.getState().lines,
+  add: (id: string) => useCartStore.getState().add(id),
+  setQty: (id: string, qty: number) => useCartStore.getState().setQty(id, qty),
+  remove: (id: string) => useCartStore.getState().remove(id),
+  clear: () => useCartStore.getState().clear(),
 };

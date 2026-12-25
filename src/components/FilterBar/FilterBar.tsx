@@ -1,3 +1,4 @@
+import Form from "next/form";
 import { copy } from "@/copy";
 import { searchHref, type SearchParams } from "@/lib/searchHref";
 import type { Term } from "@/types/listing";
@@ -9,7 +10,7 @@ type Props = { params: SearchParams; occasions: Term[]; categories: Term[] };
 const chips = (params: SearchParams, key: "occasion" | "category", terms: Term[]) =>
   terms.map((t) => ({ name: t.name, href: searchHref(params, { [key]: t.slug }), current: params[key] === t.slug }));
 
-// Occasion and type chips toggle via links; price is a small GET form (no JavaScript needed).
+// Occasion and type chips toggle via links; price is a next/form GET form (client-side navigation, works without JS).
 export function FilterBar({ params, occasions, categories }: Props) {
   const h = copy.home.hero;
   const s = copy.search;
@@ -17,7 +18,7 @@ export function FilterBar({ params, occasions, categories }: Props) {
     <div className={styles.bar}>
       <LinkChips id="f-occasion" label={h.occasionsLabel} chips={chips(params, "occasion", occasions)} />
       <LinkChips id="f-category" label={h.spacesLabel} chips={chips(params, "category", categories)} />
-      <form className={styles.price} action="/search">
+      <Form className={styles.price} action="/search">
         {(["q", "occasion", "category"] as const).map((k) => params[k] && <input key={k} type="hidden" name={k} value={params[k]} />)}
         <span className={styles.label}>{s.price}</span>
         <label className="visually-hidden" htmlFor="f-min">{s.price} {s.priceMin}</label>
@@ -25,7 +26,7 @@ export function FilterBar({ params, occasions, categories }: Props) {
         <label className="visually-hidden" htmlFor="f-max">{s.price} {s.priceMax}</label>
         <input id="f-max" name="max" inputMode="numeric" placeholder={s.priceMax} defaultValue={params.max} className={styles.input} />
         <button type="submit" className={styles.apply}>{s.apply}</button>
-      </form>
+      </Form>
     </div>
   );
 }

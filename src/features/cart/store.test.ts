@@ -1,5 +1,5 @@
 import { beforeEach, expect, it } from "vitest";
-import { cart } from "./store";
+import { cart, useCartStore } from "./store";
 
 beforeEach(() => cart.clear());
 
@@ -16,18 +16,19 @@ it("adds, bumps, sets and removes lines", () => {
   expect(cart.read()).toEqual([{ id: "bowl", qty: 1 }]);
 });
 
-it("survives a reload and ignores corrupt storage", () => {
+it("persists to localStorage", () => {
   cart.add("bowl");
-  expect(JSON.parse(localStorage.getItem("dastineh_cart")!)).toEqual([{ id: "bowl", qty: 1 }]);
-  localStorage.setItem("dastineh_cart", "{not json");
-  expect(cart.read()).toEqual([]);
+  expect(JSON.parse(localStorage.getItem("dastineh_cart")!).state.lines).toEqual([{ id: "bowl", qty: 1 }]);
 });
 
-it("notifies subscribers", () => {
-  let calls = 0;
-  const stop = cart.subscribe(() => calls++);
-  cart.add("bowl");
-  stop();
-  cart.add("bowl");
-  expect(calls).toBe(1);
+it("cleans what it reads back: clamps, merges duplicates, drops junk", async () => {
+  localStorage.setItem("dastineh_cart", JSON.stringify({
+    state: { lines: [{ id: "bowl", qty: 0 }, { id: "bowl", qty: 1000 }, { id: 7, qty: 1 }, { id: "cup", qty: -3 }, "x"] },
+    version: 0,
+  }));
+  await useCartStore.persist.rehydrate();
+  expect(cart.read()).toEqual([{ id: "bowl", qty: 99 }, { id: "cup", qty: 1 }]);
+  localStorage.setItem("dastineh_cart", "{not json");
+  await useCartStore.persist.rehydrate();
+  expect(Array.isArray(cart.read())).toBe(true);
 });

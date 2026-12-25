@@ -1,26 +1,30 @@
 "use client";
+import Form from "next/form";
+import type { FormEvent } from "react";
 import { copy } from "@/copy";
 import { Button } from "../Button/Button";
 import styles from "./SearchBar.module.css";
 
 type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string };
 
+// With an action URL it is a next/form GET form: client-side navigation, no full page load.
 export function SearchBar({ id, onSearch, action, defaultValue }: Props) {
   const h = copy.home.hero;
-  return (
-    <form
-      className={styles.search}
-      role="search"
-      action={action}
-      onSubmit={(e) => {
-        const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
-        if (!q || onSearch) e.preventDefault();
-        if (q) onSearch?.(q);
-      }}
-    >
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+    if (!q || onSearch) e.preventDefault();
+    if (q) onSearch?.(q);
+  };
+  const fields = (
+    <>
       <label className="visually-hidden" htmlFor={id}>{h.search}</label>
       <input className={styles.input} id={id} name="q" type="search" placeholder={h.searchPlaceholder} defaultValue={defaultValue} />
       <Button type="submit" icon="search">{h.search}</Button>
-    </form>
+    </>
+  );
+  return action ? (
+    <Form className={styles.search} role="search" action={action} onSubmit={submit}>{fields}</Form>
+  ) : (
+    <form className={styles.search} role="search" onSubmit={submit}>{fields}</form>
   );
 }

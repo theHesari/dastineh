@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { copy } from "@/copy";
 import { formatToman } from "@/lib/money";
 import type { Listing } from "@/types/listing";
@@ -8,7 +9,7 @@ import styles from "./ProductCard.module.css";
 export function ProductCard({ listing, href }: { listing: Listing; href: string }) {
   const { title, price, artist, image, placeholderIcon = "image" } = listing;
   return (
-    <a className={styles.card} href={href}>
+    <Link className={styles.card} href={href}>
       <span className={styles.media}>
         {/* shortcut: plain img until Phase 2 serves real photos, then next/image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -22,6 +23,6 @@ export function ProductCard({ listing, href }: { listing: Listing; href: string 
       <span className={styles.price}>
         <bdi>{formatToman(price)}</bdi> <small>{copy.common.toman}</small>
       </span>
-    </a>
+    </Link>
   );
 }

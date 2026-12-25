@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { copy } from "@/copy";
+import { Providers } from "@/features/app/Providers";
 // Self-hosted fonts (TECHNICAL-SPEC §3.3): bundled from npm, font-display: swap.
 import "@fontsource-variable/vazirmatn";
 import "@fontsource/noto-nastaliq-urdu/600.css";
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

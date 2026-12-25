@@ -51,6 +51,7 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 ## 7. Tech Stack & Architecture
 Decisions (one line each, with reason):
 - Frontend — **React component library + Next.js** (2026-12-25; pinned: Next.js 16.5.3, React 19.3.1, TypeScript 5, Vitest 5, Playwright 1.66; fonts via @fontsource): server-rendered product pages for fast first load and search visibility; components consume Brand Spec tokens.
+- Client state — **Zustand** (persisted cart) and **TanStack Query** (server data fetched from the browser, e.g. fresh cart prices) (2026-12-25, owner request).
 - Backend / data store — **Node.js (TypeScript) + PostgreSQL** (2026-12-25): one language across the stack; relational data for orders, payouts, inventory.
 - Hosting — **Iranian cloud** (2026-12-25), provider TBD, leaning Liara: reachable inside Iran, satisfies §4.
 - Payment gateway — **none in v1** (2026-12-25).
@@ -75,6 +76,11 @@ Decisions (one line each, with reason):
 5. Works without JavaScript (plain links and server redirects).
 6. Links to `/go/*` MUST NOT be prefetched (`prefetch={false}`): a prefetch is a GET and would silently change the remembered path.
 7. **Currently switched off** (2026-12-25, owner testing): the redirect runs only when `REMEMBER_PATH=on`. The cookie is still set. Turn on before launch.
+
+## 10. Navigation without full page loads
+1. No click on any link or button may reload the whole page (owner request, 2026-12-25). Internal links MUST use `next/link`; GET forms (search, filters) MUST use `next/form`; writes go through Server Actions or TanStack Query mutations.
+2. Pages stay server-rendered (fast first load, readable by search engines); only navigation and updates happen in the browser.
+3. Guarded by `e2e/no-reload.spec.ts`, which walks the buyer and artist journeys and fails on any full page load.
 
 ## Open Questions
 - Iranian cloud provider (ArvanCloud, Liara, …).

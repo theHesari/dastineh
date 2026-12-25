@@ -1,5 +1,4 @@
 "use client";
-import { useSyncExternalStore } from "react";
-import { cart } from "./store";
+import { useCartStore } from "./store";
 
-export const useCart = () => useSyncExternalStore(cart.subscribe, cart.read, cart.serverSnapshot);
+export const useCart = () => useCartStore((s) => s.lines);
