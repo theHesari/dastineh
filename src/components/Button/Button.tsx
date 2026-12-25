@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "../Icon/Icon";
 import styles from "./Button.module.css";
@@ -17,7 +18,8 @@ export function Button({ variant = "primary", block, icon, children, className, 
     </>
   );
   if (rest.href !== undefined) {
-    return <a className={cls} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>{inner}</a>;
+    const { href, ...anchor } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+    return <Link className={cls} data-variant={variant} href={href} {...anchor}>{inner}</Link>;
   }
-  return <button type="button" className={cls} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>{inner}</button>;
+  return <button type="button" className={cls} data-variant={variant} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>{inner}</button>;
 }

@@ -2,7 +2,7 @@
 .chip {
   display: inline-flex; align-items: center; min-height: 44px; padding: var(--s-1) var(--s-4);
   border: 1px solid var(--dust); border-radius: 999px; background: var(--paper); color: var(--ink);
-  font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer;
+  font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; text-decoration: none;
 }
 .sand .chip { border-color: var(--stone); }
 .chip:hover { border-color: var(--ink); }

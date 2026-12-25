@@ -1,0 +1,23 @@
+import { Button } from "@/components/Button/Button";
+import { Notice } from "@/components/Notice/Notice";
+import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { copy } from "@/copy";
+
+export default function PaymentUnavailable() {
+  const p = copy.checkout.payment;
+  return (
+    <>
+      <SiteHeader />
+      <Notice
+        title={p.title}
+        body={p.body}
+        actions={
+          <>
+            <Button href="/cart">{p.back}</Button>
+            <Button variant="text" href="/">{p.browse}</Button>
+          </>
+        }
+      />
+    </>
+  );
+}

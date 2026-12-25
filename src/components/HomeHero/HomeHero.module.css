@@ -1,0 +1,8 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); }
+.half { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-7) var(--gutter); min-width: 0; }
+.buyer { background: var(--paper); }
+.artist { background: var(--indigo-tint); }
+@media (min-width: 760px) {
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .half { padding: var(--s-8) var(--s-7); }
+}
