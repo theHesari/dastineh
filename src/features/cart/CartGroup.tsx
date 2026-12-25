@@ -1,9 +1,9 @@
 "use client";
 import { copy } from "@/copy";
-import { cart } from "@/features/cart/store";
+import { cart } from "./store";
 import { formatToman } from "@/lib/money";
 import type { Artist, Listing } from "@/types/listing";
-import { QuantityStepper } from "../QuantityStepper/QuantityStepper";
+import { QuantityStepper } from "@/components/QuantityStepper/QuantityStepper";
 import styles from "./CartView.module.css";
 
 export function CartGroup({ artist, rows }: { artist: Artist; rows: { work: Listing; qty: number }[] }) {

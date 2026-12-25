@@ -27,6 +27,7 @@ export const seed = async (sql: Sql) => {
     await sql`insert into works ${sql({
       id: l.id, artist_id: id, title: l.title, price: l.price, category_slug: p.category,
       placeholder_icon: l.placeholderIcon ?? null, search_text: normalizeFa(`${l.title} ${name}`),
+      search_compact: normalizeFa(`${l.title} ${name}`).replace(/ /g, ""),
       ...(details[l.id] ?? {}),
       published_at: new Date(Date.UTC(2026, 11, 20 + i)),
     })}`;

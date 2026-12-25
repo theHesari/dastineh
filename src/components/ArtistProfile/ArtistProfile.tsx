@@ -1,5 +1,7 @@
 import { copy } from "@/copy";
 import type { ArtistDetail } from "@/types/listing";
+import { Button } from "../Button/Button";
+import { EmptyState } from "../EmptyState/EmptyState";
 import { Icon } from "../Icon/Icon";
 import { ResultsGrid } from "../ResultsGrid/ResultsGrid";
 import { VerifiedBadge } from "../VerifiedBadge/VerifiedBadge";
@@ -22,7 +24,11 @@ export function ArtistProfile({ artist }: { artist: ArtistDetail }) {
       </header>
       <section className={styles.works} aria-labelledby="artist-works">
         <h2 id="artist-works">{copy.common.artist.works(artist.name)}</h2>
-        <ResultsGrid works={artist.works} />
+        {artist.works.length ? (
+          <ResultsGrid works={artist.works} />
+        ) : (
+          <EmptyState text={copy.common.artist.noWorks(artist.name)} actions={<Button variant="outline" href="/shop">{copy.common.artist.browseAll}</Button>} />
+        )}
       </section>
     </>
   );

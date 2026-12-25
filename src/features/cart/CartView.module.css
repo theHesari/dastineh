@@ -9,3 +9,4 @@
 .remove:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 .summary { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; }
 .total { font-size: var(--text-h3); font-weight: 600; }
+.failed { display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-5); border-radius: var(--r-card); background: var(--warning-bg); color: var(--warning); }

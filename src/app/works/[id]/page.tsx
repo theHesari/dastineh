@@ -1,15 +1,16 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getWork } from "@/api/works";
-import { ReportListing } from "@/components/ReportListing/ReportListing";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { AddToCart } from "@/features/cart/AddToCart";
+import { ReportListing } from "@/features/report/ReportListing";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { WorkDetail } from "@/components/WorkDetail/WorkDetail";
 import { copy } from "@/copy";
 
 async function Work({ params }: { params: Promise<{ id: string }> }) {
   const work = await getWork((await params).id);
   if (!work) notFound();
-  return <WorkDetail work={work} report={<ReportListing workId={work.id} />} />;
+  return <WorkDetail work={work} addToCart={<AddToCart workId={work.id} />} report={<ReportListing workId={work.id} />} />;
 }
 
 export default function WorkPage({ params }: { params: Promise<{ id: string }> }) {

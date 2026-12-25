@@ -6,6 +6,9 @@ import { toListing, type WorkRow } from "./rows";
 
 export const PAGE_SIZE = 24;
 
+// LIKE pattern for a bound parameter; % _ \ in user text match literally.
+const like = (t: string) => `%${t.replace(/[%_\\]/g, "\\$&")}%`;
+
 export type WorkQuery = { q?: string; occasion?: string; category?: string; minPrice?: number; maxPrice?: number; page?: number };
 
 const listingCols = sql`w.id, w.title, w.price, w.image_url, w.placeholder_icon, w.published_at,
@@ -14,16 +17,18 @@ const listingCols = sql`w.id, w.title, w.price, w.image_url, w.placeholder_icon,
 export async function searchWorks({ q, occasion, category, minPrice, maxPrice, page = 1 }: WorkQuery) {
   const terms = q ? normalizeFa(q).split(" ").filter(Boolean) : [];
   const where = sql`where true
-    ${terms.reduce((acc, t) => sql`${acc} and w.search_text like ${`%${t.replace(/[%_\\]/g, "\\$&")}%`}`, sql``)}
+    ${terms.reduce((acc, t) => sql`${acc} and (w.search_text like ${like(t)} or w.search_compact like ${like(t)})`, sql``)}
     ${occasion ? sql`and exists (select 1 from work_occasions o where o.work_id = w.id and o.occasion_slug = ${occasion})` : sql``}
     ${category ? sql`and w.category_slug = ${category}` : sql``}
     ${minPrice ? sql`and w.price >= ${minPrice}` : sql``}
     ${maxPrice ? sql`and w.price <= ${maxPrice}` : sql``}`;
-  const current = Math.max(1, Math.floor(page) || 1);
   const [{ total }] = await sql<{ total: number }[]>`select count(*)::int total from works w ${where}`;
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  // Past the end (or junk) clamps to a real page, so the message matches what is shown.
+  const current = Number.isSafeInteger(page) ? Math.min(pages, Math.max(1, page)) : 1;
   const rows = await sql<WorkRow[]>`select ${listingCols} from works w join artists a on a.id = w.artist_id ${where}
     order by w.published_at desc limit ${PAGE_SIZE} offset ${(current - 1) * PAGE_SIZE}`;
-  return { works: rows.map(toListing), total, page: current, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
+  return { works: rows.map(toListing), total, page: current, pages };
 }
 
 export async function listRecentWorks(limit: number): Promise<Listing[]> {

@@ -5,16 +5,18 @@ import styles from "./Button.module.css";
 
 export type ButtonVariant = "primary" | "outline" | "text" | "artist" | "artistOutline";
 
-type Common = { variant?: ButtonVariant; block?: boolean; icon?: IconName; prefetch?: boolean; children: ReactNode };
+// badge: rendered after the label (not inside it), e.g. the cart count.
+type Common = { variant?: ButtonVariant; block?: boolean; icon?: IconName; prefetch?: boolean; badge?: ReactNode; children: ReactNode };
 type Props = Common &
   (({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>) | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>));
 
-export function Button({ variant = "primary", block, icon, prefetch, children, className, ...rest }: Props) {
+export function Button({ variant = "primary", block, icon, prefetch, badge, children, className, ...rest }: Props) {
   const cls = [styles.btn, styles[variant], block && styles.block, className].filter(Boolean).join(" ");
   const inner = (
     <>
       {icon && <Icon name={icon} />}
       <span>{children}</span>
+      {badge}
     </>
   );
   if (rest.href !== undefined) {

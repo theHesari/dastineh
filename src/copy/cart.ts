@@ -9,5 +9,7 @@ export const cart = {
   remove: "حذف",
   removeLabel: (title: string) => `حذف ${title} از سبد`,
   continue: "ادامه‌ی خرید",
+  loadFailed: "قیمت‌های سبد به‌روز نشد. لطفاً اتصال اینترنت را بررسی کنید.",
+  retry: "تلاش دوباره",
   unavailable: "یکی از کارهای سبدتان دیگر در دسترس نیست و از سبد برداشته شد.",
 } as const;

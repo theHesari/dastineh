@@ -45,3 +45,11 @@ test("unknown filters and a page past the end never fail", async ({ page }) => {
     expect(res!.status()).toBe(200);
   }
 });
+
+test("crafted URLs render the page, never an error", async ({ page }) => {
+  for (const url of ["/search?page=1e20", "/search?page=Infinity", "/search?q=%00", "/search?occasion=%00"]) {
+    await page.goto(url);
+    await expect(page.getByRole("heading", { level: 1, name: "جست‌وجو" })).toBeVisible();
+    await expect(page.getByRole("searchbox")).toBeVisible();
+  }
+});

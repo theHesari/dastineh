@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getArtist } from "@/api/artists";
 import { ArtistProfile } from "@/components/ArtistProfile/ArtistProfile";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { copy } from "@/copy";
 
 async function Artist({ params }: { params: Promise<{ id: string }> }) {

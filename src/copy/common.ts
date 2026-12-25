@@ -11,7 +11,7 @@ export const common = {
     home: "بازگشت به صفحه‌ی اصلی",
   },
   listSeparator: "، ",
-  artist: { works: (name: string) => `کارهای ${name}` },
+  artist: { works: (name: string) => `کارهای ${name}`, noWorks: (name: string) => `${name} هنوز کاری منتشر نکرده است.`, browseAll: "دیدن همه‌ی کارها" },
   cart: { added: "به سبد اضافه شد.", view: "دیدن سبد" },
   work: { maker: "هنرمند", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
   buttons: { addToCart: "افزودن به سبد", publish: "انتشار", details: "جزئیات بیشتر" },

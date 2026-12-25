@@ -1,5 +1,5 @@
 import { SellPitch } from "@/components/SellPitch/SellPitch";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { copy } from "@/copy";
 
 export default function SellLanding() {

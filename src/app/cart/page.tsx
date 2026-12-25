@@ -1,5 +1,5 @@
-import { CartView } from "@/components/CartView/CartView";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { CartView } from "@/features/cart/CartView";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { copy } from "@/copy";
 
 export default function CartPage() {

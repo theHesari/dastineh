@@ -49,3 +49,22 @@ test("the header shows how many items are in the cart", async ({ page }) => {
   await add(page, "bowl");
   await expect(page.getByRole("link", { name: /سبد خرید/ })).toContainText("۱");
 });
+
+test("phone header shows the cart count", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await add(page, "bowl");
+  const count = page.getByTestId("cart-count");
+  await expect(count).toBeVisible();
+  expect((await count.boundingBox())!.height).toBeGreaterThan(16);
+});
+
+test("a failed cart refresh offers a retry instead of a blank page", async ({ page }) => {
+  await add(page, "bowl");
+  let fail = true;
+  await page.route("**/cart", (route) => (fail && route.request().method() === "POST" ? route.abort() : route.continue()));
+  await page.goto("/cart");
+  await expect(page.getByRole("alert").filter({ hasText: "قیمت‌های سبد به‌روز نشد" })).toBeVisible();
+  fail = false;
+  await page.getByRole("button", { name: "تلاش دوباره" }).click();
+  await expect(page.getByTestId("cart-total")).toHaveText(/۴۸۰٬۰۰۰/);
+});

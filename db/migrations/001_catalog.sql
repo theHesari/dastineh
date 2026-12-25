@@ -25,6 +25,7 @@ create table works (
   image_url text,
   placeholder_icon text,
   search_text text not null,
+  search_compact text not null, -- search_text without spaces: matches compounds typed with no half-space
   published_at timestamptz not null default now()
 );
 create index works_published_idx on works (published_at desc);

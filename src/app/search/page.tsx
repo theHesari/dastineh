@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { copy } from "@/copy";
 import { SearchResults } from "@/features/search/SearchResults";
 

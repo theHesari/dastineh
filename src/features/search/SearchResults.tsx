@@ -8,17 +8,13 @@ import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { SearchBar } from "@/components/SearchBar/SearchBar";
 import { copy } from "@/copy";
 import { parseToman } from "@/lib/money";
-import { searchHref, type SearchParams } from "@/lib/searchHref";
+import { searchHref } from "@/lib/searchHref";
+import { cleanSearchParams } from "@/lib/searchParams";
 
 type Raw = Record<string, string | string[] | undefined>;
-const KEYS = ["q", "occasion", "category", "min", "max", "page"] as const;
-
-// Untrusted URL input → clean params: first value only, blanks dropped (F-05).
-const clean = (raw: Raw): SearchParams =>
-  Object.fromEntries(KEYS.map((k) => [k, [raw[k]].flat()[0]?.trim() || undefined]).filter(([, v]) => v));
 
 export async function SearchResults({ searchParams }: { searchParams: Promise<Raw> }) {
-  const params = clean(await searchParams);
+  const params = cleanSearchParams(await searchParams);
   const [occasions, categories, result] = await Promise.all([
     listOccasions(),
     listCategories(),

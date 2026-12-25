@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import { copy } from "@/copy";
-import { loadCartWorks } from "@/features/cart/actions";
-import { cart } from "@/features/cart/store";
-import { useCart } from "@/features/cart/useCart";
+import { loadCartWorks } from "./actions";
+import { cart } from "./store";
+import { useCart } from "./useCart";
 import { formatToman } from "@/lib/money";
 import type { Listing } from "@/types/listing";
-import { Alert } from "../Alert/Alert";
-import { Button } from "../Button/Button";
-import { EmptyState } from "../EmptyState/EmptyState";
+import { Alert } from "@/components/Alert/Alert";
+import { Button } from "@/components/Button/Button";
+import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { CartGroup } from "./CartGroup";
 import styles from "./CartView.module.css";
 
@@ -17,6 +17,8 @@ export function CartView() {
   const lines = useCart();
   const [works, setWorks] = useState<Listing[] | null>(null);
   const [dropped, setDropped] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const key = lines.map((l) => l.id).join(",");
 
   useEffect(() => {
@@ -28,13 +30,22 @@ export function CartView() {
       missing.forEach(cart.remove);
       if (missing.length) setDropped(true);
       setWorks(found);
-    });
+      setFailed(false);
+    }).catch(() => live && setFailed(true));
     return () => { live = false; };
-  }, [key]);
+  }, [key, attempt]);
 
   const c = copy.cart;
   if (!lines.length) {
     return <EmptyState text={c.empty} actions={<Button variant="outline" href="/shop">{c.browse}</Button>} />;
+  }
+  if (failed && !works) {
+    return (
+      <div role="alert" className={styles.failed}>
+        <p>{c.loadFailed}</p>
+        <Button variant="outline" onClick={() => setAttempt((n) => n + 1)}>{c.retry}</Button>
+      </div>
+    );
   }
   if (!works) return <div aria-busy="true" style={{ minHeight: 240 }} />;
 

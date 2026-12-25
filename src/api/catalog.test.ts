@@ -19,6 +19,10 @@ describe("searchWorks", () => {
   it("finds by text written with Arabic letters", async () => {
     expect(ids(await searchWorks({ q: "كاسه" }))).toEqual(["bowl"]);
   });
+  it("finds compounds typed without the half-space", async () => {
+    expect(ids(await searchWorks({ q: "سوزندوزی" }))).toEqual(["cloth"]);
+    expect(ids(await searchWorks({ q: "دستساز" }))).toEqual(["earring"]);
+  });
   it("filters by occasion, category and price", async () => {
     expect(ids(await searchWorks({ occasion: "yalda" }))).toEqual(["bowl", "candle", "cloth"]);
     expect(ids(await searchWorks({ category: "decor" }))).toEqual(["candle", "cloth"]);
@@ -30,7 +34,9 @@ describe("searchWorks", () => {
     expect(r).toMatchObject({ total: 4, page: 1, pages: 1 });
   });
   it("stays valid past the last page and for unknown filters", async () => {
-    expect(await searchWorks({ page: 99 })).toMatchObject({ works: [], total: 4, pages: 1 });
+    expect(await searchWorks({ page: 99 })).toMatchObject({ total: 4, page: 1, pages: 1 });
+    expect((await searchWorks({ page: 99 })).works).toHaveLength(4);
+    expect((await searchWorks({ page: 1e20 })).page).toBe(1);
     expect((await searchWorks({ occasion: "unknown" })).works).toEqual([]);
   });
 });

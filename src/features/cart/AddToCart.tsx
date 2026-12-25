@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { copy } from "@/copy";
-import { cart } from "@/features/cart/store";
-import { Button } from "../Button/Button";
+import { cart } from "./store";
+import { Button } from "@/components/Button/Button";
 import styles from "./AddToCart.module.css";
 
 export function AddToCart({ workId }: { workId: string }) {

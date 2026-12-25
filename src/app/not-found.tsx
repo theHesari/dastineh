@@ -1,6 +1,6 @@
 import { Button } from "@/components/Button/Button";
 import { Notice } from "@/components/Notice/Notice";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { copy } from "@/copy";
 
 export default function NotFound() {

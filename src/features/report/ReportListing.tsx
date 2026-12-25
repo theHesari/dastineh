@@ -1,7 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { copy } from "@/copy";
-import { reportListing, type ReportState } from "@/features/report/actions";
+import { reportListing, type ReportState } from "./actions";
 import styles from "./ReportListing.module.css";
 
 // F-15: a quiet link that opens a one-step reason form; never a second primary (F-06.R12).

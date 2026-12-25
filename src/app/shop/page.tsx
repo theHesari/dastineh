@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { ShopHero } from "@/components/ShopHero/ShopHero";
-import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
+import { SiteHeader } from "@/features/cart/SiteHeader";
 import { copy } from "@/copy";
 import { RecentStrip } from "@/features/shop/RecentStrip";
 import { ShopChips } from "@/features/shop/ShopChips";
