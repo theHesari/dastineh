@@ -1,0 +1,10 @@
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: var(--s-1) var(--s-4);
+  border: 1px solid var(--dust); border-radius: 999px; background: var(--paper); color: var(--ink);
+  font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer;
+}
+.sand .chip { border-color: var(--stone); }
+.chip:hover { border-color: var(--ink); }
+.chip:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
