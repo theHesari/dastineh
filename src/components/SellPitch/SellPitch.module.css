@@ -1,0 +1,7 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding: var(--s-8) var(--gutter); background: var(--indigo-tint); }
+.hero > :not(h1) { max-width: 720px; width: 100%; margin-inline: auto; }
+.section { display: grid; gap: var(--s-6); max-width: var(--max); margin-inline: auto; padding: var(--section) var(--gutter); }
+.why { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.point { display: grid; gap: var(--s-2); align-content: start; }
+.point p, .fees p { color: var(--stone); }
+.fees { display: grid; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-card); background: var(--cream); }

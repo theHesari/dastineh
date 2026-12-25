@@ -18,3 +18,8 @@ it("pins brand line, verses and badge to the spec", () => {
   expect(copy.home.hero.buyerVerse).toBe("دست از طلب ندارم تا کامِ من برآید");
   expect(copy.common.badge).toBe("دست‌ساز تأییدشده");
 });
+
+it("states the artist fee and three reasons", () => {
+  expect(copy.sell.fees).toContain("۱۵٪");
+  expect(copy.sell.why).toHaveLength(3);
+});

@@ -1,4 +1,9 @@
 export const home = {
+  chooser: {
+    buyerDoor: "کارها را ببینید",
+    artistDoor: "فروش را شروع کنید",
+  },
+  switchToSell: "هنرمند هستید؟ فروش در دستینه",
   hero: {
     title: "دستینه، کار دست، با امضای سازنده‌اش",
     buyerVerse: "دست از طلب ندارم تا کامِ من برآید",

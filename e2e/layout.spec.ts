@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 for (const width of [320, 390, 768, 1280]) {
   test(`no horizontal scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/", "/checkout/unavailable"]) {
+    for (const path of ["/", "/shop", "/sell", "/checkout/unavailable"]) {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);
@@ -21,7 +21,7 @@ test("text stays visible when fonts are blocked", async ({ page }) => {
 
 test("long maker names and titles stay inside their card at 320px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("/");
+  await page.goto("/shop");
   const escaped = await page.evaluate(() => {
     const long = "عبدالرحمنبنمحمدسفالگرلالجینیبزرگ";
     return [...document.querySelectorAll('a[href^="/works/"]')].flatMap((card) => {

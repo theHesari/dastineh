@@ -1,0 +1,8 @@
+.doors { display: grid; grid-template-columns: minmax(0, 1fr); }
+.half { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); align-content: center; padding: var(--s-8) var(--gutter); min-width: 0; }
+.buyer { background: var(--paper); }
+.artist { background: var(--indigo-tint); }
+@media (min-width: 760px) {
+  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 60vh; }
+  .half { padding: var(--s-9) var(--s-7); }
+}

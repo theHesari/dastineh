@@ -5,11 +5,11 @@ import styles from "./Button.module.css";
 
 export type ButtonVariant = "primary" | "outline" | "text" | "artist" | "artistOutline";
 
-type Common = { variant?: ButtonVariant; block?: boolean; icon?: IconName; children: ReactNode };
+type Common = { variant?: ButtonVariant; block?: boolean; icon?: IconName; prefetch?: boolean; children: ReactNode };
 type Props = Common &
   (({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>) | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>));
 
-export function Button({ variant = "primary", block, icon, children, className, ...rest }: Props) {
+export function Button({ variant = "primary", block, icon, prefetch, children, className, ...rest }: Props) {
   const cls = [styles.btn, styles[variant], block && styles.block, className].filter(Boolean).join(" ");
   const inner = (
     <>
@@ -19,7 +19,7 @@ export function Button({ variant = "primary", block, icon, children, className, 
   );
   if (rest.href !== undefined) {
     const { href, ...anchor } = rest as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
-    return <Link className={cls} data-variant={variant} href={href} {...anchor}>{inner}</Link>;
+    return <Link className={cls} data-variant={variant} href={href} prefetch={prefetch} {...anchor}>{inner}</Link>;
   }
   return <button type="button" className={cls} data-variant={variant} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>{inner}</button>;
 }

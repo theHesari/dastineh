@@ -4,7 +4,10 @@ import { Button } from "../Button/Button";
 import { Logo } from "../Logo/Logo";
 import styles from "./SiteHeader.module.css";
 
-export function SiteHeader() {
+type Props = { switchLink?: { href: string; label: string } };
+
+// switchLink: the quiet link to the other side; goes through /go/* so the choice is remembered.
+export function SiteHeader({ switchLink }: Props) {
   return (
     <header className={styles.head}>
       <Link className={styles.brand} href="/">
@@ -12,6 +15,7 @@ export function SiteHeader() {
         <span className={styles.line}>{copy.common.brandLine}</span>
       </Link>
       <nav className={styles.actions}>
+        {switchLink && <Link className={styles.switch} href={switchLink.href} prefetch={false}>{switchLink.label}</Link>}
         <Button variant="text" icon="cart" href="/cart">{copy.common.nav.cart}</Button>
         <Button variant="text" icon="user" href="/sign-in">{copy.common.nav.signIn}</Button>
       </nav>

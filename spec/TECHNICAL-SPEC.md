@@ -72,6 +72,7 @@ Decisions (one line each, with reason):
 3. A request proxy (`src/proxy.ts`) redirects `/` (307) to the remembered landing when the cookie holds a valid value; otherwise `/` serves the chooser. Only `/` is redirected; direct visits to `/shop` and `/sell` are never redirected.
 4. The chooser and both landings stay statically rendered; reading the cookie happens only in the proxy.
 5. Works without JavaScript (plain links and server redirects).
+6. Links to `/go/*` MUST NOT be prefetched (`prefetch={false}`): a prefetch is a GET and would silently change the remembered path.
 
 ## Open Questions
 - Iranian cloud provider (ArvanCloud, Liara, …).

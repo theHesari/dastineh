@@ -1,16 +1,13 @@
-import { HomeHero } from "@/components/HomeHero/HomeHero";
-import { ListingStrip } from "@/components/ListingStrip/ListingStrip";
+import { ChooserDoors } from "@/components/ChooserDoors/ChooserDoors";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
-import { copy } from "@/copy";
-import { listings } from "@/fixtures/listings";
 
-export default function Home() {
+// Returning visitors never see this page: src/proxy.ts sends them to their landing.
+export default function Chooser() {
   return (
     <>
       <SiteHeader />
       <main>
-        <HomeHero />
-        <ListingStrip title={copy.home.strip} listings={listings} />
+        <ChooserDoors />
       </main>
     </>
   );
