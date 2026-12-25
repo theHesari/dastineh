@@ -28,7 +28,7 @@ export function SignInFlow({ next, side }: { next: string; side: "artist" | "buy
       ) : (
         <>
           <input type="hidden" name="phone" value={state.phone} />
-          <p className={styles.sent}>{a.codeSent} <bdi>{toPersianDigits(state.phone ?? "")}</bdi></p>
+          <p className={styles.sent}>{a.codePrompt} <bdi dir="ltr">{toPersianDigits(state.phone ?? "")}</bdi></p>
           {state.devCode && <Alert tone="warning" title={a.devCode(state.devCode)} />}
           {state.isNew && (
             <Field id="name" label={a.name} error={state.error === "name" ? error : undefined}>

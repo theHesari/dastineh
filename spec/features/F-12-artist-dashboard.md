@@ -59,3 +59,6 @@ The artist's workspace after sign-in: their orders, their works and their earnin
 - Does the artist see the buyer's address, given shipping is Dastineh-managed (F-16)?
 - Where the artist sees verification status (F-13: «در انتظار دریافت نمونه» → «در حال بررسی» → «تأیید شد»): here, or elsewhere?
 - Can the artist unpublish or edit a work from here?
+
+## 10. Implementation notes (Phase 3)
+- `/dashboard` shows «کارهای من» with «کار تازه بگذارید» (`indigo`), the success alert after publishing, sign-out, and a note that orders and earnings appear once online payment is live. Signed-in users without an artist profile are pointed to «فروش در دستینه». Edit/unpublish: not yet.

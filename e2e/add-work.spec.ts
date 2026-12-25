@@ -36,5 +36,5 @@ test("F-11.R4, R13: missing fields and a non-image show errors tied to their fie
   await page.getByLabel("قیمت (تومان)").fill("100000");
   await page.getByLabel("نوع کار").selectOption("kitchen");
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page.getByText("فقط عکس JPG، PNG یا WebP.")).toBeVisible();
+  await expect(page.getByText("عکس باید JPG، PNG یا WebP باشد.")).toBeVisible();
 });

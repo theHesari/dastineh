@@ -59,3 +59,11 @@ Signing in with an Iranian mobile number and a one-time code — no password. Th
 - Primary color: sign-in is reached from both sides — `indigo` from `/sell`, `seal` from the buyer header?
 - Is sign-in required for buyers before checkout (F-09 open question)?
 - Existing users vs. new: does the same screen ask for a name for new numbers (F-11.R1)?
+
+## 10. Decisions and implementation notes (Phase 3, 2026-12-25 — implementer's calls)
+- Phone formats: `09…`, `+98 9…`, `0098 9…`, `98 9…`, any digit system, spaces/dashes ignored; stored as `09xxxxxxxxx`.
+- Code: 5 digits, 2-minute expiry, 5 wrong tries per code; a new request invalidates earlier codes. Rate limits: 3 requests per number / 10 min, 10 per IP / hour.
+- Codes and session tokens stored as SHA-256 hashes. Session: 30 days, `dastineh_session` (httpOnly, SameSite=Lax, Secure in production); sign-out on the dashboard.
+- Dev mode: code shown on screen only when `DEV_OTP=on` and `NODE_ENV !== "production"`.
+- New numbers enter a name on the code screen (F-11.R1). Primary is `indigo` on the artist path (`side=artist`), `seal` otherwise.
+- No SMS provider yet: the screen says «کد تأیید را وارد کنید.» and never claims a code was sent. **Production sign-in needs a provider before launch.**

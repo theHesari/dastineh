@@ -57,3 +57,9 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - Does a newly published work go live immediately, or wait for curation (F-18)? Technical Spec §6.1 suggests immediately.
 - `artist.alerts.warning` (blurry photo) exists, but no spec requires blur detection. Keep or drop?
 - Image size limit and maximum photo count.
+
+## 10. Decisions and implementation notes (Phase 3)
+- The artist profile is created when a signed-in user opens «اولین کارتان را بگذارید» (`ensureArtist`); craft and city are optional until the profile step.
+- Category from the fixed list; optional: description, materials, dimensions, stock, occasions, photo alt text.
+- One photo per work for now: JPEG/PNG/WebP up to 8 MB, real format checked, re-encoded to WebP (max 1600px) which drops EXIF/GPS; stored on local disk (`uploads/`, served at `/media/<uuid>.webp`) until object storage is chosen.
+- Works go live on publish; the artist comes from the session, never the form.
