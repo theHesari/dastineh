@@ -1,0 +1,15 @@
+.field { display: grid; gap: var(--s-1); min-width: 0; }
+.field label { font-size: var(--text-small); font-weight: 600; }
+.optional, .hint { color: var(--stone); font-weight: 400; font-size: var(--text-caption); }
+.error { display: flex; gap: var(--s-1); align-items: center; font-size: var(--text-caption); color: var(--error); }
+
+.field :where(input:not([type="file"]), select, textarea) {
+  width: 100%; min-height: 48px; padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--dust); border-radius: var(--r-control);
+  background: var(--paper); color: var(--ink);
+  font: 400 var(--text-body) / 1.6 var(--font-ui);
+}
+.field :where(input, select, textarea)::placeholder { color: var(--stone); }
+.field :where(input, select, textarea):focus-visible { outline: var(--focus-dark); outline-offset: 2px; border-color: var(--ink); }
+:global(.on-sand) .field :where(input, select, textarea) { border-color: var(--stone); }
+.hasError :where(input, select, textarea) { border-color: var(--error); }
