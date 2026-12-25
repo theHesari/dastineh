@@ -4,10 +4,10 @@ import { Button } from "../Button/Button";
 import { Seal } from "../Seal/Seal";
 import styles from "./SiteHeader.module.css";
 
-type Props = { switchLink?: { href: string; label: string }; cart?: React.ReactNode };
+type Props = { switchLink?: { href: string; label: string }; cart?: React.ReactNode; account?: React.ReactNode };
 
 // switchLink: the quiet link to the other side; goes through /go/* so the choice is remembered.
-export function SiteHeader({ switchLink, cart }: Props) {
+export function SiteHeader({ switchLink, cart, account }: Props) {
   return (
     <header className={styles.head}>
       <div className={`container ${styles.row}`}>
@@ -18,7 +18,7 @@ export function SiteHeader({ switchLink, cart }: Props) {
       <nav className={styles.actions}>
         {switchLink && <Link className={styles.switch} href={switchLink.href} prefetch={false}>{switchLink.label}</Link>}
         {cart ?? <Button variant="text" icon="cart" href="/cart">{copy.common.nav.cart}</Button>}
-        <Button variant="text" icon="user" href="/sign-in">{copy.common.nav.signIn}</Button>
+        {account ?? <Button variant="text" icon="user" href="/sign-in">{copy.common.nav.signIn}</Button>}
       </nav>
       </div>
     </header>

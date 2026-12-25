@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSession, deleteSession, requestCode, verifyCode } from "@/api/auth";
 import { normalizePhone } from "@/lib/phone";
-import { SESSION_COOKIE, clientIp, safeNext } from "./session";
+import { SESSION_COOKIE, clientIp, getCurrentUser, safeNext } from "./session";
 
 export type SignInState = {
   step: "phone" | "code";
@@ -54,4 +54,9 @@ export async function signIn(prev: SignInState, form: FormData): Promise<SignInS
   if (intent === "change") return { step: "phone" };
   if (intent === "send" || intent === "resend") return sendCode(prev, form);
   return confirmCode(prev, form);
+}
+
+// Header account link: only whether someone is signed in (no personal data to the client).
+export async function whoAmI() {
+  return { signedIn: Boolean(await getCurrentUser()) };
 }

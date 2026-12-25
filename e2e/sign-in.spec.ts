@@ -65,3 +65,11 @@ for (const next of ["/%09/example.com/x", "/%0A/example.com/x", "/%5Cexample.com
     await resetAuth();
   });
 }
+
+test("signed in, the header offers «حساب من» and /sign-in opens the dashboard, not the homepage", async ({ page }) => {
+  await signIn(page, "09130000006", { name: "لیلا", next: "/shop" });
+  await expect(page.locator("header").getByRole("link", { name: "حساب من" })).toBeVisible();
+  await expect(page.locator("header").getByRole("link", { name: "ورود" })).toHaveCount(0);
+  await page.goto("/sign-in");
+  await expect(page).toHaveURL(/\/dashboard$/);
+});

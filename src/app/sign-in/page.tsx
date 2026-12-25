@@ -9,8 +9,10 @@ type Search = Promise<Record<string, string | string[] | undefined>>;
 
 async function Flow({ searchParams }: { searchParams: Search }) {
   const params = await searchParams;
-  const next = safeNext([params.next].flat()[0]);
-  if (await getCurrentUser()) redirect(next);
+  const asked = [params.next].flat()[0];
+  const next = safeNext(asked);
+  // Already signed in: go where they asked, or to their account (never silently back to the homepage).
+  if (await getCurrentUser()) redirect(asked ? next : "/dashboard");
   return <SignInFlow next={next} side={[params.side].flat()[0] === "artist" ? "artist" : "buyer"} />;
 }
 

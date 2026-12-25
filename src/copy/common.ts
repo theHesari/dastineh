@@ -2,7 +2,7 @@ export const common = {
   name: "دستینه",
   brandLine: "کار دست، با امضای سازنده‌اش",
   toman: "تومان",
-  nav: { cart: "سبد خرید", signIn: "ورود" },
+  nav: { cart: "سبد خرید", signIn: "ورود", account: "حساب من" },
   badge: "دست‌ساز تأییدشده",
   badgeNote: "تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.",
   error: {
