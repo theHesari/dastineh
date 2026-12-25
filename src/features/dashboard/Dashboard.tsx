@@ -1,4 +1,5 @@
 import { getArtistForUser } from "@/api/artists";
+import { getVerification } from "@/api/verification";
 import { Alert } from "@/components/Alert/Alert";
 import { Button } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
@@ -6,6 +7,7 @@ import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { copy } from "@/copy";
 import { signOut } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
+import { VerificationPanel } from "@/features/verification/VerificationPanel";
 import styles from "./Dashboard.module.css";
 
 // F-12 (Phase 3): works only; orders and earnings wait for online payment. Indigo primaries only.
@@ -27,6 +29,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
     );
   }
   const success = copy.artist.alerts.success;
+  const verification = await getVerification(artist.id);
   return (
     <div className={styles.dash}>
       <div className={styles.head}><h1>{artist.name}</h1>{signOutForm}</div>
@@ -42,6 +45,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
           <EmptyState text={d.noWorks} actions={<Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>} />
         )}
       </section>
+      <VerificationPanel verification={verification} />
       <p className={styles.later}>{d.ordersLater}</p>
     </div>
   );

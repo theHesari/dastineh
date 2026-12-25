@@ -8,6 +8,7 @@ import { common } from "./common";
 import { home } from "./home";
 import { report } from "./report";
 import { search } from "./search";
+import { verification } from "./verification";
 import { sell } from "./sell";
 
-export const copy = { common, home, search, sell, artist, auth, cart, checkout, dashboard, report } as const;
+export const copy = { common, home, search, sell, artist, auth, cart, checkout, dashboard, report, verification } as const;

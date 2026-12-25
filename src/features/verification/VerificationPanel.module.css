@@ -1,0 +1,5 @@
+.panel { display: grid; gap: var(--s-3); justify-items: center; padding: var(--s-5); border-radius: var(--r-card); background: var(--indigo-tint); }
+.panel h2 { font-size: var(--text-h3); }
+.intro { color: var(--stone); font-size: var(--text-small); }
+.status { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; color: var(--indigo); font-weight: 600; }
+.reason { width: 100%; color: var(--ink); font-weight: 400; font-size: var(--text-small); }
