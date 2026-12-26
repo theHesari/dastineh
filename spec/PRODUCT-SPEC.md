@@ -68,10 +68,11 @@ The root page asks one thing: buy or sell. Each visitor then gets a landing made
 4. A quiet link in the header to switch to the artist side.
 
 **A.3 Artist landing (`/sell`)**
-1. Hero: the artist verse as headline, the three selling steps, and one primary action «فروش را شروع کنید» (`indigo`).
-2. Why Dastineh, in three short points: no ads (work is seen on its merit), the optional verified badge via a sample piece, and Dastineh-managed shipping.
-3. Fees stated plainly: joining and listing are free; 15% only when a piece sells.
-4. A quiet link in the header to switch to the buyer side.
+1. Hero: the artist verse as headline on a white page (same air as `/shop`), and one primary action «فروش را شروع کنید» (`indigo`).
+2. The seller process as a flow, not numbers: make your page → add your work → automatic check (AI, «به‌زودی») → published, or reviewed by the Dastineh team who decide.
+3. Why Dastineh, in three short points: no ads (work is seen on its merit), the optional verified badge via a sample piece, and Dastineh-managed shipping.
+4. Terms and policies: the two plans, shipping, settlement, returns, publishing and review (F-17).
+5. A quiet link in the header to switch to the buyer side.
 
 **A.4 Switching**
 - Each landing's header has a switch link; using it updates the remembered choice and opens the other landing.
@@ -114,8 +115,10 @@ Feature specs: F-08, F-09.
 
 ### F. Fees and shipping
 Feature specs: F-16, F-17.
-1. **Commission per sale.** Joining and listing are free; Dastineh takes **15%** only when a piece sells. Artists see the commission and their net amount on every order.
-2. **Dastineh-managed shipping.** Dastineh arranges pickup from the artist and delivery to the buyer; the artist marks an order «آماده‌ی ارسال» and packs it — nothing more. Buyers see one delivery estimate and one tracking view.
+1. **Two plans.** «استودیو»: 490,000 Toman a month + 10% per sale. «حرفه‌ای»: 1,490,000 Toman a month + 4% per sale (better above ~16.7M Toman of sales a month). Artists see the commission and their net amount on every order.
+2. **Wallet and monthly settlement.** Sales income collects in the artist's Dastineh wallet and is settled once a month; the monthly plan fee is deducted from the same wallet.
+3. **Returns.** Within 7 days of delivery if the work arrives damaged or not as described; the Dastineh courier collects it.
+4. **Dastineh-managed shipping.** Dastineh arranges pickup from the artist and delivery to the buyer; the artist marks an order «آماده‌ی ارسال» and packs it — nothing more. Buyers see one delivery estimate and one tracking view.
 
 ---
 
@@ -131,6 +134,7 @@ Every feature has its own spec with requirements (`F-XX.Rn`) and use cases (`F-X
 
 ## Decisions log
 - 2026-12-25 — Fee model: commission per sale. Verification: sample review. Shipping: Dastineh-managed. Payments: not live in v1 (explanation page). Verification: optional badge. Commission: 15%.
+- 2026-12-26 — Fee model replaced (owner): two plans, Studio 490,000 Toman/month + 10% and Pro 1,490,000 Toman/month + 4% (supersedes the 15% commission). Settlement monthly via the Dastineh wallet, plan fee deducted from it. Returns: 7 days, damaged or not as described. Research: Basalam ~10% handicrafts, Etsy ~10% total, Amazon Handmade 15%, Trouva 16–20%, concept stores ~30%.
 - 2026-12-25 — No orders until online payment is live (reviews, shipping, payouts wait). Sign-in required at checkout.
 
 ## Open Questions

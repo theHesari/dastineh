@@ -1,14 +1,19 @@
 import type { ReactNode } from "react";
-import { Seal } from "../Seal/Seal";
 import styles from "./Notice.module.css";
 
-// Calm full-page message: payment-unavailable and not-found (PRODUCT-SPEC §E.4).
-export function Notice({ title, body, actions }: { title: string; body: string; actions: ReactNode }) {
+type Props = { title: string; body: string; actions: ReactNode; illustration: "lost" | "spill" | "waiting" };
+
+// Calm full-page message for 404, errors and payment-unavailable: an Open Doodles drawing (CC0, self-hosted),
+// then title, text and actions kept close together (F-20).
+export function Notice({ title, body, actions, illustration }: Props) {
   return (
-    <main className={styles.notice}>
-      <Seal size={56} />
-      <h1>{title}</h1>
-      <p>{body}</p>
+    <main className={`container ${styles.notice}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static decorative SVG */}
+      <img className={styles.art} src={`/illustrations/${illustration}.svg`} alt="" width={1024} height={768} />
+      <div className={styles.text}>
+        <h1>{title}</h1>
+        <p>{body}</p>
+      </div>
       <div className={styles.actions}>{actions}</div>
     </main>
   );

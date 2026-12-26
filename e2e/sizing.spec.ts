@@ -76,3 +76,19 @@ test("product page stacks photo above details on phones", async ({ page }) => {
   const i = (await page.locator("[data-part=details]").boundingBox())!;
   expect(m.y + m.height).toBeLessThanOrEqual(i.y + 1);
 });
+
+test("/sell opens like /shop: half a page of air, then the verse and one action", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/sell");
+  expect((await page.locator("main blockquote").boundingBox())!.y).toBeGreaterThanOrEqual(900 * 0.4);
+});
+
+test("system pages: illustration, title, text and actions sit close together", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/missing-page");
+  const art = (await page.locator("main img").boundingBox())!;
+  const title = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+  const action = (await page.getByRole("link", { name: "بازگشت به صفحه‌ی اصلی" }).boundingBox())!;
+  expect(title.y - (art.y + art.height)).toBeLessThan(64);
+  expect(action.y - (title.y + title.height)).toBeLessThan(140);
+});

@@ -9,6 +9,7 @@ export default function PaymentUnavailable() {
     <>
       <SiteHeader />
       <Notice
+        illustration="waiting"
         title={p.title}
         body={p.body}
         actions={

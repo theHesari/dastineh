@@ -8,6 +8,7 @@ export function ErrorNotice({ retry }: { retry: () => void }) {
   const e = copy.common.error;
   return (
     <Notice
+      illustration="spill"
       title={e.title}
       body={e.body}
       actions={

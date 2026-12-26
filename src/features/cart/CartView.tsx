@@ -32,7 +32,7 @@ export function CartView() {
 
   const c = copy.cart;
   if (!lines.length) {
-    return <EmptyState text={c.empty} actions={<Button variant="ghost" icon="arrow" href="/shop">{c.browse}</Button>} />;
+    return <EmptyState illustration="unboxing" text={c.empty} actions={<Button variant="ghost" icon="arrow" href="/shop">{c.browse}</Button>} />;
   }
   if (query.isError && !query.data) {
     return (

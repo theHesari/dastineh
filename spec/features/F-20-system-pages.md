@@ -6,7 +6,8 @@
 Calm full-page messages for when something is missing or goes wrong: the not-found page, the error page and the payment-unavailable notice. All share one Notice layout, so a dead end always looks the same, stays polite and offers a way on.
 
 ## 2. Definitions
-- **Notice** — the shared layout: seal, title, short explanation and actions (`src/components/Notice`).
+- **Notice** — the shared layout: an illustration, title, short explanation and actions kept close together (`src/components/Notice`).
+- **illustrations** — Open Doodles (CC0) recoloured to ink and sand, self-hosted in `public/illustrations/` (lost: not-found, spill: error, waiting: payment-unavailable, unboxing: empty cart).
 - **not-found page** — shown for any unknown address.
 - **error page** — shown when a page fails unexpectedly.
 - **payment-unavailable page** — see F-09/payment-unavailable page; uses the Notice layout.
@@ -33,7 +34,8 @@ Calm full-page messages for when something is missing or goes wrong: the not-fou
 - [x] F-20.R6: axe clean on `/missing-page` and `/checkout/unavailable` (`e2e/a11y.spec.ts`).
 - [ ] F-20.R6: `/missing-page` added to the no-horizontal-scroll check (`e2e/layout.spec.ts`).
 - [ ] F-20.UC1: e2e for the not-found title and home link.
-- [ ] F-20.R2, UC2: error page (planned).
+- [x] F-20.R2, UC2: error page (`src/app/error.tsx`).
+- [x] Compact Notice: illustration < 64px above the title, home link < 140px below it (`e2e/sizing.spec.ts`).
 
 ## 7. Copy keys
 `common.notFound.title`, `common.notFound.body`, `common.notFound.home`, `checkout.payment.*`. New copy needed (translation-quality review): error page title, body and action(s).
@@ -46,7 +48,7 @@ Calm full-page messages for when something is missing or goes wrong: the not-fou
 ## 9. Open questions
 - Should the error page offer «try again» as well as a way back?
 - With remembering on (F-01.R8), `/` redirects to the remembered landing; is that the intended "home" target for not-found?
-- The Notice shows the seal at 56px; Brand §6 lists the seal's uses as app icon, favicon and the verified badge only. Confirm the seal is allowed here.
+- (Resolved 2026-12-26) The seal is no longer used here; illustrations replace it.
 
 ## 10. Implementation notes (Phase 4)
 - `src/app/error.tsx`: same Notice layout, «تلاش دوباره» (primary, calls Next's `retry()`) and a text link home; covered by a component test.

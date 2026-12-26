@@ -253,5 +253,7 @@ Every journey is as short as it can be. One goal and one primary action per scre
 ## Occasion pages (decided)
 Occasion pages (یلدا، نوروز، هدیه) combine three layers: **typography** (the seasonal verse as hero), **a light seasonal illustration** (thin line drawing in `ink`/`stone` with at most one palette accent — e.g. a pomegranate for Yalda, sabzeh for Nowruz), and **real product photos**. Illustrations never sit behind text and never replace product photos.
 
+**System-page and empty-state drawings** (2026-12-26): hand-drawn Open Doodles (CC0, `public/illustrations/LICENSE.txt`), recoloured to `ink` lines with a `sand` fill — only on the not-found, error and payment-unavailable pages and the empty cart, never on product or verse pages.
+
 ## Open Questions
 - Illustrator and illustration style sheet for occasion art.

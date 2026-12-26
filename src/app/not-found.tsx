@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <Notice title={n.title} body={n.body} actions={<Button variant="ghost" icon="arrow" href="/">{n.home}</Button>} />
+      <Notice illustration="lost" title={n.title} body={n.body} actions={<Button variant="ghost" icon="arrow" href="/">{n.home}</Button>} />
     </>
   );
 }

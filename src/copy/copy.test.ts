@@ -19,7 +19,7 @@ it("pins brand line, verses and badge to the spec", () => {
   expect(copy.common.badge).toBe("دست‌ساز تأییدشده");
 });
 
-it("states the artist fee and three reasons", () => {
-  expect(copy.sell.fees).toContain("۱۵٪");
-  expect(copy.sell.why).toHaveLength(3);
+it("states two seller plans and the main policies", () => {
+  expect(copy.sell.terms.plans.map((p) => [p.monthly, p.pct])).toEqual([["۴۹۰٬۰۰۰", "۱۰٪"], ["۱٬۴۹۰٬۰۰۰", "۴٪"]]);
+  expect(copy.sell.terms.items.map((i) => i.title)).toEqual(["ارسال", "تسویه", "مرجوعی", "انتشار و بررسی"]);
 });
