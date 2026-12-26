@@ -73,3 +73,8 @@
 .checkout__summary li { display: flex; justify-content: space-between; gap: var(--s-4); }
 .checkout__total { font-weight: 600; }
 .checkout__summary > .btn--text { justify-self: start; }
+
+/* src/components/DoorArt */
+.door-art { width: 112px; height: 112px; stroke: var(--ink); }
+.door-art .da-seal { stroke: var(--seal); }
+.door-art .da-indigo { stroke: var(--indigo); }

@@ -3,12 +3,16 @@
   const { icons: I, copy: C, data: D, ui: U, shell: X } = window.DS;
   const H = C.hero, S = C.screen;
 
-  // src/components/ChooserDoors: two equal doors, each a verse and a ghost button; no search, no steps.
+  // src/components/DoorArt: one line drawing per door (approved 2026-12-26).
+  const art = (body) => `<svg class="door-art" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  const buyerArt = art('<path d="M50 26h20M53 26v9c0 5-15 11-15 33 0 19 10 32 22 32s22-13 22-32c0-22-15-28-15-33v-9" /> <path d="M41 62c12 5 26 5 38 0M40 76c13 5 27 5 40 0" /> <path d="M42 106h36" /> <path class="da-seal" d="M80 40l8 8" /> <rect class="da-seal" x="84" y="46" width="12" height="12" rx="1.5" />');
+  const artistArt = art('<path d="M45 46c-4 24 2 44 15 44s19-20 15-44" /> <ellipse cx="60" cy="46" rx="15" ry="4" /> <ellipse cx="60" cy="92" rx="34" ry="7" /> <path d="M26 92v12c0 4 15 7 34 7s34-3 34-7V92" /> <path class="da-indigo" d="M14 84c-3 5-3 11 0 16M106 84c3 5 3 11 0 16" />');
+  // src/components/ChooserDoors: two equal doors, each a drawing, a verse and a ghost button; no search, no steps.
   const chooser = () => X.frame(S.labels.chooser, `
     ${X.header("none")}
     <div class="doors">
-      <div class="doors__half"><div class="doors__inner">${U.verse(H.buyerVerse, H.buyerPoet, "hero")}<a class="btn btn--ghost" href="#screens">${S.doors.buyer}${I.arrow}</a></div></div>
-      <div class="doors__half doors__half--artist"><div class="doors__inner">${U.verse(H.artistVerse, H.artistPoet, "hero")}<a class="btn btn--ghost-artist" href="#screens">${S.doors.artist}${I.arrow}</a></div></div>
+      <div class="doors__half"><div class="doors__inner">${buyerArt}${U.verse(H.buyerVerse, H.buyerPoet, "hero")}<a class="btn btn--ghost" href="#screens">${S.doors.buyer}${I.arrow}</a></div></div>
+      <div class="doors__half doors__half--artist"><div class="doors__inner">${artistArt}${U.verse(H.artistVerse, H.artistPoet, "hero")}<a class="btn btn--ghost-artist" href="#screens">${S.doors.artist}${I.arrow}</a></div></div>
     </div>`);
 
   // src/components/ShopHero: the first screen is the hero alone — 40% of the window as air, then the verse,
@@ -54,5 +58,5 @@
       </article></div>`);
   };
 
-  window.DS.screensBuyer = { chooser, shop, work };
+  window.DS.screensBuyer = { chooser, shop, work, buyerArt, artistArt };
 })();

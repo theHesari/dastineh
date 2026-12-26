@@ -16,7 +16,9 @@
   aspect-ratio: 4 / 5; max-width: 100%; border-radius: var(--r-card);
   background: var(--cream); display: grid; place-items: center; overflow: hidden; position: relative; margin-bottom: var(--s-2);
 }
-.card__media img { width: 100%; height: 100%; object-fit: cover; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-calm) var(--ease-out); }
+/* F-05.R14 (approved): the photo zooms in slowly on hover and focus. */
+.card:hover .card__media img, .card:focus-visible .card__media img { transform: scale(1.06); }
 /* Verified badge on the photo's top corner, inline-end (left in RTL) — as the app's ProductCard. */
 .card__badge { position: absolute; top: var(--s-2); inset-inline-end: var(--s-2); }
 .card__media > svg { width: 42%; height: auto; color: var(--stone); }

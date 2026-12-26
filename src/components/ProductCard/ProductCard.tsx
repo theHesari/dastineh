@@ -12,7 +12,7 @@ import styles from "./ProductCard.module.css";
 export function ProductCard({ listing, href, morph = false }: { listing: Listing; href: string; morph?: boolean }) {
   const { id, title, price, artist, image, placeholderIcon = "image" } = listing;
   return (
-    <Link className={styles.card} href={href}>
+    <Link className={styles.card} href={href} transitionTypes={morph ? ["open-work"] : undefined}>
       <span className={styles.media}>
         {image && morph ? (
           <ViewTransition name={`work-${id}`} share="morph" default="none"><Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 264px, 50vw" /></ViewTransition>

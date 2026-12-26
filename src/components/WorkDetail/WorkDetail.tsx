@@ -12,7 +12,12 @@ import styles from "./WorkDetail.module.css";
 // F-06: two columns like Trouva's product page — photos and details; on wide screens both are sticky, so the
 // shorter column stays still while the longer one scrolls. One primary (add to cart); empty fields left out (F-06.R11).
 // addToCart and report are slots wired by the page (components stay presentational, Tech §8.1).
-export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?: React.ReactNode; report?: React.ReactNode }) {
+type Props = {
+  work: Work; addToCart?: React.ReactNode; report?: React.ReactNode;
+  cardPhoto?: React.ComponentType<{ id: string }>; // the card's photo under the large one while it loads (F-06.R16)
+};
+
+export function WorkDetail({ work, addToCart, report, cardPhoto: CardPhoto }: Props) {
   const w = copy.common.work;
   const facts = [
     [w.category, work.category.name],
@@ -24,7 +29,11 @@ export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?
     <article className={styles.work}>
       <div className={styles.gallery} data-part="gallery">
         <div className={styles.media}>
-        {work.image ? <ViewTransition name={`work-${work.id}`} share="morph" default="none"><Image src={work.image.src} alt={work.image.alt} fill priority sizes="(min-width: 900px) 58vw, 100vw" /></ViewTransition> : <Icon name={toIconName(work.placeholderIcon)} size={120} />}
+        {work.image ? (
+          <ViewTransition name={`work-${work.id}`} share="morph" default="none">
+            <span className={styles.photo}>{CardPhoto && <CardPhoto id={work.id} />}<Image src={work.image.src} alt={work.image.alt} fill priority sizes="(min-width: 900px) 58vw, 100vw" /></span>
+          </ViewTransition>
+        ) : <Icon name={toIconName(work.placeholderIcon)} size={120} />}
         </div>
       </div>
       <div className={styles.info} data-part="details">

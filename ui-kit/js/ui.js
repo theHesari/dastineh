@@ -35,7 +35,7 @@
 
   const productCard = (p) => `
     <a class="card" href="#screens">
-      <div class="card__media">${p.img ? `<img src="img/${p.img}.webp" alt="" loading="lazy">` : I.image}${p.verified ? `<span class="card__badge">${badge()}</span>` : ""}</div>
+      <div class="card__media">${p.img ? `<img src="img/${p.img}.webp" alt="" >` : I.image}${p.verified ? `<span class="card__badge">${badge()}</span>` : ""}</div>
       <div class="card__body">
         <span class="card__title">${p.title}</span>
         <span class="card__maker">${p.maker} · ${p.city}</span>
@@ -46,8 +46,9 @@
   const search = (idSuffix) => `
     <form class="search" role="search" onsubmit="event.preventDefault()">
       <label class="visually-hidden" for="q-${idSuffix}">${C.hero.search}</label>
-      <input class="input" id="q-${idSuffix}" type="search" placeholder="${C.hero.searchPlaceholder}">
-      <button class="btn btn--primary" type="submit" aria-label="${C.hero.search}">${I.search}<span>${C.hero.search}</span></button>
+      <span class="search__icon" aria-hidden="true">${I.search}</span>
+      <input class="search__input" id="q-${idSuffix}" type="search" placeholder="${C.hero.searchPlaceholder}">
+      <button class="btn btn--primary search__go" type="submit">${C.hero.search}</button>
     </form>`;
 
   const chips = (items) =>

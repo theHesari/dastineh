@@ -31,6 +31,7 @@ Browsing the catalog without typing: by occasion (یلدا، نوروز، هدی
 - **F-05.R12** Chips are links and the price form is a GET form with client-side navigation, so filtering never reloads the page and works without JavaScript.
 - **F-05.R13** An unknown occasion or category slug MUST render an empty list with next steps, never an error.
 - **F-05.R14** (Phase 8) A product card's photo zooms in slowly (to 106%, `--t-calm` 0.7s, settling curve) on hover and keyboard focus; the title turns `seal`. Nothing moves under reduced motion. Applies to every card grid and the landing tiles.
+- **F-05.R15** (owner, 2026-12-27) On `/search`, changing a filter chip, the price range, the search text or the page MUST update the results in place: the URL changes (`history.pushState`, so links can be shared and Back works) and the results come from TanStack Query; the page never navigates, reloads or blanks, the old results stay (dimmed) until the new ones arrive, and the scroll position stays. Without JavaScript the chips and form still work as links/GET.
 
 ## 5. Use cases
 - **F-05.UC1 (was UC-1)** Given a buyer on `/shop` in Azar, When they tap «یلدا», Then they see handmade items tagged for Yalda on `/occasions/yalda` (F-19), each with price and maker, and can add one to the cart in at most 3 taps from `/shop`. (changed 2026-12-26: the chip opens the occasion page, not `/search?occasion=yalda`.)
@@ -38,6 +39,7 @@ Browsing the catalog without typing: by occasion (یلدا، نوروز، هدی
 - **F-05.UC3** Given filters that match nothing, When the list updates, Then the buyer sees next-step links instead of an empty grid.
 
 ## 6. Acceptance criteria
+- [x] F-05.R15: filters, price and search change the URL without a navigation (`e2e/no-reload.spec.ts`, `e2e/search.spec.ts`).
 - [x] F-05.R14: the card photo scales past 104% on hover (`e2e/sizing.spec.ts`).
 - [x] F-05.R1: the «یلدا» filter shows the Yalda works and marks the chip `aria-current` (`e2e/search.spec.ts`); occasion and category queries (`src/api/catalog.test.ts`).
 - [x] F-05.R2, R11, UC2: occasion + type combine in the URL (`e2e/search.spec.ts`); category + price narrow the list (`src/api/catalog.test.ts`); toggling keeps other filters and resets the page (`src/lib/searchHref.test.ts`).

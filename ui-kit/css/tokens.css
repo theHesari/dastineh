@@ -1,5 +1,5 @@
 /* Dastineh design tokens — the only source of color, type, space and radius.
-   Values mirror spec/BRAND-SPEC.md §5, §7, §8, §9 and src/tokens/tokens.css (kept identical). Light only in v1. */
+   Values mirror spec/BRAND-SPEC.md §5, §7, §8, §9. Light only in v1. */
 :root {
   color-scheme: light;
 
@@ -32,8 +32,9 @@
   --error-bg: #F7E8EE;
 
   /* Type */
-  --font-ui: "Dastineh Digits", "Vazirmatn", "Tahoma", "Segoe UI", sans-serif; /* digits face first: see digits.css */
-  --font-mark: "Noto Nastaliq Urdu", "Vazirmatn", serif; /* wordmark concept only */
+  --font-ui: "Dastineh Digits", "Vazirmatn Variable", "Tahoma", "Segoe UI", sans-serif; /* digits face first: see digits.css */
+  --font-mark: "Noto Nastaliq Urdu", "Vazirmatn Variable", serif; /* wordmark concept only */
+  /* Quieter scale (owner request: smooth and clean like the chooser); steps stay obvious. */
   --text-display: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
   --text-h1: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   --text-h2: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
@@ -57,7 +58,7 @@
   --page-top: var(--s-8); /* air between the header and a page's first line */
   --stack: var(--s-7); /* between groups on a page */
   --gutter: var(--s-4);
-  --header-h: 69px; /* SiteHeader height incl. its rule */
+  --header-h: 69px; /* SiteHeader height incl. its rule: first screens fill the rest */
   --max: 1200px;
 
   /* Shape */
@@ -67,6 +68,11 @@
   --focus-dark: 2px solid var(--ink);
   --focus-light: 2px solid var(--paper);
   --shadow-overlay: 0 8px 24px rgb(31 26 23 / 0.08);
+
+  /* Motion (BRAND-SPEC §10): slow, settling curves; nothing bounces. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-quick: 0.2s;
+  --t-calm: 0.7s;
 }
 
 @media (min-width: 900px) {

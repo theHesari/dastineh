@@ -1,0 +1,83 @@
+/* Owner's pick (2026-12-27): option cards and the drafts inside them. Drafts use the kit tokens only. */
+.opt-group { margin: var(--s-8) 0 var(--s-4); font-size: var(--text-h2); }
+.opt { display: grid; gap: var(--s-3); padding-block: var(--s-6); border-top: var(--line); }
+.opt__head { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.opt__key { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-control); background: var(--ink); color: var(--paper); font-weight: 600; }
+.opt__head h3 { font-size: var(--text-h3); direction: ltr; }
+.opt__pick { font-size: var(--text-caption); color: var(--seal); border: 1px solid var(--seal); border-radius: 999px; padding: 0 var(--s-2); }
+.opt__note { color: var(--stone); max-width: 80ch; direction: ltr; text-align: left; }
+.opt__body:empty { display: none; }
+.opt__pair { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.opt__stack { display: grid; gap: var(--s-5); }
+.opt__side { display: block; margin-bottom: var(--s-2); font-size: var(--text-caption); color: var(--stone); }
+
+/* 1. Badge */
+.pb-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: var(--s-4); }
+.pb-signed { display: inline-grid; margin-inline-start: var(--s-1); vertical-align: -4px; }
+.pb-signed .seal-mark { width: 20px; height: 20px; color: var(--seal); }
+.pb-stamp { position: absolute; top: var(--s-2); inset-inline-end: var(--s-2); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; background: var(--paper); }
+.pb-stamp .seal-mark { width: 28px; height: 28px; color: var(--seal); }
+.pb-stamp--inline { position: static; display: inline-grid; }
+.pb-caption { display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--text-caption); font-weight: 600; color: var(--seal); }
+.pb-caption .seal-mark { width: 20px; height: 20px; color: var(--seal); }
+.pb-dash { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: var(--s-5); border: var(--line); border-radius: var(--r-card); }
+.pb-dash .caption { flex-basis: 100%; }
+
+/* 2. Banner — materials */
+.pm-hero { display: grid; gap: var(--s-5); justify-items: center; text-align: center; padding: var(--s-8) var(--gutter) var(--s-7); }
+.pm-hero .search { max-width: 640px; }
+.pm-row { display: grid; gap: var(--s-3); justify-items: center; width: 100%; margin-top: var(--s-5); }
+.pm-label { font-size: var(--text-small); color: var(--stone); }
+.pm-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-2); width: 100%; max-width: 760px; }
+.pm-tile { display: grid; gap: var(--s-2); color: var(--ink); text-decoration: none; font-size: var(--text-small); font-weight: 600; }
+.pm-tile img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-control); transition: transform var(--t-calm, 0.7s) cubic-bezier(0.16, 1, 0.3, 1); }
+.pm-tile:hover img { transform: scale(1.04); }
+/* 2. Banner — hands */
+.ph-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; padding: var(--s-8) var(--gutter); }
+.ph-text { display: grid; gap: var(--s-5); justify-items: start; }
+.ph-photo { margin: 0; display: grid; gap: var(--s-2); }
+.ph-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-card); }
+.ph-photo figcaption { font-size: var(--text-caption); color: var(--stone); }
+.ph-hero--sell { background: var(--indigo-tint); }
+
+/* 3. Section headers */
+.ps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+.ps-ledger { display: grid; gap: var(--s-5); }
+.ps-ledger__head { display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); padding-bottom: var(--s-3); border-bottom: var(--line); }
+.ps-ledger__head p { color: var(--stone); font-size: var(--text-small); }
+.ps-ledger__head a { display: inline-flex; align-items: center; gap: var(--s-1); color: var(--seal); font-weight: 600; font-size: var(--text-small); text-decoration: none; white-space: nowrap; }
+.ps-ledger__head a svg { width: 18px; height: 18px; }
+.ps-margin { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-7); align-items: start; padding-block: var(--s-5); }
+.ps-margin__title { display: grid; gap: var(--s-2); position: sticky; top: 0; padding-top: var(--s-1); border-top: 2px solid var(--ink); }
+.ps-margin__title p { color: var(--stone); font-size: var(--text-small); }
+.ps-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.ps-steps div { display: grid; gap: var(--s-2); padding: var(--s-4); border: 1px solid var(--sand); border-radius: var(--r-card); font-weight: 600; }
+.ps-steps svg { width: 24px; height: 24px; color: var(--indigo); }
+
+/* 4. Artist intro */
+.pa-one { margin: 0; display: grid; gap: var(--s-5); max-width: 720px; }
+.pa-one blockquote { margin: 0; font-size: var(--text-h2); font-weight: 600; line-height: 1.9; }
+.pa-one figcaption { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.pa-one img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--r-control); }
+.pa-one figcaption > span { display: grid; }
+.pa-one a { margin-inline-start: auto; display: inline-flex; align-items: center; gap: var(--s-1); color: var(--seal); font-weight: 600; text-decoration: none; font-size: var(--text-small); }
+.pa-one a svg { width: 18px; height: 18px; }
+.pa-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-5); }
+.pa-card { display: grid; gap: var(--s-1); justify-items: start; color: inherit; text-decoration: none; }
+.pa-card img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--r-control); margin-bottom: var(--s-2); }
+.pa-card p { color: var(--stone); font-size: var(--text-small); line-height: 1.9; }
+
+/* 5. Request form */
+.pw-inline { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: center; padding: var(--s-6); border: 1px solid var(--sand); border-radius: var(--r-card); }
+.pw-inline p { color: var(--stone); font-size: var(--text-small); }
+.pw-inline__form { display: grid; gap: var(--s-2); justify-items: start; }
+.pw-more { border: 0; background: none; color: var(--stone); font: inherit; font-size: var(--text-small); cursor: pointer; min-height: 44px; padding: 0; }
+
+/* 6. Twin bands */
+.pband { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-5); align-items: center; padding: var(--s-6); border-radius: var(--r-card); }
+.pband > div { display: grid; gap: var(--s-1); }
+.pband span { color: var(--stone); }
+.pband .door-art { width: 88px; height: 88px; }
+.pband--artist { background: var(--indigo-tint); }
+.pband--buyer { background: var(--seal-tint); }
+@media (max-width: 720px) { .ph-hero, .ps-margin, .pw-inline, .pband { grid-template-columns: minmax(0, 1fr); } .pm-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
