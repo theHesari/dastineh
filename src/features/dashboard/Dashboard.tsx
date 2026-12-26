@@ -7,6 +7,7 @@ import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { copy } from "@/copy";
 import { signOut } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
+import { AboutPanel } from "@/features/about/AboutPanel";
 import { VerificationPanel } from "@/features/verification/VerificationPanel";
 import styles from "./Dashboard.module.css";
 
@@ -53,6 +54,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
           <ul className={styles.hiddenList}>{hidden.map((w) => <li key={w.id}>{w.title}</li>)}</ul>
         </section>
       )}
+      <AboutPanel artist={artist} />
       <VerificationPanel verification={verification} />
       <p className={styles.later}>{d.ordersLater}</p>
     </div>

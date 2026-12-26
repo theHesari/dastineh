@@ -15,7 +15,7 @@ The artist's home at `/sell`: the artist verse with the same white air as `/shop
 
 ## 4. Requirements
 - **F-03.R1** White hero like `/shop` (verse starts below 40% of the viewport): artist verse headline and one primary «فروش را شروع کنید» (`indigo`) linking to sign-in (F-10).
-- **F-03.R1a** The process as a list of steps with icons and the two outcomes; the not-yet-built AI check is marked «به‌زودی».
+- **F-03.R1a** The process as a list of steps with icons and the two outcomes; the not-yet-built AI check is marked «به‌زودی». The first step names the story step: «نام، شماره‌ی موبایل و چند جمله درباره‌ی هنرتان.» (F-11.R14).
 - **F-03.R2** A «فروش در دستینه» section with the three reasons, one column on phones/tablets and three on wide screens (never 2 + 1).
 - **F-03.R3** A «قوانین و شرایط» section: the two plans exactly as F-17 defines them, then shipping, settlement, returns, publishing and review.
 - **F-03.R4** Header switch link «خرید از دستینه» to `/go/shop`.

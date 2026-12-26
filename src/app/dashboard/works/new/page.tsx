@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import { ensureArtist } from "@/api/artists";
+import { redirect } from "next/navigation";
+import { ensureArtist, getOwnAbout } from "@/api/artists";
 import { listCategories, listOccasions } from "@/api/taxonomy";
 import { copy } from "@/copy";
 import { requireUser } from "@/features/auth/session";
@@ -9,6 +10,8 @@ import { WorkForm } from "@/features/works/WorkForm";
 async function NewWork() {
   const user = await requireUser("/dashboard/works/new");
   await ensureArtist(user);
+  // F-11.R14: a new artist tells their story before the first work.
+  if (!(await getOwnAbout(user.id))?.bio) redirect("/dashboard/about");
   const [categories, occasions] = await Promise.all([listCategories(), listOccasions({ includeInactive: true })]);
   return (
     <>

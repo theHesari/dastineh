@@ -22,7 +22,7 @@ test("F-05.UC1: from /shop, «یلدا» → a work → add to cart in three tap
   await page.goto("/shop");
   await page.getByRole("link", { name: "یلدا" }).click();
   await expect(page).toHaveURL(/\/occasions\/yalda$/);
-  await expect(page.locator('a[href^="/works/"]:visible')).toHaveCount(3);
+  await expect(page.locator('a[href^="/works/"]:visible')).toHaveCount(9);
   await page.locator('a[href^="/works/"]:visible').first().click();
   await page.getByRole("button", { name: "افزودن به سبد" }).click();
   await expect(page.getByRole("status").filter({ hasText: "به سبد اضافه شد" })).toBeVisible();

@@ -39,7 +39,11 @@ export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?
         <dl className={styles.facts}>
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        <Link className={styles.maker} href={`/artists/${work.artist.id}`}><ArtistCard artist={work.artist} /></Link>
+        <div className={styles.makerBlock}>
+          <Link className={styles.maker} href={`/artists/${work.artist.id}`}><ArtistCard artist={work.artist} /></Link>
+          {work.artistBio && <p className={styles.story}>{work.artistBio.split("\n")[0]}</p>}
+          {work.artistBio && <Link className={styles.more} href={`/artists/${work.artist.id}`}>{copy.about.readMore(work.artist.name)}</Link>}
+        </div>
         {report}
       </div>
     </article>

@@ -68,11 +68,10 @@
       </div>
       <div class="specimen stack">
         <div class="artist">
-          <span class="artist__photo">${I.user}</span>
+          <span class="artist__photo"><img src="img/${D.artist.photo}.webp" alt=""></span>
           <span class="artist__info">
             <span class="artist__name">${D.artist.name}</span>
-            <span class="artist__meta">${D.artist.craft} · ${D.artist.city}</span>
-            <span class="artist__sign">${D.artist.name}</span>
+            <span class="artist__meta">${D.artist.craft}، ${D.artist.city}</span>
           </span>
         </div>
       </div>

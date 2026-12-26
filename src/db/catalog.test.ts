@@ -10,7 +10,7 @@ it("seeds the catalog", async () => {
     select (select count(*)::int from works) works,
            (select count(*)::int from occasions) occasions,
            (select count(*)::int from categories) categories`;
-  expect({ works, occasions, categories }).toEqual({ works: 4, occasions: 3, categories: 3 });
+  expect({ works, occasions, categories }).toEqual({ works: 21, occasions: 3, categories: 3 });
 });
 
 it("rejects a price of zero", async () => {

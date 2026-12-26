@@ -36,6 +36,18 @@ export async function signIn(page: Page, phone: string, opts: { name?: string; n
     await page.getByRole("button", { name: "ساختن حساب" }).click();
   }
   await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"));
+  // F-11.R14: a new artist tells their story before the first work (the redirect may land after the URL wait).
+  if (opts.next?.startsWith("/dashboard/works/new")) {
+    await page.getByRole("heading", { level: 1, name: /از هنرتان بگویید|اولین کارتان را بگذارید/ }).waitFor();
+    if (new URL(page.url()).pathname === "/dashboard/about") await tellStory(page);
+  }
+}
+
+export async function tellStory(page: Page, story = { craft: "سفالگر", bio: "کاسه و بشقاب سفالی می‌سازم و لعابشان را خودم درست می‌کنم." }) {
+  await page.getByLabel("هنر شما").fill(story.craft);
+  await page.getByLabel("داستان کارتان").fill(story.bio);
+  await page.getByRole("button", { name: "ذخیره و ادامه" }).click();
+  await page.waitForURL((url) => url.pathname !== "/dashboard/about");
 }
 
 export async function makeTeam(phone: string) {

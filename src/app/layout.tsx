@@ -7,6 +7,7 @@ import "@fontsource/noto-nastaliq-urdu/600.css";
 import "@/tokens/tokens.css";
 import "@/tokens/digits.css";
 import "./globals.css";
+import "./controls.css";
 
 export const metadata: Metadata = {
   title: copy.common.name,

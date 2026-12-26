@@ -17,7 +17,7 @@ it("hidden works disappear from every public read", async () => {
   await sql`update works set hidden_at = now() where id = 'bowl'`;
   expect((await searchWorks({})).works.map((w) => w.id)).not.toContain("bowl");
   expect(await getWork("bowl")).toBeNull();
-  expect((await getArtist("maryam"))?.works).toEqual([]);
+  expect((await getArtist("maryam"))?.works.map((w) => w.id)).toEqual(["fish-plates"]);
   expect((await listRecentWorks(10)).map((w) => w.id)).not.toContain("bowl");
   expect(await getWorksByIds(["bowl", "candle"])).toHaveLength(1);
 });
@@ -27,7 +27,7 @@ it("an artist still sees their own hidden work on the dashboard, marked hidden",
   await sql`update artists set user_id = 'u-team' where id = 'maryam'`;
   await sql`update works set hidden_at = now() where id = 'bowl'`;
   try {
-    expect((await getArtistForUser("u-team"))?.works).toEqual([expect.objectContaining({ id: "bowl", hidden: true })]);
+    expect((await getArtistForUser("u-team"))?.works).toEqual([expect.objectContaining({ id: "fish-plates" }), expect.objectContaining({ id: "bowl", hidden: true })]);
   } finally {
     await sql`update artists set user_id = null where id = 'maryam'`;
   }

@@ -3,7 +3,7 @@
 **Status:** planned · **Phase:** 4 · **Depends on:** F-04, F-05, F-18 · **Used by:** F-02
 
 ## 1. Summary
-A page for each seasonal occasion (یلدا، نوروز، هدیه) that gathers handmade works tagged for it. It combines three layers: the seasonal verse as hero where one is approved, a light line illustration, and real product photos. The Dastineh team edits occasions as the seasons change.
+A page for each seasonal occasion (یلدا، نوروز، هدیه) that gathers handmade works tagged for it. It combines three layers: the seasonal verse as hero, a light line illustration, and real product photos. The Dastineh team edits occasions as the seasons change.
 
 ## 2. Definitions
 - **occasion** — see F-02/occasion; edited by the Dastineh team (F-18).
@@ -16,8 +16,8 @@ A page for each seasonal occasion (یلدا، نوروز، هدیه) that gather
 
 ## 4. Requirements
 - **F-19.R1** Each occasion page MUST show only published, handmade works tagged for that occasion, each with photo, price and maker (Product §B.1, §B.4).
-- **F-19.R2** The Nowruz page hero MUST use the verse «برآمد باد صبح و بوی نوروز / به کام دوستان و بخت پیروز» (سعدی، غزلیات، ۳۱۳ — opening beyt only), set as headline in `ink` with the poet beneath in `stone`.
-- **F-19.R3** Only verses listed in Brand §4 may be used; an occasion without an approved verse has no verse.
+- **F-19.R2** Every occasion page hero MUST use its own verse from Brand §4 — Yalda: Hafez 183; Nowruz: Saadi, ghazal 313; gift: Saadi, Golestan preface (opening beyt only) — set as headline in `ink` with the poet beneath in `stone` (owner request, 2026-12-26).
+- **F-19.R3** Only verses listed in Brand §4 may be used. An occasion without one falls back to its name as a plain heading, and the verse is added to Brand §4 before the occasion goes live.
 - **F-19.R4** The illustration MUST be a thin line drawing in `ink`/`stone` with at most one palette accent; it MUST NOT sit behind text or replace product photos.
 - **F-19.R5** Product photos MUST be real photos of the works.
 - **F-19.R6** Occasions are seasonal and editable by the Dastineh team (F-18).
@@ -43,7 +43,6 @@ A page for each seasonal occasion (یلدا، نوروز، هدیه) that gather
 - Product Spec §A.2.2, §B, UC-1 · Brand Spec §3 (occasion shortcuts), §4, §5, "Occasion pages (decided)", Open Questions · Plan "Later phases", Phases 2 and 4.
 
 ## 9. Open questions
-- Yalda and هدیه have no approved verse; does each get one (Brand §4 needs updating first) or none?
 - Illustrator and illustration style sheet (Brand Spec open question).
 - Route for occasion pages, and whether F-02's chips link here or to search (F-02.R2 currently links to `/search?q=…`).
 - Plan Phase 2 already lists "occasion pages"; is Phase 2 a plain occasion listing with Phase 4 adding the verse and illustration?

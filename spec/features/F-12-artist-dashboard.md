@@ -26,6 +26,7 @@ The artist's workspace after sign-in: their orders, their works and their earnin
 - **F-12.R7** Payout details MUST be stored encrypted and never shown in full after entry (Technical Spec §5.4).
 - **F-12.R8** Buyer personal data MUST be shown only where that order needs it (Technical Spec §5.3).
 - **F-12.R9** Seller screens use `indigo` as the primary; never a `seal` primary (Brand Spec §5 rule 2).
+- **F-12.R11** The dashboard MUST show the artist's story as buyers see it (craft, city, first lines) with «ویرایش معرفی» to `/dashboard/about` (Phase 6).
 - **F-12.R10** Copy MUST say «کار» (never «محصول») and «مشتری» for the artist's customers (Brand glossary).
 - **F-12.R11** No verse in the dashboard (Brand Spec §4 rule 3).
 - **F-12.R12** Status MUST NOT rely on color alone (Technical Spec §2.5).

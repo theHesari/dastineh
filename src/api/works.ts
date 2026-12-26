@@ -13,7 +13,7 @@ const like = (t: string) => `%${t.replace(/[%_\\]/g, "\\$&")}%`;
 export type WorkQuery = { q?: string; occasion?: string; category?: string; minPrice?: number; maxPrice?: number; page?: number };
 
 const listingCols = sql`w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon, w.published_at,
-  a.id artist_id, a.name artist_name, a.craft, a.city, a.verified, a.signature_url`;
+  a.id artist_id, a.name artist_name, a.craft, a.city, a.verified, a.signature_url, a.photo_url`;
 
 export async function searchWorks({ q, occasion, category, minPrice, maxPrice, page = 1 }: WorkQuery) {
   const terms = q ? normalizeFa(q).split(" ").filter(Boolean) : [];
@@ -45,10 +45,10 @@ export async function getWorksByIds(ids: string[]): Promise<Listing[]> {
   return rows.map(toListing);
 }
 
-type DetailRow = WorkRow & { description: string | null; materials: string | null; dimensions: string | null; stock: number; category_slug: string; category_name: string };
+type DetailRow = WorkRow & { artist_bio: string | null; description: string | null; materials: string | null; dimensions: string | null; stock: number; category_slug: string; category_name: string };
 
 export async function getWork(id: string): Promise<WorkDetail | null> {
-  const [row] = await sql<DetailRow[]>`select ${listingCols}, w.description, w.materials, w.dimensions, w.stock,
+  const [row] = await sql<DetailRow[]>`select ${listingCols}, a.bio artist_bio, w.description, w.materials, w.dimensions, w.stock,
     c.slug category_slug, c.name category_name
     from works w join artists a on a.id = w.artist_id join categories c on c.slug = w.category_slug where w.id = ${id} and w.hidden_at is null`;
   if (!row) return null;
@@ -56,7 +56,7 @@ export async function getWork(id: string): Promise<WorkDetail | null> {
     where wo.work_id = ${id} order by o.position`;
   return {
     ...toListing(row), description: row.description, materials: row.materials, dimensions: row.dimensions,
-    stock: row.stock, category: { slug: row.category_slug, name: row.category_name }, occasions: [...occasions],
+    stock: row.stock, artistBio: row.artist_bio, category: { slug: row.category_slug, name: row.category_name }, occasions: [...occasions],
   };
 }
 

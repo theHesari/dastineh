@@ -73,7 +73,7 @@ Persian poetry gives Dastineh its cultural voice. It is seasoning, not the meal.
 2. **Hero sections are where verses belong.** A verse replaces the slogan as the hero headline — never a cliché marketing sentence. The same verse never appears in two places — except that a chooser door's verse greets the visitor again as the hero of the landing behind that door, so the line carries through.
 3. Never in transactional flows: sign-up forms, add-product, cart, checkout, payment, error messages, settings.
 4. Never inside buttons, labels, or navigation.
-5. Every verse MUST be checked word-for-word against [ganjoor.net](https://ganjoor.net) before it ships, and is written exactly as Ganjoor spells it (e.g. «چشمهٔ»), even where UI copy uses «‌ی». All verses in the table below were verified on 2026-12-25.
+5. Every verse MUST be checked word-for-word against [ganjoor.net](https://ganjoor.net) before it ships, and is written exactly as Ganjoor spells it (e.g. «چشمهٔ»), even where UI copy uses «‌ی». All verses in the table below were verified on Ganjoor (2026-12-25, 2026-12-26).
 6. In hero sections, typeset as the headline (Display/H1 style, `ink`) with the poet's name beneath in `stone`. Everywhere else, typeset as a quiet accent (Verse style, `stone`).
 
 **Approved verses and where they belong**
@@ -83,8 +83,10 @@ Persian poetry gives Dastineh its cultural voice. It is seasoning, not the meal.
 | Chooser artist half + `/sell` hero | هنر چشمهٔ زاینده است و دولت پاینده | سعدی (گلستان، باب هفتم) | Craft is a lasting source of livelihood |
 | About / "why no ads" | مشک آن است که ببوید، نه آن که عطار بگوید | سعدی (گلستان، باب هشتم) | Good work speaks for itself — no ads needed |
 | Nowruz occasion page (seasonal) | برآمد باد صبح و بوی نوروز / به کام دوستان و بخت پیروز | سعدی (غزلیات، ۳۱۳) — opening beyt only | Seasonal warmth |
+| Yalda occasion page | دوش وقتِ سَحَر، از غُصّه نجاتم دادند / واندر آن ظلمتِ شب، آبِ حیاتم دادند | حافظ (غزل ۱۸۳) — opening beyt only; verified 2026-12-26 | The long night gives way to dawn; Hafez is the poet of Yalda night (fāl-e Hafez) |
+| Gift occasion page | به چه کار آیدت ز گل طبقی؟ / از گلستان من بِبَر ورقی | سعدی (گلستان، دیباچه); verified 2026-12-26 | A gift that lasts, not one that wilts — the case for handmade |
 
-Adding a verse outside this table requires updating this spec first.
+Every occasion page MUST carry its own verse from this table; a new occasion needs a verse added here before it goes live. Adding a verse outside this table requires updating this spec first.
 
 ## 5. Color palette
 
@@ -211,6 +213,33 @@ White space is a primary design material.
 - Product grids: 2 columns mobile, 3–4 desktop — never dense.
 - One primary action per screen, placed where the eye ends (RTL: bottom/left on forms per platform convention, full-width on mobile).
 
+### 8.1 Page spacing (binding, 2026-12-26)
+
+Every value below is a token from `src/tokens/tokens.css`; the UI kit (§12) and the app use the same tokens. Phone = under 600px, wide = 900px and up (in between, phone values unless stated). A layout change updates this table, the kit screen and the code in the same change; `e2e/spacing.spec.ts` checks the starred (★) rows.
+
+| Token / rule | Phone | Wide |
+|---|---|---|
+| Header height `--header-h` (incl. its 1px rule) | 69px | 69px |
+| Gutter `--gutter` | 16px | 32px |
+| Content width `--max` | — | 1200px |
+| Air under the header on inner pages `--page-top` ★ | 64px | 128px |
+| Between groups on a page `--stack` | 48px | 64px |
+| Around a section `--section` | 64px | 96px |
+| Inside a group (label → field, title → text) | 4–8px | 4–8px |
+| Between fields in a form | 24px | 24px |
+
+| Page (route) | Layout |
+|---|---|
+| Chooser `/` | Two doors fill the screen below the header ★; each: verse (H3 size) → ghost button, 24px apart; 96px air top and bottom on wide screens. |
+| Buyer landing `/shop` | First screen = the hero alone, exactly one window tall ★: 40% of the window as air ★, verse → search (max 640px) → one chip row (occasions │ types), 24px apart; round 52px arrow centred 32px above the fold; works start below the fold ★. Strip: `--section` around, cards 264px max, 48px × 24px gaps. |
+| Artist landing `/sell` | 45% of the window as air ★, verse → «فروش را شروع کنید», 32px apart, 64px under; then process, reasons, terms — each a `--section`, 48px from heading to content. Process: three 56px icons on one line, a dashed fork, two outcomes (max 720px). Terms: max 880px, two plan cards, label (12rem) │ text rows. |
+| Product `/works/[id]` | `--page-top` ★; photo 7fr │ details 5fr with 64px between (wide), both sticky; details max 480px, groups 32px apart; stacked on phones with 48px between. |
+| Artist page `/artists/[id]` | `--page-top` ★; centred head (112px photo, name, craft · city, badge), the story (max 60ch, line-height 2), then works; each block separated by `--stack` and a rule. |
+| Basket `/cart` | `--page-top` ★; one list (max 800px), 24px row padding, 72px photo; summary row under it. |
+| Checkout `/checkout` | `--page-top` ★; address 3fr │ order card 2fr (max 960px, `--stack` between), card sticky, 24px padding. |
+| Forms (`/sign-in`, `/dashboard/about`, `/dashboard/works/new`) | `--page-top` ★; one column max 560px, fields 24px apart, primary centred. |
+| System pages (404, error, payment unavailable) | `--page-top` ★; drawing → title → text → actions, 16px apart. |
+
 ## 9. Graphic elements
 
 - **Signature stroke:** the tail of the wordmark's stroke, used as a thin divider or underline accent — sparingly.
@@ -219,6 +248,8 @@ White space is a primary design material.
 - **Corners:** 8px for inputs and buttons, 12px for cards. Soft, not bubbly.
 - **Shadows:** none or one very soft elevation for overlays; prefer borders in `dust`.
 - **No:** gradients, glows, emoji in UI labels, decorative patterns behind text.
+- **Text fields and selects** (owner, 2026-12-26; `src/app/controls.css`): 48px tall, 1px `dust` border, 8px corners. On focus the border itself becomes a 2px `ink` line — no outline floating off the box, no glow. Buttons, chips and links keep the 2px outline ring with 2px offset.
+- **Select:** the same box as a text field, with a thin 1.5px chevron at the inline end (left in RTL); the placeholder option in `stone`. Where the browser allows styling the open list (`appearance: base-select`, Chromium), it is a `paper` card with a `dust` border, 12px corners, the overlay shadow, 44px rows, `cream` on hover and `seal-tint` for the chosen row. Other browsers show their own list.
 
 ## 10. Photography
 
@@ -232,6 +263,25 @@ White space is a primary design material.
 Every journey is as short as it can be. One goal and one primary action per screen; ask only for what is needed right now; buyers can add an item to the cart in ≤ 3 taps from the homepage; artists publish a first product without any tutorial.
 
 ---
+
+## 12. Prototypes (UI kit)
+
+`ui-kit/` is the prototype of the built site, not a separate design: it uses the same tokens (`ui-kit/css/tokens.css` = `src/tokens/tokens.css`), the same copy and sample data, and one screen per built page. Each kit screen is named after the component that builds it.
+
+| Kit screen | Route | Built by |
+|---|---|---|
+| صفحه‌ی آغاز | `/` | `ChooserDoors` |
+| خرید (desktop, phone) | `/shop` | `ShopHero`, `ListingStrip` |
+| صفحه‌ی کار | `/works/[id]` | `WorkDetail`, `AddToCart`, `ArtistCard` |
+| صفحه‌ی هنرمند | `/artists/[id]` | `ArtistProfile` |
+| سبد خرید | `/cart` | `CartView`, `CartLine` |
+| تحویل و پرداخت | `/checkout` | `CheckoutFlow`, `AddressPicker` |
+| پرداخت | `/checkout/unavailable` | system page |
+| فروش | `/sell` | `SellPitch`, `SellProcess`, `SellTerms` |
+| از هنرتان بگویید | `/dashboard/about` | `AboutForm` |
+| اولین کار | `/dashboard/works/new` | `WorkForm` |
+
+Rules: a page change that moves, adds or removes a block updates its kit screen in the same change; a page with no kit screen gets one before it ships; tokens are edited in `src/tokens/tokens.css` and copied to the kit.
 
 ## Acceptance Criteria for brand deliverables
 

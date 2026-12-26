@@ -61,7 +61,7 @@ test("phones show product cards in two columns", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/search?occasion=yalda");
   const cards = page.locator('a[href^="/works/"]:visible');
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(9);
   const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
   expect(Math.abs(a.y - b.y)).toBeLessThan(2);
 });

@@ -19,7 +19,7 @@ test("F-08: a clean list with photo, name, quantity and price; remove asks first
   await expect(page.getByTestId("cart-total")).toHaveText(/۱٬۳۵۰٬۰۰۰/);
   await page.reload();
   await expect(page.getByTestId("cart-total")).toHaveText(/۱٬۳۵۰٬۰۰۰/);
-  const remove = page.getByRole("button", { name: "حذف جاشمعی مسی چکش‌کاری‌شده از سبد" });
+  const remove = page.getByRole("button", { name: "حذف جاشمعی ورشو از سبد" });
   await remove.click();
   await page.getByRole("dialog").getByRole("button", { name: "انصراف" }).click();
   await expect(page.getByTestId("cart-total")).toHaveText(/۱٬۳۵۰٬۰۰۰/);

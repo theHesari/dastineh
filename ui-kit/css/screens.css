@@ -1,52 +1,45 @@
-/* Sample screens: site header, homepage hero halves, artist form, payment page. */
+/* Sample screens: frames, site header, shared page rhythm. Each frame pins the tokens of the window it
+   stands for (desktop ≥ 900px, phone < 600px), so spacing matches the app at that size (BRAND-SPEC §8). */
+.frames { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .frames--phones { grid-template-columns: repeat(2, 390px); justify-content: center; align-items: start; } }
 .frame { border: var(--line); border-radius: var(--r-card); overflow: hidden; background: var(--paper); min-width: 0; }
 .frame__label { padding: var(--s-2) var(--s-4); border-bottom: var(--line); font-size: var(--text-caption); color: var(--stone); background: var(--cream); }
-.frames { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+.frame__screen { --vh: 8px; --section: var(--s-9); --page-top: 128px; --stack: var(--s-8); --gutter: var(--s-6); text-align: start; }
 .frame--phone { max-width: 390px; width: 100%; justify-self: center; }
-@media (min-width: 1000px) {
-  .frames--split { grid-template-columns: minmax(0, 1fr) 390px; align-items: start; }
-}
+.frame--phone .frame__screen { --vh: 7.6px; --section: var(--s-8); --page-top: var(--s-8); --stack: var(--s-7); --gutter: var(--s-4); }
+.frame--phone .frame__screen { --text-h1: 1.375rem; --text-h2: 1.1875rem; --text-h3: 1.0625rem; }
+.frame--desktop .frame__screen { --text-h1: 1.75rem; --text-h2: 1.375rem; --text-h3: 1.125rem; }
 
-/* Site header */
-.site-head { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; padding: var(--s-4) var(--s-5); border-bottom: var(--line); }
-.site-head__brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); min-width: 0; }
-.site-head .wordmark { font-size: 1.5rem; }
-.site-head .seal-mark { width: 32px; height: 32px; }
+/* src/components/SiteHeader */
+.site-head { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; min-height: var(--header-h); padding: var(--s-3) var(--gutter); border-bottom: var(--line); }
+.site-head__brand { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
+.site-head .seal-mark { width: 36px; height: 36px; color: var(--seal); }
 .brand-line { font-size: var(--text-small); color: var(--stone); }
-.site-head__actions { display: flex; gap: var(--s-1); }
+.site-head__actions { display: flex; align-items: center; gap: var(--s-1) var(--s-3); }
+.switch { font-size: var(--text-small); color: var(--indigo); text-decoration: none; line-height: 1.4; padding-inline: var(--s-2); }
+.site-head--phone .switch { max-width: 9em; }
+.head-link { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding-inline: var(--s-2); color: var(--ink); font-weight: 600; font-size: var(--text-small); text-decoration: none; }
+.head-link svg { width: 20px; height: 20px; }
+.cart-count { min-width: 22px; height: 22px; border-radius: 999px; background: var(--seal); color: var(--paper); font-size: var(--text-caption); display: grid; place-items: center; }
 
-/* Hero — two equal halves (BRAND-SPEC §5 rule 2 exception) */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); }
-.hero__half { display: grid; gap: var(--s-5); align-content: start; padding: var(--s-7) var(--s-5); min-width: 0; }
-.hero__half--buyer { background: var(--paper); }
-.hero__half--artist { background: var(--indigo-tint); }
-.hero__half--artist .steps { color: var(--indigo); }
-.hero__half--artist .steps li { color: var(--ink); }
-.hero__half--artist .steps li::before { color: var(--indigo); }
-.hero__group { display: grid; gap: var(--s-3); }
-.hero__group .kit-label { color: var(--stone); }
-@media (min-width: 760px) {
-  .frame--desktop .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .frame--desktop .hero__half { padding: var(--s-8) var(--s-7); }
-  .frame--desktop .strip__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
+/* Page rhythm: --page-top under the header, --stack between groups, --section around sections. */
+.page-pad { display: grid; gap: var(--stack); padding: var(--page-top) var(--gutter) var(--section); }
+.page-center { justify-items: center; text-align: center; }
+.page-center > * { width: 100%; }
 
-/* Product strip under the hero */
-.strip { padding: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
-.strip__grid { display: grid; gap: var(--s-5) var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* src/components/ListingStrip */
+.strip { display: grid; gap: var(--s-5); padding: var(--section) var(--gutter); text-align: center; }
+.strip__grid { display: grid; gap: var(--s-6) var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.frame--desktop .strip__grid { grid-template-columns: repeat(auto-fit, minmax(180px, 240px)); justify-content: center; gap: var(--s-7) var(--s-5); }
+.page-pad .strip { padding: 0; }
 
-/* Artist form screen */
-.form-screen { display: grid; gap: var(--s-5); padding: var(--s-6) var(--s-5); }
-.form-screen__head { display: grid; gap: var(--s-2); }
-.form-screen__head p { color: var(--stone); font-size: var(--text-small); }
-.progress { display: flex; gap: var(--s-1); }
-.progress span { flex: 1; height: 4px; border-radius: 2px; background: var(--indigo-tint); }
-.progress span.is-done { background: var(--indigo); }
-.more { border-top: var(--line); padding-top: var(--s-4); }
-.more summary { cursor: pointer; color: var(--indigo); font-size: var(--text-small); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+/* src/components/QuantityStepper */
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--dust); border-radius: var(--r-control); min-height: 44px; }
+.stepper button { width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font: 600 1.125rem var(--font-ui); cursor: pointer; }
+.stepper output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
 
-/* Payment-not-available page */
-.notice { display: grid; gap: var(--s-5); justify-items: center; text-align: center; padding: var(--s-8) var(--s-5); }
-.notice .seal-mark { width: 56px; height: 56px; }
+/* Payment not active (system pages): drawing, title, text and actions close together. */
+.notice { display: grid; gap: var(--s-4); justify-items: center; text-align: center; padding: var(--page-top) var(--gutter) var(--section); }
+.notice__art { width: 220px; height: auto; margin-bottom: var(--s-2); }
 .notice p { color: var(--stone); margin-inline: auto; }
 .notice .row { justify-content: center; }

@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 test("F-07: artist page shows the maker, badge explanation and their works", async ({ page }) => {
   await page.goto("/artists/maryam");
   await expect(page.getByRole("heading", { level: 1, name: "مریم احمدی" })).toBeVisible();
-  await expect(page.getByText("سفالگر")).toBeVisible();
+  await expect(page.getByText("سفالگر · لالجین")).toBeVisible();
   await page.getByRole("button", { name: "دست‌ساز تأییدشده" }).click();
   await expect(page.getByText("تیم دستینه نمونه‌ی کار این هنرمند", { exact: false })).toBeVisible();
-  await expect(page.locator('a[href^="/works/"]:visible')).toHaveCount(1);
+  await expect(page.locator('a[href^="/works/"]:visible')).toHaveCount(2);
 });
 
 test("F-07: unverified artist has no badge", async ({ page }) => {

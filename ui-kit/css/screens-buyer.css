@@ -1,0 +1,75 @@
+/* Buyer screens — values copied from the app's CSS modules (named on each block). */
+
+/* ChooserDoors: two halves; verse + ghost button, quiet type, lots of air. */
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.doors__half { display: grid; align-content: center; padding-block: var(--s-9); min-height: calc(100 * var(--vh) - var(--header-h)); }
+.doors__half--artist { background: var(--indigo-tint); }
+.doors__inner { display: grid; gap: var(--s-5); justify-items: start; padding-inline: var(--gutter); max-width: 560px; }
+.doors__half:first-child .doors__inner { margin-inline-start: auto; }
+.doors .verse--hero q { font-size: var(--text-h3); line-height: 1.9; }
+.doors .verse cite { font-size: var(--text-caption); }
+
+/* ShopHero: one window tall; 40% air above the verse; arrow at the bottom centre. */
+.shop-hero { position: relative; display: grid; gap: var(--s-5); align-content: start; justify-items: center; text-align: center;
+  min-height: calc(100 * var(--vh) - var(--header-h)); padding: calc(40 * var(--vh)) var(--gutter) calc(var(--s-6) + 52px + var(--s-6)); }
+.shop-hero .search { max-width: 640px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; max-width: 760px; }
+.chip-divider { width: 1px; height: 20px; background: var(--dust); margin-inline: var(--s-2); }
+.frame--phone .chip-divider { display: none; }
+.scroll-cue { position: absolute; inset-inline: 0; bottom: var(--s-6); margin-inline: auto; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--dust); border-radius: 50%; background: var(--paper); color: var(--ink); }
+.scroll-cue svg { width: 24px; height: 24px; }
+
+/* WorkDetail: photo 7fr | details 5fr on wide screens, stacked on phones. */
+.work { display: grid; gap: var(--s-8); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; max-width: var(--max); margin-inline: auto; width: 100%; }
+.work__media { aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: var(--cream); }
+.work__media img { width: 100%; height: 100%; object-fit: cover; }
+.work__info { display: grid; gap: var(--s-6); justify-items: start; max-width: 480px; }
+.work__head { display: grid; gap: var(--s-2); justify-items: start; }
+.byline { font-size: var(--text-small); color: var(--stone); text-decoration: none; }
+.work__price { font-size: var(--text-h3); font-weight: 600; }
+.add-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.in-basket { font-size: var(--text-small); color: var(--stone); margin-top: calc(-1 * var(--s-4)); }
+.facts { display: grid; gap: var(--s-3); margin: 0; padding-block: var(--s-5); width: 100%; border-block: var(--line); }
+.facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s-3); }
+.facts dt { color: var(--stone); }
+.facts dd { margin: 0; }
+.maker { display: grid; gap: var(--s-3); justify-items: start; }
+.maker__story { color: var(--stone); font-size: var(--text-small); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.maker__more { font-size: var(--text-small); }
+.report-link { font-size: var(--text-small); color: var(--stone); }
+
+/* CartView: one flat list, then the summary row. */
+.cart { display: grid; gap: var(--s-6); max-width: 800px; margin-inline: auto; text-align: start; }
+.cart__list { margin: 0; padding: 0; list-style: none; border-top: var(--line); }
+.cart-line { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto 12ch; gap: var(--s-3) var(--s-4); align-items: center; padding-block: var(--s-5); border-bottom: var(--line); }
+.cart-line__thumb { width: 72px; height: 72px; border-radius: var(--r-control); object-fit: cover; }
+.cart-line__info { display: grid; gap: var(--s-1); min-width: 0; }
+.cart-line__info a { font-weight: 600; color: var(--ink); text-decoration: none; }
+.cart-line__info span { font-size: var(--text-small); color: var(--stone); }
+.cart-line__controls { display: flex; align-items: center; gap: var(--s-2); }
+.cart-line__controls .btn--text { color: var(--seal); font-weight: 400; font-size: var(--text-small); }
+.cart-line__total { font-weight: 600; text-align: end; white-space: nowrap; }
+.cart__summary { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; justify-content: space-between; }
+.cart__summary span { color: var(--stone); font-size: var(--text-small); }
+.cart__summary strong { font-size: var(--text-h3); }
+.frame--phone .cart-line { grid-template-columns: 72px minmax(0, 1fr) auto; }
+.frame--phone .cart-line__info { grid-column: 2 / -1; }
+.frame--phone .cart-line__controls { grid-column: 1 / 3; }
+
+/* CheckoutFlow: address 3fr | sticky order card 2fr. */
+.checkout { display: grid; gap: var(--stack); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); max-width: 960px; margin-inline: auto; text-align: start; }
+.checkout h2 { font-size: var(--text-h3); }
+.checkout__address, .checkout__summary { display: grid; gap: var(--s-4); align-content: start; align-self: start; }
+.checkout__address > .btn { justify-self: start; }
+.address-cards { display: grid; gap: var(--s-3); margin: 0; padding: 0; border: 0; }
+.address-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; padding: var(--s-4); border: 1px solid var(--dust); border-radius: var(--r-card); cursor: pointer; }
+.address-card.is-chosen { border-color: var(--seal); box-shadow: inset 0 0 0 1px var(--seal); }
+.address-card input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--seal); }
+.address-card__text { display: grid; gap: var(--s-1); }
+.address-card__text span { color: var(--stone); font-size: var(--text-small); }
+.address-card .btn--text { color: var(--seal); font-weight: 400; font-size: var(--text-small); min-height: 0; }
+.checkout__summary { padding: var(--s-5); border: var(--line); border-radius: var(--r-card); }
+.checkout__summary ul { display: grid; gap: var(--s-3); margin: 0; padding: 0 0 var(--s-4); list-style: none; border-bottom: var(--line); }
+.checkout__summary li { display: flex; justify-content: space-between; gap: var(--s-4); }
+.checkout__total { font-weight: 600; }
+.checkout__summary > .btn--text { justify-self: start; }

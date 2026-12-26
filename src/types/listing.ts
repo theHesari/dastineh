@@ -7,6 +7,7 @@ export interface Artist {
   city: string;
   verified: boolean;
   signatureUrl?: string;
+  photoUrl?: string; // workshop or hands photo (F-07)
 }
 
 export interface Term {
@@ -29,6 +30,7 @@ export interface WorkDetail extends Listing {
   materials: string | null;
   dimensions: string | null;
   stock: number;
+  artistBio: string | null;
   category: Term;
   occasions: Term[];
 }

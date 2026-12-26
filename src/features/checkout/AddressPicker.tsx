@@ -16,7 +16,7 @@ export function AddressPicker({ addresses, selected, onSelect, onDelete }: Props
         <div key={a.id} className={styles.card} data-selected={a.id === selected || undefined}>
           <label className={styles.choice}>
             <input type="radio" name="address" value={a.id} checked={a.id === selected} onChange={() => onSelect(a.id)} />
-            <span className={styles.who}>{a.recipient} · <bdi>{toPersianDigits(a.phone)}</bdi></span>
+            <span className={styles.who}>{a.recipient}{copy.common.listSeparator}<bdi>{toPersianDigits(a.phone)}</bdi></span>
             <span className={styles.where}>{[a.province, a.city, a.street].join(copy.common.listSeparator)}</span>
             <span className={styles.where}>{c.fields.postalCode}: <bdi>{toPersianDigits(a.postalCode)}</bdi></span>
           </label>

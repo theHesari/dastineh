@@ -7,7 +7,7 @@
 .head { display: grid; gap: var(--s-2); justify-items: start; }
 .byline { font-size: var(--text-small); color: var(--stone); text-decoration: none; }
 .byline:hover { color: var(--ink); text-decoration: underline; }
-.byline:focus-visible, .maker:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
+.byline:focus-visible, .maker:focus-visible, .more:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
 .head h1 { overflow-wrap: anywhere; }
 .price { font-size: var(--text-h3); font-weight: 600; font-variant-numeric: tabular-nums; }
 .facts { display: grid; gap: var(--s-3); margin: 0; padding-block: var(--s-5); width: 100%; border-block: var(--line); }
@@ -15,6 +15,10 @@
 .facts dt { color: var(--stone); }
 .facts dd { margin: 0; }
 .maker { color: inherit; text-decoration: none; }
+/* F-07.R9: who made it, with the first lines of their story and a way to read the rest. */
+.makerBlock { display: grid; gap: var(--s-3); justify-items: start; }
+.story { color: var(--stone); font-size: var(--text-small); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.more { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); }
 
 @media (min-width: 900px) {
   .work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: start; }

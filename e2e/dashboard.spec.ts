@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import sharp from "sharp";
-import { resetAuth, signIn } from "./helpers/auth";
+import { db, resetAuth, signIn } from "./helpers/auth";
 
 test.beforeEach(() => resetAuth());
 test.afterAll(() => resetAuth());
@@ -28,4 +28,22 @@ test("F-12: an artist sees their works, adds one, gets a success note, and can s
 test("a signed-in buyer without an artist profile is pointed to /sell", async ({ page }) => {
   await signIn(page, "09130000031", { name: "علی", next: "/dashboard" });
   await expect(page.getByRole("link", { name: "فروش در دستینه" })).toHaveAttribute("href", "/sell");
+});
+
+test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyers read it on the artist page", async ({ page }) => {
+  await signIn(page, "09130000032", { name: "لیلا", next: "/dashboard/works/new" });
+  await page.goto("/dashboard");
+  const panel = page.getByRole("region", { name: "معرفی شما" });
+  await expect(panel).toContainText("کاسه و بشقاب سفالی می‌سازم");
+  await panel.getByRole("link", { name: "ویرایش معرفی" }).click();
+  await expect(page.getByLabel("هنر شما")).toHaveValue("سفالگر");
+  await page.getByLabel("داستان کارتان").fill("سفال لعابی می‌سازم.\n\nکارگاهم در همدان است.");
+  await page.getByRole("button", { name: "ذخیره‌ی معرفی" }).click();
+  await expect(page).toHaveURL(/\/dashboard\/works\/new$/); // no works yet, so it leads on to the first work
+  const sql = db();
+  const [a] = await sql`select a.id from artists a join users u on u.id = a.user_id where u.phone = '09130000032'`;
+  await sql.end();
+  await page.goto(`/artists/${a.id}`);
+  const about = page.getByRole("region", { name: "درباره‌ی لیلا" });
+  await expect(about).toContainText("کارگاهم در همدان است.");
 });

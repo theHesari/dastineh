@@ -34,10 +34,10 @@
     ],
     verdicts: { ok: "مجاز برای همه‌ی متن‌ها", limited: "فقط حاشیه، نه متن", no: "ممنوع" },
     typeScale: [
-      { cls: "t-display", name: "Display", spec: "32→44 / 700", sample: "کار دست، با امضای سازنده‌اش" },
-      { cls: "t-h1", name: "H1", spec: "26→34 / 700", sample: "اولین کارتان را بگذارید" },
-      { cls: "t-h2", name: "H2", spec: "21→26 / 600", sample: "تازه از کارگاه‌ها" },
-      { cls: "t-h3", name: "H3", spec: "18→20 / 600", sample: "کاسه‌ی سفالی لعاب‌دار" },
+      { cls: "t-display", name: "Display", spec: "28→36 / 600", sample: "کار دست، با امضای سازنده‌اش" },
+      { cls: "t-h1", name: "H1", spec: "22→28 / 600", sample: "اولین کارتان را بگذارید" },
+      { cls: "t-h2", name: "H2", spec: "19→22 / 600", sample: "تازه از کارگاه‌ها" },
+      { cls: "t-h3", name: "H3", spec: "17→18 / 600", sample: "کاسه‌ی سفالی لعاب‌دار" },
       { cls: "t-body", name: "Body", spec: "16 / 400 / 1.8", sample: "این کاسه را مریم احمدی در کارگاهش در لالجین ساخته و با دست لعاب داده است." },
       { cls: "t-small", name: "Small", spec: "14 / 400", sample: "ارسال با دستینه، از کارگاه تا در خانه" },
       { cls: "t-caption", name: "Caption", spec: "13 / 400", sample: "۴۸۰٬۰۰۰ تومان · لالجین" },
@@ -45,12 +45,17 @@
     ],
     space: [4, 8, 12, 16, 24, 32, 48, 64, 96],
     radii: [{ v: 8, label: "کنترل‌ها" }, { v: 12, label: "کارت‌ها" }],
+    // Same sample works as the app's seed (src/db/sample), photos from Unsplash (public/samples/CREDITS.md).
     products: [
-      { title: "کاسه‌ی سفالی لعاب‌دار", maker: "مریم احمدی", city: "لالجین", price: 480000, verified: true, icon: "bowl" },
-      { title: "گوشواره‌ی نقره‌ی دست‌ساز", maker: "سارا نوری", city: "اصفهان", price: 1250000, verified: true, icon: "earring" },
-      { title: "رومیزی سوزن‌دوزی بلوچ", maker: "فاطمه ریگی", city: "زاهدان", price: 960000, verified: false, icon: "cloth" },
-      { title: "جاشمعی مسی چکش‌کاری‌شده", maker: "علی رضایی", city: "کاشان", price: 390000, verified: true, icon: "candle" },
+      { title: "کاسه‌ی سفالی لعاب‌دار", maker: "مریم احمدی", city: "لالجین", price: 480000, verified: true, img: "bowl-green" },
+      { title: "گوشواره‌ی نقره‌ی دست‌ساز", maker: "سارا نوری", city: "اصفهان", price: 1250000, verified: true, img: "jewel-earrings-green" },
+      { title: "رومیزی سوزن‌دوزی بلوچ", maker: "فاطمه ریگی", city: "زاهدان", price: 960000, verified: false, img: "textile-red" },
+      { title: "جاشمعی ورشو", maker: "علی رضایی", city: "کاشان", price: 390000, verified: true, img: "candle-holder" },
+      { title: "ظرف‌های ماهی با لعاب فیروزه‌ای", maker: "مریم احمدی", city: "لالجین", price: 720000, verified: true, img: "bowl-closeup" },
+      { title: "گلدان کوچک فیروزه‌ای", maker: "کاوه یزدانی", city: "میبد", price: 340000, verified: false, img: "vase-green" },
+      { title: "قوری مسی چکش‌خورده", maker: "علی رضایی", city: "کاشان", price: 1850000, verified: true, img: "copper-teapot" },
+      { title: "گلیم دست‌باف قشقایی", maker: "نرگس بهرامی", city: "شیراز", price: 4800000, verified: true, img: "rug-asli" },
     ],
-    artist: { name: "مریم احمدی", craft: "سفالگر", city: "لالجین", works: 24 },
+    artist: { name: "مریم احمدی", craft: "سفالگر", city: "لالجین", photo: "artist-potter2", bio: "پانزده سال است پشت چرخ سفالگری می‌نشینم. خاک را از اطراف لالجین می‌آورم و لعاب فیروزه‌ای را خودم می‌سازم؛ برای همین هیچ دو کاسه‌ای مثل هم درنمی‌آید." },
   };
 })();

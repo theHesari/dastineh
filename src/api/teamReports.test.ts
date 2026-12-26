@@ -17,7 +17,7 @@ afterAll(async () => {
 
 it("lists open reports grouped by work with their reasons", async () => {
   const r = (await listOpenReports()).find((x) => x.workId === "candle");
-  expect(r).toMatchObject({ title: "جاشمعی مسی چکش‌کاری‌شده", artistName: "علی رضایی", count: 2 });
+  expect(r).toMatchObject({ title: "جاشمعی ورشو", artistName: "علی رضایی", count: 2 });
   expect(r?.reasons.sort()).toEqual(["factory", "resold"]);
 });
 

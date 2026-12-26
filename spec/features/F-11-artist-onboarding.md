@@ -17,7 +17,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 
 ## 4. Requirements
 - **F-11.R1** Sign-up MUST ask only for name, mobile number and verification code (Product Spec §C.2).
-- **F-11.R2** After a correct code, a new artist MUST land directly on the first-work screen, with no other required step between (UC-3).
+- **F-11.R2** After a correct code, a new artist MUST land on the story step (R14) and then the first-work screen, with no other step between (owner request, 2026-12-26 — replaces "directly on the first-work screen").
 - **F-11.R3** The first-work screen MUST be titled «اولین کارتان را بگذارید».
 - **F-11.R4** Required fields MUST be at least one photo, a title, a price and a category; with these present the artist MUST be able to publish.
 - **F-11.R5** All other fields MUST be optional, marked as optional, and fillable later.
@@ -26,12 +26,13 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - **F-11.R8** The artist SHOULD be prompted for photo alt text; a default is generated from the title (Technical Spec §2.6).
 - **F-11.R9** Photo tips MAY be shown while uploading and MUST never be a required step (Brand Spec §10).
 - **F-11.R10** The publish action «انتشار» is the only primary (`indigo`); no verse in these screens (Brand Spec §4 rule 3, §5 rule 2).
-- **F-11.R11** Profile details (photo, bio, city, craft, signature) and payout details MUST NOT be asked at sign-up (Product Spec §C.2, §C.6).
+- **F-11.R11** Photo, signature and payout details MUST NOT be asked at sign-up (Product Spec §C.2, §C.6). Craft, city and story are asked once, in the story step (R14).
+- **F-11.R14** The story step «از هنرتان بگویید» (`/dashboard/about`) MUST ask craft (required, ≤ 40 characters), city (optional, ≤ 60) and the story of their work (required, ≤ 1,200; paragraphs kept, runs of blank lines collapsed). One `indigo` primary «ذخیره و ادامه»; no verse. An artist with a story is never sent back to it; they edit it from the dashboard (F-12.R11). Saving only ever changes the signed-in artist's own profile.
 - **F-11.R12** After publishing, the artist sees a success message; the work appears in F-04/F-05 and on their artist page (F-07).
 - **F-11.R13** Errors use icon + message and are tied to their field (`aria-invalid`, `aria-describedby`).
 
 ## 5. Use cases
-- **F-11.UC1 (was UC-3)** Given a new visitor taps the "start selling" button, When they enter their name, phone and the verification code, Then they land directly on "add your first work", with no other required step in between.
+- **F-11.UC1 (was UC-3)** Given a new visitor taps the "start selling" button, When they enter their name, phone and the verification code, Then they tell their story (craft, city, a few sentences) and land on "add your first work".
 - **F-11.UC2 (was UC-4)** Given an artist on "add your first work", When they add at least one photo, a title, a price and a category, Then they can publish; all other fields are optional and can be filled later.
 - **F-11.UC3** Given an artist who types «۴۸۰۰۰۰» in price, When they leave the field, Then it shows «۴۸۰٬۰۰۰».
 
@@ -63,3 +64,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - Category from the fixed list; optional: description, materials, dimensions, stock, occasions, photo alt text.
 - One photo per work for now: JPEG/PNG/WebP up to 8 MB, real format checked, re-encoded to WebP (max 1600px) which drops EXIF/GPS; stored on local disk (`uploads/`, served at `/media/<uuid>.webp`) until object storage is chosen.
 - Works go live on publish; the artist comes from the session, never the form.
+
+## 11. Phase 6 (2026-12-26)
+- [x] F-11.R14: `src/api/about.test.ts` (save/read, own profile only, empty/whitespace/over-long refused); `e2e/onboarding.spec.ts` (sign-up → story → first work).
+- Migration `005_artist_story.sql`: `artists.photo_url`, `bio` ≤ 1,200 characters.

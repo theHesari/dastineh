@@ -35,10 +35,10 @@
 
   const productCard = (p) => `
     <a class="card" href="#screens">
-      <div class="card__media">${I[p.icon]}</div>
+      <div class="card__media">${p.img ? `<img src="img/${p.img}.webp" alt="" loading="lazy">` : I.image}${p.verified ? `<span class="card__badge">${badge()}</span>` : ""}</div>
       <div class="card__body">
         <span class="card__title">${p.title}</span>
-        <span class="card__maker">${p.maker} · ${p.city} ${p.verified ? badge() : ""}</span>
+        <span class="card__maker">${p.maker} · ${p.city}</span>
         <span class="card__price">${price(p.price)}</span>
       </div>
     </a>`;

@@ -26,6 +26,7 @@ The page for one work at `/works/[id]`: photos, price, the details a buyer needs
 - **F-06.R8** Every photo MUST have meaningful alt text, defaulting from the title (Technical Spec §2.6).
 - **F-06.R9** Photos MUST be served in modern formats at responsive sizes, lazy-loaded below the fold; the page SHOULD reach LCP ≤ 2.5s on a mid-range phone over Iranian 4G (Technical Spec §3.1–3.2).
 - **F-06.R10** The page MUST be server-rendered (Technical Spec §7).
+- **F-06.R13** Under the maker card, the page MUST show the first paragraph of the artist's story (at most three lines) and a link «بیشتر درباره‌ی {name}» to their page, when they have a story (Phase 6).
 - **F-06.R11** Optional fields the artist left empty MUST be omitted, not shown as blank (F-11.R5).
 - **F-06.R12** The report link (F-15) is a quiet secondary link, never a second primary.
 

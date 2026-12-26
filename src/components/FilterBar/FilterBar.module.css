@@ -8,5 +8,4 @@
   background: var(--paper); color: var(--ink); font: 400 var(--text-small) / 1.6 var(--font-ui);
 }
 .input::placeholder { color: var(--stone); }
-.input:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 @media (max-width: 599px) { .divider { display: none; } }

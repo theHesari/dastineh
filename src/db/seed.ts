@@ -1,36 +1,30 @@
 import type { Sql } from "postgres";
 import { normalizeFa } from "@/lib/normalize";
-import { listings } from "@/fixtures/listings";
+import { sampleArtists } from "./sample/artists";
+import { sampleWorks } from "./sample/works";
 
-// Fictional sample catalog (from the approved UI kit).
+// Fictional sample catalog for dev and tests; photos from Unsplash (public/samples/CREDITS.md).
 const categories = [["decor", "دکور خانه"], ["jewelry", "زیورآلات"], ["kitchen", "ظرف و آشپزخانه"]];
 const occasions = [["yalda", "یلدا"], ["nowruz", "نوروز"], ["gift", "هدیه"]];
-const placement: Record<string, { category: string; occasions: string[] }> = {
-  bowl: { category: "kitchen", occasions: ["yalda", "gift"] },
-  earring: { category: "jewelry", occasions: ["gift", "nowruz"] },
-  cloth: { category: "decor", occasions: ["yalda"] },
-  candle: { category: "decor", occasions: ["yalda", "nowruz"] },
-};
-
-// Sample details for one work, to exercise the product page (F-06).
-const details: Record<string, Record<string, string>> = {
-  bowl: { description: "کاسه‌ای سفالی با لعاب فیروزه‌ای که در کارگاهی در لالجین ساخته و پخته شده است.", materials: "سفال، لعاب", dimensions: "قطر ۱۸ سانتی‌متر، ارتفاع ۸ سانتی‌متر" },
-};
 
 export const seed = async (sql: Sql) => {
-  for (const [position, [slug, name]] of categories.entries()) await sql`insert into categories ${sql({ slug, name, position })}`;
-  for (const [position, [slug, name]] of occasions.entries()) await sql`insert into occasions ${sql({ slug, name, position })}`;
-  for (const [i, l] of listings.entries()) {
-    const { id, name, craft, city, verified } = l.artist;
-    await sql`insert into artists ${sql({ id, name, craft, city, verified })} on conflict do nothing`;
-    const p = placement[l.id];
-    await sql`insert into works ${sql({
-      id: l.id, artist_id: id, title: l.title, price: l.price, category_slug: p.category,
-      placeholder_icon: l.placeholderIcon ?? null, search_text: normalizeFa(`${l.title} ${name}`),
-      search_compact: normalizeFa(`${l.title} ${name}`).replace(/ /g, ""),
-      ...(details[l.id] ?? {}),
-      published_at: new Date(Date.UTC(2026, 11, 20 + i)),
-    })}`;
-    for (const o of p.occasions) await sql`insert into work_occasions ${sql({ work_id: l.id, occasion_slug: o })}`;
+  for (const [position, [slug, name]] of categories.entries()) await sql`insert into categories ${sql({ slug, name, position })} on conflict do nothing`;
+  for (const [position, [slug, name]] of occasions.entries()) await sql`insert into occasions ${sql({ slug, name, position })} on conflict do nothing`;
+  for (const a of sampleArtists) {
+    const row = { id: a.id, name: a.name, craft: a.craft, city: a.city, verified: a.verified, bio: a.bio, photo_url: a.photo && `/samples/artists/${a.photo}.webp` };
+    await sql`insert into artists ${sql(row)} on conflict (id) do update set craft = excluded.craft, bio = excluded.bio, photo_url = excluded.photo_url`;
+  }
+  const names = new Map(sampleArtists.map((a) => [a.id, a.name]));
+  for (const [i, w] of sampleWorks.entries()) {
+    const text = normalizeFa(`${w.title} ${names.get(w.artist)}`);
+    const row = {
+      id: w.id, artist_id: w.artist, title: w.title, price: w.price, category_slug: w.category,
+      image_url: `/samples/works/${w.photo}.webp`, image_alt: w.alt, search_text: text, search_compact: text.replace(/ /g, ""),
+      description: w.description ?? null, materials: w.materials ?? null, dimensions: w.dimensions ?? null,
+      published_at: new Date(Date.UTC(2026, 11, 20, 0, i)), // the order the list gives, oldest first
+    };
+    await sql`insert into works ${sql(row)} on conflict (id) do update set title = excluded.title, image_url = excluded.image_url,
+      image_alt = excluded.image_alt, description = excluded.description, materials = excluded.materials`;
+    for (const o of w.occasions) await sql`insert into work_occasions ${sql({ work_id: w.id, occasion_slug: o })} on conflict do nothing`;
   }
 };

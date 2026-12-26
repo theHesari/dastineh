@@ -7,15 +7,17 @@ test("F-19: the Nowruz page uses its approved verse and lists its works", async 
   await page.goto("/occasions/nowruz");
   await expect(page.getByText("برآمد باد صبح و بوی نوروز")).toBeVisible();
   await expect(page.locator("cite")).toContainText("سعدی");
-  await expect(page.locator(card)).toHaveCount(2);
+  await expect(page.locator(card)).toHaveCount(9);
   await expect(page.locator("main svg[aria-hidden='true']").first()).toBeVisible();
 });
 
-test("F-19.R3: an occasion without an approved verse shows its name, no verse", async ({ page }) => {
+test("F-19.R2: Yalda and gift carry their own verses", async ({ page }) => {
+  await page.goto("/occasions/gift");
+  await expect(page.getByText("از گلستان من بِبَر ورقی")).toBeVisible();
   await page.goto("/occasions/yalda");
-  await expect(page.getByRole("heading", { level: 1, name: "یلدا" })).toBeVisible();
-  await expect(page.locator("blockquote")).toHaveCount(0);
-  await expect(page.locator(card)).toHaveCount(3);
+  await expect(page.getByText("واندر آن ظلمتِ شب، آبِ حیاتم دادند")).toBeVisible();
+  await expect(page.locator("cite")).toContainText("حافظ");
+  await expect(page.locator(card)).toHaveCount(9);
 });
 
 test("the /shop occasion chips open occasion pages", async ({ page }) => {

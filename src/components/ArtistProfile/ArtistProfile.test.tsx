@@ -8,3 +8,11 @@ it("suggests a next step when an artist has no works yet", () => {
   expect(screen.getByText(copy.common.artist.noWorks("سارا"))).toBeInTheDocument();
   expect(screen.getByRole("link", { name: copy.common.artist.browseAll })).toHaveAttribute("href", "/shop");
 });
+
+it("lets buyers read the artist's story under its own heading, paragraphs kept", () => {
+  const bio = "از کودکی کنار چرخ پدرم بزرگ شدم.\n\nلعاب‌ها را خودم می‌سازم.";
+  const { container } = render(<ArtistProfile artist={{ id: "a", name: "مریم", craft: "سفالگر", city: "لالجین", verified: false, bio, works: [], photoUrl: "/samples/artists/maryam.webp" }} />);
+  const about = screen.getByRole("region", { name: copy.about.heading("مریم") });
+  expect(about).toHaveTextContent("لعاب‌ها را خودم می‌سازم.");
+  expect(container.querySelector("header img")).toHaveAttribute("src", "/samples/artists/maryam.webp");
+});

@@ -15,7 +15,7 @@ for (const path of ["/", "/shop", "/sell", "/search?occasion=yalda", "/search?q=
 test("no axe violations on the signed-in artist screens", async ({ page }) => {
   await resetAuth();
   await signIn(page, "09130000040", { name: "نرگس", next: "/dashboard/works/new" });
-  for (const path of ["/dashboard/works/new", "/dashboard"]) {
+  for (const path of ["/dashboard/works/new", "/dashboard", "/dashboard/about"]) {
     await page.goto(path);
     await expect(page.locator("[aria-busy='true']")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).analyze();

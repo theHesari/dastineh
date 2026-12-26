@@ -19,6 +19,13 @@ it("pins brand line, verses and badge to the spec", () => {
   expect(copy.common.badge).toBe("دست‌ساز تأییدشده");
 });
 
+it("gives every sample occasion its Brand §4 verse, as Ganjoor spells it", () => {
+  const v = copy.occasions.verses;
+  expect(v.yalda?.text).toBe("دوش وقتِ سَحَر، از غُصّه نجاتم دادند\nواندر آن ظلمتِ شب، آبِ حیاتم دادند");
+  expect(v.nowruz?.text).toBe("برآمد باد صبح و بوی نوروز\nبه کام دوستان و بخت پیروز");
+  expect(v.gift?.text).toBe("به چه کار آیدت ز گل طبقی؟\nاز گلستان من بِبَر ورقی");
+});
+
 it("states two seller plans and the main policies", () => {
   expect(copy.sell.terms.plans.map((p) => [p.monthly, p.pct])).toEqual([["۴۹۰٬۰۰۰", "۱۰٪"], ["۱٬۴۹۰٬۰۰۰", "۴٪"]]);
   expect(copy.sell.terms.items.map((i) => i.title)).toEqual(["ارسال", "تسویه", "مرجوعی", "انتشار و بررسی"]);

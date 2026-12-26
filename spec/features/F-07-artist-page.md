@@ -24,6 +24,7 @@ The public page of one artist: who they are, where they work, their craft, their
 - **F-07.R8** Names, craft and city MUST be bidi-isolated so mixed-direction text doesn't reorder the line.
 - **F-07.R9** The works grid follows Brand Spec §8: 2 columns on phones, 3–4 on desktop.
 - **F-07.R10** The page SHOULD be server-rendered (Technical Spec §7).
+- **F-07.R11** The artist's story (F-11.R14) MUST appear under its own heading «درباره‌ی {name}», between the head and the works, with its paragraphs kept (owner request, 2026-12-26). The photo slot shows a workshop or hands photo when there is one; sample artists never use a stranger's face.
 
 ## 5. Use cases
 - **F-07.UC1** Given a buyer on a product page, When they tap the maker link, Then they see that artist's page with their works.
@@ -47,7 +48,7 @@ The public page of one artist: who they are, where they work, their craft, their
 
 ## 9. Open questions
 - Route for the artist page (not decided anywhere).
-- `Artist` type has no photo or bio fields yet.
+- `Artist` has `photoUrl`; `ArtistDetail` has `bio` (Phase 6).
 - Does the page get a verse? Brand §4 allows verses only in heroes and lists none for artist pages, so assume none unless Brand Spec adds one.
 - What next step does an artist page with no published works suggest (UC3)?
 - Does the page show reviews (F-14) or a report link (F-15)?

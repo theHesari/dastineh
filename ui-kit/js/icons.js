@@ -30,6 +30,8 @@
     error: line('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5"/><path d="M12 16.2h.01"/>'),
     no: line('<circle cx="12" cy="12" r="8.5"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4"/>'),
     back: line('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>'),
+    down: line('<path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>'),
+    spark: line('<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5a3.5 3.5 0 0 0 3.5 3.5A3.5 3.5 0 0 0 12 15.5 3.5 3.5 0 0 0 8.5 12 3.5 3.5 0 0 0 12 8.5z"/>'),
     arrow: line('<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>'),
     // Placeholder drawings standing in for product photography.
     bowl: line('<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 19.5h6"/><path d="M7 8c1.5-1 3-1 4.5 0s3 1 4.5 0"/>'),

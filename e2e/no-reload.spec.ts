@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { makeTeam, resetAuth, setKnownCode, signIn } from "./helpers/auth";
+import { makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
 
 // Works created here must not leak into other specs' search results.
 test.afterAll(() => resetAuth());
@@ -80,7 +80,8 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.getByRole("button", { name: "ورود", exact: true }).click();
   await page.getByLabel("نام شما").fill("نرگس");
   await page.getByRole("button", { name: "ساختن حساب" }).click();
-  await page.waitForURL(/\/dashboard\/works\/new/);
+  await page.waitForURL(/\/dashboard\/about/);
+  await tellStory(page);
   await expect(page.getByRole("heading", { name: "اولین کارتان را بگذارید" })).toBeVisible({ timeout: 15_000 });
   await stillAlive(page, "sign-in");
   const png = await sharp({ create: { width: 40, height: 50, channels: 3, background: "#2b3a67" } }).png().toBuffer();

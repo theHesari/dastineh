@@ -10,6 +10,5 @@
   font: 400 var(--text-body) / 1.6 var(--font-ui);
 }
 .field :where(input, select, textarea)::placeholder { color: var(--stone); }
-.field :where(input, select, textarea):focus-visible { outline: var(--focus-dark); outline-offset: 2px; border-color: var(--ink); }
 :global(.on-sand) .field :where(input, select, textarea) { border-color: var(--stone); }
 .hasError :where(input, select, textarea) { border-color: var(--error); }

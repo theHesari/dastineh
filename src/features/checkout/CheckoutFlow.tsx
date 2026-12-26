@@ -66,7 +66,7 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
             ))}
           </ul>
         ) : <div aria-busy="true" style={{ minHeight: 80 }} />}
-        <p className={styles.total}>{copy.cart.count(toPersianDigits(count))} · {copy.cart.total}: <bdi data-testid="checkout-total">{formatToman(total)} {t}</bdi></p>
+        <p className={styles.total}>{copy.cart.count(toPersianDigits(count))}{copy.common.listSeparator}{copy.cart.total}: <bdi data-testid="checkout-total">{formatToman(total)} {t}</bdi></p>
         <Button variant="text" href="/cart">{c.editCart}</Button>
         {!chosen && <p className={styles.note}>{c.chooseAddress}</p>}
         <Button block disabled={!chosen || !query.data} onClick={pay}>{c.pay}</Button>
