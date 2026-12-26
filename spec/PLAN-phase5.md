@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
+**Status:** done — merged 2026-12-26 (`b3e28f4`).
+
 **Goal (owner, 2026-12-26):** a clean basket list (photo, name, quantity, price, total; remove, +/−); a delivery step before payment where a signed-in buyer picks one of several saved addresses (or adds one); a confirm dialog before committing actions and toasts after them; the product page shows whether the work is already in the basket and how many, and lets the buyer choose a quantity; `/shop` opens on the search and the chips only, with a moving arrow at the bottom that scrolls to the works.
 
 **Architecture:** Migration `004_addresses.sql` (`addresses`, one user → many). `src/api/addresses.ts` (owner-scoped reads/writes), Server Actions in `src/features/checkout`. Feedback layer in `src/features/feedback`: a Zustand toast store and a promise-based `confirm()` store, rendered once by `FeedbackHost` in `Providers`; presentational `Toaster` and `ConfirmDialog` (native `<dialog>`) in `src/components`. Cart store gains `add(id, qty)`. No full page loads (Tech §10).

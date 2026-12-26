@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
+**Status:** done — merged 2026-12-25 (`c222249`). The cart grouped by artist was later replaced by one flat list (Phase 5).
+
 **Goal:** Real data behind the buyer side: search and browse (F-04, F-05), product page (F-06), artist page (F-07), cart (F-08), cart → payment-unavailable (F-09), report a listing (F-15).
 
 **Architecture:** PostgreSQL via the `postgres` client (tagged SQL, no ORM). Plain SQL migrations in `db/migrations`, a seed from the fixtures. All reads in `src/api/*` (server-only functions called by server components); writes via Server Actions. The cart lives in the browser (`localStorage`) — no account needed until checkout (F-09).

@@ -1,6 +1,6 @@
 # F-14 Reviews
 
-**Status:** planned — blocked until online payment (no orders in v1) · **Phase:** after payments · **Depends on:** F-09, F-10, F-16 · **Used by:** F-06, F-07
+**Status:** blocked — needs online payment and delivered orders (v1 creates no orders); no review code, table or copy exists · **Phase:** after payments · **Depends on:** F-09, F-10, F-16 · **Used by:** F-06, F-07
 
 ## 1. Summary
 After an order is delivered, the buyer can say what they thought of the work. The prompt asks what they liked as well as what could be better, so reviews help other buyers and are fair to the artist. It builds trust on both sides.
@@ -8,7 +8,7 @@ After an order is delivered, the buyer can say what they thought of the work. Th
 ## 2. Definitions
 - **review** — a buyer's comment on a work they received.
 - **delivered** — the order state set by Dastineh-managed shipping (F-16) when the work reaches the buyer.
-- **review prompt** — «از این کار بگویید: چه چیزش را دوست داشتید؟ چه چیزی بهتر می‌شد؟»
+- **review prompt** — «از این کار بگویید: چه چیزش را دوست داشتید؟ چه چیزی بهتر می‌شد؟» (Brand Spec §3).
 
 ## 3. Users and entry points
 - Buyers, after delivery of an order (entry point to be decided; see Open questions).
@@ -33,14 +33,17 @@ After an order is delivered, the buyer can say what they thought of the work. Th
 - [ ] F-14.R5: no verse on the review form (e2e).
 
 ## 7. Copy keys
-New copy needed (translation-quality review): review prompt key (wording approved in Brand Spec §3), form labels, submit action, thank-you message.
+None yet; the prompt is only in Brand Spec §3, not in `src/copy`. New copy needed (translation-quality review): review prompt key (wording approved in Brand Spec §3), form labels, submit action, thank-you message.
 
 ## 8. References
-- Product Spec §D.2, Principles 3 and 6 · Brand Spec §3 (review prompt), §4 rule 3 · Technical Spec §1.4.
+- Product Spec §D.2, §E.4, Principles 3 and 6 · Brand Spec §3 (review prompt), §4 rule 3 · Technical Spec §1.4.
+- Code: none.
 
 ## 9. Open questions
 - Is there a rating (stars or similar), or text only?
 - Where are reviews shown: product page (F-06), artist page (F-07), or both?
 - Can the artist reply? Can a review be edited or removed, and does the Dastineh team moderate them (F-18)?
 - How is the buyer reminded to review without spam (one message? none?)
-- v1 creates no orders (Product §E.4), so reviews can only start once payments go live.
+
+## 10. Decisions and implementation notes
+- Blocked: v1 creates no orders (Product Spec §E.4, F-09.R3), and delivery depends on F-16, so reviews can only start once payments go live. Nothing is built.

@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
+**Status:** done — merged 2026-12-25 (`748f284`). Since Phase 6 a story step (F-11.R14) comes before the first work.
+
 **Goal:** An artist goes from `/sell` to a published work: phone sign-in with a one-time code (F-10), first work (F-11), and a dashboard listing their works (F-12, works only — orders and earnings wait for payments).
 
 **Architecture:** Users, sessions and one-time codes in Postgres (migration `002_auth.sql`). Codes and session tokens are stored hashed. Session = httpOnly cookie. Server Actions in `src/features/auth|works` do all writes; components stay presentational (Tech §8). Photos are re-encoded with `sharp` to WebP (strips metadata) and stored under `uploads/`, served by a route handler.

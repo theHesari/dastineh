@@ -3,7 +3,7 @@
 > How the product must behave technically: non-functional requirements and architecture decisions. No implementation details.
 > What we build: [Product Spec](PRODUCT-SPEC.md). Identity: [Brand Spec](BRAND-SPEC.md).
 
-Status: draft v0.1 · Last updated: 2026-12-25
+Status: draft v0.2 · Last updated: 2026-12-26
 
 Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision says otherwise, **MAY** = optional.
 
@@ -12,7 +12,7 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 ## 1. Overall Technical Requirements
 1. The UI MUST be right-to-left (RTL) Persian throughout, including layout mirroring, icons with direction, and form alignment.
 2. The UI MUST be mobile-first and fully responsive from 320px to wide desktop.
-3. Design tokens (color, type, spacing, radius) MUST come from the [Brand Spec](BRAND-SPEC.md) and be defined in one place, so components never hard-code values.
+3. Design tokens (color, type, spacing, radius) MUST come from the [Brand Spec](BRAND-SPEC.md) and be defined in one place (`src/tokens/tokens.css`), so components never hard-code values.
 4. Numbers, prices and dates MUST be shown with Persian digits; prices in Toman; dates in the Solar Hijri (Jalali) calendar.
 5. Light mode only for v1. Dark mode MAY be added later with its own verified contrast table.
 
@@ -27,32 +27,36 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 ## 3. Performance
 1. Homepage and product pages SHOULD reach Largest Contentful Paint ≤ 2.5s on a mid-range phone over a typical Iranian 4G connection.
 2. Product images MUST be served in modern formats at responsive sizes and lazy-loaded below the fold.
-3. Fonts: Vazirmatn MUST be self-hosted and subset; text MUST remain visible while fonts load.
+3. Fonts: Vazirmatn MUST be self-hosted and subset; text MUST remain visible while fonts load. Fonts come from npm (@fontsource); digits use IBM Plex Sans Arabic through a digits-only face (`src/tokens/digits.css`, 2026-12-26: owner choice).
 
 ## 4. Availability in Iran
 1. The site MUST work without depending on services commonly blocked or unreliable in Iran (e.g. Google Fonts, Google Maps, foreign CDNs at runtime). All runtime assets SHOULD be self-hosted or on providers reachable from Iran.
-2. When payments go live, they MUST use an Iranian payment gateway (Shaparak-connected). **v1 has no payment gateway** — the pay action routes to an explanation page (Product Spec §E.4).
+2. When payments go live, they MUST use an Iranian payment gateway (Shaparak-connected). **v1 has no payment gateway** — the pay action routes to an explanation page (Product Spec §E.3).
 3. Sign-in MUST work with an Iranian mobile number + one-time SMS code.
-   - **No SMS provider yet.** In development mode only, the one-time code is shown on screen instead of sent. This MUST be impossible to enable in production (build-time flag, off by default).
+   - **No SMS provider yet.** In development mode only, the one-time code is shown on screen instead of sent. This MUST be impossible to enable in production: the code is shown only when `DEV_OTP=on` (set by `npm run dev`) and never when `NODE_ENV=production`; off by default.
 
 ## 5. Security & Privacy
 1. All traffic MUST use HTTPS.
-2. One-time codes MUST expire (≤ 2 minutes) and be rate-limited per number and per IP. Each guess claims an attempt atomically (5 per code) and wrong guesses are capped per number across codes (10 per hour). The client IP comes from the rightmost `X-Forwarded-For` entry only when `TRUST_PROXY=1` (deployed behind our own proxy); otherwise the header is ignored.
+2. One-time codes (5 digits, stored hashed) MUST expire (≤ 2 minutes) and be rate-limited per number and per IP (at most 3 codes per number per 10 minutes and 10 per IP per hour; a new code cancels the previous one). Each guess claims an attempt atomically (5 per code) and wrong guesses are capped per number across codes (10 per hour). The client IP comes from the rightmost `X-Forwarded-For` entry only when `TRUST_PROXY=1` (deployed behind our own proxy); otherwise the header is ignored.
    - Post-sign-in redirects accept only same-site paths (no control characters or backslashes; origin re-checked).
-3. Personal data (phone, address, payout details) MUST be visible only to the owner and, where needed for an order, to the other party of that order.
+   - Sessions last 30 days: an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production) whose token is stored only as a hash.
+3. Personal data (phone, address, payout details) MUST be visible only to the owner and, where needed for an order, to the other party of that order. Every address query is scoped to the signed-in owner; an id from another account is simply not found (up to 10 addresses per user).
 4. Payout details MUST be stored encrypted and never shown in full after entry.
-5. Uploaded images MUST be validated (type, size) and stripped of location metadata.
+5. Uploaded images MUST be validated (type, size) and stripped of location metadata. Work photos (2026-12-25): up to 8 MB and 40 megapixels; the real format is checked (JPEG, PNG or WebP, not the claimed type); sharp rotates, resizes to fit 1600px and re-encodes to WebP, which drops EXIF/GPS. Files go to local `uploads/` (`UPLOAD_DIR`) under random names and are served at `/media/<uuid>.webp`, which accepts no other name. Local disk is a shortcut: move to the Iranian cloud's object storage before launch.
 
 ## 6. Trust & Moderation
 1. Products MUST NOT be publicly listed until they pass the publishing rules (required fields present). Verification («دست‌ساز تأییدشده») is a separate, admin-granted status.
-2. Listing reports MUST be queued for admin review with the reporter's reason.
+2. Listing reports MUST be queued for admin review with the reporter's reason. The team can dismiss a report or hide the work; a hidden work is not public anywhere.
 3. No ad or paid-placement system exists in v1.
+4. Team role (2026-12-26): the Dastineh team is users with `role = 'team'`, granted with `npm run team:add -- <mobile>` to someone who has signed in once. For anyone else, `/team/*` answers exactly like a missing page (404 status and body): checked in the request proxy and again on each team page.
 
 ## 7. Tech Stack & Architecture
 Decisions (one line each, with reason):
-- Frontend — **React component library + Next.js** (2026-12-25; pinned: Next.js 16.5.3, React 19.3.1, TypeScript 5, Vitest 5, Playwright 1.66; fonts via @fontsource): server-rendered product pages for fast first load and search visibility; components consume Brand Spec tokens.
-- Client state — **Zustand** (persisted cart) and **TanStack Query** (server data fetched from the browser, e.g. fresh cart prices) (2026-12-25, owner request).
-- Backend / data store — **Node.js (TypeScript) + PostgreSQL** (2026-12-25): one language across the stack; relational data for orders, payouts, inventory.
+- Frontend — **React component library + Next.js** (2026-12-25; pinned: Next.js 16.5.3, React 19.3.1, TypeScript 5, ESLint 10, Vitest 5, Playwright 1.66; fonts via @fontsource): server-rendered product pages for fast first load and search visibility; components consume Brand Spec tokens.
+- Client state — **Zustand** (persisted cart, toasts and confirm dialogs) and **TanStack Query** (server data fetched from the browser, e.g. fresh cart prices) (2026-12-25, owner request). **TanStack Table** for the team's tables (2026-12-26).
+- Backend / data store — **Node.js (TypeScript) + PostgreSQL** (2026-12-25): one language across the stack; relational data for orders, payouts, inventory. Accessed with the `postgres` client (one pool per server process, `DATABASE_URL`), plain SQL, no ORM (§11).
+- Images — **sharp** (2026-12-25) for checking and re-encoding uploads (§5.5).
+- Tests (2026-12-25) — **Vitest** with Testing Library and vitest-axe for units and database tests (against `dastineh_test`, one file at a time); **Playwright** with axe for end-to-end tests against a production build. `npm run verify` = lint + typecheck + unit tests.
 - Hosting — **Iranian cloud** (2026-12-25), provider TBD, leaning Liara: reachable inside Iran, satisfies §4.
 - Payment gateway — **none in v1** (2026-12-25).
 - SMS provider — **none yet** (2026-12-25); dev mode shows the code on screen (§4.3).
@@ -63,16 +67,18 @@ Decisions (one line each, with reason):
    - **api** — all data access (HTTP clients, server actions, queries); components never fetch directly;
    - **components** — presentational UI only, driven by props; one component per file;
    - **features / hooks** — state and behavior that connect api to components;
-   - **tokens** — design tokens generated from the Brand Spec, the only source of colors, type, spacing and radii;
-   - **copy** — all user-facing Persian strings in one place, so copy can be reviewed (see Brand Spec §3) without reading code.
-2. **No file may exceed 150 lines of code** (blank lines and comments excluded). Enforced by ESLint `max-lines` (`max: 150, skipBlankLines: true, skipComments: true`) in CI. Generated files, lockfiles and specs are exempt. A file nearing the limit is split by responsibility, not by arbitrary cut.
-3. Dependencies point one way: components → tokens/copy/types; features → api/types/components; api → types. Never the reverse.
+   - **db** — the database client, seed and sample data; only api (and scripts) read it;
+   - **lib** — small pure helpers (digits, money, phone, paths), usable from any layer;
+   - **tokens** — design tokens mirroring the Brand Spec (`src/tokens/tokens.css`), the only source of colors, type, spacing and radii;
+   - **copy** — all user-facing Persian strings in one place (`src/copy`), so copy can be reviewed (see Brand Spec §3) without reading code. Guarded by `tests/guardrails/copy-only.test.ts`: no Persian text in `.tsx` files outside `src/copy` (comments ignored).
+2. **No file may exceed 150 lines of code** (blank lines and comments excluded). Enforced by ESLint `max-lines` (`max: 150, skipBlankLines: true, skipComments: true`) on `src/`, `tests/` and `e2e/`, and checked by `tests/guardrails/max-lines.test.ts`. Generated files, lockfiles and specs are exempt. A file nearing the limit is split by responsibility, not by arbitrary cut.
+3. Dependencies point one way: components → tokens/copy/types/lib; features → api/types/components/copy/lib; api → db/types/lib; routes (`src/app`) compose features and may read api. Never the reverse. Guarded by `tests/guardrails/layers.test.ts`: components never import features, api or db.
 
 ## 9. Remembered path (chooser)
 1. The choice is stored in a first-party cookie `dastineh_path` with value `shop` or `sell` only — no personal data; `Max-Age` one year, `SameSite=Lax`, `Path=/`, `Secure` in production.
 2. Doors and switch links go through `/go/shop` and `/go/sell`, which set the cookie and redirect (303) to the landing. Any other value is ignored and redirects to `/`.
 3. A request proxy (`src/proxy.ts`) redirects `/` (307) to the remembered landing when the cookie holds a valid value; otherwise `/` serves the chooser. Only `/` is redirected; direct visits to `/shop` and `/sell` are never redirected.
-4. The chooser and both landings stay statically rendered; reading the cookie happens only in the proxy.
+4. The chooser and both landings stay statically rendered (their data sits in Suspense, §10.4); reading the cookie happens only in the proxy.
 5. Works without JavaScript (plain links and server redirects).
 6. Links to `/go/*` MUST NOT be prefetched (`prefetch={false}`): a prefetch is a GET and would silently change the remembered path.
 7. **Currently switched off** (2026-12-25, owner testing): the redirect runs only when `REMEMBER_PATH=on`. The cookie is still set. Turn on before launch.
@@ -81,6 +87,17 @@ Decisions (one line each, with reason):
 1. No click on any link or button may reload the whole page (owner request, 2026-12-25). Internal links MUST use `next/link`; GET forms (search, filters) MUST use `next/form`; writes go through Server Actions or TanStack Query mutations.
 2. Pages stay server-rendered (fast first load, readable by search engines); only navigation and updates happen in the browser.
 3. Guarded by `e2e/no-reload.spec.ts`, which walks the buyer and artist journeys and fails on any full page load.
+4. **Cache Components** (2026-12-25): `cacheComponents` and `partialPrefetching` are on in `next.config.ts`. Each page is a prerendered shell; runtime data (session, cookies, database reads) renders inside `<Suspense>` with a fallback that keeps the layout's height.
+5. Server Actions accept bodies up to 9 MB, so a work photo (8 MB) and its fields fit (§5.5).
+
+## 11. Data model and migrations
+1. The schema is plain SQL in `db/migrations`, applied in order; `npm run db:reset` rebuilds and seeds the development database.
+   - `001_catalog` — categories, occasions, artists, works (price in Toman, > 0; stock ≥ 0; search text with a no-space copy for compounds typed without a half-space), work occasions, reports (one per work and reporter).
+   - `002_auth` — users (unique phone), one-time codes, sessions; photo alt text on works; artists linked to users.
+   - `003_team` — the team role, verification requests (`requested`, `reviewing`, `approved`, `declined`, with a reason), hidden and featured works, resolved reports, occasion switches.
+   - `004_addresses` — delivery addresses per user (10-digit postal code).
+   - `005_artist_story` — artist photo; the story is at most 1,200 characters.
+2. Sample data (development and tests only, 2026-12-26): fictional artists and their stories with Unsplash photos in `public/samples/`, credited in `public/samples/CREDITS.md`. Seeding is idempotent.
 
 ## Open Questions
 - Iranian cloud provider (ArvanCloud, Liara, …).

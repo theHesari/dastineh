@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
+**Status:** done — merged 2026-12-26 (`127c3af`).
+
 **Goal (owner, 2026-12-26):** the dropdown matches the UI; text fields lose the floating focus outline; every occasion has a verse; more sample artists and works with real photos (Unsplash); a new artist explains their art before adding works, and buyers can read it; the UI-kit prototypes match the built pages; the specs pin spacing and name the prototype for each page.
 
 **Architecture:** `src/app/controls.css` (site-wide field focus + select, with `appearance: base-select` where supported). Verses stay in `src/copy/occasions.ts`, approved in Brand §4. Migration `005_artist_story.sql` adds `artists.photo_url`; `bio` already exists. Sample photos are downloaded once, re-encoded to WebP and served from `public/samples/` (credits in `public/samples/CREDITS.md`). New route `/dashboard/about` (Server Action, client-side redirect). UI kit gains one screen per built page, split across files under 150 lines.

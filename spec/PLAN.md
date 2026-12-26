@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** done — merged 2026-12-25 (`0a123e0`). Kept as the record of what was planned; current behaviour lives in the specs.
+
 **Goal:** A running Next.js app with the approved Dastineh design system as a tested React component library, a static homepage and the payment-unavailable page, built from the approved UI kit.
 
 **Architecture:** One Next.js (App Router, TypeScript strict) app at the repo root. Design tokens are a single global CSS file; components are React + CSS Modules, presentational and prop-driven; all Persian copy lives in `src/copy`; sample listings come from `src/fixtures` until Phase 2 adds the database and `src/api`.
@@ -299,8 +301,12 @@
 
 ---
 
-## Later phases (each gets its own detailed plan when the previous phase is done)
+## Later phases (as built — each got its own plan)
 
-- **Phase 2 — Catalog and buyer journey:** PostgreSQL schema + migrations, `src/api` (listings, artists, search, occasions), browse and search (occasion chips filter results), product and artist pages, cart grouped by artist, checkout address step → `/checkout/unavailable`, report-a-listing (UC-1, UC-2, UC-6).
-- **Phase 3 — Artist journey:** phone sign-in with dev-mode on-screen code (Tech §4.3), onboarding → «اولین کارتان را بگذارید» (UC-3, UC-4), artist dashboard (orders, works, earnings at 15% commission), payout details only when needed (UC-5).
-- **Phase 4 — Trust and operations:** verification by sample (status flow per Product §D.1), reviews after delivery, Dastineh-managed shipping (pickup, tracking), admin/curator screens (`ink` primary), occasion pages with illustrations.
+- **Landings** (`PLAN-landings.md`): chooser at `/`, `/shop` and `/sell`, remembered path.
+- **Phase 2** (`PLAN-phase2.md`): catalog, search and browse, product and artist pages, cart, report a listing.
+- **Phase 3** (`PLAN-phase3.md`): phone sign-in, first work, dashboard (works only).
+- **Phase 4** (`PLAN-phase4.md`): verification by sample, team tools, occasion pages, error page.
+- **Phase 5** (`PLAN-phase5.md`): clean basket, delivery addresses at checkout, confirm dialogs and toasts, product quantity, `/shop` first screen.
+- **Phase 6** (`PLAN-phase6.md`): select and field focus, a verse per occasion, sample catalog with photos, the artist's story step, prototypes and the spacing spec.
+- **Still blocked until online payment:** orders, reviews (F-14), managed shipping (F-16), commission and payouts (F-17). The decided terms (two plans, monthly wallet settlement, 7-day returns) are already on `/sell`.

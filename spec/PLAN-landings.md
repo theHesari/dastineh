@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
+**Status:** done — merged 2026-12-25 (`286c7ac`); the remembered-path redirect is switched off for testing (`432954e`, F-01).
+
 **Goal:** `/` becomes a two-door chooser; `/shop` and `/sell` are the buyer and artist landings; the choice is remembered in a cookie and `/` redirects returning visitors.
 
 **Architecture:** A cookie `dastineh_path` (`shop` | `sell`) set by route handlers `/go/[path]`; `src/proxy.ts` redirects only `/`. Pages stay static. The current `HomeHero` halves become `ChooserDoors`; landing heroes reuse `Verse`, `SearchBar`, `ChipGroup`, `Steps`, `Button`.

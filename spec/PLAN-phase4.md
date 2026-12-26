@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [ ]`) syntax.
 
+**Status:** done — merged 2026-12-26 (`b2359aa`). Since Phase 6 every occasion has its own verse (F-19.R2).
+
 **Goal:** Artists can ask to be verified (F-13); the Dastineh team works the verification and report queues, edits occasions and picks featured works (F-18); buyers get occasion pages (F-19); unexpected errors land on a calm Persian error page (F-20). Reviews, shipping and payouts stay blocked until online payment.
 
 **Architecture:** Migration `003_team.sql`: `users.role` (`team` or null), `verifications` (one row per artist: status, reason, timestamps), `works.hidden_at` and `works.featured_at`, `reports.resolved_at/resolution`, `occasions.active`. Team pages under `/team/*`, guarded server-side by role. Team lists use **TanStack Table** (sorting, filtering). Writes are Server Actions; lists refresh through TanStack Query or router refresh — never a full page load.

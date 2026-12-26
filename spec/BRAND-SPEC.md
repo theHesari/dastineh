@@ -3,7 +3,7 @@
 > The single source of truth for Dastineh's identity: idea, character, voice, poetry, color, logo, type and graphic elements.
 > Design elements and components (next phase) MUST follow this document. Product scope: [Product Spec](PRODUCT-SPEC.md).
 
-Status: draft v0.1 (approved direction) · Last updated: 2026-12-25
+Status: draft v0.1 (approved direction) · Last updated: 2026-12-26
 
 ---
 
@@ -11,7 +11,7 @@ Status: draft v0.1 (approved direction) · Last updated: 2026-12-25
 
 Every piece on Dastineh carries the name — and, where drawn, the signature — of the person who made it. The verified badge is separate: it says the Dastineh team has reviewed a sample of this artist's work and confirmed it is handmade. The signature is the brand's single idea; logo, badge, voice and photography all express it.
 
-- **Brand line:** کار دست، با امضای سازنده‌اش — shown as a plain line beside the logo, above the homepage hero, so first-time visitors understand the site before they read the verses.
+- **Brand line:** کار دست، با امضای سازنده‌اش — shown as a plain line beside the seal in the header (hidden on phones, §8), so first-time visitors understand the site before they read the verses.
 - **Promise to buyers:** you will find it, and it is real.
 - **Promise to artists:** you will be seen, and starting is easy.
 
@@ -52,9 +52,9 @@ A **skilled craftsperson who is also a good friend**: warm, honest, quietly conf
 | ---------------------- | ------------------------------------------------------------- |
 | Buyer hero             | Verse headline (see §4), then the search field with placeholder «دنبال چه می‌گردید؟» |
 | Buyer hero examples | placeholder may add an example: «دنبال چه می‌گردید؟ مثلاً کاسه‌ی سفالی» |
-| Artist hero            | Verse headline (see §4), then the three steps and «فروش را شروع کنید» |
-| Selling steps          | صفحه‌تان را بسازید · کارتان را بگذارید · سفارش‌ها را همین‌جا بگیرید |
-| Selling line (sell page) | خودتان را معرفی کنید. کارهایتان را بگذارید. اینجا کار دست دیده می‌شود، نه تبلیغ. |
+| Artist hero            | Verse headline (see §4), then «فروش را شروع کنید»; the seller process follows below the hero (changed 2026-12-26: owner request) |
+| Selling process (`/sell`) | «از ثبت‌نام تا انتشار»: صفحه‌تان را بسازید → کارتان را بگذارید → بررسی خودکار («به‌زودی»), then «انتشار» or «بررسی تیم دستینه» (changed 2026-12-26: owner request; replaces «… · سفارش‌ها را همین‌جا بگیرید») |
+| Selling reasons (`/sell`) | «فروش در دستینه»: بدون تبلیغ پولی · دست‌ساز تأییدشده · ارسال با دستینه (changed 2026-12-26: owner request; replaces the selling line) |
 | Occasion shortcuts     | یلدا · نوروز · هدیه |
 | Space / type shortcuts | دکور خانه · زیورآلات · ظرف و آشپزخانه |
 | Verified badge         | دست‌ساز تأییدشده — explanation: «تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.» |
@@ -118,8 +118,8 @@ White space is the dominant "color". The accent is rare so it means something.
 | ------------------------------------- | ------------------ | ------------------------------------------------ |
 | ink on paper / cream / sand           | 17.2 / 16.0 / 13.6 | all text                                         |
 | stone on paper / cream / sand         | 6.0 / 5.5 / 4.7    | all text                                         |
-| seal on paper / cream / sand          | 6.5 / 6.1 / 5.1    | all text, links                                  |
-| indigo on paper / cream / sand        | 11.0 / 10.3 / 8.7  | all text, artist-side links                      |
+| seal on paper / cream / sand          | 6.5 / 6.0 / 5.1    | all text, links                                  |
+| indigo on paper / cream / sand        | 11.0 / 10.2 / 8.7  | all text, artist-side links                      |
 | paper on seal                         | 6.5                | button labels                                    |
 | paper on seal-dark                    | 8.6                | button labels                                    |
 | paper on indigo                       | 11.0               | button labels                                    |
@@ -127,13 +127,13 @@ White space is the dominant "color". The accent is rare so it means something.
 | paper on ink                          | 17.2               | all text (footer, reversed logo)                 |
 | seal on seal-tint                     | 5.4                | all text                                         |
 | ink / stone on seal-tint              | 14.3 / 5.0         | all text                                         |
-| indigo on indigo-tint                 | 9.3                | all text                                         |
+| indigo on indigo-tint                 | 9.2                | all text                                         |
 | ink / stone on indigo-tint            | 14.5 / 5.0         | all text                                         |
 | success / warning / error on paper    | 6.4 / 5.9 / 7.2    | all text (inline messages)                       |
 | success / warning / error on their bg | 5.5 / 5.3 / 6.1    | all text                                         |
 | dust on paper / cream                 | 3.7 / 3.5          | **borders and non-text only**                    |
 | stone on sand                         | 4.7                | component borders on sand (dust fails here: 2.9) |
-| ink on seal                           | 2.7                | **forbidden**                                    |
+| ink on seal                           | 2.6                | **forbidden**                                    |
 | ink on indigo                         | 1.6                | **forbidden**                                    |
 
 ### Usage rules
@@ -162,7 +162,7 @@ Two parts that can work together or apart.
 
 - A small square stamp containing «د» in **square kufic (بنایی)** — itself a handmade brick-laying craft.
 - Color: `seal` (or `paper` reversed out of `seal`).
-- Uses: app icon, favicon, the **«دست‌ساز تأییدشده» verified badge** (16px allowed inside the badge chip), and the notice pages (404, payment-unavailable) at 56px.
+- Uses: app icon, favicon, the header's home link (36px), and the **«دست‌ساز تأییدشده» verified badge** (16px allowed inside the badge chip). The notice pages carry a drawing instead of the seal (changed 2026-12-26: owner request; see Occasion pages, system-page drawings).
 
 ### Rules
 
@@ -173,15 +173,15 @@ Two parts that can work together or apart.
 
 ## 7. Typography
 
-- **Typeface:** Vazirmatn (open-source, Persian-first) for all UI and content. The logo is lettering, not type.
-- **Scale (mobile → desktop):**
+- **Typeface:** Vazirmatn (open-source, Persian-first) for all UI and content; digits in IBM Plex Sans Arabic (§8, 2026-12-26). The logo is lettering, not type.
+- **Scale (mobile → desktop; `--text-*` in `src/tokens/tokens.css`)** (changed 2026-12-26: owner request, quieter semibold scale):
 
 | Style   | Size      | Weight | Line height |
 | ------- | --------- | ------ | ----------- |
-| Display | 32 → 44px | 700    | 1.3         |
-| H1      | 26 → 34px | 700    | 1.35        |
-| H2      | 21 → 26px | 600    | 1.4         |
-| H3      | 18 → 20px | 600    | 1.5         |
+| Display | 28 → 36px | 600    | 1.3         |
+| H1      | 22 → 28px | 600    | 1.45        |
+| H2      | 19 → 22px | 600    | 1.4         |
+| H3      | 17 → 18px | 600    | 1.5         |
 | Body    | 16px      | 400    | 1.8         |
 | Small   | 14px      | 400    | 1.7         |
 | Caption | 13px      | 400    | 1.6         |
@@ -197,7 +197,7 @@ White space is a primary design material.
 
 - Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96.
 - Section spacing: 64px mobile, 96px desktop.
-- Page gutter: 16px mobile, 24–32px desktop; max content width 1200px.
+- Page gutter: 16px mobile, 32px from 900px; max content width 1200px (§8.1).
 - Every page fills the screen height; the chooser's two doors fill everything below the header.
 - One content edge: header, heroes and sections share the same container (max 1200px + gutter); color bands run full width behind it.
 - Spacing rhythm (impeccable layout + polish pass, 2026-12-26): every inner page uses `.page-pad` — `--page-top` (64px phones, 128px wide) of air under the header and `--stack` (48px / 64px) between groups; tight gaps inside a group, generous between groups. Headings are semibold on a quieter scale (H1 22→28px). Secondary actions use ghost buttons. Text selection, caret and scrollbars use the palette.

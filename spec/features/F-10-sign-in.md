@@ -1,70 +1,77 @@
 # F-10 Sign-in
 
-**Status:** planned · **Phase:** 3 · **Depends on:** F-03 · **Used by:** F-09, F-11, F-12
+**Status:** partly built (works end to end; production sign-in blocked on an SMS provider) · **Phase:** 3 · **Depends on:** F-03 · **Used by:** F-09, F-11, F-12
 
 ## 1. Summary
-Signing in with an Iranian mobile number and a one-time code — no password. There is no SMS provider yet, so in development mode only the code is shown on screen; production can never do this. Codes expire fast and requests are rate-limited.
+Signing in at `/sign-in` with an Iranian mobile number and a one-time code — no password. A new number is asked for a name only after a correct code. There is no SMS provider yet, so only in development is the code shown on screen; production can never do this. Codes expire fast and requests and guesses are rate-limited.
 
 ## 2. Definitions
-- **mobile number** — an Iranian mobile number, the account's only identifier.
-- **one-time code** — a short code sent to the number (later by SMS) and entered to sign in.
-- **dev mode** — a build-time flag, off by default, under which the code is shown on screen instead of sent.
-- **session** — the signed-in state after a correct code.
+- **mobile number** — an Iranian mobile number, the account's only identifier, stored as `09xxxxxxxxx`.
+- **one-time code** — a 5-digit code sent to the number (later by SMS) and entered to sign in.
+- **dev mode** — the code shown on screen instead of sent: on only when `DEV_OTP=on` (set by `npm run dev`) and `NODE_ENV` is not `production`.
+- **session** — the signed-in state after a correct code: a 30-day `dastineh_session` cookie.
 
 ## 3. Users and entry points
-- Artists, from «فروش را شروع کنید» on `/sell` (F-03.UC1); anyone, from the header «ورود» link (`/sign-in`).
+- Artists, from «فروش را شروع کنید» on `/sell` (F-03.UC1, `side=artist`); buyers, from «ادامه‌ی خرید» via `/checkout` (F-09); anyone, from the header «ورود» link. Any signed-in-only page sends visitors to `/sign-in?next=…`.
 
 ## 4. Requirements
 - **F-10.R1** Sign-in MUST use an Iranian mobile number plus a one-time code (Technical Spec §4.3).
 - **F-10.R2** A one-time code MUST expire within 2 minutes (Technical Spec §5.2).
 - **F-10.R3** Code requests MUST be rate-limited per number and per IP (Technical Spec §5.2).
-- **F-10.R4** In dev mode only, the code MUST be shown on screen instead of sent.
-- **F-10.R5** Dev mode MUST be a build-time flag, off by default, and MUST be impossible to enable in production (Technical Spec §4.3).
-- **F-10.R6** A wrong code MUST show an error with icon and message, never color alone (Brand Spec §5 rule 7); the user can enter it again or request a new code.
+- **F-10.R4** In dev mode only, the code MUST be shown on screen instead of sent («حالت آزمایشی: کد شما … است.»).
+- **F-10.R5** (changed 2026-12-26: `npm run dev` turns it on so sign-in works in development, 4cf3838) Dev mode MUST be off by default and impossible in a production build: it needs both `DEV_OTP=on` and `NODE_ENV !== "production"` (Technical Spec §4.3).
+- **F-10.R6** A wrong code MUST show an error with icon and message, never color alone (Brand Spec §5 rule 7); the user can enter it again or request a new code («دریافت کد تازه»).
 - **F-10.R7** Numbers and codes MUST be shown with Persian digits and bidi-isolated (Technical Spec §1.4).
-- **F-10.R8** The phone number MUST be visible only to its owner and, where an order needs it, the other party (Technical Spec §5.3).
+- **F-10.R8** The phone number MUST be visible only to its owner and, where an order needs it, the other party (Technical Spec §5.3). The header only learns whether someone is signed in.
 - **F-10.R9** All traffic over HTTPS (Technical Spec §5.1).
 - **F-10.R10** No verse on sign-in (Brand Spec §4 rule 3); one primary action per screen.
 - **F-10.R11** Sign-in MUST NOT depend on services blocked or unreliable in Iran (Technical Spec §4.1).
 - **F-10.R12** Fields MUST have labels, keyboard access, visible focus and ≥ 44×44px targets (Technical Spec §2).
+- **F-10.R13** A new number MUST be asked for a name only after a correct code («کد تأیید شد. این اولین ورود شماست. برای ساختن حساب، نامتان را بنویسید.», then «ساختن حساب»), so the form never reveals whether a number has an account.
+- **F-10.R14** After sign-in the user MUST return to `next` when it is a same-site path, else `/`; anything else (other origins, `//`, backslashes, control characters) is replaced.
+- **F-10.R15** A signed-in user opening `/sign-in` MUST go to `next` if given, else `/dashboard`; the header shows «حساب من» (to `/dashboard`) instead of «ورود».
+- **F-10.R16** Wrong guesses MUST be capped: 5 per code, 10 per number per hour, each attempt claimed atomically; a correct code is used once even if submitted twice.
+- **F-10.R17** Codes and session tokens MUST be stored only as hashes; codes compared in constant time.
+- **F-10.R18** The code step MUST offer «تغییر شماره» back to the phone step, and never claims a code was sent while there is no SMS provider («کد تأیید را وارد کنید.»).
+- **F-10.R19** Sign-out («خروج») deletes the session and cookie and goes to `/` (on the dashboard, F-12).
 
 ## 5. Use cases
 - **F-10.UC1** Given a development build with dev mode on, When a user enters their mobile number, Then the code appears on screen and entering it signs them in.
 - **F-10.UC2** Given a production build, When anyone tries to turn dev mode on at runtime, Then no code is ever shown on screen.
-- **F-10.UC3** Given a code issued more than 2 minutes ago, When the user enters it, Then it is rejected and they can request a new one.
-- **F-10.UC4** Given a number that has hit its request limit, When another code is requested, Then it is refused until the limit resets.
-- **F-10.UC5** Given a wrong code, When the user submits it, Then they see «کد تأیید درست نیست.» with an icon.
+- **F-10.UC3** Given a code issued more than 2 minutes ago, When the user enters it, Then it is rejected («زمان این کد تمام شده است. کد تازه بگیرید.») and they can request a new one.
+- **F-10.UC4** Given a number that has hit its request limit, When another code is requested, Then it is refused («چند بار پشت سر هم کد خواستید. چند دقیقه‌ی دیگر دوباره امتحان کنید.») until the limit resets.
+- **F-10.UC5** Given a wrong code, When the user submits it, Then they see «کد درست نیست. دوباره وارد کنید.» with an icon.
 
 ## 6. Acceptance criteria
-- [ ] F-10.R2, UC3: expiry at ≤ 2 minutes (unit with a fake clock).
-- [ ] F-10.R3, UC4: per-number and per-IP limits (api test).
-- [ ] F-10.R4, R5, UC1, UC2: production build never renders the code; flag defaults off (build test).
-- [ ] F-10.R6, UC5: error alert with icon and `role="alert"` (unit + e2e).
-- [ ] F-10.R12: axe clean on each step (e2e).
-- [ ] F-03.UC1: «فروش را شروع کنید» reaches a working sign-in (e2e).
+- [x] F-10.R2, UC3: expired codes rejected (`src/api/auth.test.ts`, expiry set in the past; not a fake-clock check of the 2-minute value).
+- [x] F-10.R3, UC4: per-number limit (`src/api/auth.test.ts`); [ ] per-IP limit (api test).
+- [x] F-10.R4, R5: flag off → no code returned (`src/api/auth.test.ts`); [ ] production build never renders the code even with `DEV_OTP=on` (build test).
+- [x] F-10.R6, UC5: error under the field with `aria-invalid`, then retry succeeds (`e2e/sign-in.spec.ts`); the icon comes from `Field`.
+- [x] F-10.R12: axe clean on the phone step (`e2e/a11y.spec.ts`); [ ] code and name steps (e2e).
+- [x] F-03.UC1: «فروش را شروع کنید» reaches a working sign-in (`e2e/onboarding.spec.ts`, `e2e/no-reload.spec.ts`).
+- [x] F-10.R13: name step only after a correct code (`e2e/sign-in.spec.ts`, `src/api/auth.test.ts`).
+- [x] F-10.R14: `next` kept for local paths, rejected otherwise (`src/features/auth/session.test.ts`, `e2e/sign-in.spec.ts`).
+- [x] F-10.R15: signed-in header and `/sign-in` → `/dashboard` (`e2e/sign-in.spec.ts`).
+- [x] F-10.R16: 5 tries per code, parallel guesses, 10 per hour, one sign-in for two correct submits (`src/api/auth.test.ts`).
+- [x] F-10.R17: no raw code or token stored (`src/api/auth.test.ts`).
+- [x] F-10.R19: sign-out without a reload (`e2e/no-reload.spec.ts`).
 
 ## 7. Copy keys
-`common.nav.signIn`, `artist.alerts.error`. New copy needed (translation-quality review): mobile-number label and hint, code label, send-code and confirm buttons, request-new-code action, expired-code and rate-limit messages, dev-mode code notice.
+`auth.*` (title, phone, phonePlaceholder, sendCode, code, codePrompt, devCode, name, welcome, createAccount, confirm, changePhone, resend, signOut, errors.phone/rate/wrong/expired/tries/name), `common.nav.signIn`, `common.nav.account`.
 
 ## 8. References
-- Product Spec §C.2, UC-3 · Brand Spec §3 (buttons), §4 rule 3, §5 rule 7 · Technical Spec §1.4, §2, §4.1, §4.3, §5.1–5.3, §7 (SMS provider: none yet).
-- Code: `src/components/SiteHeader/` (links `/sign-in`), `src/components/SellPitch/` (links `/sign-in`), `src/components/Field/`, `src/components/Alert/`.
+- Product Spec §C.2, UC-3 · Brand Spec §3 (buttons), §4 rule 3, §5 rule 7, §8.1 (forms row) · Technical Spec §1.4, §2, §4.1, §4.3, §5.1–5.3, §7 (SMS provider: none yet).
+- Code: `src/app/sign-in/page.tsx`, `src/features/auth/` (`SignInFlow.tsx`, `actions.ts`, `session.ts`, `AccountLink.tsx`), `src/api/auth.ts`, `src/lib/phone.ts`, `db/migrations/002_auth.sql`, `src/components/Field/`, `src/components/Alert/`.
 
 ## 9. Open questions
-- SMS/OTP provider (Technical Spec open question; e.g. Kavenegar).
-- Rate-limit values (requests per number / per IP, window).
-- Accepted number formats (`09…`, `+98…`, Persian/Arabic-Indic digits) — `parseToman` accepts three digit systems; same here?
-- Code length.
-- Session length and sign-out.
-- Primary color: sign-in is reached from both sides — `indigo` from `/sell`, `seal` from the buyer header?
-- Is sign-in required for buyers before checkout (F-09 open question)?
-- Existing users vs. new: does the same screen ask for a name for new numbers (F-11.R1)?
-
-## 10. Decisions and implementation notes (Phase 3, 2026-12-25 — implementer's calls)
-- Phone formats: `09…`, `+98 9…`, `0098 9…`, `98 9…`, any digit system, spaces/dashes ignored; stored as `09xxxxxxxxx`.
-- Code: 5 digits, 2-minute expiry, 5 wrong tries per code; a new request invalidates earlier codes. Rate limits: 3 requests per number / 10 min, 10 per IP / hour; wrong guesses capped at 10 per number per hour; attempts claimed atomically. Codes compared in constant time.
+- SMS/OTP provider (Technical Spec open question; e.g. Kavenegar). **Production sign-in needs one before launch.**
 - **Owner decision pending:** the per-number request limit plus "new code invalidates the old one" lets someone who knows a number keep its owner from signing in (request 3 codes every 10 minutes). Options: longer codes, not invalidating a code in its first minute, or per-device limits.
-- Codes and session tokens stored as SHA-256 hashes. Session: 30 days, `dastineh_session` (httpOnly, SameSite=Lax, Secure in production); sign-out on the dashboard.
-- Dev mode: code shown on screen only when `DEV_OTP=on` and `NODE_ENV !== "production"`.
-- New numbers are asked for a name only after a correct code (no account enumeration). Primary is `indigo` on the artist path (`side=artist`), `seal` otherwise.
-- No SMS provider yet: the screen says «کد تأیید را وارد کنید.» and never claims a code was sent. **Production sign-in needs a provider before launch.**
+
+## 10. Decisions and implementation notes (Phase 3, 2026-12-25 — implementer's calls, unless noted)
+- Phone formats: `09…`, `+98 9…`, `0098 9…`, `98 9…`, any digit system, spaces, dashes and invisible direction marks ignored; stored as `09xxxxxxxxx`.
+- Code: 5 digits, 2-minute expiry, 5 wrong tries per code; a new request invalidates earlier codes. Rate limits: 3 requests per number / 10 min, 10 per IP / hour; wrong guesses capped at 10 per number per hour. The client IP is the rightmost `X-Forwarded-For` entry only when `TRUST_PROXY=1`.
+- Session: 30 days, `dastineh_session` (httpOnly, SameSite=Lax, Secure in production); sign-out on the dashboard.
+- Dev mode: code shown on screen only when `DEV_OTP=on` and `NODE_ENV !== "production"`; `npm run dev` sets it (2026-12-26). e2e runs a production build and writes a known code hash into the database.
+- New numbers are asked for a name only after a correct code (no account enumeration); the name step is its own screen (2026-12-26). Primary is `indigo` on the artist path (`side=artist`), `seal` otherwise.
+- Buyers sign in only at checkout (F-09, decided 2026-12-25).
+- No SMS provider yet: the screen says «کد تأیید را وارد کنید.» and never claims a code was sent.

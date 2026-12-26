@@ -1,57 +1,75 @@
 # F-04 Search
 
-**Status:** partly built (search field and empty-state component only) · **Phase:** 2 · **Depends on:** F-02 · **Used by:** F-06
+**Status:** built · **Phase:** 2 · **Depends on:** F-02 · **Used by:** F-05, F-06
 
 ## 1. Summary
-Free-text search over the catalog at `/search?q=…`. It is the buyer's main way in: the `/shop` search field and the occasion/type chips all land here. Results show only published handmade works, and a search with no matches never ends in a dead end.
+Free-text search over the catalog at `/search?q=…`. It is the buyer's main way in: the `/shop` search field and the type chips land here, and the same page carries the browse filters (F-05). Results show only public handmade works, and a search with no matches never ends in a dead end.
 
 ## 2. Definitions
 - **query** — the trimmed text in `q`; an empty query is never submitted.
-- **results grid** — the product cards matching the query (F-02/strip card shape).
-- **zero-result state** — the page shown when a query matches nothing: a short message plus suggested next steps.
-- **next step** — a link to another occasion or a related category (F-05).
+- **public work** — a work not hidden by the team (`hidden_at is null`); works publish on creation (F-11), so there are no drafts.
+- **results grid** — the product cards matching the query (same card as the F-02 strip).
+- **zero-result state** — the page shown when nothing matches: a short message plus suggested next steps.
+- **next step** — a link to an occasion's results (`/search?occasion=<slug>`).
 
 ## 3. Users and entry points
-- Buyers, from the `/shop` search field (F-02.UC1), the occasion and type chips (F-02.R2), or `/search?q=…` directly.
+- Buyers, from the `/shop` search field (F-02.UC1), the type chips (F-02.R2), the search field on any results page, or `/search?q=…` directly.
 
 ## 4. Requirements
-- **F-04.R1** `/search?q=<query>` MUST show results for the query; the page MUST repeat the search field, prefilled with the query.
-- **F-04.R2** Results MUST include only published works (Technical Spec §6.1) by independent makers; nothing else appears in the grid.
-- **F-04.R3** Each card MUST show photo, title, price in Toman with Persian digits, maker's name, and the verified badge when the maker is verified (F-13).
+- **F-04.R1** `/search?q=<query>` MUST show results for the query; the page MUST repeat the search field, prefilled with the query, under the H1 «جست‌وجو».
+- **F-04.R2** Results MUST include only public works (Technical Spec §6.1); works the team hid (F-18) never appear. (changed 2026-12-26: works publish on creation (F-11) and the team can hide them (F-18), so "published" means "not hidden".)
+- **F-04.R3** Each card MUST show photo, title, price in Toman with Persian digits, maker's name · city, and the verified badge on the photo when the maker is verified (F-13).
 - **F-04.R4** Each card MUST link to its product page `/works/[id]` (F-06).
 - **F-04.R5** The grid MUST be 2 columns on phones and 3–4 on desktop, never dense (Brand Spec §8).
 - **F-04.R6** No ads and no paid placement in or around results (Principles 3; Technical Spec §6.3).
-- **F-04.R7** A query with no matches MUST show the zero-result state: the message «برای «…» چیزی پیدا نکردیم. شاید این‌ها را بپسندید:» with the query in place of «…», and at least two next steps.
-- **F-04.R8** A chip from F-02 MUST land on this page with the chip text as the query.
-- **F-04.R9** The search field is the page's only `seal` primary; no verse on results.
-- **F-04.R10** Results SHOULD be server-rendered for fast first load (Technical Spec §3.1, §7).
+- **F-04.R7** A query with no matches MUST show the zero-result state: «برای «…» چیزی پیدا نکردیم. شاید این‌ها را بپسندید:» with the query in place of «…», and the active occasions as next-step links. With no query (filters only) the message is «کاری با این فیلترها پیدا نکردیم.».
+- **F-04.R8** Type chips from F-02 MUST land on this page as `/search?category=<slug>`; occasion chips from F-02 open the occasion page instead (F-19). (changed 2026-12-25: chips filter by slug, not by chip text as `q`; 2026-12-26: occasion chips moved to `/occasions/<slug>`.)
+- **F-04.R9** The search button is the page's only `seal` primary (filters and paging use ghost buttons); no verse on results.
+- **F-04.R10** Results SHOULD be server-rendered for fast first load (Technical Spec §3.1, §7); they stream inside a Suspense boundary.
+- **F-04.R11** A query matches a work when every word appears in its title or maker's name. Query and stored text are normalised: Arabic ي/ك → Persian ی/ک, ZWNJ, tatweel and diacritics → space, spaces collapsed, lower case; a word also matches the text with spaces removed, so compounds typed without the half-space are found. `%`, `_` and `\` match literally.
+- **F-04.R12** Above the grid, the result count «<n> کار» in Persian digits, announced politely (`aria-live`).
+- **F-04.R13** Results are newest first, 24 per page, with «صفحه‌ی قبل» / «صفحه‌ی بعد» links that keep the query and filters; a page past the end shows the last real page.
+- **F-04.R14** URL parameters are untrusted: only the first value is used, NUL characters are dropped, each value is capped at 100 characters, blanks are ignored, and `page` must be a safe positive integer. Unknown or crafted values MUST render the page (200), never an error.
+- **F-04.R15** The search field submits as a GET form with client-side navigation (no full page load) and still works without JavaScript.
+- **F-04.R16** The header carries the buyer switch link «هنرمند هستید؟ فروش در دستینه» to `/go/sell`.
 
 ## 5. Use cases
 - **F-04.UC1 (was UC-2)** Given a buyer searches for a term with no matches, When the results page loads, Then they see a short, friendly message and at least two suggested next steps — never a dead end.
-- **F-04.UC2** Given a buyer on `/shop`, When they tap «زیورآلات», Then they see `/search?q=زیورآلات` with matching works.
-- **F-04.UC3** Given a query that matches an unpublished draft, When results load, Then the draft is not shown.
+- **F-04.UC2** Given a buyer on `/shop`, When they tap «زیورآلات», Then they see `/search?category=jewelry` with matching works. (changed 2026-12-25: was `/search?q=زیورآلات`.)
+- **F-04.UC3** Given a query that matches a work the team hid, When results load, Then the work is not shown. (changed 2026-12-26: there are no drafts; hiding is the only way a work leaves the catalog.)
+- **F-04.UC4** Given a buyer types «كاسه» with an Arabic ک, When they submit, Then they see the bowls and the field still shows «كاسه».
 
 ## 6. Acceptance criteria
-- [ ] F-04.R1, R8: chip and field both land on `/search?q=…` with the field prefilled (e2e).
-- [ ] F-04.R2, UC3: unpublished works never appear (api test).
-- [ ] F-04.R3, R4: card content and link (unit + e2e).
-- [ ] F-04.R5: grid columns at 390 / 1280px; no horizontal scroll from 320px (e2e).
-- [ ] F-04.R7, UC1: zero-result state shows the query and ≥ 2 next-step links (e2e).
-- [ ] F-04.R9: exactly one `seal` primary, no verse (e2e).
-- [x] Search field submits `q` to `/search` and ignores an empty query (`SearchBar.test.tsx`).
+- [x] F-04.R1, UC4: search from `/shop` lands on results with the field prefilled (`e2e/search.spec.ts`).
+- [ ] F-04.R8, UC2: a type chip on `/shop` lands on `/search?category=…` (no e2e from `/shop`; chip filtering is covered in `e2e/search.spec.ts`).
+- [x] F-04.R2, UC3: a hidden work disappears from search (`e2e/team-reports.spec.ts`).
+- [x] F-04.R3, R4: card content (`src/components/ProductCard/ProductCard.test.tsx`); badge on the photo (`e2e/layout.spec.ts`); a card opens its product page (`e2e/no-reload.spec.ts`).
+- [x] F-04.R5 (phones): two columns at 390px and no horizontal scroll from 320px (`e2e/layout.spec.ts`).
+- [ ] F-04.R5 (desktop): 3–4 columns at 1280px (no test).
+- [x] F-04.R7, UC1: zero-result message with the query and ≥ 2 `/search?` links (`e2e/search.spec.ts`).
+- [ ] F-04.R9: exactly one `seal` primary, no verse on `/search` (no test).
+- [x] F-04.R11: Arabic letters, ZWNJ and compounds without the half-space (`src/api/catalog.test.ts`, `e2e/search.spec.ts`).
+- [x] F-04.R13: newest first, page counts, past-the-end clamps (`src/api/catalog.test.ts`); paging keeps filters (`src/lib/searchHref.test.ts`).
+- [x] F-04.R14: param cleaning (`src/lib/searchParams.test.ts`); crafted and unknown URLs render (`e2e/search.spec.ts`).
+- [x] F-04.R15: field submits trimmed `q` and ignores an empty query (`src/components/SearchBar/SearchBar.test.tsx`); search submit without reload (`e2e/no-reload.spec.ts`).
+- [x] `/search?q=…` has no axe violations (`e2e/a11y.spec.ts`).
 
 ## 7. Copy keys
-`home.hero.search`, `home.hero.searchPlaceholder`, `home.empty`, `common.badge`, `common.toman`. New copy needed (translation-quality review): results heading / result count, next-step section labels.
+`search.title`, `search.results`, `search.noMatch`, `search.prev`, `search.next`, `home.hero.search`, `home.hero.searchPlaceholder`, `home.hero.occasionsLabel`, `home.empty`, `home.switchToSell`, `common.badge`, `common.toman`.
 
 ## 8. References
 - Product Spec §B.1, §B.4, §B.6, UC-2 · Brand Spec §3 (search empty state), §8 · Technical Spec §3.1, §6.
-- Code: `src/components/SearchBar/`, `src/components/ChipGroup/` (`searchPath`), `src/components/EmptyState/`, `src/components/ProductCard/`, `src/components/ShopHero/`.
+- Code: `src/app/search/page.tsx`, `src/features/search/SearchResults.tsx`, `src/api/works.ts` (`searchWorks`), `src/lib/normalize.ts`, `src/lib/searchParams.ts`, `src/lib/searchHref.ts`, `src/components/{SearchBar,ResultsGrid,Pager,EmptyState,LinkChips,ProductCard}/`, `db/migrations/001_catalog.sql` (`search_text`, `search_compact`).
 
 ## 9. Open questions
-- `home.empty` reads «شاید این‌ها را بپسندید:» but Brand Spec §3 says «شاید این‌ها را بپسندید:». Which is approved?
-- UC-1 talks about items *tagged* for Yalda, but F-02 chips run a free-text search. Should occasion and type chips go to F-05 browse (tag match) instead of `/search?q=`?
-- What does a query match: title only, or also description, materials, category, maker name, city?
-- Persian normalization (Arabic ي/ك, ZWNJ, digit systems) for queries.
-- Can price/category filters (F-05) also be applied to search results?
-- Result order (relevance, newest), and paging vs. "show more".
-- Which next steps the zero-result state offers, and who picks them (fixed list or F-18 curation).
+- Digit systems in queries: `normalizeFa` does not map Persian, Arabic-Indic and Latin digits to one form. Should it?
+
+## 10. Decisions and implementation notes
+- Empty-state wording (was open): `home.empty` and Brand Spec §3 read the same, «برای «…» چیزی پیدا نکردیم. شاید این‌ها را بپسندید:».
+- Chips (was open): type chips use `category`, occasion chips open F-19 pages; neither runs a free-text search.
+- What a query matches (was open): title and maker's name only (`search_text`, built from them at seed and at work creation). Description, materials, category and city are not searched.
+- Persian normalisation (was open): see R11.
+- Filters on search (was open): yes; `q`, `occasion`, `category`, `min`, `max` combine on one page (F-05).
+- Order and paging (was open): newest first, 24 per page, prev/next links.
+- Next steps (was open): the active occasions from the team list (F-18), each linking to `/search?occasion=<slug>`; not curated separately.
+- `ChipGroup`'s `searchPath` mode (`?q=<chip text>`) is no longer used by any page.
