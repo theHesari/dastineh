@@ -18,7 +18,7 @@ The page for one work at `/works/[id]`: photos, price, the details a buyer needs
 - **F-06.R1** `/works/[id]` MUST show photos, title, price, description, materials, dimensions, the maker block and the delivery estimate.
 - **F-06.R2** The page MUST have exactly one primary action, «افزودن به سبد» (`seal`), which adds the work to the cart (F-08).
 - **F-06.R3** Price MUST be in Toman with Persian digits, bidi-isolated from the title (Technical Spec §1.4).
-- **F-06.R4** The maker block MUST show the artist's drawn signature; when they have none, their name in its place (Product Spec §A signature note).
+- **F-06.R4** The maker block MUST show the artist's drawn signature; when they have none, nothing stands in for it (no Nastaliq name) (Product Spec §A signature note).
 - **F-06.R5** The maker block MUST link to the artist page (F-07).
 - **F-06.R6** When the maker is verified, the page MUST show «دست‌ساز تأییدشده» with its explanation «تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.» available on the page (F-13; Brand glossary: badge always with its explanation).
 - **F-06.R7** Only published works have a page; an unknown or unpublished id MUST show the not-found page (F-20).

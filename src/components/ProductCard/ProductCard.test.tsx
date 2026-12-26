@@ -33,9 +33,10 @@ it("reveals what the badge means", async () => {
   expect(screen.getByText(copy.common.badgeNote)).toBeVisible();
 });
 
-it("falls back to the name when an artist has no signature", () => {
-  render(<ArtistCard artist={artist} />);
-  expect(screen.getAllByText("مریم احمدی")).toHaveLength(2);
+it("shows the name once when an artist has no drawn signature (no Nastaliq stand-in)", () => {
+  const { container } = render(<ArtistCard artist={artist} />);
+  expect(screen.getAllByText("مریم احمدی")).toHaveLength(1);
+  expect(container.querySelector("img")).toBeNull();
 });
 
 it("isolates maker name and city so Latin names keep their order", () => {

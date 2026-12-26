@@ -13,7 +13,7 @@ export function ArtistCard({ artist }: { artist: Artist }) {
           <span className={styles.meta}>{[artist.craft, artist.city].filter(Boolean).map((p, i) => <Fragment key={i}>{i > 0 && " · "}<bdi>{p}</bdi></Fragment>)}</span>
         )}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {artist.signatureUrl ? <img className={styles.signImg} src={artist.signatureUrl} alt="" /> : <span className={styles.sign}>{artist.name}</span>}
+        {artist.signatureUrl && <img className={styles.signImg} src={artist.signatureUrl} alt="" />}
       </span>
     </div>
   );

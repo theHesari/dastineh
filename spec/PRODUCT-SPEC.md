@@ -78,7 +78,7 @@ The root page asks one thing: buy or sell. Each visitor then gets a landing made
 
 Feature specs: F-01 (chooser), F-02 (buyer landing), F-03 (artist landing).
 
-> Signature usage: product cards show the maker's **name** plus the «دست‌ساز تأییدشده» seal when verified. The maker's **drawn signature** appears on their artist page and on product pages; if an artist has none yet, their name is shown in its place.
+> Signature usage: product cards show the maker's **name** plus the «دست‌ساز تأییدشده» seal when verified. The maker's **drawn signature** appears on their artist page and on product pages; if an artist has none, nothing stands in for it (owner, 2026-12-26: no Nastaliq name).
 
 ### B. Buyer discovery
 Feature specs: F-04, F-05, F-06, F-07.
