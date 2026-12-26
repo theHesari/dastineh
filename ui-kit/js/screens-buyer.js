@@ -45,7 +45,7 @@
           <dl class="facts">${S.work.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
           <div class="maker">
             <div class="artist"><span class="artist__photo"><img src="img/${D.artist.photo}.webp" alt=""></span>
-              <span class="artist__info"><span class="artist__name">${D.artist.name}</span><span class="artist__meta">${D.artist.craft}، ${D.artist.city}</span></span></div>
+              <span class="artist__info"><span class="artist__name">${D.artist.name}</span><span class="artist__meta">${D.artist.craft} · ${D.artist.city}</span></span></div>
             <p class="maker__story">${D.artist.bio}</p>
             <a class="maker__more" href="#screens">${S.work.readMore}</a>
           </div>

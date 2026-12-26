@@ -33,7 +33,7 @@
     <div class="notice"><img class="notice__art" src="img/${art}.svg" alt="">
       <div class="notice__text"><h1>${title}</h1><p>${body}</p></div><div class="row">${actions}</div></div>`, "phone");
   const ghostHome = `<a class="btn btn--ghost" href="#screens">${S.notFound.home}${I.arrow}</a>`;
-  const notFound = () => notice(S.labels.notFound, "lost", S.notFound.title, S.notFound.body, ghostHome);
+  const notFound = () => notice(S.labels.notFound, "lost", S.notFound.title, S.notFound.body, U.button(S.notFound.home));
   const error = () => notice(S.labels.error, "spill", S.error.title, S.error.body, `${U.button(S.error.retry)}${ghostHome}`);
 
   // src/features/team: ink screens — the team nav, then a sortable TanStack table with text actions per row.

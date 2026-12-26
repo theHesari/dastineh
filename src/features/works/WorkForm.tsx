@@ -36,7 +36,7 @@ export function WorkForm({ categories, occasions }: { categories: Term[]; occasi
           {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
         </select>
       </Field>
-      <OptionalFields occasions={occasions} values={v} checked={state.occasions ?? []} />
+      <OptionalFields occasions={occasions} values={v} checked={state.occasions ?? []} stockError={e.stock && f.errors.stock.invalid} />
       <Button type="submit" variant="artist" disabled={pending}>{copy.common.buttons.publish}</Button>
     </form>
   );

@@ -24,7 +24,10 @@ test("F-11.UC2: required fields publish; the work shows in search and on the art
   await card.click();
   await expect(page.getByRole("heading", { level: 1, name: "گلدان سرامیکی آبی" })).toBeVisible();
   await expect(page.getByText("سرامیک", { exact: true })).toBeVisible();
-  await expect(page.locator("article img")).toHaveAttribute("src", /^\/media\/.+\.webp$/);
+  // Served through next/image (responsive sizes, F-06.R9) from the uploaded /media/<uuid>.webp — and it really loads.
+  const photo = page.locator("article img");
+  await expect(photo).toHaveAttribute("src", /url=%2Fmedia%2F[0-9a-f-]+\.webp/);
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("F-11.R4, R13: missing fields and a non-image show errors tied to their fields", async ({ page }) => {

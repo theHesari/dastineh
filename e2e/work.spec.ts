@@ -48,3 +48,12 @@ test("F-06: choose a quantity, add, and see how many are already in the basket",
   await page.getByRole("button", { name: "افزودن به سبد" }).click();
   await expect(page.getByTestId("in-basket")).toContainText("۴ عدد");
 });
+
+test("F-06.R15: a one-of-a-kind work can be added once; then the basket holds all there is", async ({ page }) => {
+  await page.goto("/works/kilim");
+  await expect(page.getByRole("button", { name: /^یکی بیشتر از/ })).toBeDisabled();
+  await page.getByRole("button", { name: "افزودن به سبد" }).click();
+  await expect(page.getByRole("button", { name: "همه‌ی موجودی در سبد شماست" })).toBeDisabled();
+  await page.goto("/cart");
+  await expect(page.getByRole("button", { name: /^یکی بیشتر از/ })).toBeDisabled();
+});

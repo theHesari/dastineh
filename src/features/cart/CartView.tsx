@@ -11,7 +11,7 @@ import { useCartRows } from "./useCartRows";
 
 // F-08: one clean list with fresh server prices; vanished works are dropped with a note.
 export function CartView() {
-  const { lines, rows, total, count, dropped, query } = useCartRows();
+  const { lines, rows, total, count, dropped, limited, query } = useCartRows();
   const c = copy.cart;
   if (!lines.length) {
     return <EmptyState illustration="unboxing" text={c.empty} actions={<Button variant="ghost" icon="arrow" href="/shop">{c.browse}</Button>} />;
@@ -28,6 +28,7 @@ export function CartView() {
   return (
     <div className={styles.cart}>
       {dropped && <Alert tone="warning" title={c.unavailable} />}
+      {limited && <Alert tone="warning" title={c.limited} />}
       <ul className={styles.lines}>
         {rows.map(({ work, qty }) => <CartLine key={work.id} work={work} qty={qty} />)}
       </ul>

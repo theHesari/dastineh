@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { copy } from "@/copy";
 import { formatToman } from "@/lib/money";
 import type { WorkDetail as Work } from "@/types/listing";
 import { ArtistCard } from "../ArtistCard/ArtistCard";
-import { Icon } from "../Icon/Icon";
+import { Icon, toIconName } from "../Icon/Icon";
 import { VerifiedBadge } from "../VerifiedBadge/VerifiedBadge";
 import styles from "./WorkDetail.module.css";
 
@@ -22,9 +23,7 @@ export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?
     <article className={styles.work}>
       <div className={styles.gallery} data-part="gallery">
         <div className={styles.media}>
-        {/* shortcut: plain img until real photos exist, then next/image (F-06.R9) */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {work.image ? <img src={work.image.src} alt={work.image.alt} /> : <Icon name={work.placeholderIcon ?? "image"} size={120} />}
+        {work.image ? <Image src={work.image.src} alt={work.image.alt} fill priority sizes="(min-width: 900px) 58vw, 100vw" /> : <Icon name={toIconName(work.placeholderIcon)} size={120} />}
         </div>
       </div>
       <div className={styles.info} data-part="details">

@@ -1,7 +1,7 @@
 // Fictional sample works (dev and test only); `photo` names a file in public/samples/works (CREDITS.md).
 export type SampleWork = {
   id: string; artist: string; title: string; price: number; category: "decor" | "jewelry" | "kitchen"; occasions: string[];
-  photo: string; alt: string; description?: string; materials?: string; dimensions?: string;
+  photo: string; alt: string; description?: string; materials?: string; dimensions?: string; stock?: number; // default 8
 };
 
 export const sampleWorks: SampleWork[] = [
@@ -18,7 +18,7 @@ export const sampleWorks: SampleWork[] = [
     alt: "ظرف‌های کوچک ماهی‌شکل با لعاب فیروزه‌ای و سبزآبی", description: "چهار ظرف کوچک برای آجیل و شیرینی؛ روی سفره‌ی هفت‌سین هم خوش می‌نشینند.", materials: "سفال، لعاب" },
   { id: "bud-vase", artist: "kaveh", title: "گلدان کوچک فیروزه‌ای", price: 340000, category: "decor", occasions: ["nowruz", "gift"], photo: "vase-green",
     alt: "گلدان باریک با لعاب مات فیروزه‌ای روی زمینه‌ی تیره", dimensions: "ارتفاع ۱۶ سانتی‌متر" },
-  { id: "jug", artist: "kaveh", title: "کوزه‌ی لعاب‌دار میبد", price: 890000, category: "decor", occasions: ["yalda"], photo: "vase-blue-wall",
+  { id: "jug", artist: "kaveh", title: "کوزه‌ی لعاب‌دار میبد", price: 890000, category: "decor", occasions: ["yalda"], photo: "vase-blue-wall", stock: 2,
     alt: "کوزه‌ی سفالی با لعاب فیروزه‌ای در طاقچه‌ی کاه‌گلی", description: "کوزه‌ای پخته در کوره‌ی هیزمی؛ لعابش جایی نازک و جایی پررنگ شده؛ هیچ دو کوزه‌ای یک‌جور درنمی‌آید.", materials: "سفال، لعاب" },
   { id: "jars", artist: "kaveh", title: "یک جفت خمره‌ی کوچک", price: 650000, category: "decor", occasions: ["nowruz"], photo: "vase-blue-pair",
     alt: "دو خمره‌ی کوچک با لعاب فیروزه‌ای و آبی کنار دیوار آجری" },
@@ -28,7 +28,7 @@ export const sampleWorks: SampleWork[] = [
     alt: "دو گوشواره‌ی نقره با سنگ تیره روی پایه‌ی چوبی" },
   { id: "beads", artist: "sara", title: "گردنبند مهره‌ی فیروزه", price: 1450000, category: "jewelry", occasions: ["nowruz", "gift"], photo: "jewel-turq-collection",
     alt: "رشته‌های مهره‌ی فیروزه‌ای روی زمینه‌ی تیره" },
-  { id: "kilim", artist: "narges", title: "گلیم دست‌باف قشقایی", price: 4800000, category: "decor", occasions: ["yalda"], photo: "rug-asli",
+  { id: "kilim", artist: "narges", title: "گلیم دست‌باف قشقایی", price: 4800000, category: "decor", occasions: ["yalda"], photo: "rug-asli", stock: 1,
     alt: "نمای نزدیک گلیم با نقش هندسی سرخ و خاکستری و سبز", materials: "پشم، رنگ گیاهی", dimensions: "۱۲۰ در ۱۸۰ سانتی‌متر" },
   { id: "patch-kilim", artist: "narges", title: "گلیم چهل‌تکه", price: 3600000, category: "decor", occasions: ["nowruz"], photo: "rug-patch",
     alt: "گلیمی از تکه‌های رنگارنگ با نقش‌های هندسی" },

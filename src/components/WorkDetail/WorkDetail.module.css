@@ -1,7 +1,7 @@
 /* F-06, Trouva-style: photos | details. Phones stack them; wide screens put them side by side, both sticky. */
 .work { display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); text-align: start; }
 .gallery { min-width: 0; }
-.media { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--r-card); background: var(--cream); color: var(--stone); display: grid; place-items: center; overflow: hidden; }
+.media { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--r-card); background: var(--cream); color: var(--stone); display: grid; place-items: center; overflow: hidden; position: relative; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 .info { display: grid; gap: var(--s-6); justify-items: start; align-content: start; min-width: 0; max-width: 480px; }
 .head { display: grid; gap: var(--s-2); justify-items: start; }

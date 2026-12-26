@@ -12,7 +12,7 @@ const like = (t: string) => `%${t.replace(/[%_\\]/g, "\\$&")}%`;
 
 export type WorkQuery = { q?: string; occasion?: string; category?: string; minPrice?: number; maxPrice?: number; page?: number };
 
-const listingCols = sql`w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon, w.published_at,
+const listingCols = sql`w.id, w.title, w.price, w.stock, w.image_url, w.image_alt, w.placeholder_icon, w.published_at,
   a.id artist_id, a.name artist_name, a.craft, a.city, a.verified, a.signature_url, a.photo_url`;
 
 export async function searchWorks({ q, occasion, category, minPrice, maxPrice, page = 1 }: WorkQuery) {

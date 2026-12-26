@@ -26,6 +26,7 @@ Anyone who suspects a work isn't handmade can report it from the product page in
 - **F-15.R7** One report per person per work: a second report of the same work from the same reporter id is ignored and still shown as sent.
 - **F-15.R8** After sending, the form MUST be replaced by «گزارش شما رسید. تیم دستینه آن را بررسی می‌کند.» (`role="status"`). A missing or unknown reason, or an unknown work, stores nothing and shows «گزارش فرستاده نشد. اگر دلیلی انتخاب نکرده‌اید، یکی را انتخاب کنید و دوباره بفرستید.» (`role="alert"`).
 - **F-15.R9** A reported work MUST stay public until the team decides (dismiss or hide, F-18).
+- **F-15.R10** A work the team has hidden takes no new reports (Phase 7). Test: `reports.test.ts`.
 
 ## 5. Use cases
 - **F-15.UC1** (was UC-6) Given a buyer suspects an item is mass-produced, When they tap «این کار دست‌ساز نیست؟ گزارش بدهید», Then they choose a reason in one step and the listing is queued for team review.

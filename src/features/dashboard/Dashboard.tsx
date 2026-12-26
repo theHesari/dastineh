@@ -45,7 +45,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
         {shown.length ? (
           <ResultsGrid works={shown} />
         ) : (
-          <EmptyState text={d.noWorks} actions={<Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>} />
+          <EmptyState text={hidden.length ? d.allHidden : d.noWorks} actions={<Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>} />
         )}
       </section>
       {hidden.length > 0 && (

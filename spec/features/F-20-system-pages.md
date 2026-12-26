@@ -58,4 +58,4 @@ Calm full-page messages for when something is missing or goes wrong: the not-fou
 ## 10. Decisions and implementation notes
 - (Phase 4) The error page offers «تلاش دوباره» as well as a way home; covered by a component test.
 - (2026-12-26) The seal is no longer used on system pages; Open Doodles illustrations replace it.
-- (2026-12-26) Secondary actions became ghost buttons (polish pass). The not-found page's only action, the home link, became ghost as well, so the page has no primary; this conflicts with R1 and R5 and is tracked as a code issue, not a spec change.
+- (2026-12-26) Secondary actions became ghost buttons (polish pass). The not-found page's only action, the home link, became ghost as well, so the page had no primary; fixed in Phase 7 — the home link is the page's one primary again (R1, R5).

@@ -15,7 +15,7 @@ export function Field({ id, label, hint, error, optional, children }: Props) {
       {cloneElement(children as ReactElement<Record<string, unknown>>, { "aria-invalid": error ? true : undefined, "aria-describedby": describedBy })}
       {hint && <span id={`${id}-hint`} className={styles.hint}>{hint}</span>}
       {error && (
-        <span id={`${id}-error`} className={styles.error}>
+        <span id={`${id}-error`} className={styles.error} role="alert">
           <Icon name="error" size={16} />
           {error}
         </span>

@@ -26,7 +26,7 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 
 ## 3. Performance
 1. Homepage and product pages SHOULD reach Largest Contentful Paint ≤ 2.5s on a mid-range phone over a typical Iranian 4G connection.
-2. Product images MUST be served in modern formats at responsive sizes and lazy-loaded below the fold.
+2. Product images MUST be served in modern formats at responsive sizes and lazy-loaded below the fold. Built with `next/image` (Phase 7): cards and thumbnails lazy with `sizes`, the product page photo with `priority`.
 3. Fonts: Vazirmatn MUST be self-hosted and subset; text MUST remain visible while fonts load. Fonts come from npm (@fontsource); digits use IBM Plex Sans Arabic through a digits-only face (`src/tokens/digits.css`, 2026-12-26: owner choice).
 
 ## 4. Availability in Iran
@@ -55,7 +55,7 @@ Decisions (one line each, with reason):
 - Frontend — **React component library + Next.js** (2026-12-25; pinned: Next.js 16.5.3, React 19.3.1, TypeScript 5, ESLint 10, Vitest 5, Playwright 1.66; fonts via @fontsource): server-rendered product pages for fast first load and search visibility; components consume Brand Spec tokens.
 - Client state — **Zustand** (persisted cart, toasts and confirm dialogs) and **TanStack Query** (server data fetched from the browser, e.g. fresh cart prices) (2026-12-25, owner request). **TanStack Table** for the team's tables (2026-12-26).
 - Backend / data store — **Node.js (TypeScript) + PostgreSQL** (2026-12-25): one language across the stack; relational data for orders, payouts, inventory. Accessed with the `postgres` client (one pool per server process, `DATABASE_URL`), plain SQL, no ORM (§11).
-- Images — **sharp** (2026-12-25) for checking and re-encoding uploads (§5.5).
+- Images — **sharp** (2026-12-25) for checking and re-encoding uploads (§5.5); a direct dependency in `package.json` since Phase 7 (it also powers `next/image`).
 - Tests (2026-12-25) — **Vitest** with Testing Library and vitest-axe for units and database tests (against `dastineh_test`, one file at a time); **Playwright** with axe for end-to-end tests against a production build. `npm run verify` = lint + typecheck + unit tests.
 - Hosting — **Iranian cloud** (2026-12-25), provider TBD, leaning Liara: reachable inside Iran, satisfies §4.
 - Payment gateway — **none in v1** (2026-12-25).

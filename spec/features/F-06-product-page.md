@@ -31,6 +31,7 @@ The page for one work at `/works/[id]`: its photo, price, the details a buyer ne
 - **F-06.R12** The report link «این کار دست‌ساز نیست؟ گزارش بدهید» (F-15) is a quiet secondary link that opens a one-step reason form, never a second primary.
 - **F-06.R13** Under the maker card, the page MUST show the first paragraph of the artist's story (at most three lines) and a link «بیشتر درباره‌ی {name}» to their page, when they have a story (Phase 6).
 - **F-06.R14** Layout follows Brand Spec §8.1 (product row): photo │ details side by side on wide screens, both sticky; stacked on phones. The kit screen is «صفحه‌ی کار» (Brand Spec §12).
+- **F-06.R15** The quantity offered MUST never exceed the stock left (stock minus what is already in the basket, at most 99). A sold-out work shows a disabled «فعلاً موجود نیست»; when the basket already holds all the stock, a disabled «همه‌ی موجودی در سبد شماست» (Phase 7). Test: `AddToCart.test.tsx`, `e2e/work.spec.ts`.
 
 ## 5. Use cases
 - **F-06.UC1** Given a buyer on a verified maker's work, When they open the badge explanation, Then they read what the badge means.

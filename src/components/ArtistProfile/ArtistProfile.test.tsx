@@ -14,5 +14,5 @@ it("lets buyers read the artist's story under its own heading, paragraphs kept",
   const { container } = render(<ArtistProfile artist={{ id: "a", name: "مریم", craft: "سفالگر", city: "لالجین", verified: false, bio, works: [], photoUrl: "/samples/artists/maryam.webp" }} />);
   const about = screen.getByRole("region", { name: copy.about.heading("مریم") });
   expect(about).toHaveTextContent("لعاب‌ها را خودم می‌سازم.");
-  expect(container.querySelector("header img")).toHaveAttribute("src", "/samples/artists/maryam.webp");
+  expect(container.querySelector("header img")?.getAttribute("src")).toContain(encodeURIComponent("/samples/artists/maryam.webp"));
 });

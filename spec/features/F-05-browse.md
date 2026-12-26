@@ -46,7 +46,7 @@ Browsing the catalog without typing: by occasion (یلدا، نوروز، هدی
 - [ ] F-05.R6, UC3: a filters-only empty list shows ≥ 1 next-step link (only the query case is tested, `e2e/search.spec.ts`).
 - [x] F-05.R8: renamed and switched-off occasions show on `/shop` chips (`e2e/team-curation.spec.ts`); taxonomy from the database (`src/api/catalog.test.ts`).
 - [x] F-05.UC1: `/shop` → «یلدا» → card → «افزودن به سبد» in 3 taps (`e2e/work.spec.ts`).
-- [ ] F-05.R9: keyboard walk through filters and selected state not by color alone (axe only: `e2e/a11y.spec.ts` on `/search?occasion=yalda`).
+- [x] F-05.R9: the selected chip carries a check icon as well as `aria-current` (Phase 7, `LinkChips.test.tsx`); axe on `/search?occasion=yalda` (`e2e/a11y.spec.ts`). Keyboard walk not yet tested.
 - [x] F-05.R10: price range with Persian digits and ٬ (`e2e/search.spec.ts`); parsing (`src/lib/money.test.ts`).
 - [x] F-05.R12: price filter without reload (`e2e/no-reload.spec.ts`).
 - [x] F-05.R13: unknown filters and past-the-end pages return 200 (`e2e/search.spec.ts`, `src/api/catalog.test.ts`).

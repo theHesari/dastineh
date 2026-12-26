@@ -20,11 +20,11 @@ export const seed = async (sql: Sql) => {
     const row = {
       id: w.id, artist_id: w.artist, title: w.title, price: w.price, category_slug: w.category,
       image_url: `/samples/works/${w.photo}.webp`, image_alt: w.alt, search_text: text, search_compact: text.replace(/ /g, ""),
-      description: w.description ?? null, materials: w.materials ?? null, dimensions: w.dimensions ?? null,
+      description: w.description ?? null, materials: w.materials ?? null, dimensions: w.dimensions ?? null, stock: w.stock ?? 8,
       published_at: new Date(Date.UTC(2026, 11, 20, 0, i)), // the order the list gives, oldest first
     };
     await sql`insert into works ${sql(row)} on conflict (id) do update set title = excluded.title, image_url = excluded.image_url,
-      image_alt = excluded.image_alt, description = excluded.description, materials = excluded.materials`;
+      image_alt = excluded.image_alt, description = excluded.description, materials = excluded.materials, stock = excluded.stock`;
     for (const o of w.occasions) await sql`insert into work_occasions ${sql({ work_id: w.id, occasion_slug: o })} on conflict do nothing`;
   }
 };

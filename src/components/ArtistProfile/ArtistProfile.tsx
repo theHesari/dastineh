@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { copy } from "@/copy";
 import type { ArtistDetail } from "@/types/listing";
 import { Button } from "../Button/Button";
@@ -12,11 +13,11 @@ export function ArtistProfile({ artist }: { artist: ArtistDetail }) {
   return (
     <>
       <header className={styles.head}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <span className={styles.photo}>{artist.photoUrl ? <img src={artist.photoUrl} alt="" /> : <Icon name="user" size={40} />}</span>
+        { }
+        <span className={styles.photo}>{artist.photoUrl ? <Image src={artist.photoUrl} alt="" width={112} height={112} /> : <Icon name="user" size={40} />}</span>
         <div className={styles.info}>
           <h1>{artist.name}</h1>
-          {(artist.craft || artist.city) && <p className={styles.meta}><bdi>{[artist.craft, artist.city].filter(Boolean).join(" · ")}</bdi></p>}
+          {(artist.craft || artist.city) && <p className={styles.meta}><bdi>{[artist.craft, artist.city].filter(Boolean).join(copy.common.metaSeparator)}</bdi></p>}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {artist.signatureUrl && <img className={styles.signImg} src={artist.signatureUrl} alt="" />}
           {artist.verified && <VerifiedBadge />}

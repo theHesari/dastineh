@@ -1,5 +1,3 @@
-import type { IconName } from "@/components/Icon/Icon";
-
 export interface Artist {
   id: string;
   name: string;
@@ -21,7 +19,8 @@ export interface Listing {
   price: number;
   artist: Artist;
   image?: { src: string; alt: string };
-  placeholderIcon?: IconName;
+  placeholderIcon?: string; // an Icon name; components narrow it (types stay below components, Tech §8.3)
+  stock?: number; // pieces left (F-06.R15); missing in older fixtures means "not limited here"
   hidden?: boolean; // only on the artist's own dashboard
 }
 

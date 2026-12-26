@@ -2,6 +2,9 @@ import { paths, type IconName } from "./paths";
 
 export type { IconName };
 
+// Any stored icon name: known names pass, anything else falls back to the photo placeholder.
+export const toIconName = (n?: string | null): IconName => (n && n in paths ? (n as IconName) : "image");
+
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
     <svg

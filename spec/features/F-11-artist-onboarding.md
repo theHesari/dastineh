@@ -37,6 +37,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - **F-11.R17** A photo over 8 MB MUST be refused in the browser, before upload, with the size error.
 - **F-11.R18** Field limits: title ≤ 120 characters, description ≤ 2,000, materials, dimensions and alt text ≤ 200. Stock is 1 when left empty. Occasions are checkboxes from the occasion list, including occasions the team has switched off (F-18).
 - **F-11.R19** Both screens MUST require sign-in (signed-out visitors go to sign-in and come back). The artist profile is created on first visit, and the artist always comes from the session, never from the form.
+- **F-11.R20** Stock is optional (empty means one piece); anything other than a whole number 0–999 is refused with «موجودی را با یک عدد بین ۰ تا ۹۹۹ بنویسید.» and the optional section opens to show it — never silently replaced (Phase 7). Test: `validate.test.ts`.
 
 ## 5. Use cases
 - **F-11.UC1 (was UC-3)** Given a new visitor taps the "start selling" button, When they enter their phone, the verification code and their name, Then they tell their story (craft, city, a few sentences) and land on "add your first work".

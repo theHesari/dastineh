@@ -21,3 +21,12 @@ it("rejects unknown works and reasons", async () => {
 it("has the three reasons from the spec", () => {
   expect(REPORT_REASONS).toEqual(["factory", "resold", "misleading"]);
 });
+
+it("a hidden work takes no new reports (F-15.R10)", async () => {
+  await sql`update works set hidden_at = now() where id = 'cloth'`;
+  try {
+    expect(await saveReport("cloth", "factory", "r9")).toBe("invalid");
+  } finally {
+    await sql`update works set hidden_at = null where id = 'cloth'`;
+  }
+});

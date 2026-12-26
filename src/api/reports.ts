@@ -8,9 +8,9 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
 export async function saveReport(workId: string, reason: string, reporter: string): Promise<"saved" | "invalid"> {
   if (!(REPORT_REASONS as readonly string[]).includes(reason) || !reporter) return "invalid";
   const rows = await sql`insert into reports (work_id, reason, reporter)
-    select id, ${reason}, ${reporter} from works where id = ${workId}
+    select id, ${reason}, ${reporter} from works where id = ${workId} and hidden_at is null
     on conflict (work_id, reporter) do nothing returning id`;
   if (rows.length) return "saved";
-  const [exists] = await sql`select 1 from works where id = ${workId}`;
+  const [exists] = await sql`select 1 from works where id = ${workId} and hidden_at is null`;
   return exists ? "saved" : "invalid";
 }

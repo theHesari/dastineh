@@ -15,8 +15,9 @@ export const common = {
     home: "بازگشت به صفحه‌ی اصلی",
   },
   listSeparator: "، ",
+  metaSeparator: " · ", // between a maker's name, craft and city — never beside digits (reads as Persian zero)
   artist: { works: (name: string) => `کارهای ${name}`, noWorks: (name: string) => `${name} هنوز کاری منتشر نکرده است.`, browseAll: "دیدن همه‌ی کارها" },
-  cart: { added: "به سبد اضافه شد.", view: "دیدن سبد", inBasket: (n: string) => `${n} عدد از این کار در سبد شماست.` },
+  cart: { added: "به سبد اضافه شد.", view: "دیدن سبد", inBasket: (n: string) => `${n} عدد از این کار در سبد شماست.`, soldOut: "فعلاً موجود نیست", allInBasket: "همه‌ی موجودی در سبد شماست" },
   feedback: { cancel: "انصراف", close: "بستن پیام" },
   work: { maker: "هنرمند", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
   buttons: { addToCart: "افزودن به سبد", publish: "انتشار", details: "جزئیات بیشتر" },

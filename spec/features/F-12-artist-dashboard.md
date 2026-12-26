@@ -39,6 +39,7 @@ The artist's workspace after sign-in (`/dashboard`): their works, their story as
 - **F-12.R16** The dashboard MUST offer sign-out «خروج»; afterwards `/dashboard` sends the visitor to sign-in.
 - **F-12.R17** A signed-in user without an artist profile MUST see «هنوز صفحه‌ی هنرمند ندارید. …» with a link «فروش در دستینه» to `/sell`, plus sign-out.
 - **F-12.R18** The verification panel MUST follow F-13.R4 and F-13.R10: one status, and a request button only when none is open.
+- **F-12.R19** When every work of the artist is hidden, the empty state says so («فعلاً هیچ کارتان دیده نمی‌شود؛ …») instead of «هنوز کاری منتشر نکرده‌اید.» (Phase 7).
 
 ## 5. Use cases
 - **F-12.UC1 (was UC-5)** Given an artist has received their first order, When earnings become payable, Then they are asked for payout details — and not before.

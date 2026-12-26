@@ -27,6 +27,7 @@ export const artist = {
       photo: { required: "یک عکس از کار بگذارید.", type: "عکس باید JPG، PNG یا WebP باشد.", size: "عکس خیلی بزرگ است. عکسی کمتر از ۸ مگابایت و ۴۰ مگاپیکسل بگذارید." },
       title: { required: "عنوان کار را بنویسید." },
       category: { required: "نوع کار را انتخاب کنید." },
+      stock: { invalid: "موجودی را با یک عدد بین ۰ تا ۹۹۹ بنویسید." },
     },
   },
   alerts: {

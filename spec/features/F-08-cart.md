@@ -32,6 +32,7 @@ The buyer's cart at `/cart`: one clean list of the works they chose, with quanti
 - **F-08.R15** Stored cart data is untrusted: on load, invalid lines are dropped, duplicates merged and quantities clamped to 1–99; the server reads at most 100 ids.
 - **F-08.R16** The header cart link MUST show the number of items (sum of quantities) once the cart is not empty, on phones too.
 - **F-08.R17** Layout follows Brand Spec §8.1 (basket row); kit screen «سبد خرید» (§12).
+- **F-08.R18** The basket stepper MUST stop at the work's stock. When fresh data shows less stock than a line's quantity, the line is lowered to the stock with the note «تعداد بعضی کارها به اندازه‌ی موجودی‌شان کم شد.»; a sold-out work is dropped with the unavailable note (Phase 7).
 
 ## 5. Use cases
 - **F-08.UC1** (changed 2026-12-26: no grouping, see R1) Given a buyer with works from two artists, When they open `/cart`, Then they see one list with each work's maker on its line, and one total.

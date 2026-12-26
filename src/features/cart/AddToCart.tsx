@@ -10,16 +10,22 @@ import { cart } from "./store";
 import { useCart } from "./useCart";
 import styles from "./AddToCart.module.css";
 
-// F-06: choose how many, add, and always see how many of this work are already in the basket.
-export function AddToCart({ workId, title }: { workId: string; title: string }) {
+// F-06: choose how many (never more than the stock left), add, and always see how many are already in the basket.
+export function AddToCart({ workId, title, stock }: { workId: string; title: string; stock: number }) {
   const [qty, setQty] = useState(1);
   const inBasket = useCart().find((l) => l.id === workId)?.qty ?? 0;
   const c = copy.common.cart;
+  const left = Math.min(99, stock) - inBasket;
+  const n = Math.max(1, Math.min(qty, left));
   return (
     <div className={styles.wrap}>
       <div className={styles.row}>
-        <QuantityStepper title={title} qty={qty} onChange={(n) => setQty(Math.min(99, Math.max(1, n)))} />
-        <Button icon="cart" onClick={() => { cart.add(workId, qty); setQty(1); toast(c.added); }}>{copy.common.buttons.addToCart}</Button>
+        {left > 0 && <QuantityStepper title={title} qty={n} max={left} onChange={(v) => setQty(Math.min(left, Math.max(1, v)))} />}
+        {left > 0 ? (
+          <Button icon="cart" onClick={() => { cart.add(workId, n); setQty(1); toast(c.added); }}>{copy.common.buttons.addToCart}</Button>
+        ) : (
+          <Button disabled>{stock > 0 ? c.allInBasket : c.soldOut}</Button>
+        )}
       </div>
       {inBasket > 0 && (
         <p className={styles.inBasket} data-testid="in-basket">

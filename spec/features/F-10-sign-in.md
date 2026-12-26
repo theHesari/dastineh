@@ -49,6 +49,7 @@ Signing in at `/sign-in` with an Iranian mobile number and a one-time code — n
 - [x] F-10.R6, UC5: error under the field with `aria-invalid`, then retry succeeds (`e2e/sign-in.spec.ts`); the icon comes from `Field`.
 - [x] F-10.R12: axe clean on the phone step (`e2e/a11y.spec.ts`); [ ] code and name steps (e2e).
 - [x] F-03.UC1: «فروش را شروع کنید» reaches a working sign-in (`e2e/onboarding.spec.ts`, `e2e/no-reload.spec.ts`).
+- [x] Field errors are announced: `Field` gives every error `role="alert"` (Phase 7, `Field.test.tsx`).
 - [x] F-10.R13: name step only after a correct code (`e2e/sign-in.spec.ts`, `src/api/auth.test.ts`).
 - [x] F-10.R14: `next` kept for local paths, rejected otherwise (`src/features/auth/session.test.ts`, `e2e/sign-in.spec.ts`).
 - [x] F-10.R15: signed-in header and `/sign-in` → `/dashboard` (`e2e/sign-in.spec.ts`).

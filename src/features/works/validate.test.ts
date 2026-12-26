@@ -24,3 +24,13 @@ it("accepts the required fields and keeps valid optional ones", () => {
     work: { title: "کاسه", price: 480000, category: "kitchen", description: null, materials: "سفال", dimensions: null, stock: 3, occasions: ["yalda"], alt: null },
   });
 });
+
+it("refuses a stock that is not a whole number from 0 to 999 instead of silently using 1", () => {
+  const terms = { categories: ["kitchen"], occasions: [] };
+  for (const stock of ["-2", "۳٫۵", "زیاد", "1000"]) {
+    const r = validateWork(form({ title: "کاسه", price: "۴۸۰٬۰۰۰", category: "kitchen", stock }), terms);
+    expect(r.ok ? null : r.errors).toEqual({ stock: "invalid" });
+  }
+  const empty = validateWork(form({ title: "کاسه", price: "۴۸۰٬۰۰۰", category: "kitchen", stock: "" }), terms);
+  expect(empty.ok && empty.work.stock).toBe(1);
+});
