@@ -58,6 +58,7 @@
   --page-top: var(--s-8); /* air between the header and a page's first line */
   --stack: var(--s-7); /* between groups on a page */
   --gutter: var(--s-4);
+  --header-h: 69px; /* SiteHeader height incl. its rule: first screens fill the rest */
   --max: 1200px;
 
   /* Shape */

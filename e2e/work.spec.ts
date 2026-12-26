@@ -25,7 +25,7 @@ test("F-05.UC1: from /shop, «یلدا» → a work → add to cart in three tap
   await expect(page.locator('a[href^="/works/"]:visible')).toHaveCount(3);
   await page.locator('a[href^="/works/"]:visible').first().click();
   await page.getByRole("button", { name: "افزودن به سبد" }).click();
-  await expect(page.getByRole("status")).toContainText("به سبد اضافه شد");
+  await expect(page.getByRole("status").filter({ hasText: "به سبد اضافه شد" })).toBeVisible();
 });
 
 test("F-06.R7: unknown work shows the not-found page", async ({ page }) => {
@@ -33,4 +33,18 @@ test("F-06.R7: unknown work shows the not-found page", async ({ page }) => {
   await page.goto("/works/missing");
   await expect(page.getByRole("heading", { name: "این صفحه پیدا نشد" })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
+});
+
+test("F-06: choose a quantity, add, and see how many are already in the basket", async ({ page }) => {
+  await page.goto("/works/bowl");
+  await expect(page.getByTestId("in-basket")).toHaveCount(0);
+  await page.getByRole("button", { name: "یکی بیشتر از کاسه‌ی سفالی لعاب‌دار" }).click();
+  await page.getByRole("button", { name: "یکی بیشتر از کاسه‌ی سفالی لعاب‌دار" }).click();
+  await page.getByRole("button", { name: "افزودن به سبد" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "به سبد اضافه شد" })).toBeVisible();
+  await expect(page.getByTestId("in-basket")).toContainText("۳ عدد از این کار در سبد شماست.");
+  await page.reload();
+  await expect(page.getByTestId("in-basket")).toContainText("۳ عدد");
+  await page.getByRole("button", { name: "افزودن به سبد" }).click();
+  await expect(page.getByTestId("in-basket")).toContainText("۴ عدد");
 });

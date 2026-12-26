@@ -6,7 +6,7 @@ export type CartLine = { id: string; qty: number };
 
 type CartState = {
   lines: CartLine[];
-  add: (id: string) => void;
+  add: (id: string, qty?: number) => void;
   setQty: (id: string, qty: number) => void;
   remove: (id: string) => void;
   clear: () => void;
@@ -27,9 +27,9 @@ export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       lines: [],
-      add: (id) =>
+      add: (id, qty = 1) =>
         set(({ lines }) => ({
-          lines: lines.some((l) => l.id === id) ? lines.map((l) => (l.id === id ? { ...l, qty: clamp(l.qty + 1) } : l)) : [...lines, { id, qty: 1 }],
+          lines: lines.some((l) => l.id === id) ? lines.map((l) => (l.id === id ? { ...l, qty: clamp(l.qty + qty) } : l)) : [...lines, { id, qty: clamp(qty) }],
         })),
       setQty: (id, qty) => set(({ lines }) => ({ lines: lines.map((l) => (l.id === id ? { ...l, qty: clamp(qty) } : l)) })),
       remove: (id) => set(({ lines }) => ({ lines: lines.filter((l) => l.id !== id) })),
@@ -48,7 +48,7 @@ export const useCartStore = create<CartState>()(
 // Imperative API for event handlers.
 export const cart = {
   read: () => useCartStore.getState().lines,
-  add: (id: string) => useCartStore.getState().add(id),
+  add: (id: string, qty = 1) => useCartStore.getState().add(id, qty),
   setQty: (id: string, qty: number) => useCartStore.getState().setQty(id, qty),
   remove: (id: string) => useCartStore.getState().remove(id),
   clear: () => useCartStore.getState().clear(),

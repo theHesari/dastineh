@@ -11,6 +11,7 @@ export const paths = {
   back: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8.5a3.5 3.5 0 0 0 3.5 3.5A3.5 3.5 0 0 0 12 15.5 3.5 3.5 0 0 0 8.5 12 3.5 3.5 0 0 0 12 8.5z"/>',
   // Forward in RTL reading order points left.
+  down: '<path d="M12 5v14"/><path d="M6 13l6 6 6-6"/>',
   arrow: '<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>',
   bowl: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 19.5h6"/><path d="M7 8c1.5-1 3-1 4.5 0s3 1 4.5 0"/>',
   earring: '<circle cx="12" cy="4.5" r="1.5"/><path d="M12 6v3"/><path d="M12 9l-4.5 6.5a4.5 4.5 0 0 0 9 0z"/>',

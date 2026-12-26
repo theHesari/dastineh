@@ -1,6 +1,6 @@
 # F-08 Cart
 
-**Status:** planned · **Phase:** 2 · **Depends on:** F-06 · **Used by:** F-09
+**Status:** built · **Phase:** 2 · **Depends on:** F-06 · **Used by:** F-09
 
 ## 1. Summary
 The buyer's cart at `/cart`: the works they chose, grouped by the artist who made them, with quantities and a total in Toman, and one way forward to checkout (F-09). It stays intact when payment turns out to be unavailable.
@@ -15,7 +15,7 @@ The buyer's cart at `/cart`: the works they chose, grouped by the artist who mad
 - Buyers, from «افزودن به سبد» on a product page (F-06), the header cart link («سبد خرید»), and «بازگشت به سبد» on the payment-unavailable page (F-09).
 
 ## 4. Requirements
-- **F-08.R1** `/cart` MUST group lines by artist, under each artist's name.
+- **F-08.R1** (changed 2026-12-26, owner) `/cart` is one clean list: photo, title (links to the work), maker, unit price, quantity, line total, remove; then the item count and total.
 - **F-08.R2** Each line MUST show the work's title and price, and let the buyer change its quantity.
 - **F-08.R3** The cart MUST show the total; all prices and quantities in Toman with Persian digits (Product Spec §E.3; Technical Spec §1.4).
 - **F-08.R4** The page MUST have one primary action (`seal`) that continues to checkout (F-09).
@@ -25,6 +25,8 @@ The buyer's cart at `/cart`: the works they chose, grouped by the artist who mad
 - **F-08.R8** An empty cart MUST suggest a next step rather than a dead end (Product Spec §B.6).
 - **F-08.R9** Quantity controls MUST be keyboard operable, ≥ 44×44px, with accessible names (Technical Spec §2).
 - **F-08.R10** Prices MUST be bidi-isolated from titles.
+- **F-08.R11** Removing a work MUST ask first (confirm dialog) and confirm with a toast; +/− do not ask (Phase 5 decision).
+- **F-08.R12** «ادامه‌ی خرید» goes to `/checkout` (F-09).
 
 ## 5. Use cases
 - **F-08.UC1** Given a buyer with works from two artists, When they open `/cart`, Then they see two groups, each under its artist's name, and one total.

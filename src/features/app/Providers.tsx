@@ -2,6 +2,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { useCartStore } from "@/features/cart/store";
+import { FeedbackHost } from "@/features/feedback/FeedbackHost";
 
 // Client-side state for the whole app: TanStack Query for server data, the persisted Zustand cart.
 export function Providers({ children }: { children: ReactNode }) {
@@ -13,5 +14,10 @@ export function Providers({ children }: { children: ReactNode }) {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={client}>
+      {children}
+      <FeedbackHost />
+    </QueryClientProvider>
+  );
 }

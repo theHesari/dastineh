@@ -48,6 +48,26 @@ test("/shop opens with half a page of white space, then verse and search, then o
   expect(Math.abs(a.y - b.y)).toBeLessThan(4); // occasions and types share one row
 });
 
+test("/shop first screen: only search and chips; the arrow at the bottom glides to the works", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // the bobbing arrow holds still (and is never "stable" otherwise)
+  for (const [w, h] of [[1280, 800], [390, 844]] as const) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/shop");
+    const works = page.locator("#works");
+    await works.waitFor();
+    expect((await works.boundingBox())!.y).toBeGreaterThanOrEqual(h - 1); // no product on the first screen
+    await expect(page.getByRole("link", { name: "یلدا" })).toBeInViewport();
+    const cue = page.getByRole("button", { name: "رفتن به فهرست کارها" });
+    await expect(cue).toBeInViewport();
+    const box = (await cue.boundingBox())!;
+    expect(Math.abs(box.x + box.width / 2 - w / 2)).toBeLessThanOrEqual(2);
+    expect(box.y + box.height).toBeGreaterThan(h * 0.8);
+    await cue.click();
+    await expect(page.getByRole("heading", { name: "تازه از کارگاه‌ها" })).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  }
+});
+
 test("product page: photos and details side by side; the shorter column stays still while the other scrolls", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 560 });
   await page.goto("/works/bowl");

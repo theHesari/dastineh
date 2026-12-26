@@ -20,5 +20,6 @@ export const home = {
     startSelling: "فروش را شروع کنید",
   },
   strip: "تازه از کارگاه‌ها",
+  seeWorks: "رفتن به فهرست کارها",
   empty: (term: string) => `برای «${term}» چیزی پیدا نکردیم. شاید این‌ها را بپسندید:`,
 } as const;

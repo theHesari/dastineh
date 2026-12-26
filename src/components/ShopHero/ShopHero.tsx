@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { copy } from "@/copy";
+import { ScrollCue } from "../ScrollCue/ScrollCue";
 import { SearchBar } from "../SearchBar/SearchBar";
 import { Verse } from "../Verse/Verse";
 import styles from "./ShopHero.module.css";
 
-// children: the shortcut chips (loaded from the catalog by the page).
+// The whole first screen: verse, search and the shortcut chips (children, loaded by the page); a cue scrolls to the works.
 export function ShopHero({ children }: { children?: ReactNode }) {
   const h = copy.home.hero;
   return (
@@ -13,6 +14,7 @@ export function ShopHero({ children }: { children?: ReactNode }) {
       <Verse text={h.buyerVerse} poet={h.buyerPoet} mode="hero" />
       <SearchBar id="shop-q" action="/search" />
       {children}
+      <ScrollCue target="works" label={copy.home.seeWorks} />
     </section>
   );
 }

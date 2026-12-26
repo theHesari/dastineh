@@ -10,7 +10,7 @@ import { copy } from "@/copy";
 async function Work({ params }: { params: Promise<{ id: string }> }) {
   const work = await getWork((await params).id);
   if (!work) notFound();
-  return <WorkDetail work={work} addToCart={<AddToCart workId={work.id} />} report={<ReportListing workId={work.id} />} />;
+  return <WorkDetail work={work} addToCart={<AddToCart workId={work.id} title={work.title} />} report={<ReportListing workId={work.id} />} />;
 }
 
 export default function WorkPage({ params }: { params: Promise<{ id: string }> }) {

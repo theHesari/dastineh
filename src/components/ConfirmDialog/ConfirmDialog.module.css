@@ -1,0 +1,6 @@
+.dialog { width: min(calc(100% - 2 * var(--gutter)), 420px); padding: 0; border: 0; border-radius: var(--r-card); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-overlay); }
+.dialog::backdrop { background: rgb(31 26 23 / 0.32); }
+.inner { display: grid; gap: var(--s-3); padding: var(--s-6) var(--s-5) var(--s-5); text-align: center; }
+.inner h2 { font-size: var(--text-h3); }
+.inner p { color: var(--stone); white-space: pre-line; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: var(--s-3); }

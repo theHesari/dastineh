@@ -16,6 +16,14 @@ it("adds, bumps, sets and removes lines", () => {
   expect(cart.read()).toEqual([{ id: "bowl", qty: 1 }]);
 });
 
+it("adds a chosen quantity on top of what is there, capped at 99 (Review Focus 5)", () => {
+  cart.add("bowl", 3);
+  cart.add("bowl", 2);
+  expect(cart.read()).toEqual([{ id: "bowl", qty: 5 }]);
+  cart.add("bowl", 98);
+  expect(cart.read()[0].qty).toBe(99);
+});
+
 it("persists to localStorage", () => {
   cart.add("bowl");
   expect(JSON.parse(localStorage.getItem("dastineh_cart")!).state.lines).toEqual([{ id: "bowl", qty: 1 }]);

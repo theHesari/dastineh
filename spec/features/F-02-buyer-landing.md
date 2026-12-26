@@ -16,6 +16,7 @@ The buyer's home at `/shop`: one search field, shortcuts by occasion and by type
 
 ## 4. Requirements
 - **F-02.R1** Hero: the buyer verse as headline (same verse as its door), then the search field as the only primary action (`seal`).
+- **F-02.R1a** (owner, 2026-12-26) The first screen holds only the hero (verse, search, occasion and type chips); the works start below the fold. A round arrow at the bottom centre bobs gently (still under reduced motion) and glides to the works (`e2e/sizing.spec.ts`).
 - **F-02.R2** Two labelled chip groups: «مناسبت‌ها» (occasions) and «نوع کار» (types); each chip links to the results filtered by that occasion or category: `/search?occasion=<slug>` / `/search?category=<slug>` (F-05).
 - **F-02.R3** The strip shows recent works with photo, title, maker name · city, verified badge when verified (F-13), and price in Toman.
 - **F-02.R4** The header has the switch link «هنرمند هستید؟ فروش در دستینه» to `/go/sell`.

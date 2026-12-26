@@ -1,6 +1,6 @@
 # F-06 Product page
 
-**Status:** planned · **Phase:** 2 · **Depends on:** F-02, F-04, F-05, F-13, F-16 · **Used by:** F-07, F-08, F-14, F-15
+**Status:** built · **Phase:** 2 · **Depends on:** F-02, F-04, F-05, F-13, F-16 · **Used by:** F-07, F-08, F-14, F-15
 
 ## 1. Summary
 The page for one work at `/works/[id]`: photos, price, the details a buyer needs to decide, the maker behind it, and one action — «افزودن به سبد». It is where the buyer's trust is won: a real piece, signed by a real artist, with the verified badge explained in plain words.
@@ -20,6 +20,7 @@ The page for one work at `/works/[id]`: photos, price, the details a buyer needs
 - **F-06.R3** Price MUST be in Toman with Persian digits, bidi-isolated from the title (Technical Spec §1.4).
 - **F-06.R4** The maker block MUST show the artist's drawn signature; when they have none, nothing stands in for it (no Nastaliq name) (Product Spec §A signature note).
 - **F-06.R5** The maker block MUST link to the artist page (F-07).
+- **F-06.R5a** (owner, 2026-12-26) A quantity stepper (1–99) beside «افزودن به سبد»; adding shows a toast; when the work is already in the basket the page says how many («۲ عدد از این کار در سبد شماست.») with a link to the basket. Quantities add up, capped at 99.
 - **F-06.R6** When the maker is verified, the page MUST show «دست‌ساز تأییدشده» with its explanation «تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.» available on the page (F-13; Brand glossary: badge always with its explanation).
 - **F-06.R7** Only published works have a page; an unknown or unpublished id MUST show the not-found page (F-20).
 - **F-06.R8** Every photo MUST have meaningful alt text, defaulting from the title (Technical Spec §2.6).
