@@ -13,5 +13,6 @@ import { search } from "./search";
 import { team } from "./team";
 import { verification } from "./verification";
 import { sell } from "./sell";
+import { wish } from "./wish";
 
-export const copy = { about, common, home, search, sell, artist, auth, cart, checkout, dashboard, occasions, report, team, verification } as const;
+export const copy = { about, common, home, search, sell, artist, auth, cart, checkout, dashboard, occasions, report, team, verification, wish } as const;

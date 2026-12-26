@@ -1,0 +1,19 @@
+# Phase 8 Implementation Plan — Polish: motion, shop sections, search, badge, drawings
+
+**Status:** built on `phase8-polish`, waiting for the owner's look before merge.
+
+**Goal (owner, 2026-12-26):** the UI felt raw. Asked for: zoom on hover in product lists, smooth transitions, a fuller `/shop` banner, small drawings on the buy/sell chooser, a better search button, more home sections (clusters, an artist intro, "tell us what you couldn't find"), and the card badge without its text in a different colour. A first demo with tile patterns and load animations was declined ("a BIG NO"), so this phase keeps motion to hover, focus and page changes, and uses no patterns.
+
+**Spec:** F-02.R1a–R1b, R8–R14; F-01.R12; F-05.R14; F-06.R16; F-13.R14; F-18.R17; Brand §6, §8, §8.1 `/shop`, §9 (arch frame, drawings, motion), §12; Technical §10.6, §11 (`006_wishes`).
+
+## Decisions (implementer's calls — owner may change)
+- **Banner:** real work photos in arch-topped frames (a Persian window) under the search, instead of an illustration; the 40%-air first screen and the scroll arrow are gone.
+- **Search:** one rounded box with the seal button inside it.
+- **Badge on cards:** the seal mark alone (24px, red) on a white round chip; on product and artist pages a white chip with a sand border.
+- **Chooser drawings:** one 112px line drawing per door, in the occasion-art hand.
+- **Sections:** fresh works → occasions → types → one artist (cream) → wish form → makers band (indigo-tint).
+- **Wish form:** text + optional mobile, five a day per anonymous cookie; the team reads them at `/team/wishes`.
+- **Motion:** hover zoom 106% over 0.7s, page crossfade 0.25s, card → product photo morph 0.45s (React View Transitions). No load animations, nothing loops; reduced motion turns it off.
+
+## Tasks
+1. Card zoom, seal-only badge, motion tokens. 2. Search box. 3. View transitions. 4. `showcase` queries + hero arch shelf. 5. Landing sections. 6. Wishes: migration 006, validation, action, form, team page. 7. Chooser drawings. 8. Copy review (Opus reviewer: 5 fixes applied). 9. Specs. 10. Tests: unit (showcase, wishes, validate, card), e2e (sizing, wish, team-wishes, layout). 11. UI kit screens «خرید» and «صفحه‌ی آغاز» after the owner approves the look.

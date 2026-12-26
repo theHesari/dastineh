@@ -3,6 +3,7 @@ import Form from "next/form";
 import type { FormEvent } from "react";
 import { copy } from "@/copy";
 import { Button } from "../Button/Button";
+import { Icon } from "../Icon/Icon";
 import styles from "./SearchBar.module.css";
 
 type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string };
@@ -18,8 +19,9 @@ export function SearchBar({ id, onSearch, action, defaultValue }: Props) {
   const fields = (
     <>
       <label className="visually-hidden" htmlFor={id}>{h.search}</label>
+      <span className={styles.icon} aria-hidden="true"><Icon name="search" /></span>
       <input className={styles.input} id={id} name="q" type="search" placeholder={h.searchPlaceholder} defaultValue={defaultValue} />
-      <Button type="submit" icon="search">{h.search}</Button>
+      <Button type="submit" className={styles.submit}>{h.search}</Button>
     </>
   );
   return action ? (

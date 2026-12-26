@@ -7,7 +7,7 @@ export function ListingStrip({ title, listings, id }: { title: string; listings:
     <section id={id} className={`container ${styles.strip}`} aria-labelledby="strip-title">
       <h2 id="strip-title" tabIndex={-1}>{title}</h2>
       <div className={styles.grid}>
-        {listings.map((l) => <ProductCard key={l.id} listing={l} href={`/works/${l.id}`} />)}
+        {listings.map((l) => <ProductCard key={l.id} listing={l} href={`/works/${l.id}`} morph />)}
       </div>
     </section>
   );

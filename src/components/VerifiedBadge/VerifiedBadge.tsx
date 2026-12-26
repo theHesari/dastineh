@@ -4,21 +4,25 @@ import { copy } from "@/copy";
 import { Seal } from "../Seal/Seal";
 import styles from "./VerifiedBadge.module.css";
 
-// `explain` adds a disclosure with the badge's meaning; cards use the plain badge (no button inside a link).
-export function VerifiedBadge({ explain = true }: { explain?: boolean }) {
+type Mode = "explain" | "seal";
+
+// explain: a disclosure with the badge's meaning (product and artist pages).
+// seal: cards — the seal mark alone on a white chip, named for screen readers (no button inside a link).
+export function VerifiedBadge({ mode = "explain" }: { mode?: Mode }) {
   const [open, setOpen] = useState(false);
   const noteId = useId();
-  const label = (
-    <>
-      <Seal size={16} />
-      {copy.common.badge}
-    </>
-  );
-  if (!explain) return <span className={styles.badge}>{label}</span>;
+  if (mode === "seal") {
+    return (
+      <span className={styles.seal} role="img" aria-label={copy.common.badge} title={copy.common.badge}>
+        <Seal size={24} />
+      </span>
+    );
+  }
   return (
     <span className={styles.wrap}>
       <button type="button" className={styles.badge} aria-expanded={open} aria-controls={noteId} onClick={() => setOpen(!open)}>
-        {label}
+        <Seal size={24} />
+        {copy.common.badge}
       </button>
       <span id={noteId} className={styles.note} hidden={!open}>{copy.common.badgeNote}</span>
     </span>

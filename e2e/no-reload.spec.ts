@@ -16,7 +16,7 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await page.getByRole("link", { name: "کارها را ببینید" }).click();
   await expect(page).toHaveURL(/\/shop$/);
   await stillAlive(page, "chooser door");
-  await page.getByRole("link", { name: "یلدا" }).click();
+  await page.getByRole("link", { name: "یلدا" }).first().click();
   await expect(page).toHaveURL(/\/occasions\/yalda$/);
   await stillAlive(page, "occasion chip");
   await page.goto("/search?occasion=yalda");

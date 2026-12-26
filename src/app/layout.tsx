@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { copy } from "@/copy";
 import { Providers } from "@/features/app/Providers";
 // Self-hosted fonts (TECHNICAL-SPEC §3.3): bundled from npm, font-display: swap.
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <Providers>{children}</Providers>
+        <Providers><ViewTransition>{children}</ViewTransition></Providers>
       </body>
     </html>
   );

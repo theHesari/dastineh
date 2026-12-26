@@ -1,0 +1,13 @@
+/* Phones stack photo over text; wide screens put the photo beside the story (photo on the start side). */
+.spot { display: grid; gap: var(--s-6); align-items: start; text-align: start; }
+@media (min-width: 900px) { .spot { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); } }
+.photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: var(--sand); }
+.photo img { object-fit: cover; }
+.text { display: grid; gap: var(--s-3); justify-items: start; align-content: start; min-width: 0; }
+.meta { color: var(--stone); font-size: var(--text-small); }
+.story { color: var(--ink); line-height: 2; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.more { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); }
+.more:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
+.works { width: 100%; margin-top: var(--s-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+@media (min-width: 640px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .works > :nth-child(3) { display: none; } }

@@ -162,7 +162,7 @@ Two parts that can work together or apart.
 
 - A small square stamp containing «د» in **square kufic (بنایی)** — itself a handmade brick-laying craft.
 - Color: `seal` (or `paper` reversed out of `seal`).
-- Uses: app icon, favicon, the header's home link (36px), and the **«دست‌ساز تأییدشده» verified badge** (16px allowed inside the badge chip). The notice pages carry a drawing instead of the seal (changed 2026-12-26: owner request; see Occasion pages, system-page drawings).
+- Uses: app icon, favicon, the header's home link (36px), and the **«دست‌ساز تأییدشده» verified badge** (24px — on cards the seal alone on a white round chip, F-13.R14; changed 2026-12-26 Phase 8, was 16px inside a tinted chip). The notice pages carry a drawing instead of the seal (changed 2026-12-26: owner request; see Occasion pages, system-page drawings).
 
 ### Rules
 
@@ -206,7 +206,7 @@ White space is a primary design material.
   - Ghost button: text + icon, no border or fill, the icon turns 45° on hover; seal text for buyers, indigo for artists. The chooser doors use it (no filled primaries on the chooser) with smaller type and more white space.
   - Product lists read from the right (start-aligned text); the verified badge sits on the photo's top-left corner.
   - Digits use IBM Plex Sans Arabic (digit code points only, `Dastineh Digits`); text stays Vazirmatn.
-  - `/shop` opens with about half a page of white space before the verse and search; occasions and types share one compact chip row.
+  - `/shop` hero starts at `--page-top` (verse, search, one chip row, arch shelf) and is followed by landing sections (F-02.R9). (changed 2026-12-26, Phase 8: was half a page of white space before the verse.)
   - Product page follows Trouva's framework: photos | details side by side on wide screens, both sticky so the shorter column stays still while the longer scrolls; stacked on phones.
 - Content is centered on the page's center line, like the chooser (owner request, 2026-12-25): headings, heroes, chips, filters, card grids (centered columns, so short rows sit in the middle) and the product page (one centered column, max 640px). Form fields and cart lines stay start-aligned for reading, inside a centered block.
 - Phone header stays one row: brand line hidden, cart and sign-in as icons with hidden labels.
@@ -231,7 +231,7 @@ Every value below is a token from `src/tokens/tokens.css`; the UI kit (§12) and
 | Page (route) | Layout |
 |---|---|
 | Chooser `/` | Two doors fill the screen below the header ★; each: verse (H3 size) → ghost button, 24px apart; 96px air top and bottom on wide screens. |
-| Buyer landing `/shop` | First screen = the hero alone, exactly one window tall ★: 40% of the window as air ★, verse → search (max 640px) → one chip row (occasions │ types), 24px apart; round 52px arrow centred 32px above the fold; works start below the fold ★. Strip: `--section` around, cards 264px max, 48px × 24px gaps. |
+| Buyer landing `/shop` | Hero: `--page-top` ★, verse → search (max 640px, 56px rounded box) → one chip row (occasions │ types) → arch shelf (max 920px; 5 arches, 3 on phones; every other one 32px lower), 24px apart; 48px under the hero. Then sections (F-02.R9), each `--section` top and bottom with 32px from heading to content: strip (cards 264px max, 48px × 24px gaps), occasion tiles (3 across, max 880px), type tiles (3 across; 1:1 phones, 4:3 wide), artist spotlight on `cream` (photo 5fr │ text 7fr, 64px between), wish form (max 560px), then the `indigo-tint` makers band (64px padding). |
 | Artist landing `/sell` | 45% of the window as air ★, verse → «فروش را شروع کنید», 32px apart, 64px under; then process, reasons, terms — each a `--section`, 48px from heading to content. Process: three 56px icons on one line, a dashed fork, two outcomes (max 720px). Terms: max 880px, two plan cards, label (12rem) │ text rows. |
 | Product `/works/[id]` | `--page-top` ★; photo 7fr │ details 5fr with 64px between (wide), both sticky; details max 480px, groups 32px apart; stacked on phones with 48px between. |
 | Artist page `/artists/[id]` | `--page-top` ★; centred head (112px photo, name, craft · city, badge), the story (max 60ch, line-height 2), then works; each block separated by `--stack` and a rule. |
@@ -247,7 +247,10 @@ Every value below is a token from `src/tokens/tokens.css`; the UI kit (§12) and
 - **Icons:** thin (1.5px) rounded line icons, `ink` or `stone`; filled only for selected state.
 - **Corners:** 8px for inputs and buttons, 12px for cards. Soft, not bubbly.
 - **Shadows:** none or one very soft elevation for overlays; prefer borders in `dust`.
-- **No:** gradients, glows, emoji in UI labels, decorative patterns behind text.
+- **No:** gradients, glows, emoji in UI labels, decorative patterns behind text, tile patterns as ornament (tried in Phase 8 and declined by the owner).
+- **Arch frame** (Phase 8): the shape of a Persian window — a semicircle top over a 3:4 photo with 12px bottom corners. Only for the `/shop` arch shelf; product cards stay rectangular.
+- **Line drawings** (`OccasionArt`, `DoorArt`): 1.5px `ink` strokes, rounded caps, one accent colour (`seal` buyer, `indigo` artist); decorative (`aria-hidden`).
+- **Motion** (Phase 8; tokens `--ease-out` cubic-bezier(0.16, 1, 0.3, 1), `--t-quick` 0.2s, `--t-calm` 0.7s): photos zoom to 106% on hover/focus (`--t-calm`); colours and borders ease in `--t-quick`; tiles lift 3px; page changes crossfade 0.25s and a card photo grows into the product photo 0.45s (React View Transitions, F-06.R16). Nothing bounces, nothing loops, no motion on load. `prefers-reduced-motion` turns all of it off.
 - **Text fields and selects** (owner, 2026-12-26; `src/app/controls.css`): 48px tall, 1px `dust` border, 8px corners. On focus the border itself becomes a 2px `ink` line — no outline floating off the box, no glow. Buttons, chips and links keep the 2px outline ring with 2px offset.
 - **Select:** the same box as a text field, with a thin 1.5px chevron at the inline end (left in RTL); the placeholder option in `stone`. Where the browser allows styling the open list (`appearance: base-select`, Chromium), it is a `paper` card with a `dust` border, 12px corners, the overlay shadow, 44px rows, `cream` on hover and `seal-tint` for the chosen row. Other browsers show their own list.
 
@@ -270,8 +273,8 @@ Every journey is as short as it can be. One goal and one primary action per scre
 
 | Kit screen | Route | Built by |
 |---|---|---|
-| صفحه‌ی آغاز | `/` | `ChooserDoors` |
-| خرید (desktop, phone) | `/shop` | `ShopHero`, `ListingStrip` |
+| صفحه‌ی آغاز | `/` | `ChooserDoors`, `DoorArt` |
+| خرید (desktop, phone) | `/shop` | `ShopHero`, `SearchBar`, `ArchShelf`, `ListingStrip`, `Section`, `OccasionTiles`, `CategoryTiles`, `MakerSpotlight`, `WishForm`, `SellBand` |
 | صفحه‌ی کار | `/works/[id]` | `WorkDetail`, `AddToCart`, `ArtistCard` |
 | صفحه‌ی هنرمند | `/artists/[id]` | `ArtistProfile` |
 | سبد خرید | `/cart` | `CartView`, `CartLine` |
@@ -284,8 +287,8 @@ Every journey is as short as it can be. One goal and one primary action per scre
 | سبد خالی | `/cart` (empty) | `EmptyState` |
 | پیدا نشد | 404 | `Notice` (lost) |
 | خطا | `error.tsx` | `ErrorNotice` (spill) |
-| تیم | `/team/*` | `TeamNav`, `DataTable` |
-| حالت‌ها و بازخورد (kit section) | — | field focus, select (`controls.css`), `QuantityStepper`, `Toaster`, `ConfirmDialog`, address card, `ScrollCue` |
+| تیم | `/team/*` | `TeamNav`, `DataTable`, `WishTable` |
+| حالت‌ها و بازخورد (kit section) | — | field focus, select (`controls.css`), `QuantityStepper`, `Toaster`, `ConfirmDialog`, address card, card hover zoom |
 
 Rules: a page change that moves, adds or removes a block updates its kit screen in the same change; a page with no kit screen gets one before it ships; tokens are edited in `src/tokens/tokens.css` and copied to the kit.
 

@@ -26,6 +26,7 @@ The root page asks one thing — buy or sell — with two equal, quiet doors. Ch
 - **F-01.R9** The chooser has no filled primary buttons: both doors are ghost buttons (Brand Spec §8 design update). (changed 2026-12-26: was "the only screen with two primary buttons"; the quieter chooser dropped the filled primaries.)
 - **F-01.R10** The page has a visually hidden H1 («دستینه، کار دست، با امضای سازنده‌اش»); the header shows the seal only, with no switch link.
 - **F-01.R11** Both doors MUST be reachable by keyboard with a visible focus outline; the door icon turns on hover.
+- **F-01.R12** (Phase 8) Each door opens with a small line drawing (112px, decorative, `aria-hidden`) in the occasion-art hand (Brand §9): buyer — a glazed jar with a seal-red tag; artist — a pot rising on the wheel with indigo lines of motion (`DoorArt`).
 
 ## 5. Use cases
 - **F-01.UC1** Given a first-time visitor on `/`, When they tap the buyer door, Then they land on `/shop`, and (remembering on) their next visit to `/` lands on `/shop`.
@@ -34,6 +35,7 @@ The root page asks one thing — buy or sell — with two equal, quiet doors. Ch
 - **F-01.UC4** Given a cookie `dastineh_path=admin`, When they open `/`, Then they see the chooser.
 
 ## 6. Acceptance criteria
+- [ ] F-01.R12: door drawings (visual check).
 - [x] F-01.R1, R9: two ghost doors, no `primary` and no `artist` button on `/` (`e2e/home.spec.ts`, `e2e/landings.spec.ts`); both doors in view at 1280px and buyer first at 390px (`e2e/home.spec.ts`).
 - [x] F-01.R2: doors reach the viewport bottom at 390 / 768 / 1920px (`e2e/sizing.spec.ts`).
 - [x] F-01.R3–R6: proxy and `/go` unit tests, incl. remembering off and the proxy matcher (`src/lib/path.test.ts`).

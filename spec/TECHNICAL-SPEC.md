@@ -89,6 +89,7 @@ Decisions (one line each, with reason):
 3. Guarded by `e2e/no-reload.spec.ts`, which walks the buyer and artist journeys and fails on any full page load.
 4. **Cache Components** (2026-12-25): `cacheComponents` and `partialPrefetching` are on in `next.config.ts`. Each page is a prerendered shell; runtime data (session, cookies, database reads) renders inside `<Suspense>` with a fallback that keeps the layout's height.
 5. Server Actions accept bodies up to 9 MB, so a work photo (8 MB) and its fields fit (§5.5).
+6. Page changes animate with React's `<ViewTransition>` (React 19.3; no Next config flag since 16.3): the root layout wraps pages in one for a 0.25s crossfade, and card photos and the product photo share the name `work-<id>` (`share="morph"`, `default="none"`) so the photo grows into place (F-06.R16). Only one element per page may carry a given name, so card grids set `morph` and secondary lists (the landing's artist spotlight) do not. `::view-transition` passes pointer events through; reduced motion turns the animations off (`globals.css`).
 
 ## 11. Data model and migrations
 1. The schema is plain SQL in `db/migrations`, applied in order; `npm run db:reset` rebuilds and seeds the development database.
@@ -97,6 +98,7 @@ Decisions (one line each, with reason):
    - `003_team` — the team role, verification requests (`requested`, `reviewing`, `approved`, `declined`, with a reason), hidden and featured works, resolved reports, occasion switches.
    - `004_addresses` — delivery addresses per user (10-digit postal code).
    - `005_artist_story` — artist photo; the story is at most 1,200 characters.
+   - `006_wishes` — buyers' requests (F-02.R13): text 2–300 characters, optional mobile `09xxxxxxxxx`, anonymous requester id (capped at five a day), closed by the team (`done_at`).
 2. Sample data (development and tests only, 2026-12-26): fictional artists and their stories with Unsplash photos in `public/samples/`, credited in `public/samples/CREDITS.md`. Seeding is idempotent.
 
 ## Open Questions

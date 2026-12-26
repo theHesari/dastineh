@@ -22,7 +22,7 @@ test("F-19.R2: Yalda and gift carry their own verses", async ({ page }) => {
 
 test("the /shop occasion chips open occasion pages", async ({ page }) => {
   await page.goto("/shop");
-  await page.getByRole("link", { name: "نوروز" }).click();
+  await page.getByRole("link", { name: "نوروز" }).first().click(); // the hero chip (the occasion tile below links the same place)
   await expect(page).toHaveURL(/\/occasions\/nowruz$/);
 });
 

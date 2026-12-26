@@ -34,6 +34,7 @@ The team area `/team/*` that the Dastineh team uses to keep the catalog handmade
 - **F-18.R14** A switched-off occasion MUST vanish from buyer screens (chips, filters, its occasion page shows not-found) but stay available to artists when tagging a work.
 - **F-18.R15** Queues and lists are sortable tables (TanStack Table v9, `src/components/DataTable`), with `aria-sort` on the sorted column; dates in the Solar Hijri calendar with Persian digits.
 - **F-18.R16** Team actions MUST NOT reload the page, and team screens MUST pass axe with no violations.
+- **F-18.R17** (Phase 8) `/team/wishes` «درخواست‌های خریداران»: buyers' open requests (F-02.R13), newest first, with the mobile number when given and the date; «انجام شد» closes one. Linked from the team nav.
 
 ## 5. Use cases
 - **F-18.UC1** Given a sample under review, When a team member approves it, Then the artist's status shows «تأیید شد» and the badge appears (F-13.UC2).
@@ -42,6 +43,7 @@ The team area `/team/*` that the Dastineh team uses to keep the catalog handmade
 - **F-18.UC4** Given a reported work that isn't handmade, When the team hides it, Then it is gone from search and its page, and «نمایش دوباره» brings it back.
 
 ## 6. Acceptance criteria
+- [x] F-18.R17: the team sees a request and closes it (`e2e/team-wishes.spec.ts`, `src/api/wishes.test.ts`).
 - [x] F-18.R1: no `seal`/`indigo` primary on the verification screen (`e2e/team.spec.ts`).
 - [x] F-18.R2–R3, UC1: requested → reviewing → declined with reason → approved, badge set (`e2e/team.spec.ts`, `src/api/verification.test.ts`).
 - [x] F-18.R4, UC2: report queue lists reason and listing; dismiss and hide (`e2e/team-reports.spec.ts`, `src/api/teamReports.test.ts`).

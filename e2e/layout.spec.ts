@@ -43,7 +43,8 @@ test("product cards read from the right and carry the badge on the photo's top-l
   const title = card.locator("span").filter({ hasText: "کاسه‌ی سفالی لعاب‌دار" }).first();
   expect(await title.evaluate((el) => getComputedStyle(el).textAlign)).toMatch(/start|right/);
   const media = (await card.locator("span").first().boundingBox())!;
-  const badge = (await card.getByText("دست‌ساز تأییدشده").boundingBox())!;
+  const badge = (await card.getByRole("img", { name: "دست‌ساز تأییدشده" }).boundingBox())!; // seal only on cards (F-13.R14)
+  expect(await card.getByText("دست‌ساز تأییدشده").count()).toBe(0);
   expect(badge.y - media.y).toBeLessThan(24);
   expect(badge.x - media.x).toBeLessThan(24);
 });

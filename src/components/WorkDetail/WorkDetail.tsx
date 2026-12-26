@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { copy } from "@/copy";
 import { formatToman } from "@/lib/money";
 import type { WorkDetail as Work } from "@/types/listing";
@@ -23,7 +24,7 @@ export function WorkDetail({ work, addToCart, report }: { work: Work; addToCart?
     <article className={styles.work}>
       <div className={styles.gallery} data-part="gallery">
         <div className={styles.media}>
-        {work.image ? <Image src={work.image.src} alt={work.image.alt} fill priority sizes="(min-width: 900px) 58vw, 100vw" /> : <Icon name={toIconName(work.placeholderIcon)} size={120} />}
+        {work.image ? <ViewTransition name={`work-${work.id}`} share="morph" default="none"><Image src={work.image.src} alt={work.image.alt} fill priority sizes="(min-width: 900px) 58vw, 100vw" /></ViewTransition> : <Icon name={toIconName(work.placeholderIcon)} size={120} />}
         </div>
       </div>
       <div className={styles.info} data-part="details">

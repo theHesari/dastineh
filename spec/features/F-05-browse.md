@@ -30,6 +30,7 @@ Browsing the catalog without typing: by occasion (یلدا، نوروز، هدی
 - **F-05.R11** Filters combine in the URL (`q`, `occasion`, `category`, `min`, `max`) and keep each other: a chip toggles its own filter (tap again to remove), the price form keeps `q`, `occasion` and `category`, and any filter change resets paging. The selected chip carries `aria-current`.
 - **F-05.R12** Chips are links and the price form is a GET form with client-side navigation, so filtering never reloads the page and works without JavaScript.
 - **F-05.R13** An unknown occasion or category slug MUST render an empty list with next steps, never an error.
+- **F-05.R14** (Phase 8) A product card's photo zooms in slowly (to 106%, `--t-calm` 0.7s, settling curve) on hover and keyboard focus; the title turns `seal`. Nothing moves under reduced motion. Applies to every card grid and the landing tiles.
 
 ## 5. Use cases
 - **F-05.UC1 (was UC-1)** Given a buyer on `/shop` in Azar, When they tap «یلدا», Then they see handmade items tagged for Yalda on `/occasions/yalda` (F-19), each with price and maker, and can add one to the cart in at most 3 taps from `/shop`. (changed 2026-12-26: the chip opens the occasion page, not `/search?occasion=yalda`.)
@@ -37,6 +38,7 @@ Browsing the catalog without typing: by occasion (یلدا، نوروز، هدی
 - **F-05.UC3** Given filters that match nothing, When the list updates, Then the buyer sees next-step links instead of an empty grid.
 
 ## 6. Acceptance criteria
+- [x] F-05.R14: the card photo scales past 104% on hover (`e2e/sizing.spec.ts`).
 - [x] F-05.R1: the «یلدا» filter shows the Yalda works and marks the chip `aria-current` (`e2e/search.spec.ts`); occasion and category queries (`src/api/catalog.test.ts`).
 - [x] F-05.R2, R11, UC2: occasion + type combine in the URL (`e2e/search.spec.ts`); category + price narrow the list (`src/api/catalog.test.ts`); toggling keeps other filters and resets the page (`src/lib/searchHref.test.ts`).
 - [x] F-05.R3: a hidden work leaves the list (`e2e/team-reports.spec.ts`).

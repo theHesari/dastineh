@@ -9,6 +9,7 @@ export function TeamNav() {
       <Link href="/team/verifications">{n.verifications}</Link>
       <Link href="/team/reports">{n.reports}</Link>
       <Link href="/team/occasions">{n.occasions}</Link>
+      <Link href="/team/wishes">{copy.wish.team.title}</Link>
     </nav>
   );
 }

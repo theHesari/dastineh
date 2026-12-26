@@ -36,36 +36,36 @@ test("sell reasons never leave one alone on a row", async ({ page }) => {
   expect(new Set(tops).size === 1 || new Set(tops).size === 3).toBe(true);
 });
 
-test("/shop opens with half a page of white space, then verse and search, then one compact row of chips", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/shop");
-  const verse = (await page.locator("main blockquote").boundingBox())!;
-  expect(verse.y).toBeGreaterThanOrEqual(900 * 0.4);
-  const chips = page.getByRole("link", { name: "یلدا" });
-  const categories = page.getByRole("link", { name: "دکور خانه" });
-  const a = (await chips.boundingBox())!;
-  const b = (await categories.boundingBox())!;
-  expect(Math.abs(a.y - b.y)).toBeLessThan(4); // occasions and types share one row
-});
-
-test("/shop first screen: only search and chips; the arrow at the bottom glides to the works", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" }); // the bobbing arrow holds still (and is never "stable" otherwise)
-  for (const [w, h] of [[1280, 800], [390, 844]] as const) {
+test("/shop hero: verse after --page-top, chips on one row, then a shelf of real works in arches", async ({ page }) => {
+  for (const [w, h, arches] of [[1280, 900, 5], [390, 844, 3]] as const) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto("/shop");
-    const works = page.locator("#works");
-    await works.waitFor();
-    expect((await works.boundingBox())!.y).toBeGreaterThanOrEqual(h - 1); // no product on the first screen
-    await expect(page.getByRole("link", { name: "یلدا" })).toBeInViewport();
-    const cue = page.getByRole("button", { name: "رفتن به فهرست کارها" });
-    await expect(cue).toBeInViewport();
-    const box = (await cue.boundingBox())!;
-    expect(Math.abs(box.x + box.width / 2 - w / 2)).toBeLessThanOrEqual(2);
-    expect(box.y + box.height).toBeGreaterThan(h * 0.8);
-    await cue.click();
-    await expect(page.getByRole("heading", { name: "تازه از کارگاه‌ها" })).toBeInViewport();
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    const header = (await page.locator("header").first().boundingBox())!;
+    const verse = (await page.locator("main blockquote").boundingBox())!;
+    expect(Math.abs(verse.y - (header.y + header.height) - (w < 900 ? 64 : 128))).toBeLessThanOrEqual(12);
+    const a = (await page.getByRole("link", { name: "یلدا" }).first().boundingBox())!;
+    const b = (await page.getByRole("link", { name: "دکور خانه" }).first().boundingBox())!;
+    if (w >= 900) expect(Math.abs(a.y - b.y)).toBeLessThan(4); // occasions and types share one row
+    const shelf = page.locator("main section").first().locator('a[href^="/works/"]:visible');
+    await expect(shelf).toHaveCount(arches);
+    await expect.poll(() => shelf.first().locator("img").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
   }
+});
+
+test("/shop sections come in order: fresh works, occasions, types, an artist, tell us, sell", async ({ page }) => {
+  await page.goto("/shop");
+  const titles = ["تازه از کارگاه‌ها", "برای مناسبت‌ها", "بر اساس نوع کار", "آشنایی با هنرمند", "چیزی را که می‌خواستید پیدا نکردید؟", "هنرمند هستید؟"];
+  for (const t of titles) await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
+  const ys = await Promise.all(titles.map(async (t) => (await page.getByRole("heading", { level: 2, name: t }).boundingBox())!.y));
+  expect([...ys].sort((x, y) => x - y)).toEqual(ys);
+});
+
+test("product photos zoom in slowly on hover", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/search?occasion=yalda");
+  const card = page.locator('a[href="/works/bowl"]:visible');
+  await card.hover();
+  await expect.poll(() => card.locator("img").evaluate((i) => new DOMMatrix(getComputedStyle(i).transform).a)).toBeGreaterThan(1.04);
 });
 
 test("product page: photos and details side by side; the shorter column stays still while the other scrolls", async ({ page }) => {

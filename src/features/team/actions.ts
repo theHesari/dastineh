@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { moveOccasion, renameOccasion, setFeatured, setOccasionActive } from "@/api/curation";
 import { resolveReports, setWorkHidden } from "@/api/teamReports";
 import { setVerification, type VerificationStatus } from "@/api/verification";
+import { closeWish } from "@/api/wishes";
 import { requireTeam } from "@/features/auth/session";
 
 const STATUSES: VerificationStatus[] = ["reviewing", "approved", "declined"];
@@ -57,4 +58,13 @@ export async function toggleFeatured(form: FormData) {
   await requireTeam();
   await setFeatured(String(form.get("workId")), form.get("featured") === "1");
   revalidatePath("/team/occasions");
+}
+
+// F-18.R17: a buyer's request is marked done once the team has acted on it.
+export async function closeWishAction(form: FormData) {
+  await requireTeam();
+  const id = Number(form.get("id"));
+  if (!Number.isSafeInteger(id) || id <= 0) return;
+  await closeWish(id);
+  revalidatePath("/team/wishes");
 }

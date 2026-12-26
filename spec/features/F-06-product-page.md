@@ -32,6 +32,7 @@ The page for one work at `/works/[id]`: its photo, price, the details a buyer ne
 - **F-06.R13** Under the maker card, the page MUST show the first paragraph of the artist's story (at most three lines) and a link «بیشتر درباره‌ی {name}» to their page, when they have a story (Phase 6).
 - **F-06.R14** Layout follows Brand Spec §8.1 (product row): photo │ details side by side on wide screens, both sticky; stacked on phones. The kit screen is «صفحه‌ی کار» (Brand Spec §12).
 - **F-06.R15** The quantity offered MUST never exceed the stock left (stock minus what is already in the basket, at most 99). A sold-out work shows a disabled «فعلاً موجود نیست»; when the basket already holds all the stock, a disabled «همه‌ی موجودی در سبد شماست» (Phase 7). Test: `AddToCart.test.tsx`, `e2e/work.spec.ts`.
+- **F-06.R16** (Phase 8) Opening a work from a card grid, the card photo grows into the product photo (React `<ViewTransition>` shared name `work-<id>`, 0.45s); other page changes crossfade (0.25s). Browser back/forward and reduced motion skip the animation; browsers without the View Transitions API simply navigate.
 
 ## 5. Use cases
 - **F-06.UC1** Given a buyer on a verified maker's work, When they open the badge explanation, Then they read what the badge means.
@@ -39,6 +40,7 @@ The page for one work at `/works/[id]`: its photo, price, the details a buyer ne
 - **F-06.UC3** Given a maker without a drawn signature, When the page loads, Then the maker card shows their name and nothing in the signature's place.
 
 ## 6. Acceptance criteria
+- [ ] F-06.R16: photo morph (visual check; not covered by an automated test).
 - [x] F-06.R1, R3, R5, R6, UC1: details, maker link, badge explanation render (`e2e/work.spec.ts`).
 - [x] F-06.R2, R12: exactly one visible primary, «افزودن به سبد» (`e2e/work.spec.ts`).
 - [x] F-06.R5a, UC2: quantity, toast, in-basket count that survives a reload and adds up (`e2e/work.spec.ts`, `src/features/cart/store.test.ts`).
