@@ -280,6 +280,12 @@ Every journey is as short as it can be. One goal and one primary action per scre
 | فروش | `/sell` | `SellPitch`, `SellProcess`, `SellTerms` |
 | از هنرتان بگویید | `/dashboard/about` | `AboutForm` |
 | اولین کار | `/dashboard/works/new` | `WorkForm` |
+| مناسبت | `/occasions/[slug]` | `OccasionArt`, `Verse`, `ResultsGrid` |
+| سبد خالی | `/cart` (empty) | `EmptyState` |
+| پیدا نشد | 404 | `Notice` (lost) |
+| خطا | `error.tsx` | `ErrorNotice` (spill) |
+| تیم | `/team/*` | `TeamNav`, `DataTable` |
+| حالت‌ها و بازخورد (kit section) | — | field focus, select (`controls.css`), `QuantityStepper`, `Toaster`, `ConfirmDialog`, address card, `ScrollCue` |
 
 Rules: a page change that moves, adds or removes a block updates its kit screen in the same change; a page with no kit screen gets one before it ships; tokens are edited in `src/tokens/tokens.css` and copied to the kit.
 

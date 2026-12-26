@@ -32,7 +32,7 @@
   --error-bg: #F7E8EE;
 
   /* Type */
-  --font-ui: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+  --font-ui: "Dastineh Digits", "Vazirmatn", "Tahoma", "Segoe UI", sans-serif; /* digits face first: see digits.css */
   --font-mark: "Noto Nastaliq Urdu", "Vazirmatn", serif; /* wordmark concept only */
   --text-display: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
   --text-h1: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);

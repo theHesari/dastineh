@@ -55,6 +55,8 @@
       { title: "گلدان کوچک فیروزه‌ای", maker: "کاوه یزدانی", city: "میبد", price: 340000, verified: false, img: "vase-green" },
       { title: "قوری مسی چکش‌خورده", maker: "علی رضایی", city: "کاشان", price: 1850000, verified: true, img: "copper-teapot" },
       { title: "گلیم دست‌باف قشقایی", maker: "نرگس بهرامی", city: "شیراز", price: 4800000, verified: true, img: "rug-asli" },
+      { title: "پتوی قلاب‌بافی رنگی", maker: "مینا رحیمی", city: "همدان", price: 2900000, verified: false, img: "crochet-blanket" },
+      { title: "کاسه‌ی چوبی خراطی", maker: "حمید صالحی", city: "آباده", price: 420000, verified: false, img: "wood-bowls" },
     ],
     artist: { name: "مریم احمدی", craft: "سفالگر", city: "لالجین", photo: "artist-potter2", bio: "پانزده سال است پشت چرخ سفالگری می‌نشینم. خاک را از اطراف لالجین می‌آورم و لعاب فیروزه‌ای را خودم می‌سازم؛ برای همین هیچ دو کاسه‌ای مثل هم درنمی‌آید." },
   };

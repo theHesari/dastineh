@@ -1,0 +1,14 @@
+/* States and feedback — values from Toaster, ConfirmDialog and src/app/controls.css. */
+.picker-demo { display: grid; padding: var(--s-1); border: 1px solid var(--dust); border-radius: var(--r-card); background: var(--paper); box-shadow: var(--shadow-overlay); }
+.picker-demo span { min-height: 44px; display: flex; align-items: center; padding-inline: var(--s-3); border-radius: var(--r-control); }
+.picker-demo span:hover { background: var(--cream); }
+.picker-demo .is-chosen { background: var(--seal-tint); font-weight: 600; }
+.scroll-cue--static { position: static; margin: 0; }
+.toast { display: flex; align-items: center; gap: var(--s-3); justify-self: start; padding-inline: var(--s-4) var(--s-2); border-radius: var(--r-card); background: var(--ink); color: var(--paper); box-shadow: var(--shadow-overlay); font-size: var(--text-small); }
+.toast svg { width: 20px; height: 20px; flex: none; }
+.toast button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.25rem; cursor: pointer; }
+.confirm { display: grid; gap: var(--s-3); padding: var(--s-6) var(--s-5) var(--s-5); text-align: center; border-radius: var(--r-card); background: var(--paper); box-shadow: var(--shadow-overlay); }
+.confirm p { color: var(--stone); margin-inline: auto; }
+.confirm .row { justify-content: center; margin-top: var(--s-3); }
+#states .grid-auto { align-items: start; }
+#states .specimen { align-content: start; }
