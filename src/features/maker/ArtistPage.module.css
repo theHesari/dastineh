@@ -1,0 +1,17 @@
+/* Portrait 3 columns (1:1 cream frame, square corners) │ name and details on the next 6, both on one top line. */
+.head { display: grid; gap: var(--s-5); padding-top: var(--s-5); text-align: start; }
+.portrait { position: relative; width: min(100%, 240px); aspect-ratio: 1; border-radius: var(--r-media); background: var(--cream); color: var(--stone); display: grid; place-items: center; overflow: hidden; }
+.portrait img { object-fit: cover; }
+.portrait > svg * { vector-effect: non-scaling-stroke; }
+.info { display: grid; gap: var(--s-2); justify-items: start; align-content: start; min-width: 0; }
+.info h1 { overflow-wrap: anywhere; }
+.meta { font-size: var(--text-lead); line-height: 1.6; color: var(--stone); }
+.signature { height: 48px; width: auto; margin-top: var(--s-2); }
+/* The story reads like a letter: paragraphs kept, one comfortable measure. */
+.story { white-space: pre-line; font-size: var(--text-body); line-height: 1.8; max-width: 65ch; }
+
+@media (min-width: 600px) {
+  .head { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .portrait { grid-column: span 3; width: 100%; }
+  .info { grid-column: span 6; padding-top: var(--s-2); }
+}

@@ -33,9 +33,11 @@ export function SearchView({ initial, initialParams, occasions, categories }: Pr
   const suggestions = occasions.map((o) => ({ name: o.name, href: searchHref({}, { occasion: o.slug }) }));
   return (
     <>
-      <SearchBar key={params.q ?? ""} id="search-q" primary={false} action="/search" keep={{ occasion: params.occasion, category: params.category, min: params.min, max: params.max }} defaultValue={params.q} clearable onSearch={(q) => go(searchHref(params, { q }, false))} />
-      <FilterBar params={params} occasions={occasions} categories={categories} onNavigate={go} />
-      <p aria-live="polite" className="caption">{data.works.length ? copy.search.results(data.total) : ""}</p>
+      <div className={styles.search}>
+        <SearchBar key={params.q ?? ""} id="search-q" primary={false} action="/search" keep={{ occasion: params.occasion, category: params.category, min: params.min, max: params.max }} defaultValue={params.q} clearable onSearch={(q) => go(searchHref(params, { q }, false))} />
+      </div>
+      <div className={styles.filters}><FilterBar params={params} occasions={occasions} categories={categories} onNavigate={go} /></div>
+      <p aria-live="polite" className={`caption ${styles.count}`}>{data.works.length ? copy.search.results(data.total) : ""}</p>
       <div className={styles.results} aria-busy={isPlaceholderData} data-pending={isPlaceholderData || undefined}>
         {data.works.length ? (
           <>

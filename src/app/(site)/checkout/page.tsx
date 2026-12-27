@@ -7,7 +7,7 @@ export default function CheckoutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="container page-center page-pad">
+      <main className="container page-pad">
         <h1>{copy.checkout.title}</h1>
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: 320 }} />}>
           <Checkout />

@@ -1,12 +1,12 @@
-.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); width: 100%; max-width: 880px; margin-inline: auto; }
-@media (min-width: 640px) { .tiles { gap: var(--s-4); } }
-.tile {
-  display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-5) var(--s-2);
-  border: 1px solid var(--sand); border-radius: var(--r-card); background: var(--paper);
-  color: var(--ink); font-weight: 600; text-decoration: none;
-  transition: border-color var(--t-quick) ease, transform var(--t-calm) var(--ease-out);
-}
-.tile:hover { border-color: var(--dust); transform: translateY(-3px); }
+/* DESIGN-SYSTEM §4–§6: an occasion tile matches the type tiles beside it — a cream frame (its line drawing where a
+   photo would go), then the name from the start. No box; on hover the drawing settles to 104%, nothing else moves. */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); width: 100%; }
+.tile { display: grid; gap: var(--s-4); color: var(--ink); font-weight: 600; text-decoration: none; text-align: start; }
+.frame { aspect-ratio: 1; border-radius: var(--r-media); background: var(--cream); display: grid; place-items: center; overflow: hidden; }
+/* The drawings' accent dots stay ink here: the accent is kept for the screen's one action (§1). */
+.frame { --seal: var(--ink); }
+.tile:hover span:last-child, .tile:focus-visible span:last-child { text-decoration: underline; text-underline-offset: 4px; }
 .tile:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
 .tile svg { transition: transform var(--t-calm) var(--ease-out); }
-.tile:hover svg { transform: scale(1.05); }
+.tile:hover svg, .tile:focus-visible svg { transform: scale(1.04); }
+@media (min-width: 640px) { .frame { aspect-ratio: 4 / 3; } }

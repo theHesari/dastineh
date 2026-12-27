@@ -23,19 +23,18 @@ export function CartLine({ work, qty }: { work: Listing; qty: number }) {
   return (
     <li className={styles.line}>
       <Link href={`/works/${work.id}`} className={styles.thumb} tabIndex={-1} aria-hidden="true">
-        { }
-        {work.image ? <Image src={work.image.src} alt="" width={72} height={72} /> : <Icon name={toIconName(work.placeholderIcon)} size={32} />}
+        {work.image ? <Image src={work.image.src} alt="" fill sizes="72px" /> : <Icon name={toIconName(work.placeholderIcon)} size={32} />}
       </Link>
       <div className={styles.info}>
         <Link href={`/works/${work.id}`} className={styles.title}>{work.title}</Link>
-        <span className={styles.artist}>{work.artist.name}</span>
+        <span className={styles.artist}><bdi>{work.artist.name}</bdi></span>
         <span className={styles.unit}><span className="visually-hidden">{c.unitPrice}: </span><bdi>{formatToman(work.price)}</bdi> {t}</span>
       </div>
       <div className={styles.controls}>
         <QuantityStepper title={work.title} qty={qty} max={Math.min(99, work.stock ?? 99)} onChange={(n) => cart.setQty(work.id, n)} />
         <button type="button" className={styles.remove} aria-label={c.removeLabel(work.title)} onClick={remove}>{c.remove}</button>
       </div>
-      <p className={styles.lineTotal}><span className="visually-hidden">{c.lineTotal}: </span><bdi>{formatToman(work.price * qty)}</bdi> {t}</p>
+      <p className={styles.lineTotal}><span className="visually-hidden">{c.lineTotal}: </span><bdi>{formatToman(work.price * qty)}</bdi><small>{t}</small></p>
     </li>
   );
 }

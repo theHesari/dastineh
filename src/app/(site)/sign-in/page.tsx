@@ -20,7 +20,7 @@ export default function SignInPage({ searchParams }: { searchParams: Search }) {
   return (
     <>
       <SiteHeader />
-      <main className="container page-center page-pad">
+      <main className="container page-pad">
         <h1>{copy.auth.title}</h1>
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: 240 }} />}>
           <Flow searchParams={searchParams} />

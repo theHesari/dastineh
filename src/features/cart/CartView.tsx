@@ -14,7 +14,7 @@ export function CartView() {
   const { lines, rows, total, count, dropped, limited, query } = useCartRows();
   const c = copy.cart;
   if (!lines.length) {
-    return <EmptyState illustration="unboxing" text={c.empty} actions={<Button variant="ghost" icon="arrow" href="/shop">{c.browse}</Button>} />;
+    return <EmptyState illustration="unboxing" text={c.empty} actions={<Button variant="text" icon="arrow" href="/shop">{c.browse}</Button>} />;
   }
   if (query.isError && !query.data) {
     return (
@@ -27,16 +27,23 @@ export function CartView() {
   if (!query.data) return <div aria-busy="true" style={{ minHeight: 240 }} />;
   return (
     <div className={styles.cart}>
-      {dropped && <Alert tone="warning" title={c.unavailable} />}
-      {limited && <Alert tone="warning" title={c.limited} />}
-      <ul className={styles.lines}>
-        {rows.map(({ work, qty }) => <CartLine key={work.id} work={work} qty={qty} />)}
-      </ul>
+      <div className={styles.main}>
+        {(dropped || limited) && (
+          <div className={styles.notes}>
+            {dropped && <Alert tone="warning" title={c.unavailable} />}
+            {limited && <Alert tone="warning" title={c.limited} />}
+          </div>
+        )}
+        <ul className={styles.lines}>
+          {rows.map(({ work, qty }) => <CartLine key={work.id} work={work} qty={qty} />)}
+        </ul>
+      </div>
       <div className={styles.summary}>
-        <div className={styles.sum}>
-          <p className={styles.count}>{c.count(toPersianDigits(count))}</p>
-          <p className={styles.total}>{c.total}: <bdi data-testid="cart-total">{formatToman(total)} {copy.common.toman}</bdi></p>
-        </div>
+        <p className={styles.count}>{c.count(toPersianDigits(count))}</p>
+        <p className={styles.total}>
+          <span className={styles.totalLabel}>{c.total}</span>
+          <bdi data-testid="cart-total">{formatToman(total)} {copy.common.toman}</bdi>
+        </p>
         <Button href="/checkout">{c.continue}</Button>
       </div>
     </div>

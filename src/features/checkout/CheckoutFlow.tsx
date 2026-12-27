@@ -52,7 +52,7 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
   };
 
   if (!lines.length) {
-    return <EmptyState illustration="unboxing" text={copy.cart.empty} actions={<Button variant="ghost" icon="arrow" href="/shop">{copy.cart.browse}</Button>} />;
+    return <EmptyState illustration="unboxing" text={copy.cart.empty} actions={<Button variant="text" icon="arrow" href="/shop">{copy.cart.browse}</Button>} />;
   }
   return (
     <div className={styles.layout}>
@@ -61,7 +61,7 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
         {addresses.length > 0 && <AddressPicker addresses={addresses} selected={selected} onSelect={setSelected} onDelete={onDelete} />}
         {adding
           ? <AddressForm onSaved={onSaved} onCancel={addresses.length ? () => setAdding(false) : undefined} />
-          : <Button variant="ghost" icon="arrow" onClick={() => setAdding(true)}>{c.addNew}</Button>}
+          : <Button variant="secondary" onClick={() => setAdding(true)}>{c.addNew}</Button>}
       </section>
       <section className={styles.block} aria-labelledby="co-summary">
         <h2 id="co-summary">{c.summaryTitle}</h2>
@@ -75,9 +75,9 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
           <div className={styles.note}><Alert tone="error" title={copy.cart.loadFailed} /><Button variant="outline" onClick={() => query.refetch()}>{copy.cart.retry}</Button></div>
         ) : <div aria-busy="true" style={{ minHeight: 80 }} />}
         <p className={styles.total}>{copy.cart.count(toPersianDigits(count))}{copy.common.listSeparator}{copy.cart.total}: <bdi data-testid="checkout-total">{formatToman(total)} {t}</bdi></p>
-        <Button variant="text" href="/cart">{c.editCart}</Button>
+        <Button variant="text" href="/cart" className={styles.edit}>{c.editCart}</Button>
         {!chosen && <p className={styles.note}>{c.chooseAddress}</p>}
-        <Button block disabled={!chosen || !query.data || paying} aria-busy={paying || undefined} onClick={pay}>{c.pay}</Button>
+        <Button disabled={!chosen || !query.data || paying} aria-busy={paying || undefined} onClick={pay}>{c.pay}</Button>
       </section>
     </div>
   );

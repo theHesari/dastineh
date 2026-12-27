@@ -1,0 +1,2 @@
+/* Buyer pages that open with a breadcrumb (it carries the 32px under the header): only the section space at the foot. */
+.main { padding-bottom: var(--section); }

@@ -1,7 +1,7 @@
-.bar { display: grid; gap: var(--s-4); justify-items: center; }
-.chipRow { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; max-width: 760px; }
+.bar { display: grid; gap: var(--s-4); justify-items: start; } /* start-aligned (DESIGN-SYSTEM §3) */
+.chipRow { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: flex-start; max-width: 760px; }
 .divider { width: 1px; height: 20px; background: var(--dust); margin-inline: var(--s-2); }
-.price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; }
+.price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: flex-start; }
 .label { font-size: var(--text-caption); color: var(--stone); margin-inline-end: var(--s-2); }
 .input {
   width: 8rem; min-height: 44px; padding: var(--s-1) var(--s-3); border: 1px solid var(--dust); border-radius: var(--r-control);

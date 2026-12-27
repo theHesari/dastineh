@@ -4,23 +4,31 @@ import { getWork } from "@/api/works";
 import { AddToCart } from "@/features/cart/AddToCart";
 import { ReportListing } from "@/features/report/ReportListing";
 import { SiteHeader } from "@/features/cart/SiteHeader";
-import { WorkDetail } from "@/components/WorkDetail/WorkDetail";
 import { CardPhoto } from "@/features/works/CardPhoto";
+import { FromArtist } from "@/features/works/FromArtist";
+import { ProductPage } from "@/features/works/ProductPage";
 import { RevealDetails } from "@/features/works/RevealDetails";
 import { WorkPreview } from "@/features/works/WorkPreview";
 import { copy } from "@/copy";
+import page from "@/features/shop/page.module.css";
 
 async function Work({ params }: { params: Promise<{ id: string }> }) {
   const work = await getWork((await params).id);
   if (!work) notFound();
-  return <WorkDetail work={work} cardPhoto={CardPhoto} addToCart={<AddToCart workId={work.id} title={work.title} stock={work.stock} />} report={<ReportListing workId={work.id} />} />;
+  return (
+    <div>
+      <ProductPage work={work} cardPhoto={CardPhoto} addToCart={<AddToCart workId={work.id} title={work.title} stock={work.stock} />} report={<ReportListing workId={work.id} />} />
+      <Suspense fallback={null}><FromArtist artistId={work.artist.id} workId={work.id} /></Suspense>
+    </div>
+  );
 }
 
+// F-06: breadcrumb → photo │ details, then the maker's other works (DESIGN-SYSTEM §6).
 export default function WorkPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main className="container page-center page-pad">
+      <main className={page.main}>
         <Suspense fallback={<WorkPreview />}>
           <RevealDetails><Work params={params} /></RevealDetails>
         </Suspense>

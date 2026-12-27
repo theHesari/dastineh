@@ -6,6 +6,6 @@
 .tile:hover .media img, .tile:focus-visible .media img { transform: scale(1.06); }
 .tile:focus-visible { outline: var(--focus-dark); outline-offset: 4px; border-radius: var(--r-card); }
 .name { font-weight: 600; transition: color var(--t-quick) ease; }
-.tile:hover .name { color: var(--seal); }
+.tile:hover .name { text-decoration: underline; text-underline-offset: 4px; } /* never the accent on hover (DESIGN-SYSTEM §1) */
 .count { font-size: var(--text-small); color: var(--stone); }
 @media (min-width: 640px) { .media { aspect-ratio: 4 / 3; } }

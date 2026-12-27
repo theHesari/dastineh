@@ -10,7 +10,7 @@ export function OccasionTiles({ occasions }: { occasions: Term[] }) {
       {occasions.map((o) => (
         <li key={o.slug}>
           <Link className={styles.tile} href={`/occasions/${o.slug}`}>
-            <OccasionArt slug={o.slug} size="small" />
+            <span className={styles.frame}><OccasionArt slug={o.slug} size="small" /></span>
             <span>{o.name}</span>
           </Link>
         </li>

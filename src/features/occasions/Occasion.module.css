@@ -1,0 +1,12 @@
+/* Occasion page: breadcrumb → title and its verse on 7 columns, the line drawing at the end → 64 → the works. */
+.head { display: grid; gap: var(--s-5); padding-top: var(--s-5); padding-bottom: var(--stack); text-align: start; align-items: end; }
+.text { display: grid; gap: var(--s-4); justify-items: start; min-width: 0; }
+.art { justify-self: start; }
+@media (min-width: 600px) {
+  .head { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter); }
+  .text { grid-column: span 7; }
+  .art { grid-column: 10 / span 3; justify-self: end; }
+}
+@media (max-width: 599px) { .art { display: none; } }
+/* The verse keeps its two lines (Brand §4) and reads in ink at the lead size. */
+.text :global(blockquote) p { white-space: pre-line; color: var(--ink); }
