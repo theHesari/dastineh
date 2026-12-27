@@ -91,6 +91,8 @@ Decisions (one line each, with reason):
 5. Server Actions accept bodies up to 9 MB, so a work photo (8 MB) and its fields fit (§5.5).
 6. Only opening a work animates (React `<ViewTransition>`, React 19.3, no Next flag since 16.3): card links carry `transitionTypes={["open-work"]}`; card and product photos share the name `work-<id>` (`share="morph"`, `default="none"`); CSS fades the old root only for that type, and every other page change has no animation. A capture click listener (`src/features/works/opening.ts`, Zustand) remembers the card's loaded photo so the product page's Suspense fallback and the photo slot can show it at once; `RevealDetails` sits directly inside the Suspense boundary (React animates `enter` only on the outermost new element). One element per page per name: card grids set `morph`, secondary lists do not. `/search` updates in place (F-05.R15): `history.pushState` + `useSearchParams` + TanStack Query over the `loadSearch` Server Action.
 
+7. **Admin app** (F-21): the same build served a second time with `ADMIN_SITE=on` (`npm run admin` on 3001 in development, `npm run admin:start` in production; e2e starts both on 3100 and 3101). `src/proxy.ts` (now on every page, never on assets) keeps `/admin` off the public port and everything but `/admin` and `/sign-in` off the admin port; development uses a separate `distDir` (`.next-admin`) because two `next dev` servers cannot share one.
+
 ## 11. Data model and migrations
 1. The schema is plain SQL in `db/migrations`, applied in order; `npm run db:reset` rebuilds and seeds the development database.
    - `001_catalog` — categories, occasions, artists, works (price in Toman, > 0; stock ≥ 0; search text with a no-space copy for compounds typed without a half-space), work occasions, reports (one per work and reporter).
@@ -99,6 +101,7 @@ Decisions (one line each, with reason):
    - `004_addresses` — delivery addresses per user (10-digit postal code).
    - `005_artist_story` — artist photo; the story is at most 1,200 characters.
    - `006_wishes` — buyers' requests (F-02.R13) and artists' questions (F-03.R14), `kind` `wish`|`question`: text 2–300 characters, optional mobile `09xxxxxxxxx`, anonymous requester id (capped at five a day), closed by the team (`done_at`).
+   - `007_orders` — artist plan (`studio`|`pro`); orders (status `awaiting_payment`, `paid`, `shipped`, `delivered`, `cancelled`, `returned`; the delivery address copied in; total in Toman) and order lines (work, artist, title, price, quantity 1–99, commission percent as it was).
 2. Sample data (development and tests only, 2026-12-26): fictional artists and their stories with Unsplash photos in `public/samples/`, credited in `public/samples/CREDITS.md`. Seeding is idempotent.
 
 ## Open Questions

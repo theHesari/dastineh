@@ -25,4 +25,5 @@ The big picture stays in [PRODUCT-SPEC.md](../PRODUCT-SPEC.md); identity in [BRA
 | F-17 | Commission and payouts | artist | blocked until payments (plans stated on /sell) | later | [F-17-commission-payouts.md](F-17-commission-payouts.md) |
 | F-18 | Admin and curation | admin | built (team role via npm run team:add) | 4 | [F-18-admin-curation.md](F-18-admin-curation.md) |
 | F-19 | Occasion pages | buyer | built (a verse per occasion; concept line art) | 4, 6 | [F-19-occasion-pages.md](F-19-occasion-pages.md) |
+| F-21 | Admin app (own port: business overview, orders, artists, works, users, team queues) | admin | built | 8 | [F-21-admin-app.md](F-21-admin-app.md) |
 | F-20 | System pages (404, errors) | both | built (404, error, payment notice, empty-cart drawing) | 1, 4 | [F-20-system-pages.md](F-20-system-pages.md) |

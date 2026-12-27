@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { db, makeTeam, resetAuth, signIn } from "./helpers/auth";
+import { ADMIN, db, makeTeam, resetAuth, signIn } from "./helpers/auth";
 
 const restore = async () => {
   const sql = db();
@@ -15,7 +15,7 @@ test.afterAll(restore);
 test("F-18.R5–R6: the team renames and switches off occasions and features a work", async ({ page }) => {
   await signIn(page, "09130000090", { name: "عضو تیم", next: "/shop" });
   await makeTeam("09130000090");
-  await page.goto("/team/occasions");
+  await page.goto(`${ADMIN}/admin/occasions`);
   const yalda = page.getByRole("row", { name: /yalda/ });
   await yalda.getByLabel("نام").fill("شب یلدا");
   await yalda.getByRole("button", { name: "ذخیره" }).click();

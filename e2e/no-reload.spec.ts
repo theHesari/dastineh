@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { clearCodes, makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
+import { ADMIN, clearCodes, makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
 
 // Works created here must not leak into other specs' search results.
 test.afterAll(() => resetAuth());
@@ -104,7 +104,7 @@ test("team actions never reload the page", async ({ page }) => {
   await resetAuth();
   await signIn(page, "09130000051", { name: "عضو تیم", next: "/shop" });
   await makeTeam("09130000051");
-  await page.goto("/team");
+  await page.goto(`${ADMIN}/admin`);
   await mark(page);
   await page.getByRole("link", { name: "مناسبت‌ها و پیشنهادها" }).click();
   await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "افزودن به پیشنهادها" }).click();

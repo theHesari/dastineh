@@ -1,0 +1,27 @@
+/* Admin work area (kit «مدیریت»): headings, the period switch, the action list, plain tables. */
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.seg { display: inline-flex; border: 1px solid var(--dust); border-radius: var(--r-control); overflow: hidden; }
+.seg a { display: flex; align-items: center; min-height: 40px; padding-inline: var(--s-4); color: var(--ink); font-size: var(--text-small); text-decoration: none; }
+.seg a + a { border-inline-start: 1px solid var(--dust); }
+.seg a[aria-current] { background: var(--ink); color: var(--paper); }
+.seg a:focus-visible { outline: var(--focus-dark); outline-offset: -2px; }
+.split { display: grid; gap: var(--s-7); }
+@media (min-width: 1100px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); } }
+.todo { list-style: none; margin: 0; padding: 0; display: grid; }
+.todo li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); min-height: 56px; border-bottom: 1px solid var(--sand); }
+.todo strong { font-size: var(--text-h3); font-variant-numeric: tabular-nums; }
+.todo li[data-zero] { color: var(--stone); }
+.todo a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--seal); font-weight: 600; font-size: var(--text-small); text-decoration: none; }
+.todo a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
+.table td { padding: var(--s-3); border-bottom: 1px solid var(--sand); vertical-align: middle; }
+.muted { color: var(--stone); white-space: nowrap; }
+.tools { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.pill { display: inline-block; padding: 0 var(--s-2); border-radius: 999px; background: var(--cream); font-size: var(--text-caption); white-space: nowrap; }
+.pill[data-tone="warn"] { background: var(--warning-bg); color: var(--warning); }
+.pill[data-tone="ok"] { background: var(--success-bg); color: var(--success); }
+.pill[data-tone="off"] { background: var(--sand); color: var(--stone); }
+.pill[data-tone="seal"] { background: var(--seal-tint); color: var(--seal-dark); }
+.rowActions { display: flex; flex-wrap: nowrap; gap: var(--s-1); }
+.work { display: flex; align-items: center; gap: var(--s-3); }
+.work img { width: 40px; height: 40px; object-fit: cover; border-radius: var(--r-control); flex: none; }

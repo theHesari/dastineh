@@ -16,7 +16,7 @@ export async function decideVerification(form: FormData) {
   if (!STATUSES.includes(status) || (status === "declined" && !reason)) return;
   const from = String(form.get("from")) as VerificationStatus; // what this screen showed: stale screens change nothing
   await setVerification(String(form.get("artistId")), status, status === "declined" ? reason : undefined, user.id, from);
-  revalidatePath("/team/verifications");
+  revalidatePath("/admin/verifications");
 }
 
 // F-18.R4: dismiss the reports, or hide the work (closes its reports too); hiding is reversible.
@@ -25,39 +25,39 @@ export async function resolveReport(form: FormData) {
   const resolution = form.get("resolution");
   if (resolution !== "dismissed" && resolution !== "hidden") return;
   await resolveReports(String(form.get("workId")), resolution);
-  revalidatePath("/team/reports");
+  revalidatePath("/admin/reports");
 }
 
 export async function unhideWork(form: FormData) {
   await requireTeam();
   await setWorkHidden(String(form.get("workId")), false);
-  revalidatePath("/team/reports");
+  revalidatePath("/admin/reports");
 }
 
 // F-18.R5–R6: occasions and featured works. Featuring can't be bought: only the team sets it.
 export async function saveOccasion(form: FormData) {
   await requireTeam();
   await renameOccasion(String(form.get("slug")), String(form.get("name") ?? ""));
-  revalidatePath("/team/occasions");
+  revalidatePath("/admin/occasions");
 }
 
 export async function switchOccasion(form: FormData) {
   await requireTeam();
   await setOccasionActive(String(form.get("slug")), form.get("active") === "1");
-  revalidatePath("/team/occasions");
+  revalidatePath("/admin/occasions");
 }
 
 export async function reorderOccasion(form: FormData) {
   await requireTeam();
   const dir = form.get("dir");
   if (dir === "up" || dir === "down") await moveOccasion(String(form.get("slug")), dir);
-  revalidatePath("/team/occasions");
+  revalidatePath("/admin/occasions");
 }
 
 export async function toggleFeatured(form: FormData) {
   await requireTeam();
   await setFeatured(String(form.get("workId")), form.get("featured") === "1");
-  revalidatePath("/team/occasions");
+  revalidatePath("/admin/occasions");
 }
 
 // F-18.R17: a buyer's request is marked done once the team has acted on it.
@@ -66,5 +66,5 @@ export async function closeWishAction(form: FormData) {
   const id = Number(form.get("id"));
   if (!Number.isSafeInteger(id) || id <= 0) return;
   await closeWish(id);
-  revalidatePath("/team/wishes");
+  revalidatePath("/admin/messages");
 }

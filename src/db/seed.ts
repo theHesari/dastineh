@@ -2,6 +2,7 @@ import type { Sql } from "postgres";
 import { normalizeFa } from "@/lib/normalize";
 import { sampleArtists } from "./sample/artists";
 import { sampleWorks } from "./sample/works";
+import { seedBusiness } from "./seedBusiness";
 
 // Fictional sample catalog for dev and tests; photos from Unsplash (public/samples/CREDITS.md).
 const categories = [["decor", "دکور خانه"], ["jewelry", "زیورآلات"], ["kitchen", "ظرف و آشپزخانه"]];
@@ -27,4 +28,5 @@ export const seed = async (sql: Sql) => {
       image_alt = excluded.image_alt, description = excluded.description, materials = excluded.materials, stock = excluded.stock`;
     for (const o of w.occasions) await sql`insert into work_occasions ${sql({ work_id: w.id, occasion_slug: o })} on conflict do nothing`;
   }
+  await seedBusiness(sql);
 };

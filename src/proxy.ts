@@ -4,21 +4,37 @@ import { isTeam } from "@/api/team";
 import { PATH_COOKIE, isUserPath } from "@/lib/path";
 import { SESSION_COOKIE } from "@/lib/sessionCookie";
 
-// F-18.R9: /team/* answers exactly like a missing page (404 status and body) for anyone not on the team.
-async function guardTeam(request: NextRequest) {
+const ADMIN = process.env.ADMIN_SITE === "on"; // F-21.R1: the admin app is the same code on its own port
+
+const notFound = (request: NextRequest) => NextResponse.rewrite(new URL("/_team-not-found", request.url));
+
+async function teamUser(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const user = token ? await getUserBySession(token) : null;
-  if (user && (await isTeam(user.id))) return NextResponse.next();
-  return NextResponse.rewrite(new URL("/_team-not-found", request.url));
+  return user && (await isTeam(user.id)) ? user : null;
 }
 
-// Returning visitors skip the chooser at / (TECHNICAL-SPEC §9.3).
-// shortcut: off unless REMEMBER_PATH=on, while the owner tests the chooser; turn on before launch.
-export function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname.startsWith("/team")) return guardTeam(request);
-  if (process.env.REMEMBER_PATH !== "on") return NextResponse.next();
+// Admin port: «/admin» for the team (signed out → sign-in, back to the admin; signed in but not team → not found);
+// sign-in itself is allowed; every other page leads to the admin home.
+async function adminSite(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  if (pathname.startsWith("/sign-in")) return NextResponse.next();
+  if (!pathname.startsWith("/admin")) return NextResponse.redirect(new URL("/admin", request.url));
+  if (await teamUser(request)) return NextResponse.next();
+  if (!request.cookies.get(SESSION_COOKIE)) return NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(pathname + search)}`, request.url));
+  return notFound(request);
+}
+
+// Public port: /admin (and the old /team) answer exactly like a missing page (F-18.R9, F-21.R1).
+// Returning visitors skip the chooser at / (TECHNICAL-SPEC §9.3); off unless REMEMBER_PATH=on.
+export async function proxy(request: NextRequest) {
+  if (ADMIN) return adminSite(request);
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/team")) return notFound(request);
+  if (pathname !== "/" || process.env.REMEMBER_PATH !== "on") return NextResponse.next();
   const path = request.cookies.get(PATH_COOKIE)?.value;
   return isUserPath(path) ? NextResponse.redirect(new URL(`/${path}`, request.url), 307) : NextResponse.next();
 }
 
-export const config = { matcher: ["/", "/team", "/team/:path*"] };
+// Pages only: assets, images, uploads and Next internals never pass through.
+export const config = { matcher: ["/((?!_next/|media/|samples/|illustrations/|icon.svg|favicon.ico).*)"] };

@@ -2,6 +2,9 @@ import { createHash } from "node:crypto";
 import type { Page } from "@playwright/test";
 import postgres from "postgres";
 
+// F-21: the admin app runs on its own port in e2e (playwright.config); session cookies are per host, so one sign-in serves both.
+export const ADMIN = "http://localhost:3101";
+
 export const db = () => postgres(process.env.DATABASE_URL_TEST ?? "postgres://localhost/dastineh_test", { onnotice: () => {} });
 
 // The production build never reveals codes, so tests overwrite the latest code with a known one.

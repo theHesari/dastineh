@@ -10,7 +10,7 @@ const eslintConfig = defineConfig([
     files: ["src/**", "tests/**", "e2e/**"],
     rules: { "max-lines": ["error", { max: 150, skipBlankLines: true, skipComments: true }] },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "ui-kit/**", "tests/guardrails/fixtures/**", "playwright-report/**", "test-results/**"]),
+  globalIgnores([".next/**", ".next-admin/**", "out/**", "build/**", "next-env.d.ts", "ui-kit/**", "tests/guardrails/fixtures/**", "playwright-report/**", "test-results/**"]),
 ]);
 
 export default eslintConfig;

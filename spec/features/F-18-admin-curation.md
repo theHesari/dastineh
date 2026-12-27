@@ -3,6 +3,7 @@
 **Status:** built (Phase 4) · **Phase:** 4 · **Depends on:** F-10 · **Used by:** F-02, F-13, F-15, F-19
 
 ## 1. Summary
+(changed 2026-12-27: the team screens moved from `/team/*` on the public site to `/admin/*` in the admin app, F-21; `/team/wishes` is now `/admin/messages`.)
 The team area `/team/*` that the Dastineh team uses to keep the catalog handmade-only and the platform trustworthy: the verification queue, the report queue, and occasions with featured works. The screens are Persian RTL like the rest of the site, show sortable tables (TanStack Table), carry no `seal` or `indigo` primary, and whatever users see of the team's work is signed «تیم دستینه». Anyone outside the team gets the not-found page.
 
 ## 2. Definitions

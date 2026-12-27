@@ -10,7 +10,7 @@ import { toast } from "@/features/feedback/toast";
 import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
 import type { Address } from "@/types/address";
-import { removeAddress } from "./actions";
+import { recordOrder, removeAddress } from "./actions";
 import { AddressForm } from "./AddressForm";
 import { AddressPicker } from "./AddressPicker";
 import styles from "./Checkout.module.css";
@@ -42,7 +42,9 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
   const pay = async () => {
     if (!chosen) return;
     const body = c.payConfirmBody(chosen.recipient, [chosen.city, chosen.street].join(copy.common.listSeparator), formatToman(total));
-    if (await confirmAction({ title: c.payConfirm, body, confirm: c.pay })) router.push("/checkout/unavailable");
+    if (!(await confirmAction({ title: c.payConfirm, body, confirm: c.pay }))) return;
+    await recordOrder(chosen.id, lines);
+    router.push("/checkout/unavailable");
   };
 
   if (!lines.length) {

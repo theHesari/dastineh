@@ -26,12 +26,14 @@ Turning a cart into an order at `/checkout` («تحویل و پرداخت»). In
 - **F-09.R9** The order card uses the same fresh server prices as the cart (F-08.R13) and offers «ویرایش سبد» back to `/cart`.
 - **F-09.R10** An empty cart at checkout shows the empty-cart state with «دیدن کارها» (F-08.R8) instead of the form.
 - **F-09.R11** Layout follows Brand Spec §8.1 (checkout row); kit screens «تحویل و پرداخت» and «پرداخت» (§12).
+- **F-09.R12** (owner, 2026-12-27) Confirming «پرداخت» records the order as «در انتظار پرداخت» — the buyer's own address copied in, and each line's title, price and the artist's commission (Studio 10%, Pro 4%) copied from the database, quantities capped by stock — then opens the payment-unavailable page. The basket stays as it is. The team sees it in the admin app (F-21.R8).
 
 ## 5. Use cases
 - **F-09.UC1** Given a buyer with items in the cart, When they fill the address and tap «پرداخت», Then they see the payment-unavailable page and their cart still holds the same items.
 - **F-09.UC2** Given a buyer with one saved address, When they delete it and confirm, Then a toast confirms and the empty form opens.
 
 ## 6. Acceptance criteria
+- [x] F-09.R12: own address only, database prices and commission, stock cap (`src/api/orders.test.ts`).
 - [x] F-09.R4: `e2e/checkout-unavailable.spec.ts`.
 - [x] F-09.R1–R3, R5, R8, UC1: `e2e/checkout.spec.ts`, `e2e/no-reload.spec.ts`.
 - [x] F-09.R2 owner scoping, R6, R7: `src/api/addresses.test.ts`; field errors on screen: `e2e/checkout.spec.ts`.

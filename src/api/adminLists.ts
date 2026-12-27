@@ -1,0 +1,45 @@
+import "server-only";
+import { sql } from "@/db/client";
+
+// F-21.R7–R10: the admin tables. Read-only here; actions live in their own api modules.
+export type OrderStatus = "awaiting_payment" | "paid" | "shipped" | "delivered" | "cancelled" | "returned";
+export type OrderRow = { id: number; buyer: string; phone: string; city: string; items: number; total: number; status: OrderStatus; createdAt: Date };
+
+export const listOrders = async (): Promise<OrderRow[]> => [...(await sql<OrderRow[]>`
+  select o.id, u.name buyer, o.phone, o.city, (select coalesce(sum(qty), 0)::int from order_items where order_id = o.id) items,
+    o.total, o.status, o.created_at "createdAt"
+  from orders o join users u on u.id = o.user_id order by o.created_at desc limit 500`)];
+
+// What may follow each status (F-21.R8): the team moves an order along, or cancels one still awaiting payment.
+export const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus[]>> = {
+  awaiting_payment: ["cancelled"], paid: ["shipped"], shipped: ["delivered"], delivered: ["returned"],
+};
+
+export async function setOrderStatus(id: number, from: OrderStatus, to: OrderStatus): Promise<boolean> {
+  if (!NEXT_STATUS[from]?.includes(to)) return false;
+  const rows = await sql`update orders set status = ${to}, updated_at = now() where id = ${id} and status = ${from} returning id`;
+  return rows.length > 0;
+}
+
+export type ArtistRow = { id: string; name: string; craft: string | null; city: string | null; verified: boolean; plan: "studio" | "pro"; works: number; sold: number; phone: string | null };
+
+export const listArtists = async (): Promise<ArtistRow[]> => [...(await sql<ArtistRow[]>`
+  select a.id, a.name, a.craft, a.city, a.verified, a.plan, u.phone,
+    (select count(*)::int from works where artist_id = a.id and hidden_at is null) works,
+    (select coalesce(sum(i.price * i.qty), 0)::bigint from order_items i join orders o on o.id = i.order_id
+      where i.artist_id = a.id and o.status in ('paid', 'shipped', 'delivered')) sold
+  from artists a left join users u on u.id = a.user_id order by a.name`)].map((a) => ({ ...a, sold: Number(a.sold) }));
+
+export type WorkRow = { id: string; title: string; artist: string; price: number; stock: number; hidden: boolean; featured: boolean; image: string | null };
+
+export const listWorks = async (): Promise<WorkRow[]> => [...(await sql<WorkRow[]>`
+  select w.id, w.title, a.name artist, w.price, w.stock, w.hidden_at is not null hidden, w.featured_at is not null featured, w.image_url image
+  from works w join artists a on a.id = w.artist_id order by w.published_at desc`)];
+
+export type UserRow = { id: string; name: string; phone: string; role: "team" | "artist" | "buyer"; orders: number; joined: Date };
+
+export const listUsers = async (): Promise<UserRow[]> => [...(await sql<UserRow[]>`
+  select u.id, u.name, u.phone, u.created_at joined,
+    case when u.role = 'team' then 'team' when exists (select 1 from artists where user_id = u.id) then 'artist' else 'buyer' end role,
+    (select count(*)::int from orders where user_id = u.id) orders
+  from users u order by u.created_at desc limit 500`)];

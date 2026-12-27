@@ -11,19 +11,24 @@ const go = (path: string) => GET(req(`/go/${path}`), { params: Promise.resolve({
 beforeEach(() => { process.env.REMEMBER_PATH = "on"; });
 afterEach(() => { delete process.env.REMEMBER_PATH; });
 
-it("always shows the chooser while remembering is switched off", () => {
+it("always shows the chooser while remembering is switched off", async () => {
   delete process.env.REMEMBER_PATH;
-  expect((proxy(req("/", "dastineh_path=sell")) as Response).headers.get("location")).toBeNull();
+  expect((await proxy(req("/", "dastineh_path=sell"))).headers.get("location")).toBeNull();
 });
 
-it("redirects / to the remembered landing", () => {
-  const res = proxy(req("/", "dastineh_path=sell")) as Response;
+it("redirects / to the remembered landing", async () => {
+  const res = await proxy(req("/", "dastineh_path=sell"));
   expect(res.status).toBe(307);
   expect(new URL(res.headers.get("location")!).pathname).toBe("/sell");
 });
 
-it.each([undefined, "dastineh_path=admin"])("shows the chooser for cookie %s", (cookie) => {
-  expect((proxy(req("/", cookie)) as Response).headers.get("location")).toBeNull();
+it.each([undefined, "dastineh_path=admin"])("shows the chooser for cookie %s", async (cookie) => {
+  expect((await proxy(req("/", cookie))).headers.get("location")).toBeNull();
+});
+
+it("F-21.R1: the public site answers /admin and /team like missing pages and leaves other pages alone", async () => {
+  for (const path of ["/admin", "/admin/orders", "/team"]) expect((await proxy(req(path))).headers.get("x-middleware-rewrite"), path).toContain("/_team-not-found");
+  expect((await proxy(req("/shop"))).headers.get("x-middleware-rewrite")).toBeNull();
 });
 
 it("remembers a valid door and opens its landing", async () => {
@@ -40,6 +45,8 @@ it("ignores unknown doors", async () => {
   expect(res.headers.get("set-cookie")).toBeNull();
 });
 
-it("proxies only the root and the team area", () => {
-  expect(config.matcher).toEqual(["/", "/team", "/team/:path*"]);
+it("runs on pages, never on assets, images or Next internals", () => {
+  const re = new RegExp(`^${config.matcher[0]}$`);
+  for (const p of ["/", "/admin", "/shop", "/sign-in"]) expect(re.test(p), p).toBe(true);
+  for (const p of ["/_next/static/x.js", "/media/a.webp", "/samples/works/b.webp", "/icon.svg"]) expect(re.test(p), p).toBe(false);
 });
