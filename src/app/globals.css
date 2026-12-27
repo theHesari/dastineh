@@ -1,32 +1,49 @@
-/* Base elements. Tokens: src/tokens/tokens.css. */
-*, *::before, *::after { box-sizing: border-box; }
+/* Tailwind v4 + shadcn/ui (phase 9 migration base). No preflight: only theme and utilities, so pages still on
+   CSS Modules look exactly as before; shadcn parts get a scoped reset in tokens/tailwind.css instead.
+   Layer order: Tailwind's theme < base (the element rules below) < components < utilities < any unlayered CSS
+   (CSS Modules, the helper classes further down, controls.css). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../tokens/tailwind.css";
+/* Classes are read from src only; `container` stays ours (.container below), not Tailwind's. */
+@source "..";
+@source not inline("container");
 
-body {
-  margin: 0;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: var(--text-body);
-  line-height: 1.8;
+/* Base elements. Tokens: src/tokens/tokens.css. In @layer base so Tailwind utilities on shadcn parts can override them
+   (e.g. a link styled as a primary button keeps paper text); CSS Modules are unlayered and win as before. */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    line-height: 1.8;
+  }
+
+  /* DESIGN-SYSTEM §2: the display voice (Vazirmatn 800) for H1 and H2 only; H3 is body 600. */
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); color: var(--ink); }
+  h1 { font-size: var(--text-display); line-height: 1.25; }
+  h2 { font-size: var(--text-title); line-height: 1.3; }
+  h3 { font-size: var(--text-body); font-weight: 600; line-height: 1.8; }
+  p { margin: 0; max-width: 65ch; }
+  /* Links are ink (§1: the accent is never a link colour). */
+  a { color: var(--ink); text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+  a, button { transition: color var(--t-quick), background-color var(--t-quick), border-color var(--t-quick); }
+  :focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+
+  /* Every page fills the screen; main takes what the header leaves. */
+  main { flex: 1; display: flex; flex-direction: column; }
 }
-
-/* DESIGN-SYSTEM §2: the display voice (Vazirmatn 800) for H1 and H2 only; H3 is body 600. */
-h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1, h2 { font-family: var(--font-display); font-weight: var(--display-weight); color: var(--ink); }
-h1 { font-size: var(--text-display); line-height: 1.25; }
-h2 { font-size: var(--text-title); line-height: 1.3; }
-h3 { font-size: var(--text-body); font-weight: 600; line-height: 1.8; }
-p { margin: 0; max-width: 65ch; }
-/* Links are ink (§1: the accent is never a link colour). */
-a { color: var(--ink); text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
-a, button { transition: color var(--t-quick), background-color var(--t-quick), border-color var(--t-quick); }
-:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
-
-/* Every page fills the screen; main takes what the header leaves. */
-main { flex: 1; display: flex; flex-direction: column; }
 
 /* Centered pages (owner request): content sits on the page's center line, like the chooser. */
 .page-center { align-items: center; text-align: center; }

@@ -1,0 +1,134 @@
+/* Tokens bridge: Tailwind's theme and shadcn's variables, both read from tokens.css (design system v2).
+   tokens.css stays the only source of values; nothing here invents a colour, size, space or radius.
+   Imported once from src/app/globals.css, after Tailwind's theme. */
+
+/* shadcn's variable names → our roles. --accent is NOT redefined: in Dastineh it is the side's accent
+   (seal on buyer screens, indigo under .side-artist) and shadcn's --primary points at it. shadcn's own "accent"
+   (the hover surface of menu rows) maps straight to cream in @theme below. */
+:root, .side-artist {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent); /* re-read under .side-artist, so primary turns indigo there */
+  --primary-foreground: var(--paper);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--ink);
+  --muted: var(--cream);
+  --muted-foreground: var(--stone);
+  --destructive: var(--error);
+  --border: var(--sand);
+  --input: var(--dust);
+  --ring: var(--ink);
+  --radius: var(--r-control);
+}
+
+/* Colours by role (DESIGN-SYSTEM §1). The default palette is removed: bg-red-500 does not exist here.
+   inline: utilities read the live variable, so .side-artist switches primary/side without new classes. */
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-dust: var(--dust); /* borders only — never text */
+  --color-seal: var(--seal);
+  --color-seal-dark: var(--seal-dark);
+  --color-seal-tint: var(--seal-tint);
+  --color-indigo: var(--indigo);
+  --color-indigo-dark: var(--indigo-dark);
+  --color-indigo-tint: var(--indigo-tint);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+
+  /* shadcn's semantic names. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--accent-dark); /* hover of the primary button */
+  --color-primary-tint: var(--accent-tint);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--cream); /* shadcn "accent" = hover surface, NOT Dastineh's --accent */
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Type, radius, shadow, breakpoints. Same names and values as tokens.css on purpose: Tailwind's copies sit in
+   @layer theme and lose to tokens.css, so the phone sizes (display 28, title 22) apply to text-display/text-title. */
+@theme {
+  --font-*: initial;
+  --font-sans: var(--font-ui); /* digits face first, then Vazirmatn */
+  --font-display: "Dastineh Digits", "Vazirmatn Variable", "Tahoma", sans-serif; /* with font-extrabold: H1/H2 only */
+  --font-mark: "Noto Nastaliq Urdu", "Vazirmatn Variable", serif;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-extrabold: 800; /* the display voice only */
+
+  /* The six sizes (§2). Nothing else, nothing under 13px. */
+  --text-*: initial;
+  --text-display: 40px;
+  --text-display--line-height: 1.25;
+  --text-title: 28px;
+  --text-title--line-height: 1.3;
+  --text-lead: 20px;
+  --text-lead--line-height: 1.6;
+  --text-body: 16px;
+  --text-body--line-height: 1.8;
+  --text-small: 14px;
+  --text-small--line-height: 1.7;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.6;
+
+  /* Shape (§5): photos, frames and panels square; buttons 6; fields and chips 8; pills for search and status. */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-button: 6px;
+  --radius-control: 8px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-overlay: 0 8px 24px rgb(31 26 23 / 0.08); /* menus, dialogs, toasts only */
+
+  /* The site's own breakpoints: sm = 600 (phones below), md = 900, lg = 1200. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
+
+  /* Spacing keeps Tailwind's 4px step (sizes need it: h-12 = 48px). The space SCALE (§3) is 4·8·16·24·32·64·96
+     = steps 1 2 4 6 8 16 24 for p-/m-/gap-/space-; src/components/ui/spacing.test.ts holds ui/ to it. */
+  --spacing: 4px;
+}
+
+/* shadcn parts get a small reset of their own instead of Tailwind's preflight (which would restyle the whole
+   site). :where() keeps it at zero specificity, so every utility and every CSS Module still wins. */
+@layer base {
+  :where([data-slot]) { border: 0 solid var(--border); }
+  :where(button, input, textarea, select)[data-slot],
+  :where([data-slot] button, [data-slot] input) {
+    margin: 0; padding: 0; font: inherit; color: inherit; background: transparent; letter-spacing: inherit;
+  }
+  :where(ul, ol)[data-slot] { margin: 0; padding: 0; list-style: none; }
+  :where(table)[data-slot] { border-collapse: collapse; }
+  :where([data-slot] svg) { display: block; flex: none; }
+}
