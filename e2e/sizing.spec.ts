@@ -79,14 +79,19 @@ for (const path of ["/shop", "/sell"]) {
 test("wide screens keep a section's title in the margin while its content scrolls (Brand §8.1)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await page.goto("/shop");
-  const title = page.getByRole("heading", { level: 2, name: "تازه از کارگاه‌ها" });
-  const section = page.locator("section", { has: title });
-  await section.scrollIntoViewIfNeeded();
-  const top = (await section.boundingBox())!.y;
-  await page.mouse.wheel(0, 500);
-  await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(top + 600);
-  await expect(title).toBeInViewport();
-  await expect(section.getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
+  const title = page.getByRole("heading", { level: 2, name: "بر اساس نوع کار" });
+  expect(await title.evaluate((h) => getComputedStyle(h.parentElement!).position)).toBe("sticky");
+  await expect(page.locator("section", { has: title }).getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
+});
+
+test("/shop fresh works slide sideways in one row (DESIGN-SYSTEM §10)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/shop");
+  const row = page.getByRole("region", { name: "تازه از کارگاه‌ها" });
+  await expect(row.getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
+  const cards = row.locator('a[href^="/works/"]');
+  const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+  expect(Math.abs(a.y - b.y)).toBeLessThan(2);
 });
 
 test("/shop sections come in order: fresh works, occasions, types, an artist, tell us, the makers band", async ({ page }) => {
@@ -145,9 +150,9 @@ test("system pages: illustration, title, text and actions sit close together", a
   expect(action.y - (title.y + title.height)).toBeLessThan(140);
 });
 
-test("/sell sections mirror /shop: process, reasons, terms, an artist, questions, the buyers band", async ({ page }) => {
+test("/sell sections in the owner's order (DESIGN-SYSTEM §10): process, an artist, figures, plans band, terms, questions, buyers", async ({ page }) => {
   await page.goto("/sell");
-  const titles = ["از ثبت‌نام تا انتشار", "فروش در دستینه", "قوانین و شرایط", "هنرمندانی که اینجا می‌فروشند", "سؤالی درباره‌ی فروش دارید؟", "دنبال کار دست‌ساز هستید؟"];
+  const titles = ["از ثبت‌نام تا انتشار", "هنرمندانی که اینجا می‌فروشند", "فروش در دستینه", "طرح‌ها و هزینه‌ها", "قوانین و شرایط", "سؤالی درباره‌ی فروش دارید؟", "دنبال کار دست‌ساز هستید؟"];
   const ys = await Promise.all(titles.map(async (t) => (await page.getByRole("heading", { level: 2, name: t }).boundingBox())!.y));
   expect([...ys].sort((x, y) => x - y)).toEqual(ys);
 });

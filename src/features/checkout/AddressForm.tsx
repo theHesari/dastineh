@@ -8,7 +8,6 @@ import { provinces } from "@/copy/provinces";
 import type { Address } from "@/types/address";
 import { saveAddress, type SaveState } from "./actions";
 import type { AddressField } from "./validate";
-import styles from "./Checkout.module.css";
 
 type Props = { onSaved: (id: string, addresses: Address[]) => void; onCancel?: () => void };
 
@@ -20,7 +19,7 @@ export function AddressForm({ onSaved, onCancel }: Props) {
   const err = (k: AddressField) => { const e = state.errors?.[k]; return e ? c.errors[k][e] : null; };
   useEffect(() => { if (state.saved) onSaved(state.saved.id, state.saved.addresses); }, [state.saved, onSaved]);
   return (
-    <form action={action} className={styles.form} noValidate>
+    <form action={action} className="grid gap-6 border-t border-sand pt-6" noValidate>
       {state.limit && <Alert tone="warning" title={c.limit} />}
       <Field id="a-recipient" label={c.fields.recipient} error={err("recipient")}>
         <input id="a-recipient" name="recipient" autoComplete="name" maxLength={80} defaultValue={v.recipient} />
@@ -28,7 +27,7 @@ export function AddressForm({ onSaved, onCancel }: Props) {
       <Field id="a-phone" label={c.fields.phone} error={err("phone")}>
         <input id="a-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" defaultValue={v.phone} />
       </Field>
-      <div className={styles.pair}>
+      <div className="grid gap-6 sm:grid-cols-2">
         <Field id="a-province" label={c.fields.province} error={err("province")}>
           <select key={v.province ?? ""} id="a-province" name="province" defaultValue={v.province ?? ""}>
             <option value="" disabled>{c.fields.provincePh}</option>
@@ -45,7 +44,7 @@ export function AddressForm({ onSaved, onCancel }: Props) {
       <Field id="a-postal" label={c.fields.postalCode} hint={c.fields.postalHint} error={err("postalCode")}>
         <input id="a-postal" name="postalCode" inputMode="numeric" autoComplete="postal-code" dir="ltr" defaultValue={v.postalCode} />
       </Field>
-      <div className={styles.formActions}>
+      <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" variant="outline" disabled={pending}>{c.save}</Button>
         {onCancel && <Button variant="text" onClick={onCancel}>{c.cancelNew}</Button>}
       </div>

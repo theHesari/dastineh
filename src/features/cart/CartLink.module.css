@@ -1,2 +1,0 @@
-/* The basket count: a plain ink number after the label (not a fourth accent moment, DESIGN-SYSTEM §1). */
-.count { margin-inline-start: var(--s-1); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; }

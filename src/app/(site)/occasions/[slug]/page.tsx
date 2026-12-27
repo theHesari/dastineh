@@ -10,9 +10,7 @@ import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { Verse } from "@/components/Verse/Verse";
 import { copy } from "@/copy";
 import { SiteHeader } from "@/features/cart/SiteHeader";
-import styles from "@/features/occasions/Occasion.module.css";
 import { homeCrumb, occasionsCrumb } from "@/features/shop/crumbs";
-import page from "@/features/shop/page.module.css";
 
 type Params = Promise<{ slug: string }>;
 
@@ -26,12 +24,13 @@ async function Occasion({ params }: { params: Params }) {
   return (
     <>
       <Breadcrumb items={[homeCrumb, occasionsCrumb, { label: occasion.name }]} />
-      <header className={styles.head}>
-        <div className={styles.text}>
+      {/* Title and its verse on 7 columns, the drawing on the last 3 (hidden on phones); the verse keeps its two lines in ink. */}
+      <header className="grid items-end gap-6 pt-6 pb-(--stack) text-start sm:grid-cols-12 sm:gap-x-(--gutter)">
+        <div className="grid min-w-0 justify-items-start gap-4 sm:col-span-7 [&_blockquote_p]:whitespace-pre-line [&_blockquote_p]:text-ink">
           <h1>{occasion.name}</h1>
           {verse && <Verse text={verse.text} poet={verse.poet} />}
         </div>
-        <div className={styles.art}><OccasionArt slug={occasion.slug} /></div>
+        <div className="justify-self-start max-sm:hidden sm:[grid-column:10/span_3] sm:justify-self-end"><OccasionArt slug={occasion.slug} /></div>
       </header>
       {works.length ? (
         <ResultsGrid works={works} />
@@ -46,7 +45,7 @@ export default function OccasionPage({ params }: { params: Params }) {
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main className={`container ${page.main}`}>
+      <main className="container pb-(--section)">
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: "60vh" }} />}>
           <Occasion params={params} />
         </Suspense>

@@ -11,7 +11,6 @@ import { ProductPage } from "@/features/works/ProductPage";
 import { RevealDetails } from "@/features/works/RevealDetails";
 import { WorkPreview } from "@/features/works/WorkPreview";
 import { copy } from "@/copy";
-import page from "@/features/shop/page.module.css";
 
 async function Work({ params }: { params: Promise<{ id: string }> }) {
   const work = await getWork((await params).id);
@@ -30,7 +29,7 @@ export default function WorkPage({ params }: { params: Promise<{ id: string }> }
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main className={page.main}>
+      <main className="pb-(--section)">
         <Suspense fallback={<WorkPreview />}>
           <RevealDetails><Work params={params} /></RevealDetails>
         </Suspense>

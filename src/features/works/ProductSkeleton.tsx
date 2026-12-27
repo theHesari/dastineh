@@ -1,5 +1,5 @@
 import { ViewTransition } from "react";
-import styles from "./ProductPage.module.css";
+import { product } from "./productStyles";
 
 type Props = { photo?: { id: string; src: string; alt: string } };
 
@@ -7,19 +7,19 @@ type Props = { photo?: { id: string; src: string; alt: string } };
 export function ProductSkeleton({ photo }: Props) {
   return (
     <div className="container" aria-busy="true">
-      <div className={styles.crumbSpace} />
-      <article className={styles.work}>
-        <div className={styles.gallery}>
-          <div className={styles.frame}>
+      <div className="h-[calc(var(--s-6)+1.6*var(--text-caption))]" />
+      <article className={product.work}>
+        <div className={product.gallery}>
+          <div className={product.frame}>
             {photo && (
               <ViewTransition name={`work-${photo.id}`} share="morph" default="none">
                 {/* eslint-disable-next-line @next/next/no-img-element -- the exact image the card already loaded */}
-                <img className={styles.still} src={photo.src} alt={photo.alt} />
+                <img className="absolute inset-0 size-full object-cover" src={photo.src} alt={photo.alt} />
               </ViewTransition>
             )}
           </div>
         </div>
-        <div className={styles.info} />
+        <div className={product.info} />
       </article>
     </div>
   );

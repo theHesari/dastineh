@@ -3,7 +3,6 @@ import { copy } from "@/copy";
 import { useCart } from "./useCart";
 import { toPersianDigits } from "@/lib/digits";
 import { Button } from "@/components/Button/Button";
-import styles from "./CartLink.module.css";
 
 // Header cart link with the number of items (lives in the browser, so a small client island).
 export function CartLink() {
@@ -13,7 +12,7 @@ export function CartLink() {
       variant="text"
       icon="cart"
       href="/cart"
-      badge={count > 0 && <span className={styles.count} data-testid="cart-count">{toPersianDigits(count)}</span>}
+      badge={count > 0 && <span className="ms-1 text-small leading-[1.5] font-semibold tabular-nums" data-testid="cart-count">{toPersianDigits(count)}</span>}
     >
       {copy.common.nav.cart}
     </Button>

@@ -1,7 +1,0 @@
-/* Stepper and «افزودن به سبد» on one row; the button fills the rest of the details column (DESIGN-SYSTEM §6, product page). */
-.wrap { display: grid; gap: var(--s-2); justify-items: start; width: 100%; }
-.row { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; width: 100%; }
-.row > :last-child { flex: 1; }
-.inBasket { font-size: var(--text-caption); line-height: 1.6; color: var(--stone); }
-/* Links are ink (§1: the accent is never a link colour). */
-.inBasket a { color: var(--ink); font-weight: 600; }

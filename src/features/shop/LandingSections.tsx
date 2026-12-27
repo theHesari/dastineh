@@ -3,7 +3,7 @@ import { listCategoryCovers, listMakers, listOccasionCovers } from "@/api/showca
 import { ArtistLine } from "@/components/ArtistLine/ArtistLine";
 import { CategoryTiles } from "@/components/CategoryTiles/CategoryTiles";
 import { OccasionTiles } from "@/components/OccasionTiles/OccasionTiles";
-import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
+import { ProductRow } from "@/components/ProductRow/ProductRow";
 import { Section } from "@/components/Section/Section";
 import { copy } from "@/copy";
 import { searchHref } from "@/lib/searchHref";
@@ -13,9 +13,10 @@ const s = h.sections;
 
 // F-02.R9–R12, F-03: the data-backed landing sections, each streamed in its own Suspense boundary by the page.
 export async function FreshSection() {
-  const works = await listRecentWorks(6);
+  const works = await listRecentWorks(12);
   if (!works.length) return null;
-  return <Section id="works" title={h.strip} sub={s.fresh} more={{ href: "/search", label: h.more }}><ResultsGrid works={works} fill /></Section>;
+  // DESIGN-SYSTEM §10: the works slide sideways in one row; the wrapper keeps the #works anchor.
+  return <div id="works"><ProductRow id="works-row" title={h.strip} lead={s.fresh} more={{ href: "/search", label: h.more }} works={works} /></div>;
 }
 
 export async function OccasionsSection() {
