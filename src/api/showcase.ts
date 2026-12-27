@@ -1,20 +1,20 @@
 import "server-only";
 import { sql } from "@/db/client";
-import type { ArtistDetail, Listing, Term } from "@/types/listing";
+import { firstSentence } from "@/lib/firstSentence";
+import type { Artist, Term } from "@/types/listing";
 import { toListing, type WorkRow } from "./rows";
 
-// F-02.R8–R12: what the buyer landing shows below the hero. Read-only; hidden works never appear.
-const cols = sql`w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon,
-  a.id artist_id, a.name artist_name, a.craft, a.city, a.verified, a.signature_url, a.photo_url`;
+// What the landings show besides the fresh works (F-02, F-03). Read-only; hidden works never appear.
 
-// Hero arches: one photographed work per artist (their earliest, so the row differs from the fresh-works strip).
-export async function listShowcase(limit: number): Promise<Listing[]> {
-  const rows = await sql<WorkRow[]>`select * from (
-      select distinct on (a.id) ${cols}, w.featured_at, w.published_at from works w join artists a on a.id = w.artist_id
-      where w.hidden_at is null and w.image_url is not null
-      order by a.id, w.published_at
-    ) t order by featured_at desc nulls last, md5(id) limit ${limit}`;
-  return rows.map(toListing);
+// Landing heroes and the artist line (F-02.R1a, R12; F-03): verified artists with a workshop photo and a story, the one
+// with the most recently featured work first, then the most works.
+export async function listMakers(limit: number): Promise<{ artist: Artist; line: string }[]> {
+  const rows = await sql<(WorkRow & { bio: string })[]>`select a.id artist_id, a.name artist_name, a.craft, a.city, a.verified,
+      a.signature_url, a.photo_url, a.bio, '' id, '' title, 0 price, null image_url, null placeholder_icon
+    from artists a join works w on w.artist_id = a.id and w.hidden_at is null
+    where a.verified and a.photo_url is not null and coalesce(btrim(a.bio), '') <> ''
+    group by a.id order by max(w.featured_at) desc nulls last, count(*) desc, a.id limit ${limit}`;
+  return rows.map((r) => ({ artist: toListing(r).artist, line: firstSentence(r.bio) }));
 }
 
 export type CategoryCover = Term & { count: number; image?: { src: string; alt: string } };
@@ -28,16 +28,4 @@ export async function listCategoryCovers(): Promise<CategoryCover[]> {
     from categories c left join works w on w.category_slug = c.slug and w.hidden_at is null
     group by c.slug, c.name, c.position order by c.position`;
   return rows.map((r) => ({ slug: r.slug, name: r.name, count: r.count, image: r.image_url ? { src: r.image_url, alt: r.image_alt ?? r.name } : undefined }));
-}
-
-// Meet a maker: a verified artist with a story and a photo; the one with the most recently featured work, then most works.
-export async function getFeaturedMaker(works = 3): Promise<ArtistDetail | null> {
-  const [pick] = await sql<{ id: string }[]>`select a.id from artists a join works w on w.artist_id = a.id and w.hidden_at is null
-    where a.verified and a.photo_url is not null and coalesce(btrim(a.bio), '') <> ''
-    group by a.id order by max(w.featured_at) desc nulls last, count(*) desc, a.id limit 1`;
-  if (!pick) return null;
-  const rows = await sql<(WorkRow & { bio: string })[]>`select ${cols}, a.bio from works w join artists a on a.id = w.artist_id
-    where a.id = ${pick.id} and w.hidden_at is null order by w.featured_at desc nulls last, w.published_at desc limit ${works}`;
-  const { artist } = toListing(rows[0]);
-  return { ...artist, bio: rows[0].bio, works: rows.map(toListing) };
 }

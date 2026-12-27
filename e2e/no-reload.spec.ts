@@ -40,7 +40,7 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await page.getByRole("link", { name: "ادامه‌ی خرید" }).click();
   await expect(page).toHaveURL(/sign-in\?next=%2Fcheckout/);
   await stillAlive(page, "continue to sign-in");
-  await page.getByLabel("شماره‌ی موبایل").fill("09130000080");
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000080");
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000080");
@@ -72,7 +72,7 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.goto("/sell");
   await mark(page);
   await page.getByRole("link", { name: "فروش را شروع کنید" }).click();
-  await page.getByLabel("شماره‌ی موبایل").fill("09130000050");
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000050");
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000050");

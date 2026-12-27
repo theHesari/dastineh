@@ -25,7 +25,7 @@ test("F-11.UC2: required fields publish; the work shows in search and on the art
   await expect(page.getByRole("heading", { level: 1, name: "گلدان سرامیکی آبی" })).toBeVisible();
   await expect(page.getByText("سرامیک", { exact: true })).toBeVisible();
   // Served through next/image (responsive sizes, F-06.R9) from the uploaded /media/<uuid>.webp — and it really loads.
-  const photo = page.locator("article img");
+  const photo = page.locator("article img:not([aria-hidden])"); // the card photo may sit under it while it loads
   await expect(photo).toHaveAttribute("src", /url=%2Fmedia%2F[0-9a-f-]+\.webp/);
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
 });

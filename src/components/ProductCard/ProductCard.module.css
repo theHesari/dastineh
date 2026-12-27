@@ -5,8 +5,6 @@
   aspect-ratio: 4 / 5; max-width: 100%; margin-bottom: var(--s-2); border-radius: var(--r-card);
   background: var(--cream); color: var(--stone); display: grid; place-items: center; overflow: hidden; position: relative;
 }
-/* Verified badge on the photo's top-left corner (inline-end in RTL). */
-.badge { position: absolute; top: var(--s-2); inset-inline-end: var(--s-2); z-index: 1; }
 .media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-calm) var(--ease-out); }
 /* F-05.R14: the photo zooms in slowly on hover and keyboard focus. */
 .card:hover .media img, .card:focus-visible .media img { transform: scale(1.06); }

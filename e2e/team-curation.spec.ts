@@ -27,5 +27,5 @@ test("F-18.R5–R6: the team renames and switches off occasions and features a w
   await page.goto("/shop");
   await expect(page.getByRole("link", { name: "شب یلدا" }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "هدیه", exact: true })).toHaveCount(0);
-  await expect(page.locator('#works a[href^="/works/"]:visible').first()).toHaveAttribute("href", "/works/cloth"); // the strip, not the hero arches
+  await expect(page.locator('#works a[href^="/works/"]:visible').first()).toHaveAttribute("href", "/works/cloth"); // the fresh-works section
 });

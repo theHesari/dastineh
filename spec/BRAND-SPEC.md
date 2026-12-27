@@ -162,7 +162,7 @@ Two parts that can work together or apart.
 
 - A small square stamp containing «د» in **square kufic (بنایی)** — itself a handmade brick-laying craft.
 - Color: `seal` (or `paper` reversed out of `seal`).
-- Uses: app icon, favicon, the header's home link (36px), and the **«دست‌ساز تأییدشده» verified badge** (24px — on cards the seal alone on a white round chip, F-13.R14; changed 2026-12-26 Phase 8, was 16px inside a tinted chip). The notice pages carry a drawing instead of the seal (changed 2026-12-26: owner request; see Occasion pages, system-page drawings).
+- Uses: app icon, favicon, the header's home link (36px), and the **«دست‌ساز تأییدشده» verified badge** no longer uses the seal (changed 2026-12-27, F-13.R14: a rosette-tick icon, so the seal is not mistaken for the artist's mark). The notice pages carry a drawing instead of the seal (changed 2026-12-26: owner request; see Occasion pages, system-page drawings).
 
 ### Rules
 
@@ -231,8 +231,8 @@ Every value below is a token from `src/tokens/tokens.css`; the UI kit (§12) and
 | Page (route) | Layout |
 |---|---|
 | Chooser `/` | Two doors fill the screen below the header ★; each: verse (H3 size) → ghost button, 24px apart; 96px air top and bottom on wide screens. |
-| Buyer landing `/shop` | Hero: `--page-top` ★, verse → search (max 640px, 56px rounded box) → one chip row (occasions │ types) → arch shelf (max 920px; 5 arches, 3 on phones; every other one 32px lower), 24px apart; 48px under the hero. Then sections (F-02.R9), each `--section` top and bottom with 32px from heading to content: strip (cards 264px max, 48px × 24px gaps), occasion tiles (3 across, max 880px), type tiles (3 across; 1:1 phones, 4:3 wide), artist spotlight on `cream` (photo 5fr │ text 7fr, 64px between), wish form (max 560px), then the `indigo-tint` makers band (64px padding). |
-| Artist landing `/sell` | 45% of the window as air ★, verse → «فروش را شروع کنید», 32px apart, 64px under; then process, reasons, terms — each a `--section`, 48px from heading to content. Process: three 56px icons on one line, a dashed fork, two outcomes (max 720px). Terms: max 880px, two plan cards, label (12rem) │ text rows. |
+| Buyer landing `/shop` | Hero (`LandingHero`): `--page-top` ★, text 6fr │ photo 5fr with 64px between (wide; photo 4:5, caption 13px), stacked on phones (photo 4:3); verse → search (max 560px) → chip row, 32px apart; 48px under. Then margin sections (`Section`): title column 3fr │ content 9fr, 64px between, title sticky 32px from the top with a 2px `ink` rule above it; `--section` above each; 32px from content to «بیشتر ببینید». Fresh works: three equal columns. Artist line: quote at H1 size, 26ch, 48px air to the caption. Request box max 560px. Band: `--section` above, 64px padding. |
+| Artist landing `/sell` | Same as `/shop` (F-03.R7–R9): `LandingHero` with the indigo action, then margin sections — process (three 56px icons, a dashed rule, two outcomes), reasons (three columns), terms (two plan cards, label 12rem │ text rows), the artist line, the question box — and the `seal-tint` buyer band. |
 | Product `/works/[id]` | `--page-top` ★; photo 7fr │ details 5fr with 64px between (wide), both sticky; details max 480px, groups 32px apart; stacked on phones with 48px between. |
 | Artist page `/artists/[id]` | `--page-top` ★; centred head (112px photo, name, craft · city, badge), the story (max 60ch, line-height 2), then works; each block separated by `--stack` and a rule. |
 | Basket `/cart` | `--page-top` ★; one list (max 800px), 24px row padding, 72px photo; summary row under it. |
@@ -248,7 +248,7 @@ Every value below is a token from `src/tokens/tokens.css`; the UI kit (§12) and
 - **Corners:** 8px for inputs and buttons, 12px for cards. Soft, not bubbly.
 - **Shadows:** none or one very soft elevation for overlays; prefer borders in `dust`.
 - **No:** gradients, glows, emoji in UI labels, decorative patterns behind text, tile patterns as ornament (tried in Phase 8 and declined by the owner).
-- **Arch frame** (Phase 8): the shape of a Persian window — a semicircle top over a 3:4 photo with 12px bottom corners. Only for the `/shop` arch shelf; product cards stay rectangular.
+- **Margin section** (owner's pick 2026-12-27): landing section titles sit in the start margin, above a 2px `ink` rule, and stay in view while the section scrolls (wide screens); content ends with «بیشتر ببینید» when there is more. Arch frames were tried and declined.
 - **Line drawings** (`OccasionArt`, `DoorArt`): 1.5px `ink` strokes, rounded caps, one accent colour (`seal` buyer, `indigo` artist); decorative (`aria-hidden`).
 - **Motion** (Phase 8; tokens `--ease-out` cubic-bezier(0.16, 1, 0.3, 1), `--t-quick` 0.2s, `--t-calm` 0.7s): photos zoom to 106% on hover/focus (`--t-calm`); colours and borders ease in `--t-quick`; tiles lift 3px; opening a work is the one animated page change — its photo grows from the card while the results fade, then the details rise (F-06.R16); filters change results in place without motion (F-05.R15). Nothing bounces, nothing loops, no motion on load. `prefers-reduced-motion` turns all of it off.
 - **Text fields and selects** (owner, 2026-12-26; `src/app/controls.css`): 48px tall, 1px `dust` border, 8px corners. On focus the border itself becomes a 2px `ink` line — no outline floating off the box, no glow. Buttons, chips and links keep the 2px outline ring with 2px offset.
@@ -274,13 +274,13 @@ Every journey is as short as it can be. One goal and one primary action per scre
 | Kit screen | Route | Built by |
 |---|---|---|
 | صفحه‌ی آغاز | `/` | `ChooserDoors`, `DoorArt` |
-| خرید (desktop, phone) | `/shop` | `ShopHero`, `SearchBar`, `ArchShelf`, `ListingStrip`, `Section`, `OccasionTiles`, `CategoryTiles`, `MakerSpotlight`, `WishForm`, `SellBand` |
+| خرید (desktop, phone) | `/shop` | `LandingHero`, `SearchBar`, `Section`, `ResultsGrid`, `OccasionTiles`, `CategoryTiles`, `ArtistLine`, `WishForm`, `SideBand` |
 | صفحه‌ی کار | `/works/[id]` | `WorkDetail`, `AddToCart`, `ArtistCard` |
 | صفحه‌ی هنرمند | `/artists/[id]` | `ArtistProfile` |
 | سبد خرید | `/cart` | `CartView`, `CartLine` |
 | تحویل و پرداخت | `/checkout` | `CheckoutFlow`, `AddressPicker` |
 | پرداخت | `/checkout/unavailable` | system page |
-| فروش | `/sell` | `SellPitch`, `SellProcess`, `SellTerms` |
+| فروش | `/sell` | `LandingHero`, `Section`, `SellProcess`, `SellReasons`, `SellTerms`, `ArtistLine`, `WishForm`, `SideBand` |
 | از هنرتان بگویید | `/dashboard/about` | `AboutForm` |
 | اولین کار | `/dashboard/works/new` | `WorkForm` |
 | مناسبت | `/occasions/[slug]` | `OccasionArt`, `Verse`, `ResultsGrid` |

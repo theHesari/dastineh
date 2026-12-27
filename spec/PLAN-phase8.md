@@ -1,12 +1,21 @@
 # Phase 8 Implementation Plan — Polish: motion, shop sections, search, badge, drawings
 
-**Status:** built on `phase8-polish`, waiting for the owner's look before merge.
+**Status:** built on `phase8-polish` (second round, owner's picks from the UI kit 2026-12-27), waiting for the owner's look before merge.
 
 **Goal (owner, 2026-12-26):** the UI felt raw. Asked for: zoom on hover in product lists, smooth transitions, a fuller `/shop` banner, small drawings on the buy/sell chooser, a better search button, more home sections (clusters, an artist intro, "tell us what you couldn't find"), and the card badge without its text in a different colour. A first demo with tile patterns and load animations was declined ("a BIG NO"), so this phase keeps motion to hover, focus and page changes, and uses no patterns.
 
 **Spec:** F-02.R1a–R1b, R8–R14; F-01.R12; F-05.R14; F-06.R16; F-13.R14; F-18.R17; Brand §6, §8, §8.1 `/shop`, §9 (arch frame, drawings, motion), §12; Technical §10.6, §11 (`006_wishes`).
 
-## Decisions (implementer's calls — owner may change)
+## Owner's picks (2026-12-27, from the kit options)
+- Badge: a simple rosette-tick icon after the maker's name — not the seal ("using the logo misleads").
+- Hero: the maker's-hands photo, credited (option ب); same on /sell with another maker.
+- Sections: title in the margin, sticky while the section scrolls, «بیشتر ببینید» at the end.
+- Artist intro: one sentence from their story, with the space on the text.
+- Request form: inline box; /sell twin for artists' questions. Twin bands on both landings.
+- Declined in round one: arch frames, tile patterns, page-wide crossfade, circle around the seal, the artist spotlight, the vertical form stack.
+- Search filters update in place (no reload); only opening a work animates.
+
+## Decisions from round one (implementer's calls; superseded where the picks above differ)
 - **Banner:** real work photos in arch-topped frames (a Persian window) under the search, instead of an illustration; the 40%-air first screen and the scroll arrow are gone.
 - **Search:** one rounded box with the seal button inside it.
 - **Badge on cards:** the seal mark alone (24px, red) on a white round chip; on product and artist pages a white chip with a sand border.

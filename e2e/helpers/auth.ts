@@ -24,7 +24,7 @@ export async function resetAuth(phonePrefix = "0913") {
 
 export async function signIn(page: Page, phone: string, opts: { name?: string; next?: string } = {}) {
   await page.goto(`/sign-in${opts.next ? `?next=${encodeURIComponent(opts.next)}` : ""}`);
-  await page.getByLabel("شماره‌ی موبایل").fill(phone);
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill(phone);
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode(phone);

@@ -15,19 +15,20 @@
       <div class="doors__half doors__half--artist"><div class="doors__inner">${artistArt}${U.verse(H.artistVerse, H.artistPoet, "hero")}<a class="btn btn--ghost-artist" href="#screens">${S.doors.artist}${I.arrow}</a></div></div>
     </div>`);
 
-  // src/components/ShopHero: the first screen is the hero alone — 40% of the window as air, then the verse,
-  // search and chips (occasions | types), and a round arrow at the bottom centre that scrolls to the works.
-  const chips = () => `
-    <div class="chip-row">${H.occasions.map((t) => `<a class="chip" href="#screens">${t}</a>`).join("")}<span class="chip-divider" aria-hidden="true"></span>${H.spaces.map((t) => `<a class="chip" href="#screens">${t}</a>`).join("")}</div>`;
-  const shop = (phone) => X.frame(phone ? S.labels.shopPhone : S.labels.shop, `
+  // /shop (owner's picks, 2026-12-27): hands hero; sections with the title in the margin and "see more"; the artist
+  // line; the inline request box; the band inviting makers. Built by LandingHero, Section, ArtistLine, WishForm, SideBand.
+  const shop = (phone) => {
+    const G = window.DS.landing, L = C.landing, M = D.makers;
+    return X.frame(phone ? S.labels.shopPhone : S.labels.shop, `
     ${X.header("buyer", { phone })}
-    <section class="shop-hero">
-      ${U.verse(H.buyerVerse, H.buyerPoet, "hero")}
-      ${U.search(phone ? "shop-p" : "shop-d")}
-      ${chips()}
-      <button type="button" class="scroll-cue" aria-label="${S.seeWorks}">${I.down}</button>
-    </section>
-    ${X.strip(phone ? 2 : 4)}`, phone ? "phone" : "desktop");
+    ${G.hero("buy", U.search(phone ? "shop-p" : "shop-d"), M.narges)}
+    ${G.section(L.buy.fresh, `<div class="strip__grid">${D.products.slice(0, phone ? 4 : 6).map(U.productCard).join("")}</div>`, L.more)}
+    ${G.section(L.buy.occasions, G.occasionTiles([["yalda", H.occasions[0]], ["nowruz", H.occasions[1]], ["gift", H.occasions[2]]]))}
+    ${G.section(L.buy.types, G.typeTiles([["candle-holder", H.spaces[0], "۱۱ کار"], ["jewel-earrings-green", H.spaces[1], "۴ کار"], ["wood-bowls", H.spaces[2], "۶ کار"]]), L.more)}
+    ${G.section(L.buy.artist, G.artistLine(M.maryam), L.fullStory)}
+    ${G.section(L.buy.wish, G.ask(L.buy.wishPh, false))}
+    ${G.band("artist", L.buy.band, artistArt)}`, phone ? "phone" : "desktop");
+  };
 
   // src/components/WorkDetail: photo | details, both sticky on wide screens; one primary (add to basket).
   const work = () => {

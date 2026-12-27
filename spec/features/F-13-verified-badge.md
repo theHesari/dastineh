@@ -31,7 +31,7 @@ An optional way for an artist to show buyers their work is really handmade. The 
 - **F-13.R11** The team MAY withdraw an approved badge; withdrawing is a decline and needs a reason the artist sees. A decline always needs a reason (≤ 200 characters).
 - **F-13.R12** The badge (`artists.verified`) MUST follow the status in the same transaction, so badge and status never disagree; a team decision made from a stale screen changes nothing.
 - **F-13.R13** The request button is a secondary (outline) action, never a dashboard primary (F-12.R9).
-- **F-13.R14** (Phase 8, owner) On product cards the badge is the seal mark alone (24px, `seal` red) on a white round chip with a soft shadow, named «دست‌ساز تأییدشده» for screen readers (`role="img"`). On the product and artist pages it keeps its words and explanation, restyled as a white chip with a `sand` border, `ink` text and the red seal (was `seal` text on `seal-tint`).
+- **F-13.R14** (owner, 2026-12-27) The badge is a simple rosette-with-a-tick icon in `seal` red — never the Dastineh seal, which would read as the artist's own mark. Cards: the icon alone (18px) right after the maker's name, named «دست‌ساز تأییدشده» for screen readers (`role="img"`), nothing on the photo. Product and artist pages: the icon and the words on a white chip with a `sand` border, with the explanation. (changed 2026-12-27: was the seal on a white circle over the photo.)
 
 ## 5. Use cases
 - **F-13.UC1** Given an unverified artist, When they request verification, Then their status shows «در انتظار دریافت نمونه», and «در حال بررسی» once the team records the sample as received.
@@ -40,7 +40,7 @@ An optional way for an artist to show buyers their work is really handmade. The 
 - **F-13.UC4** Given a buyer on a product page or artist page of a verified artist, When they tap the badge, Then the explanation shows.
 
 ## 6. Acceptance criteria
-- [x] F-13.R14: cards show the seal named for screen readers, no badge text (`ProductCard.test.tsx`, `e2e/layout.spec.ts`).
+- [x] F-13.R14: cards show the icon after the name, named for screen readers, not the seal, no text (`ProductCard.test.tsx`, `e2e/layout.spec.ts`).
 - [x] F-13.R1: an artist with no verification publishes a work (`e2e/add-work.spec.ts`).
 - [x] F-13.R2, R4, R10, UC1 (requested), UC3 (reason, request again): `e2e/verification.spec.ts`; one open request, again after a decline (`src/api/verification.test.ts`).
 - [x] F-13.R5, R11, R12: only approval grants the badge; decline and withdrawal remove it; stale and parallel decisions stay consistent (`src/api/verification.test.ts`); team-only queue (`e2e/team.spec.ts`).

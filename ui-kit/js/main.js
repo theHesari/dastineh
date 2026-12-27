@@ -19,7 +19,7 @@
     </header>`;
 
   document.getElementById("kit").innerHTML =
-    top + `<main>${window.DS.proposals()}${window.DS.foundations()}${window.DS.components()}${window.DS.states()}${window.DS.screens()}</main>`;
+    top + `<main>${window.DS.foundations()}${window.DS.components()}${window.DS.states()}${window.DS.screens()}</main>`;
 
   // Chips toggle their pressed state so the selected style can be tried.
   document.addEventListener("click", (e) => {

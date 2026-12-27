@@ -1,7 +1,7 @@
-/* A connected path: steps joined by a thin line, then the path forks into two outcomes. */
-.section { display: grid; gap: var(--s-7); padding-block: var(--section); text-align: center; }
+/* Steps, then a dashed rule and the two outcomes; read from the start like the rest of a margin section. */
+.process { display: grid; gap: var(--s-7); text-align: start; }
 .flow { display: grid; gap: var(--s-6); margin: 0; padding: 0; list-style: none; position: relative; }
-.step, .outcome { display: grid; gap: var(--s-2); justify-items: center; align-content: start; position: relative; }
+.step, .outcome { display: grid; gap: var(--s-2); justify-items: start; align-content: start; position: relative; }
 .step p, .outcome p { color: var(--stone); font-size: var(--text-small); max-width: 26ch; }
 .icon { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); border: 1px solid var(--indigo); color: var(--indigo); position: relative; z-index: 1; }
 .soon { display: inline-block; margin-inline-start: var(--s-2); padding: 0 var(--s-2); border-radius: 999px; background: var(--indigo-tint); color: var(--indigo); font-size: var(--text-caption); font-weight: 600; vertical-align: middle; }
@@ -10,7 +10,5 @@
 
 @media (min-width: 900px) {
   .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* The line runs behind the icons, through their centers. */
-  .flow::before { content: ""; position: absolute; top: 28px; inset-inline: 16%; border-top: 1px solid var(--dust); }
-  .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-inline: auto; width: 100%; }
+  .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

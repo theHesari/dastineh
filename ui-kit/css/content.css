@@ -1,13 +1,16 @@
 /* Content components: badge, product card, artist card, alerts, empty state, steps, verse. */
 
-/* Verified-handmade badge (the seal + label) */
+/* Verified handmade (F-13.R14): a rosette-tick icon, never the logo. Pages: icon + words on a white chip. */
 .badge {
-  display: inline-flex; align-items: center; gap: var(--s-1);
-  padding: 2px var(--s-2) 2px var(--s-3);
-  border-radius: 999px; background: var(--seal-tint); color: var(--seal);
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 2px var(--s-3) 2px var(--s-2); border: 1px solid var(--sand);
+  border-radius: 999px; background: var(--paper); color: var(--ink);
   font-size: var(--text-caption); font-weight: 600; line-height: 1.6;
 }
-.badge svg { width: 16px; height: 16px; flex: none; }
+.badge svg { width: 20px; height: 20px; flex: none; color: var(--seal); }
+/* Cards: the icon alone right after the maker's name. */
+.verified { display: inline-grid; margin-inline-start: var(--s-1); color: var(--seal); vertical-align: -4px; }
+.verified svg { width: 18px; height: 18px; }
 .badge-note { font-size: var(--text-caption); color: var(--stone); max-width: 34ch; }
 
 /* Product card */
@@ -20,7 +23,6 @@
 /* F-05.R14 (approved): the photo zooms in slowly on hover and focus. */
 .card:hover .card__media img, .card:focus-visible .card__media img { transform: scale(1.06); }
 /* Verified badge on the photo's top corner, inline-end (left in RTL) — as the app's ProductCard. */
-.card__badge { position: absolute; top: var(--s-2); inset-inline-end: var(--s-2); }
 .card__media > svg { width: 42%; height: auto; color: var(--stone); }
 .card__body { display: grid; gap: var(--s-1); }
 .card__title { font-size: var(--text-body); font-weight: 600; line-height: 1.6; }

@@ -1,0 +1,64 @@
+/* Landing pieces (owner's picks, 2026-12-27). Wide = desktop frames; phone frames stack everything. */
+/* LandingHero */
+.lh { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; padding: var(--s-8) var(--gutter) var(--section); }
+.lh__text { display: grid; gap: var(--s-6); justify-items: start; text-align: start; }
+.lh__text .search { max-width: 560px; }
+.lh__photo { margin: 0; display: grid; gap: var(--s-2); }
+.lh__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+.lh__photo figcaption a { font-size: var(--text-caption); color: var(--stone); text-decoration: none; }
+.lh__photo figcaption a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Section — the title in the margin */
+.ms { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-8); align-items: start; padding: var(--section) var(--gutter) 0; }
+.ms__title { display: grid; gap: var(--s-2); position: sticky; top: var(--s-6); padding-top: var(--s-3); border-top: 2px solid var(--ink); }
+.ms__title p { color: var(--stone); font-size: var(--text-small); }
+.ms__body { display: grid; gap: var(--s-6); justify-items: start; min-width: 0; }
+.ms__body > :not(.ms__more) { width: 100%; }
+.ms__more { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ink); }
+.ms__more svg { width: 18px; height: 18px; }
+.ms .strip__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; }
+
+/* ArtistLine — the sentence leads, with air around it */
+.al { margin: 0; display: grid; gap: var(--s-7); padding-block: var(--s-6) var(--s-4); }
+.al blockquote { margin: 0; max-width: 26ch; font-size: var(--text-h1); font-weight: 600; line-height: 1.9; text-wrap: balance; }
+.al figcaption { display: flex; align-items: center; gap: var(--s-3); }
+.al img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--r-control); }
+.al figcaption > span { display: grid; font-size: var(--text-small); }
+.al figcaption > span > span { color: var(--stone); }
+
+/* Ask — the inline request box */
+.ask { display: grid; gap: var(--s-3); max-width: 560px; justify-items: start; }
+.ask .field { width: 100%; }
+.ask__more { border: 0; background: none; padding: 0; min-height: 44px; color: var(--stone); font: inherit; font-size: var(--text-small); cursor: pointer; }
+
+/* SideBand */
+.sb { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-6); align-items: center; margin-top: var(--section); padding: var(--s-8) var(--gutter); }
+.sb > div { display: grid; gap: var(--s-1); }
+.sb span { color: var(--stone); }
+.sb .door-art { width: 88px; height: 88px; }
+.sb--artist { background: var(--indigo-tint); }
+.sb--buyer { background: var(--seal-tint); }
+
+.frame--phone .lh, .frame--phone .ms, .frame--phone .sb { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.frame--phone .ms__title { position: static; }
+.frame--phone .ms .strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.frame--phone .al blockquote { font-size: var(--text-h2); }
+
+/* OccasionTiles, CategoryTiles */
+.ot, .tt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.ot a { display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-5) var(--s-2); border: 1px solid var(--sand); border-radius: var(--r-card); color: var(--ink); font-weight: 600; text-decoration: none; }
+.ot svg { width: 88px; height: 88px; stroke: var(--ink); }
+.ot .oa-accent { stroke: var(--seal); } .ot .oa-fill { fill: var(--seal); stroke: none; }
+.tt a { display: grid; gap: var(--s-1); color: inherit; text-decoration: none; }
+.tt span { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-card); margin-bottom: var(--s-2); }
+.tt img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-calm) var(--ease-out); }
+.tt a:hover img { transform: scale(1.06); }
+.tt small { color: var(--stone); font-size: var(--text-small); }
+/* Inside a margin section, sell content reads from the start like the rest of the body column. */
+.ms .why div, .ms .flow__step { justify-items: start; text-align: start; }
+.ms .why p, .ms .flow__step p { margin-inline: 0; }
+.ms .flow::before { inset-inline: 28px 66%; display: none; }
+.ms .terms { max-width: none; display: grid; gap: var(--s-4); }
+.ms .terms > h3 { margin: 0; position: static; }
+.ms .plans { margin-top: 0; }
+.frame--phone .lh__photo img { aspect-ratio: 4 / 3; }

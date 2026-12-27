@@ -21,11 +21,17 @@ The artist's home at `/sell`: the artist verse with the same white air as `/shop
 - **F-03.R4** Header switch link «خرید از دستینه» to `/go/shop`.
 - **F-03.R5** Never promise orders or income.
 - **F-03.R6** After sign-in from «فروش را شروع کنید», a new artist tells their story at `/dashboard/about` before the first-work screen (F-11.R14); sign-in opened this way shows the artist (`indigo`) primary.
+- **F-03.R7** (owner, 2026-12-27) `/sell` mirrors `/shop` (F-02): the same `LandingHero` — the artist verse and the one indigo «فروش را شروع کنید» beside another verified maker's hands, credited and linked.
+- **F-03.R8** The process, reasons and terms are margin sections (`Section`), read from the start.
+- **F-03.R9** «هنرمندانی که اینجا می‌فروشند»: the same `ArtistLine` as F-02.R12, with a maker other than the hero, «داستان کامل» to their page.
+- **F-03.R14** «سؤالی درباره‌ی فروش دارید؟» (`WishForm kind="question"`): the same inline box; the mobile number is required so the team can answer; stored with the buyers' requests and read at `/team/wishes` (F-18.R17).
+- **F-03.R15** The last section invites buyers: the twin of F-02.R14 in `seal-tint`, the jar drawing, «دنبال کار دست‌ساز هستید؟» and a ghost «کارها را ببینید» to `/go/shop` (not prefetched).
 
 ## 5. Use cases
 - **F-03.UC1** Given an artist on `/sell`, When they tap «فروش را شروع کنید», Then they reach sign-in (F-10), and after it the story step, then the first-work screen.
 
 ## 6. Acceptance criteria
+- [x] F-03.R7–R9, R15: hero and section order (`e2e/sizing.spec.ts`); R14: the number is required (`e2e/wish.spec.ts`, `validate.test.ts`).
 - [x] F-03.R1: one `indigo` primary, no `seal` primary (`e2e/landings.spec.ts`); verse at ≥ 45% of the window (`e2e/spacing.spec.ts`, `e2e/sizing.spec.ts`); centred at 390 / 768 / 1920px (`e2e/sizing.spec.ts`).
 - [x] F-03.R1a, R3: process list with no numbers, two outcomes, plan names and policy headings (`e2e/landings.spec.ts`); two plans and the main policies in copy (`src/copy/copy.test.ts`).
 - [x] F-03.R2: reasons never 2 + 1 at 768px (`e2e/sizing.spec.ts`).

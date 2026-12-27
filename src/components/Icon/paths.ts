@@ -4,6 +4,8 @@ export const paths = {
   cart: '<path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6"/><circle cx="9.5" cy="19.5" r="1"/><circle cx="17" cy="19.5" r="1"/>',
   user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/>',
   image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16l-5-5-8 8.5"/>',
+  // Verified handmade (F-13.R14): a rosette with a tick — deliberately not the logo.
+  verified: '<path d="M12 3l2.79 2.26 3.57.38.38 3.57L21 12l-2.26 2.79-.38 3.57-3.57.38L12 21l-2.79-2.26-3.57-.38-.38-3.57L3 12l2.26-2.79.38-3.57 3.57-.38z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>',
   check: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.7-5"/>',
   warn: '<path d="M12 4l9 15.5H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
   error: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5"/><path d="M12 16.2h.01"/>',

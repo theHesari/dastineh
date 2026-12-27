@@ -1,0 +1,16 @@
+/* Phones: verse and action first, the photo under them. Wide: text 6fr │ photo 5fr. */
+.hero { display: grid; gap: var(--s-7); padding-block: var(--page-top) var(--s-7); align-items: center; }
+.text { display: grid; gap: var(--s-6); justify-items: center; text-align: center; min-width: 0; }
+.text > form { max-width: 560px; }
+.photo { margin: 0; display: grid; gap: var(--s-2); min-width: 0; }
+.frame { position: relative; display: block; aspect-ratio: 4 / 3; max-height: 72svh; border-radius: var(--r-card); overflow: hidden; background: var(--cream); }
+.frame img { object-fit: cover; }
+.photo figcaption a { font-size: var(--text-caption); color: var(--stone); text-decoration: none; }
+.photo figcaption a:hover { color: var(--ink); text-decoration: underline; }
+.photo figcaption a:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); }
+  .frame { aspect-ratio: 4 / 5; }
+  .text { justify-items: start; text-align: start; }
+  .text :global(blockquote) p { text-align: start; }
+}

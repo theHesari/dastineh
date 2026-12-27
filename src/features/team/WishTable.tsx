@@ -8,11 +8,12 @@ import { toPersianDigits } from "@/lib/digits";
 import { closeWishAction } from "./actions";
 import styles from "./team.module.css";
 
-export type WishRow = { id: number; body: string; phone: string | null; date: string };
+export type WishRow = { id: number; kind: "wish" | "question"; body: string; phone: string | null; date: string };
 
 const w = copy.wish.team;
 const col = createColumnHelper<SortedFeatures, WishRow>();
 const columns = col.columns([
+  col.accessor("kind", { header: w.kind, cell: ({ row }) => w.kinds[row.original.kind] }),
   col.accessor("body", { header: w.body, enableSorting: false }),
   col.accessor("phone", { header: w.phone, enableSorting: false, cell: ({ row }) => (row.original.phone ? <bdi dir="ltr">{toPersianDigits(row.original.phone)}</bdi> : "—") }),
   col.accessor("date", { header: w.date }),
@@ -28,7 +29,7 @@ const columns = col.columns([
   }),
 ]);
 
-// F-18.R17: buyers' requests, newest first.
+// F-18.R17: buyers' requests and artists' questions, newest first.
 export function WishTable({ wishes }: { wishes: WishRow[] }) {
   return <DataTable data={wishes} columns={columns} caption={w.title} empty={copy.team.empty} />;
 }

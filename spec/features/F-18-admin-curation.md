@@ -34,7 +34,7 @@ The team area `/team/*` that the Dastineh team uses to keep the catalog handmade
 - **F-18.R14** A switched-off occasion MUST vanish from buyer screens (chips, filters, its occasion page shows not-found) but stay available to artists when tagging a work.
 - **F-18.R15** Queues and lists are sortable tables (TanStack Table v9, `src/components/DataTable`), with `aria-sort` on the sorted column; dates in the Solar Hijri calendar with Persian digits.
 - **F-18.R16** Team actions MUST NOT reload the page, and team screens MUST pass axe with no violations.
-- **F-18.R17** (Phase 8) `/team/wishes` «درخواست‌های خریداران»: buyers' open requests (F-02.R13), newest first, with the mobile number when given and the date; «انجام شد» closes one. Linked from the team nav.
+- **F-18.R17** `/team/wishes` «درخواست‌ها و سؤال‌ها»: buyers' requests (F-02.R13) and artists' questions (F-03.R14), newest first, with their kind, the mobile number when given, and the date; «انجام شد» closes one. Linked from the team nav.
 
 ## 5. Use cases
 - **F-18.UC1** Given a sample under review, When a team member approves it, Then the artist's status shows «تأیید شد» and the badge appears (F-13.UC2).

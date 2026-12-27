@@ -11,6 +11,8 @@ for (const [width, height] of sizes) {
   });
 
   for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
+    // Landing heroes put the verse beside the photo on wide screens (F-02.R1a); they centre only when stacked.
+    if (width >= 900 && (path === "/shop" || path === "/sell")) continue;
     test(`${path} content is centered at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
@@ -36,23 +38,37 @@ test("sell reasons never leave one alone on a row", async ({ page }) => {
   expect(new Set(tops).size === 1 || new Set(tops).size === 3).toBe(true);
 });
 
-test("/shop hero: verse after --page-top, chips on one row, then a shelf of real works in arches", async ({ page }) => {
-  for (const [w, h, arches] of [[1280, 900, 5], [390, 844, 3]] as const) {
-    await page.setViewportSize({ width: w, height: h });
-    await page.goto("/shop");
-    const header = (await page.locator("header").first().boundingBox())!;
-    const verse = (await page.locator("main blockquote").boundingBox())!;
-    expect(Math.abs(verse.y - (header.y + header.height) - (w < 900 ? 64 : 128))).toBeLessThanOrEqual(12);
-    const a = (await page.getByRole("link", { name: "یلدا" }).first().boundingBox())!;
-    const b = (await page.getByRole("link", { name: "دکور خانه" }).first().boundingBox())!;
-    if (w >= 900) expect(Math.abs(a.y - b.y)).toBeLessThan(4); // occasions and types share one row
-    const shelf = page.locator("main section").first().locator('a[href^="/works/"]:visible');
-    await expect(shelf).toHaveCount(arches);
-    await expect.poll(() => shelf.first().locator("img").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
-  }
+for (const path of ["/shop", "/sell"]) {
+  test(`${path} hero: verse and action beside a maker's hands, credited and linked (F-02.R1a, F-03)`, async ({ page }) => {
+    for (const w of [1280, 390]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(path);
+      const hero = page.locator("main section").first();
+      const verse = (await hero.locator("blockquote").boundingBox())!;
+      const photo = hero.locator("figure");
+      const box = (await photo.boundingBox())!;
+      if (w >= 900) expect(verse.x).toBeGreaterThan(box.x + box.width - 1); // RTL: text on the right, photo on the left
+      else expect(box.y).toBeGreaterThan(verse.y); // phones: photo under the text
+      await expect(photo.getByRole("link", { name: /^دستانِ / })).toHaveAttribute("href", /^\/artists\//);
+      await expect.poll(() => photo.locator("img").evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
+}
+
+test("wide screens keep a section's title in the margin while its content scrolls (Brand §8.1)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/shop");
+  const title = page.getByRole("heading", { level: 2, name: "تازه از کارگاه‌ها" });
+  const section = page.locator("section", { has: title });
+  await section.scrollIntoViewIfNeeded();
+  const top = (await section.boundingBox())!.y;
+  await page.mouse.wheel(0, 500);
+  await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(top + 600);
+  await expect(title).toBeInViewport();
+  await expect(section.getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
 });
 
-test("/shop sections come in order: fresh works, occasions, types, an artist, tell us, sell", async ({ page }) => {
+test("/shop sections come in order: fresh works, occasions, types, an artist, tell us, the makers band", async ({ page }) => {
   await page.goto("/shop");
   const titles = ["تازه از کارگاه‌ها", "برای مناسبت‌ها", "بر اساس نوع کار", "آشنایی با هنرمند", "چیزی را که می‌خواستید پیدا نکردید؟", "هنرمند هستید؟"];
   for (const t of titles) await expect(page.getByRole("heading", { level: 2, name: t })).toBeVisible();
@@ -97,11 +113,6 @@ test("product page stacks photo above details on phones", async ({ page }) => {
   expect(m.y + m.height).toBeLessThanOrEqual(i.y + 1);
 });
 
-test("/sell opens like /shop: half a page of air, then the verse and one action", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/sell");
-  expect((await page.locator("main blockquote").boundingBox())!.y).toBeGreaterThanOrEqual(900 * 0.4);
-});
 
 test("system pages: illustration, title, text and actions sit close together", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -111,4 +122,11 @@ test("system pages: illustration, title, text and actions sit close together", a
   const action = (await page.getByRole("link", { name: "بازگشت به صفحه‌ی اصلی" }).boundingBox())!;
   expect(title.y - (art.y + art.height)).toBeLessThan(64);
   expect(action.y - (title.y + title.height)).toBeLessThan(140);
+});
+
+test("/sell sections mirror /shop: process, reasons, terms, an artist, questions, the buyers band", async ({ page }) => {
+  await page.goto("/sell");
+  const titles = ["از ثبت‌نام تا انتشار", "فروش در دستینه", "قوانین و شرایط", "هنرمندانی که اینجا می‌فروشند", "سؤالی درباره‌ی فروش دارید؟", "دنبال کار دست‌ساز هستید؟"];
+  const ys = await Promise.all(titles.map(async (t) => (await page.getByRole("heading", { level: 2, name: t }).boundingBox())!.y));
+  expect([...ys].sort((x, y) => x - y)).toEqual(ys);
 });

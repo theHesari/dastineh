@@ -98,7 +98,7 @@ Decisions (one line each, with reason):
    - `003_team` — the team role, verification requests (`requested`, `reviewing`, `approved`, `declined`, with a reason), hidden and featured works, resolved reports, occasion switches.
    - `004_addresses` — delivery addresses per user (10-digit postal code).
    - `005_artist_story` — artist photo; the story is at most 1,200 characters.
-   - `006_wishes` — buyers' requests (F-02.R13): text 2–300 characters, optional mobile `09xxxxxxxxx`, anonymous requester id (capped at five a day), closed by the team (`done_at`).
+   - `006_wishes` — buyers' requests (F-02.R13) and artists' questions (F-03.R14), `kind` `wish`|`question`: text 2–300 characters, optional mobile `09xxxxxxxxx`, anonymous requester id (capped at five a day), closed by the team (`done_at`).
 2. Sample data (development and tests only, 2026-12-26): fictional artists and their stories with Unsplash photos in `public/samples/`, credited in `public/samples/CREDITS.md`. Seeding is idempotent.
 
 ## Open Questions

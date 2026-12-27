@@ -17,7 +17,9 @@
       <div class="wrap">${sectionHead(head).replace("<h2>", `<h2 id="${id}-h">`)}${body}</div>
     </section>`;
 
-  const badge = () => `<span class="badge">${I.seal(C.badge)}${C.badge}</span>`;
+  // src/components/VerifiedBadge: explain (product/artist pages) — icon and words; inline (cards) — the icon after the name.
+  const badge = () => `<span class="badge">${I.verified}${C.badge}</span>`;
+  const verifiedMark = () => `<span class="verified" role="img" aria-label="${C.badge}" title="${C.badge}">${I.verified}</span>`;
 
   const verse = (text, poet, mode = "quiet") => `
     <blockquote class="verse verse--${mode}">
@@ -35,10 +37,10 @@
 
   const productCard = (p) => `
     <a class="card" href="#screens">
-      <div class="card__media">${p.img ? `<img src="img/${p.img}.webp" alt="" >` : I.image}${p.verified ? `<span class="card__badge">${badge()}</span>` : ""}</div>
+      <div class="card__media">${p.img ? `<img src="img/${p.img}.webp" alt="" >` : I.image}</div>
       <div class="card__body">
         <span class="card__title">${p.title}</span>
-        <span class="card__maker">${p.maker} · ${p.city}</span>
+        <span class="card__maker">${p.maker}${p.verified ? verifiedMark() : ""} · ${p.city}</span>
         <span class="card__price">${price(p.price)}</span>
       </div>
     </a>`;
@@ -54,5 +56,5 @@
   const chips = (items) =>
     `<div class="chips">${items.map((t) => `<button type="button" class="chip" aria-pressed="false">${t}</button>`).join("")}</div>`;
 
-  window.DS.ui = { price, section, badge, verse, button, lockup, productCard, search, chips };
+  window.DS.ui = { price, section, badge, verifiedMark, verse, button, lockup, productCard, search, chips };
 })();

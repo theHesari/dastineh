@@ -1,4 +1,6 @@
-.band { background: var(--indigo-tint); padding-block: var(--s-8); }
+.band { margin-top: var(--section); padding-block: var(--s-8); }
+.artist { background: var(--indigo-tint); }
+.buyer { background: var(--seal-tint); }
 .inner { display: grid; gap: var(--s-4); justify-items: center; text-align: center; }
 .text { display: grid; gap: var(--s-2); justify-items: center; }
 .text p { color: var(--stone); max-width: 48ch; }

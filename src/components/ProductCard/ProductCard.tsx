@@ -17,11 +17,10 @@ export function ProductCard({ listing, href, morph = false }: { listing: Listing
         {image && morph ? (
           <ViewTransition name={`work-${id}`} share="morph" default="none"><Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 264px, 50vw" /></ViewTransition>
         ) : image ? <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 264px, 50vw" /> : <Icon name={toIconName(placeholderIcon)} size={64} />}
-        {artist.verified && <span className={styles.badge}><VerifiedBadge mode="seal" /></span>}
       </span>
       <span className={styles.title}>{title}</span>
       <span className={styles.maker}>
-        <span className={styles.who}><bdi>{artist.name}</bdi>{artist.city && <>{copy.common.metaSeparator}<bdi>{artist.city}</bdi></>}</span>
+        <span className={styles.who}><bdi>{artist.name}</bdi>{artist.verified && <VerifiedBadge mode="inline" />}{artist.city && <>{copy.common.metaSeparator}<bdi>{artist.city}</bdi></>}</span>
       </span>
       <span className={styles.price}>
         <bdi>{formatToman(price)}</bdi> <small>{copy.common.toman}</small>

@@ -3,30 +3,27 @@
   const { icons: I, copy: C, data: D, ui: U, shell: X } = window.DS;
   const H = C.hero, S = C.screen, F = C.form, A = S.about;
 
-  // src/components/SellPitch + SellProcess + SellTerms: same opening as /shop (air, verse, one indigo action),
-  // then the process as a connected flow that forks into two outcomes, the reasons, and the terms.
-  const sell = () => X.frame(S.labels.sell, `
+  // /sell mirrors /shop (owner's picks, 2026-12-27): hands hero with the one indigo action; process, reasons and terms
+  // as margin sections; a maker who sells here; the question box; the band inviting buyers.
+  const sell = () => {
+    const G = window.DS.landing, L = C.landing, M = D.makers;
+    return X.frame(S.labels.sell, `
     ${X.header("artist")}
-    <section class="sell-hero">${U.verse(H.artistVerse, H.artistPoet, "hero")}${U.button(H.startSelling, "artist")}</section>
-    <section class="sell-section"><h2>${S.sell.processTitle}</h2>
-      <ol class="flow">${S.sell.steps.map(([t, b], i) => `
+    ${G.hero("sell", U.button(H.startSelling, "artist"), M.ali)}
+    ${G.section([S.sell.processTitle, ""], `<ol class="flow">${S.sell.steps.map(([t, b], i) => `
         <li class="flow__step"><span class="flow__icon">${[I.user, I.image, I.spark][i]}</span>
-          <h3>${t}${i === 2 ? `<span class="soon">${S.sell.soon}</span>` : ""}</h3><p>${b}</p></li>`).join("")}
-      </ol>
+          <h3>${t}${i === 2 ? `<span class="soon">${S.sell.soon}</span>` : ""}</h3><p>${b}</p></li>`).join("")}</ol>
       <div class="flow__outcomes">${S.sell.outcomes.map(([t, b], i) => `
-        <div class="flow__step"><span class="flow__icon flow__icon--ink">${i ? I.seal(C.name) : I.check}</span><h3>${t}</h3><p>${b}</p></div>`).join("")}
-      </div>
-    </section>
-    <section class="sell-section"><h2>${S.sell.whyTitle}</h2>
-      <div class="why">${S.sell.why.map(([t, b]) => `<div><h3>${t}</h3><p>${b}</p></div>`).join("")}</div>
-    </section>
-    <section class="sell-section terms"><h2>${S.sell.termsTitle}</h2>
-      <h3>${S.sell.plansTitle}</h3>
+        <div class="flow__step"><span class="flow__icon flow__icon--ink">${i ? I.user : I.check}</span><h3>${t}</h3><p>${b}</p></div>`).join("")}</div>`)}
+    ${G.section([S.sell.whyTitle, ""], `<div class="why">${S.sell.why.map(([t, b]) => `<div><h3>${t}</h3><p>${b}</p></div>`).join("")}</div>`)}
+    ${G.section([S.sell.termsTitle, ""], `<div class="terms"><h3>${S.sell.plansTitle}</h3>
       <div class="plans">${S.sell.plans.map(([n, m, pct]) => `
-        <div class="plan"><span class="plan__name">${n}</span><span class="plan__amount">${m} <small>${S.sell.perMonth}</small></span><span class="plan__pct">${pct}</span></div>`).join("")}
-      </div>
-      <div class="terms__items">${S.sell.items.map(([t, b]) => `<div class="terms__item"><h3>${t}</h3><p>${b}</p></div>`).join("")}</div>
-    </section>`);
+        <div class="plan"><span class="plan__name">${n}</span><span class="plan__amount">${m} <small>${S.sell.perMonth}</small></span><span class="plan__pct">${pct}</span></div>`).join("")}</div>
+      <div class="terms__items">${S.sell.items.map(([t, b]) => `<div class="terms__item"><h3>${t}</h3><p>${b}</p></div>`).join("")}</div></div>`)}
+    ${G.section(L.sell.artist, G.artistLine(M.sara), L.fullStory)}
+    ${G.section(L.sell.ask, G.ask(L.sell.askPh, true))}
+    ${G.band("buyer", L.sell.band, window.DS.screensBuyer.buyerArt)}`);
+  };
 
   // src/app/dashboard/about: asked once after sign-up, before the first work; one indigo primary, no verse.
   const about = () => X.frame(S.labels.about, `

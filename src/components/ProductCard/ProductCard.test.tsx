@@ -12,7 +12,7 @@ const listing = (over: Partial<Listing> = {}): Listing => ({ id: "l", title: "ک
 
 it("shows the badge only for verified artists", () => {
   const { rerender } = render(<ProductCard listing={listing()} href="#" />);
-  // Cards show the seal alone, named for screen readers (F-13.R14).
+  // Cards show the verified icon after the name, named for screen readers (F-13.R14).
   expect(screen.getByRole("img", { name: copy.common.badge })).toBeInTheDocument();
   expect(screen.queryByText(copy.common.badge)).toBeNull();
   rerender(<ProductCard listing={listing({ artist: { ...artist, verified: false } })} href="#" />);
