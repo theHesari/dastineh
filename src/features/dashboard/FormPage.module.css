@@ -1,5 +1,0 @@
-.frame { display: contents; }
-.page { align-items: flex-start; gap: var(--s-6); }
-.page > * { width: 100%; max-width: 560px; }
-.head { display: grid; gap: var(--s-2); }
-.sub { color: var(--stone); }

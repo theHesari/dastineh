@@ -1,8 +1,0 @@
-/* One column, labels above, the primary fits its label at the start (full width on phones, Button). */
-.form { display: grid; gap: var(--s-5); width: 100%; max-width: 560px; }
-.form > button { justify-self: start; }
-/* F-12.R23: the current photo (square, like the account head), the drop area, and «برداشتن عکس». */
-.photo { display: grid; gap: var(--s-3); justify-items: start; }
-.photo > :nth-child(2) { width: 100%; }
-.current { width: 72px; height: 72px; object-fit: cover; border-radius: var(--r-card); }
-.check { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; font-size: var(--text-small); }

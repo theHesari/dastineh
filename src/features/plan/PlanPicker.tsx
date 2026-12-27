@@ -10,7 +10,8 @@ import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
 import { COMMISSION, PLAN_FEE, type Plan } from "@/lib/plans";
 import { choosePlan } from "./actions";
-import styles from "./PlanPicker.module.css";
+import { cn } from "@/lib/utils";
+import { fee, note, pct, plan as panel, plans } from "./styles";
 
 const P = copy.ops.plan;
 const PLANS: Plan[] = ["studio", "pro"];
@@ -28,18 +29,18 @@ export function PlanPicker({ current }: { current: Plan }) {
     });
   };
   return (
-    <ul className={styles.plans}>
+    <ul className={plans}>
       {PLANS.map((plan) => (
-        <li key={plan} className={styles.plan} data-current={plan === current || undefined}>
+        <li key={plan} className={cn(panel, "data-current:border-ink")} data-current={plan === current || undefined}>
           <h3>{P.names[plan]}</h3>
-          <span className={styles.fee}>{P.monthly(formatToman(PLAN_FEE[plan]))}</span>
-          <span className={styles.pct}>{P.commission(copy.ops.percent(toPersianDigits(COMMISSION[plan])))}</span>
+          <span className={fee}>{P.monthly(formatToman(PLAN_FEE[plan]))}</span>
+          <span className={pct}>{P.commission(copy.ops.percent(toPersianDigits(COMMISSION[plan])))}</span>
           {plan === current
-            ? <span className={styles.current}><Icon name="check" size={20} />{P.current}</span>
+            ? <span className="inline-flex min-h-12 items-center gap-2 text-small font-semibold"><Icon name="check" size={20} />{P.current}</span>
             : <Button variant="secondary" onClick={() => pick(plan)} disabled={pending}>{P.switchTo(P.names[plan])}</Button>}
         </li>
       ))}
-      <li className={styles.note}>{P.note}</li>
+      <li className={note}>{P.note}</li>
     </ul>
   );
 }

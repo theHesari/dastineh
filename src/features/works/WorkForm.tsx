@@ -13,7 +13,8 @@ import type { Term } from "@/types/listing";
 import { publishWork, type PublishState } from "./actions";
 import { saveWork } from "./editActions";
 import { OptionalFields } from "./OptionalFields";
-import styles from "./WorkForm.module.css";
+import { Input } from "@/components/ui/input";
+import { fieldLine, formBox } from "@/features/about/styles";
 
 type Props = { categories: Term[]; occasions: Term[]; work?: EditableWork };
 export type EditableWork = { id: string; values: Record<string, string>; occasions: string[]; imageUrl: string | null; imageAlt: string };
@@ -32,21 +33,21 @@ export function WorkForm({ categories, occasions, work }: Props) {
   const e = state.errors ?? {};
   const v = state.values ?? work?.values ?? {};
   return (
-    <form action={action} className={styles.form}>
+    <form action={action} className={formBox}>
       {state.photo && <><input type="hidden" name="photoUrl" value={state.photo.url} /><input type="hidden" name="photoName" value={state.photo.name} /></>}
-      {work?.imageUrl && !state.photo && <Image className={styles.current} src={work.imageUrl} alt={work.imageAlt} width={120} height={150} />}
+      {work?.imageUrl && !state.photo && <Image className="h-[150px] w-30 rounded-none bg-cream object-cover" src={work.imageUrl} alt={work.imageAlt} width={120} height={150} />}
       <UploadDrop
         key={state.photo?.url ?? "none"}
         id="w-photo" name="photo" label={f.photo} hint={work ? E.keepPhoto : f.photoHint} chosenName={state.photo?.name}
         maxBytes={8 * 1024 * 1024} tooBig={f.errors.photo.size}
         error={e.photo && f.errors.photo[e.photo as "required"]}
       />
-      <div className={styles.standard}>
-        <p>{f.photoStandardTitle}</p>
-        <ul>{f.photoStandard.map((line) => <li key={line}>{line}</li>)}</ul>
+      <div className="-mt-4 grid gap-1 text-caption text-stone">
+        <p className="font-semibold text-ink">{f.photoStandardTitle}</p>
+        <ul className="m-0 ps-4">{f.photoStandard.map((line) => <li key={line}>{line}</li>)}</ul>
       </div>
       <Field id="w-title" label={f.itemTitle} error={e.title && f.errors.title.required}>
-        <input id="w-title" name="title" placeholder={f.itemTitlePh} maxLength={120} defaultValue={v.title} />
+        <Input id="w-title" className={fieldLine} name="title" placeholder={f.itemTitlePh} maxLength={120} defaultValue={v.title} />
       </Field>
       <PriceInput key={v.price ?? ""} id="w-price" name="price" serverError={e.price && f.priceError} defaultValue={v.price} />
       <Field id="w-category" label={f.category} error={e.category && f.errors.category.required}>

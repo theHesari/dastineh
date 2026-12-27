@@ -11,6 +11,9 @@ export const dashboard = {
   myOrders: "سفارش‌های من",
   myOrdersSub: "آنچه خریده‌اید و اینکه به کجا رسیده است.",
   orderLine: (n: string, date: string) => `سفارش ${n}، ${date}`,
+  // DESIGN-SYSTEM §10: more than four orders scroll inside a box; its column head stays on top (kit «حساب من»).
+  ordersBox: "فهرست سفارش‌ها",
+  ordersHead: ["سفارش", "مبلغ", "وضعیت"],
   basket: "سبد خرید",
   basketSub: "کارهایی که برای خرید برداشته‌اید.",
   newWork: "کار تازه بگذارید",

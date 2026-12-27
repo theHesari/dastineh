@@ -1,3 +1,0 @@
-/* The hero's two actions on one line; phones stack them from the start edge. Layout: LandingHero. */
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
-@media (max-width: 599px) { .acts { display: grid; width: 100%; justify-items: start; } }

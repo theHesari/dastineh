@@ -1,4 +1,0 @@
-.panel { display: grid; gap: var(--s-4); justify-items: start; }
-.meta { color: var(--stone); }
-.bio { white-space: pre-line; }
-.panel > a { padding-inline: 0; }

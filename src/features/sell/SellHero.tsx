@@ -3,7 +3,6 @@ import { LandingHero } from "@/components/LandingHero/LandingHero";
 import { Verse } from "@/components/Verse/Verse";
 import { copy } from "@/copy";
 import { sellMaker } from "./makers";
-import styles from "./SellHero.module.css";
 
 export const START_HREF = "/sign-in?next=%2Fdashboard%2Fworks%2Fnew&side=artist";
 
@@ -17,7 +16,7 @@ export async function SellHero() {
       verse={<Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />}
       action={<>
         <p className="lead">{copy.sell.heroLine}</p>
-        <div className={styles.acts}>
+        <div className="flex flex-wrap items-center gap-4 max-sm:grid max-sm:w-full max-sm:justify-items-start">
           <Button variant="artist" icon="arrow" href={START_HREF}>{h.startSelling}</Button>
           <Button variant="text" href="#sell-terms">{copy.sell.plansLink}</Button>
         </div>

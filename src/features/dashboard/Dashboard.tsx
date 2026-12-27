@@ -2,7 +2,6 @@ import { getArtistForUser } from "@/api/artists";
 import { listMyOrders } from "@/api/orders";
 import { AccountHead } from "@/components/AccountHead/AccountHead";
 import { Button } from "@/components/Button/Button";
-import { OrderList } from "@/components/OrderList/OrderList";
 import { Section } from "@/components/Section/Section";
 import { SideBand } from "@/components/SideBand/SideBand";
 import { copy } from "@/copy";
@@ -10,7 +9,7 @@ import { signOut } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
 import { SiteHeader } from "@/features/cart/SiteHeader";
 import { ArtistAccount } from "./ArtistAccount";
-import styles from "./Dashboard.module.css";
+import { OrdersBox } from "./OrdersBox";
 
 const day = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium" });
 
@@ -23,14 +22,14 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
   // F-12.R21: anyone who ordered sees their orders (buyers first, artists among their sections).
   const mine = orders.length > 0 && (
     <Section id="dash-my-orders" title={d.myOrders} sub={d.myOrdersSub}>
-      <OrderList orders={orders.map(({ createdAt, ...o }) => ({ ...o, date: day.format(createdAt) }))} />
+      <OrdersBox orders={orders.map(({ createdAt, ...o }) => ({ ...o, date: day.format(createdAt) }))} />
     </Section>
   );
   const out = <form action={signOut}><Button type="submit" variant="text">{copy.auth.signOut}</Button></form>;
   // F-12.R23: a buyer renames themselves here; an artist does it with their story («ویرایش معرفی»).
   const buyerActions = <><Button variant="text" href="/dashboard/name">{d.editName}</Button>{out}</>;
   return (
-    <div className={`${styles.frame} ${artist ? "side-artist" : ""}`}>
+    <div className={artist ? "contents side-artist" : "contents"}>
       <SiteHeader />
       <main>
         {artist ? (
@@ -40,7 +39,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
             <AccountHead name={user.name} actions={buyerActions} />
             {mine}
             <Section id="dash-basket" title={d.basket} sub={d.basketSub}>
-              <div><Button variant="text" icon="arrow" href="/cart" className={styles.flush}>{copy.common.cart.view}</Button></div>
+              <div><Button variant="text" icon="arrow" href="/cart" className="px-0">{copy.common.cart.view}</Button></div>
             </Section>
             <SideBand side="artist" title={copy.home.sections.sellTitle} body={d.notArtist} action={d.toSell} />
           </>

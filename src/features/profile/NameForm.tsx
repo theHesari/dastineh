@@ -6,7 +6,8 @@ import { Field } from "@/components/Field/Field";
 import { copy } from "@/copy";
 import { toast } from "@/features/feedback/toast";
 import { useAfterSave } from "@/features/feedback/useAfterSave";
-import styles from "@/features/about/AboutForm.module.css";
+import { Input } from "@/components/ui/input";
+import { fieldLine, formBox } from "@/features/about/styles";
 import { saveMyName, type NameState } from "./actions";
 import { NAME_MAX } from "./validate";
 
@@ -17,9 +18,9 @@ export function NameForm({ name }: { name: string }) {
   const [state, action, pending] = useActionState<NameState, FormData>(saveMyName, {});
   useAfterSave(state, (s) => Boolean(s.saved), () => { toast(d.nameSaved); router.push("/dashboard"); });
   return (
-    <form action={action} className={styles.form} noValidate>
+    <form action={action} className={formBox} noValidate>
       <Field id="nm-name" label={copy.about.name} error={state.error ? copy.about.nameErrors[state.error] : null}>
-        <input id="nm-name" name="name" autoComplete="name" maxLength={NAME_MAX} defaultValue={state.value ?? name} />
+        <Input id="nm-name" className={fieldLine} name="name" autoComplete="name" maxLength={NAME_MAX} defaultValue={state.value ?? name} />
       </Field>
       <Button type="submit" variant="primary" disabled={pending}>{d.saveName}</Button>
     </form>
