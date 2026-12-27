@@ -69,11 +69,13 @@ test("buyer journey never reloads the page", async ({ page }) => {
 });
 
 test("artist journey never reloads the page", async ({ page }) => {
-  test.slow(); // sign-up, story, first work and sign-out in one walk: ~18s alone, longer under a full parallel run
   await resetAuth();
   await page.goto("/sell");
   await mark(page);
   await page.getByRole("link", { name: "فروش را شروع کنید" }).click();
+  await expect(page).toHaveURL(/\/sign-in/);
+  // /sell has its own mobile field (the question box) and stays on screen until sign-in has rendered.
+  await expect(page.getByRole("heading", { level: 1, name: "ورود" })).toBeVisible();
   await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000050");
   await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
