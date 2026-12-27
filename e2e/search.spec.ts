@@ -21,7 +21,7 @@ test("F-04.R1: text search with Arabic letters finds the work", async ({ page })
 
 test("filters combine in the URL and keep the query", async ({ page }) => {
   await page.goto("/search?occasion=yalda");
-  await page.getByRole("link", { name: "دکور خانه" }).click();
+  await page.getByRole("main").getByRole("link", { name: "دکور خانه" }).click(); // the header and footer list the types too
   await expect(page).toHaveURL(/occasion=yalda/);
   await expect(page).toHaveURL(/category=decor/);
   await expect(page.locator(card)).toHaveCount(5);

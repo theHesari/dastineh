@@ -6,10 +6,11 @@ import { Button } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 import styles from "./SearchBar.module.css";
 
-type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string; clearable?: boolean; keep?: Record<string, string | undefined> };
+type Props = { id: string; primary?: boolean; onSearch?: (query: string) => void; action?: string; defaultValue?: string; clearable?: boolean; keep?: Record<string, string | undefined> };
 
 // With an action URL it is a next/form GET form: client-side navigation, no full page load.
-export function SearchBar({ id, onSearch, action, defaultValue, clearable, keep }: Props) {
+// primary: the button is the screen's one primary action (landings); elsewhere it is the secondary outline.
+export function SearchBar({ id, primary = true, onSearch, action, defaultValue, clearable, keep }: Props) {
   const h = copy.home.hero;
   const submit = (e: FormEvent<HTMLFormElement>) => {
     const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
@@ -24,7 +25,7 @@ export function SearchBar({ id, onSearch, action, defaultValue, clearable, keep 
       <label className="visually-hidden" htmlFor={id}>{h.search}</label>
       <span className={styles.icon} aria-hidden="true"><Icon name="search" /></span>
       <input className={styles.input} id={id} name="q" type="search" placeholder={h.searchPlaceholder} defaultValue={defaultValue} />
-      <Button type="submit" className={styles.submit}>{h.search}</Button>
+      <Button type="submit" variant={primary ? "primary" : "secondary"} className={styles.submit}>{h.search}</Button>
     </>
   );
   return action ? (

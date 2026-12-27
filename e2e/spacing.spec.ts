@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-// Brand §8.1 ★ rows: the air under the header is --page-top (64px phones, 128px wide), measured header rule → first line.
-for (const [w, h, top] of [[390, 844, 64], [1280, 900, 128]] as const) {
+// DESIGN-SYSTEM §3: the first line sits --page-top under the header (32px phones, 64px wide), measured header rule → first line.
+for (const [w, h, top] of [[390, 844, 32], [1280, 900, 64]] as const) {
   for (const [path, sel] of [["/works/bowl", "main h1"], ["/artists/maryam", "main header"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
     test(`${path} keeps --page-top (${top}px) under the header at ${w}px`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });

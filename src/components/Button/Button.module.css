@@ -1,35 +1,37 @@
-/* BRAND-SPEC §5 rules 1–4. One seal primary per screen; indigo for the artist side. */
+/* DESIGN-SYSTEM §6. Solid primary in the side's accent (one per screen), a dust-outline secondary, an ink text button.
+   48px, 6px corners, body 600, padding 0 32; the label sets the width (min 160), full width only on phones. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  min-height: 44px; padding: var(--s-2) var(--s-5);
-  border: 1px solid transparent; border-radius: var(--r-control);
+  min-height: 48px; padding: 0 var(--s-6);
+  border: 1px solid transparent; border-radius: var(--r-button);
+  background: transparent; color: var(--ink);
   font: 600 var(--text-body) / 1.5 var(--font-ui);
-  cursor: pointer; text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background-color var(--t-quick), border-color var(--t-quick), color var(--t-quick);
 }
 .btn:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 :global(.on-dark) .btn:focus-visible { outline: var(--focus-light); }
 .block { width: 100%; }
 
-.primary { background: var(--seal); color: var(--paper); }
-.primary:hover { background: var(--seal-dark); }
-.outline { background: var(--paper); color: var(--seal); border-color: var(--seal); }
-.outline:hover { background: var(--seal-tint); }
-.artist { background: var(--indigo); color: var(--paper); }
-.artist:hover { background: var(--indigo-dark); }
-.artistOutline { background: var(--paper); color: var(--indigo); border-color: var(--indigo); }
-.artistOutline:hover { background: var(--indigo-tint); }
-.text { background: transparent; color: var(--ink); padding-inline: var(--s-3); }
-.text:hover { background: var(--cream); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.artist { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+.artist:hover { background: var(--indigo-dark); border-color: var(--indigo-dark); }
 
-/* Ghost: just text and icon. Color carries the side (seal = buyer, indigo = artist). */
-.ghost, .ghostArtist { background: transparent; padding-inline: var(--s-2); font-weight: 600; }
-.ghost { color: var(--seal); }
-.ghostArtist { color: var(--indigo); }
-.ghost:hover, .ghostArtist:hover { text-decoration: underline; text-underline-offset: 6px; }
-.ghost svg, .ghostArtist svg { transition: transform 0.25s ease; }
+/* Secondary: one look on both sides (outline and artistOutline are older names for it). */
+.secondary, .outline, .artistOutline { background: var(--paper); border-color: var(--dust); color: var(--ink); }
+.secondary:hover, .outline:hover, .artistOutline:hover { border-color: var(--ink); }
+
+/* Text buttons: ink with an icon, underlined on hover. Ghost keeps its icon after the label; it turns on hover. */
+.text, .ghost, .ghostArtist { padding-inline: var(--s-2); }
+.text:hover, .ghost:hover, .ghostArtist:hover { text-decoration: underline; text-underline-offset: 6px; }
+.ghost svg, .ghostArtist svg { transition: transform var(--t-quick) var(--ease-out); }
 .ghost:hover svg, .ghost:focus-visible svg, .ghostArtist:hover svg, .ghostArtist:focus-visible svg { transform: rotate(45deg); }
 
-.btn:disabled, .btn[aria-disabled="true"] {
-  background: var(--cream); color: var(--stone); border-color: var(--dust); cursor: not-allowed;
-}
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; text-decoration: none; }
+.primary:disabled:hover { background: var(--accent); }
+.artist:disabled:hover { background: var(--indigo); }
+
+/* Wide: at least 160px. Phones: the primary takes the full width; others fit their label (they may share a row). */
+@media (min-width: 600px) { .primary, .artist, .secondary, .outline, .artistOutline { min-width: 160px; } }
+@media (max-width: 599px) { .primary, .artist { width: 100%; } }

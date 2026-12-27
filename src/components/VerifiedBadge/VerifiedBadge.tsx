@@ -15,7 +15,7 @@ export function VerifiedBadge({ mode = "explain" }: { mode?: Mode }) {
   if (mode === "inline") {
     return (
       <span className={styles.inline} role="img" aria-label={copy.common.badge} title={copy.common.badge}>
-        <Icon name="verified" size={18} />
+        <Icon name="verified" size={16} />
       </span>
     );
   }

@@ -1,12 +1,13 @@
-.section { display: grid; gap: var(--s-5); padding-block: var(--section) 0; text-align: start; }
-.title { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-3); border-top: 2px solid var(--ink); }
-.title p { color: var(--stone); font-size: var(--text-small); }
-.body { display: grid; gap: var(--s-6); justify-items: start; min-width: 0; }
-.body > :not(.more) { width: 100%; }
-.more { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ink); transition: color var(--t-quick) ease, border-color var(--t-quick) ease; }
-.more:hover { color: var(--seal); border-color: var(--seal); }
-.more:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
+/* DESIGN-SYSTEM §3 margin section (owner's pick): title, one-line lead and «بیشتر ببینید» in the start 3 columns,
+   the content on the other 9, both on the same top line. Below 900px the title block sits above the content. */
+.section { display: grid; row-gap: var(--s-6); padding-block: var(--section) 0; text-align: start; }
+.title { display: grid; gap: var(--s-2); align-content: start; justify-items: start; padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.title p { color: var(--stone); font-size: var(--text-body); line-height: 1.8; }
+.title .more { margin-top: var(--s-2); padding-inline: 0; }
+.body { display: grid; gap: var(--s-8); justify-items: start; min-width: 0; }
+.body > * { width: 100%; }
 @media (min-width: 900px) {
-  .section { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-8); align-items: start; }
-  .title { position: sticky; top: var(--s-6); }
+  .section { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .title { grid-column: span 3; position: sticky; top: var(--s-6); }
+  .body { grid-column: span 9; }
 }

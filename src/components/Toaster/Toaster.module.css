@@ -1,7 +1,7 @@
 .region { position: fixed; inset-inline: 0; bottom: var(--s-5); z-index: 50; display: grid; justify-items: center; gap: var(--s-2); padding-inline: var(--gutter); pointer-events: none; }
 .region:empty { display: none; }
-.toast { pointer-events: auto; display: flex; align-items: center; gap: var(--s-3); max-width: min(100%, 420px); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); padding-inline: var(--s-4) var(--s-2); border-radius: var(--r-card); background: var(--ink); color: var(--paper); box-shadow: var(--shadow-overlay); font-size: var(--text-small); animation: rise 200ms ease-out; }
-.close { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.25rem; cursor: pointer; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: var(--s-2); max-width: min(100%, 420px); padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4); padding-inline: var(--s-4) var(--s-2); border-radius: 0; background: var(--ink); color: var(--paper); box-shadow: var(--shadow-overlay); font-size: var(--text-small); animation: rise 200ms ease-out; }
+.close { width: 48px; height: 48px; border: 0; background: transparent; color: inherit; font-size: 1.25rem; cursor: pointer; }
 .close:focus-visible { outline: var(--focus-light); outline-offset: -4px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

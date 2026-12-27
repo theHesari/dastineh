@@ -1,7 +1,8 @@
-.field { display: grid; gap: var(--s-1); min-width: 0; text-align: start; }
-.field label { font-size: var(--text-small); font-weight: 600; }
-.optional, .hint { color: var(--stone); font-weight: 400; font-size: var(--text-caption); }
-.error { display: flex; gap: var(--s-1); align-items: center; font-size: var(--text-caption); color: var(--error); }
+/* DESIGN-SYSTEM §6: label above (small 600), 48px box, 1px dust, 8px corners; focus = 2px ink (controls.css). */
+.field { display: grid; gap: var(--s-2); min-width: 0; text-align: start; }
+.field label { font-size: var(--text-small); font-weight: 600; line-height: 1.7; }
+.optional, .hint { color: var(--stone); font-weight: 400; font-size: var(--text-caption); line-height: 1.6; }
+.error { display: flex; gap: var(--s-1); align-items: center; font-size: var(--text-caption); line-height: 1.6; color: var(--error); }
 
 .field :where(input:not([type="file"]), select, textarea) {
   width: 100%; min-height: 48px; padding: var(--s-2) var(--s-4);
@@ -11,4 +12,4 @@
 }
 .field :where(input, select, textarea)::placeholder { color: var(--stone); }
 :global(.on-sand) .field :where(input, select, textarea) { border-color: var(--stone); }
-.hasError :where(input, select, textarea) { border-color: var(--error); }
+.hasError :where(input, select, textarea) { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }

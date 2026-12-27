@@ -2,7 +2,12 @@ export const common = {
   name: "دستینه",
   brandLine: "کار دست، با امضای سازنده‌اش",
   toman: "تومان",
-  nav: { cart: "سبد خرید", signIn: "ورود", account: "حساب من" },
+  nav: { cart: "سبد خرید", signIn: "ورود", account: "حساب من", search: "جست‌وجو", sections: "بخش‌های دستینه" },
+  // Header section links (DESIGN-SYSTEM §6): buyers get the categories and «مناسبت‌ها»; artists the parts of /sell.
+  sections: { occasions: "مناسبت‌ها", process: "روند فروش", plans: "طرح‌ها", questions: "پرسش‌های رایج" },
+  breadcrumb: "مسیر صفحه",
+  home: "خانه",
+  footer: { shop: "خرید", sell: "فروش", terms: "طرح‌ها و قوانین", allWorks: "همه‌ی کارها", base: "© ۱۴۰۵ دستینه" },
   badge: "دست‌ساز تأییدشده",
   badgeNote: "تیم دستینه نمونه‌ی کار این هنرمند را بررسی و دست‌ساز بودنش را تأیید کرده.",
   error: {

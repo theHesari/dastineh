@@ -1,0 +1,18 @@
+/* Footer (kit demo): a sand rule, the seal and tagline on 3 columns, then the link columns on 2 each; phones: two per row. */
+.foot { margin-top: var(--section); border-top: var(--hair); padding-block: var(--s-8) var(--s-6); }
+.grid { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); }
+.brand { grid-column: span 6; display: grid; gap: var(--s-2); justify-items: start; align-content: start; }
+.mark { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; color: var(--ink); text-decoration: none; }
+.mark:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.word { font: var(--display-weight) var(--text-lead) / 1 var(--font-display); }
+.col { grid-column: span 2; }
+.col h2 { font: 600 var(--text-small) / 1.7 var(--font-ui); margin-bottom: var(--s-2); }
+.col ul { margin: 0; padding: 0; list-style: none; }
+.col a { display: block; padding-block: var(--s-1); font-size: var(--text-small); line-height: 1.7; color: var(--stone); text-decoration: none; }
+.col a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.col a:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
+.base { grid-column: 1 / -1; max-width: none; padding-top: var(--s-5); border-top: var(--hair); }
+@media (max-width: 599px) {
+  .brand, .base { grid-column: 1 / -1; }
+  .col { grid-column: span 6; }
+}

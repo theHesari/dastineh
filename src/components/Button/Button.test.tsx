@@ -29,7 +29,13 @@ it("ghost buttons keep their icon after the label so it can turn on hover", () =
   expect(container.querySelectorAll("svg")).toHaveLength(1);
 });
 
-it.each<ButtonVariant>(["primary", "outline", "text", "artist", "artistOutline", "ghost", "ghostArtist"])("%s has no axe violations", async (v) => {
+it("secondary and the older outline names share one look", () => {
+  render(<><Button variant="secondary">ذخیره</Button><Button variant="outline">بیشتر</Button></>);
+  expect(screen.getByRole("button", { name: "ذخیره" })).toHaveClass("btn", "secondary");
+  expect(screen.getByRole("button", { name: "بیشتر" })).toHaveAttribute("data-variant", "outline");
+});
+
+it.each<ButtonVariant>(["primary", "secondary", "outline", "text", "artist", "artistOutline", "ghost", "ghostArtist"])("%s has no axe violations", async (v) => {
   const { container } = render(<Button variant={v}>انتشار</Button>);
   expect(await violations(container)).toEqual([]);
 });
