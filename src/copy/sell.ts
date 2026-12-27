@@ -6,7 +6,7 @@ export const sell = {
   processLead: "سه قدم، از ساختن صفحه تا انتشار کار.",
   outcomesLabel: "بعد از بررسی",
   whyLead: "آنچه دستینه برایتان انجام می‌دهد.",
-  plansLead: "برای دیده‌شدن کارتان لازم نیست پولی بابت تبلیغ بدهید.",
+  plansLead: "همه‌ی کارها بدون تبلیغ پولی دیده می‌شوند؛ طرحی را انتخاب کنید که به کارتان می‌آید.",
   choosePlan: "انتخاب این طرح",
   rulesLead: "ارسال، تسویه، مرجوعی و بررسی کارها.",
   // F-03 mirrors /shop (owner, 2026-12-27): hands hero, margin sections, a maker who sells here, questions, the buyer band.
