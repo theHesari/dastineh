@@ -6,7 +6,7 @@ import type { SortedFeatures } from "@/components/DataTable/features";
 import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
 import { SearchTable } from "./SearchTable";
-import styles from "./admin.module.css";
+import { Pill } from "./Pill";
 
 type Row = Omit<UserRow, "joined"> & { joined: string; at: number };
 const U = copy.admin.users;
@@ -14,7 +14,7 @@ const col = createColumnHelper<SortedFeatures, Row>();
 const columns = col.columns([
   col.accessor("name", { header: U.cols.name, cell: ({ row }) => <Link href={`/admin/users/${row.original.id}`}>{row.original.name}</Link> }),
   col.accessor("phone", { header: U.cols.phone, cell: ({ row }) => <bdi dir="ltr">{toPersianDigits(row.original.phone)}</bdi> }),
-  col.accessor("role", { header: U.cols.role, cell: ({ row }) => <span className={styles.pill} data-tone={row.original.role === "team" ? "seal" : undefined}>{U.role[row.original.role]}</span> }),
+  col.accessor("role", { header: U.cols.role, cell: ({ row }) => <Pill tone={row.original.role === "team" ? "seal" : undefined}>{U.role[row.original.role]}</Pill> }),
   col.accessor("orders", { header: U.cols.orders, cell: ({ row }) => toPersianDigits(row.original.orders) }),
   col.accessor("at", { header: U.cols.joined, cell: ({ row }) => row.original.joined }),
 ]);

@@ -6,7 +6,7 @@ import { WeekChart } from "@/components/WeekChart/WeekChart";
 import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
-import styles from "./admin.module.css";
+import { ui } from "./styles";
 
 const a = copy.admin;
 const fa = (n: number) => toPersianDigits(n);
@@ -29,10 +29,10 @@ export async function Overview({ period }: { period: Period }) {
   ] as const;
   return (
     <>
-      <div className={styles.head}>
+      <div className={ui.head}>
         <h1>{a.nav.overview}</h1>
-        <nav className={styles.seg} aria-label={a.periodLabel}>
-          {PERIODS.map((p) => <Link key={p} href={`/admin?period=${p}`} aria-current={p === period ? "true" : undefined}>{a.periods[p]}</Link>)}
+        <nav className={ui.seg} aria-label={a.periodLabel}>
+          {PERIODS.map((p) => <Link key={p} className={ui.segLink} href={`/admin?period=${p}`} aria-current={p === period ? "true" : undefined}>{a.periods[p]}</Link>)}
         </nav>
       </div>
       <Ledger figures={[
@@ -43,12 +43,12 @@ export async function Overview({ period }: { period: Period }) {
         { label: f.sales, value: formatToman(o.sales), note: f.salesNote },
         { label: f.income, value: formatToman(o.income), note: copy.ops.income.split(formatToman(o.commission), formatToman(o.subscription)) },
       ]} />
-      <div className={styles.split}>
+      <div className={ui.split}>
         <section aria-labelledby="todo-title">
           <h2 id="todo-title">{a.todo.title}</h2>
-          <ul className={styles.todo}>
+          <ul className={ui.todo}>
             {todo.map(([n, label, href]) => (
-              <li key={href} data-zero={n === 0 || undefined}><strong>{fa(n)}</strong><span>{label}</span><Link href={href}>{a.todo.go}<Icon name="arrow" size={16} /></Link></li>
+              <li key={href} className={ui.todoItem} data-zero={n === 0 || undefined}><strong className={ui.todoCount}>{fa(n)}</strong><span>{label}</span><Link className={ui.todoLink} href={href}>{a.todo.go}<Icon name="arrow" size={16} /></Link></li>
             ))}
           </ul>
         </section>
@@ -60,8 +60,8 @@ export async function Overview({ period }: { period: Period }) {
       </div>
       <section aria-labelledby="activity-title">
         <h2 id="activity-title">{a.activity}</h2>
-        <table className={styles.table}>
-          <tbody>{activity.map((e, i) => <tr key={i}><td><strong>{e.who}</strong></td><td>{event(e)}</td><td className={styles.muted}>{when.format(e.at)}</td></tr>)}</tbody>
+        <table className={ui.table}>
+          <tbody>{activity.map((e, i) => <tr key={i}><td><strong>{e.who}</strong></td><td>{event(e)}</td><td className={ui.muted}>{when.format(e.at)}</td></tr>)}</tbody>
         </table>
       </section>
     </>

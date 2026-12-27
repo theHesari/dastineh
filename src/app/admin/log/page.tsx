@@ -3,7 +3,7 @@ import { ACTIVITY_KINDS, listActivityLog, type ActivityKind } from "@/api/activi
 import { AdminPager } from "@/components/AdminPager/AdminPager";
 import { copy } from "@/copy";
 import { pageOf } from "@/features/admin/page";
-import styles from "@/features/admin/admin.module.css";
+import { ui } from "@/features/admin/styles";
 import { requireTeam } from "@/features/auth/session";
 import { TeamPage } from "@/features/team/TeamPage";
 
@@ -19,18 +19,18 @@ async function Log({ searchParams }: { searchParams: Search }) {
   const { rows, pages } = await listActivityLog(kind, page);
   return (
     <>
-      <nav className={styles.chips} aria-label={L.filter}>
-        <Link href="/admin/log" aria-current={!kind ? "true" : undefined}>{L.all}</Link>
-        {ACTIVITY_KINDS.map((k) => <Link key={k} href={`/admin/log?kind=${k}`} aria-current={kind === k ? "true" : undefined}>{L.kinds[k]}</Link>)}
+      <nav className={ui.chips} aria-label={L.filter}>
+        <Link className={ui.chip} href="/admin/log" aria-current={!kind ? "true" : undefined}>{L.all}</Link>
+        {ACTIVITY_KINDS.map((k) => <Link className={ui.chip} key={k} href={`/admin/log?kind=${k}`} aria-current={kind === k ? "true" : undefined}>{L.kinds[k]}</Link>)}
       </nav>
       {rows.length ? (
-        <div className={styles.scroll}><table className={styles.table}>
+        <div className={ui.scroll}><table className={ui.table}>
           <thead><tr>{Object.values(L.cols).map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.id}><td>{r.actor ?? L.system}</td><td>{L.actions[r.action] ?? r.action}</td><td>{L.kinds[r.kind]}: {r.target}</td><td className={styles.muted}>{when.format(r.at)}</td></tr>
+            <tr key={r.id}><td>{r.actor ?? L.system}</td><td>{L.actions[r.action] ?? r.action}</td><td>{L.kinds[r.kind]}: {r.target}</td><td className={ui.muted}>{when.format(r.at)}</td></tr>
           ))}</tbody>
         </table></div>
-      ) : <p className={styles.muted}>{copy.admin.empty}</p>}
+      ) : <p className={ui.muted}>{copy.admin.empty}</p>}
       <AdminPager base="/admin/log" page={page} pages={pages} extra={kind ? `&kind=${kind}` : ""} />
     </>
   );

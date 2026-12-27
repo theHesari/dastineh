@@ -5,7 +5,7 @@ export function TeamPage({ title, children }: { title: string; children: ReactNo
   return (
     <>
       <h1>{title}</h1>
-      <Suspense fallback={<div aria-busy="true" style={{ minHeight: 240 }} />}>{children}</Suspense>
+      <Suspense fallback={<div aria-busy="true" className="min-h-60" />}>{children}</Suspense>
     </>
   );
 }

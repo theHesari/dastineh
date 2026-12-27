@@ -1,12 +1,13 @@
 "use client";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/Button/Button";
+import { Input } from "@/components/ui/input";
 import { DataTable } from "@/components/DataTable/DataTable";
 import type { SortedFeatures } from "@/components/DataTable/features";
 import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
 import { closeWishAction } from "./actions";
-import styles from "./team.module.css";
+import { team } from "./styles";
 
 export type WishRow = { id: number; kind: "wish" | "question"; body: string; phone: string | null; date: string; at: number };
 
@@ -21,10 +22,10 @@ const columns = col.columns([
     id: "actions",
     header: copy.team.columns.actions,
     cell: ({ row }) => (
-      <form action={closeWishAction} className={styles.decline}>
+      <form action={closeWishAction} className={team.decline}>
         <input type="hidden" name="id" value={row.original.id} />
         <label className="visually-hidden" htmlFor={`reply-${row.original.id}`}>{copy.ops.messages.reply} — {row.original.body}</label>
-        <input id={`reply-${row.original.id}`} name="reply" maxLength={500} placeholder={copy.ops.messages.reply} className={styles.input} />
+        <Input id={`reply-${row.original.id}`} name="reply" maxLength={500} placeholder={copy.ops.messages.reply} className={team.input} />
         <Button type="submit" variant="text">{copy.ops.messages.close}<span className="visually-hidden"> — {row.original.body}</span></Button>
       </form>
     ),

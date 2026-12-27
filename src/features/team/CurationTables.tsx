@@ -1,11 +1,12 @@
 "use client";
 import { createColumnHelper } from "@tanstack/react-table";
 import { Button } from "@/components/Button/Button";
+import { Input } from "@/components/ui/input";
 import { DataTable } from "@/components/DataTable/DataTable";
 import type { SortedFeatures } from "@/components/DataTable/features";
 import { copy } from "@/copy";
 import { reorderOccasion, saveOccasion, switchOccasion, toggleFeatured } from "./actions";
-import styles from "./team.module.css";
+import { team } from "./styles";
 
 export type OccasionRow = { slug: string; name: string; active: boolean };
 export type CurationRow = { workId: string; title: string; artistName: string; featured: boolean };
@@ -15,11 +16,11 @@ const c = copy.team.curation;
 function OccasionForm({ o }: { o: OccasionRow }) {
   const who = <span className="visually-hidden"> — {o.name}</span>;
   return (
-    <div className={styles.actions}>
-      <form action={saveOccasion} className={styles.decline}>
+    <div className={team.actions}>
+      <form action={saveOccasion} className={team.decline}>
         <input type="hidden" name="slug" value={o.slug} />
         <label className="visually-hidden" htmlFor={`name-${o.slug}`}>{c.name} — {o.slug}</label>
-        <input id={`name-${o.slug}`} name="name" defaultValue={o.name} maxLength={40} className={styles.input} />
+        <Input id={`name-${o.slug}`} name="name" defaultValue={o.name} maxLength={40} className={team.input} />
         <Button type="submit" variant="text">{c.save}{who}</Button>
       </form>
       <form action={switchOccasion}>
@@ -65,10 +66,10 @@ const workColumns = wh.columns([
 export function CurationTables({ occasions, works }: { occasions: OccasionRow[]; works: CurationRow[] }) {
   return (
     <>
-      <section className={styles.section} aria-labelledby="cur-occ"><h2 id="cur-occ">{c.occasions}</h2>
+      <section className={team.section} aria-labelledby="cur-occ"><h2 id="cur-occ">{c.occasions}</h2>
         <DataTable data={occasions} columns={occasionColumns} caption={c.occasions} empty={copy.team.empty} />
       </section>
-      <section className={styles.section} aria-labelledby="cur-works"><h2 id="cur-works">{c.works}</h2>
+      <section className={team.section} aria-labelledby="cur-works"><h2 id="cur-works">{c.works}</h2>
         <DataTable data={works} columns={workColumns} caption={c.works} empty={copy.team.empty} />
       </section>
     </>

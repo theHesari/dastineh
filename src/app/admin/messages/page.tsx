@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listClosedWishes, listOpenWishes } from "@/api/wishes";
 import { copy } from "@/copy";
-import styles from "@/features/admin/admin.module.css";
+import { ui } from "@/features/admin/styles";
 import { requireTeam } from "@/features/auth/session";
 import { TeamPage } from "@/features/team/TeamPage";
 import { ClosedWishTable, WishTable } from "@/features/team/WishTable";
@@ -15,9 +15,9 @@ async function Queue({ searchParams }: { searchParams: Search }) {
   const closed = (await searchParams).tab === "closed";
   return (
     <>
-      <nav className={styles.chips} aria-label={copy.admin.nav.messages}>
-        <Link href="/admin/messages" aria-current={!closed ? "true" : undefined}>{M.open}</Link>
-        <Link href="/admin/messages?tab=closed" aria-current={closed ? "true" : undefined}>{M.closed}</Link>
+      <nav className={ui.chips} aria-label={copy.admin.nav.messages}>
+        <Link className={ui.chip} href="/admin/messages" aria-current={!closed ? "true" : undefined}>{M.open}</Link>
+        <Link className={ui.chip} href="/admin/messages?tab=closed" aria-current={closed ? "true" : undefined}>{M.closed}</Link>
       </nav>
       {closed
         ? <ClosedWishTable wishes={(await listClosedWishes()).map((w) => ({ id: w.id, kind: w.kind, body: w.body, reply: w.reply, by: w.by, date: date.format(w.doneAt), at: +w.doneAt }))} />

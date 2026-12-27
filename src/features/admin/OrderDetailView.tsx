@@ -6,7 +6,8 @@ import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
 import { OrderMove } from "./OrderMove";
-import styles from "./admin.module.css";
+import { Pill } from "./Pill";
+import { ui } from "./styles";
 
 const O = copy.ops.order, S = copy.admin.orders.status;
 const when = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium", timeStyle: "short" });
@@ -16,13 +17,13 @@ export function OrderDetailView({ order: d }: { order: OrderDetail }) {
   const commission = d.items.reduce((t, i) => t + Math.round((i.price * i.qty * i.pct) / 100), 0);
   return (
     <>
-      <Link className={styles.back} href="/admin/orders"><Icon name="back" size={16} />{copy.ops.back.orders}</Link>
-      <div className={styles.head}>
+      <Link className={ui.back} href="/admin/orders"><Icon name="back" size={16} />{copy.ops.back.orders}</Link>
+      <div className={ui.head}>
         <h1>{O.title(toPersianDigits(d.id))}</h1>
-        <div className={styles.rowActions}><span className={styles.pill}>{S[d.status]}</span>{(NEXT_STATUS[d.status] ?? []).map((to) => <OrderMove key={to} id={d.id} from={d.status} to={to} />)}</div>
+        <div className={ui.rowActions}><Pill>{S[d.status]}</Pill>{(NEXT_STATUS[d.status] ?? []).map((to) => <OrderMove key={to} id={d.id} from={d.status} to={to} />)}</div>
       </div>
       <section aria-labelledby="o-buyer"><h2 id="o-buyer">{O.buyer}</h2>
-        <dl className={styles.facts}>
+        <dl className={ui.facts}>
           <div><dt>{copy.admin.orders.cols.buyer}</dt><dd><Link href={`/admin/users/${d.buyerId}`}>{d.buyer}</Link> — {d.recipient}</dd></div>
           <div><dt>{copy.admin.users.cols.phone}</dt><dd><bdi dir="ltr">{toPersianDigits(d.phone)}</bdi></dd></div>
           <div><dt>{copy.admin.orders.cols.city}</dt><dd>{[d.province, d.city, d.street].join(copy.common.listSeparator)}</dd></div>
@@ -30,7 +31,7 @@ export function OrderDetailView({ order: d }: { order: OrderDetail }) {
         </dl>
       </section>
       <section aria-labelledby="o-items"><h2 id="o-items">{O.items}</h2>
-        <div className={styles.scroll}><table className={styles.table}>
+        <div className={ui.scroll}><table className={ui.table}>
           <thead><tr>{Object.values(O.cols).map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
           <tbody>
             {d.items.map((i) => (
@@ -45,7 +46,7 @@ export function OrderDetailView({ order: d }: { order: OrderDetail }) {
         </table></div>
       </section>
       <section aria-labelledby="o-history"><h2 id="o-history">{O.history}</h2>
-        <ol className={styles.timeline}>
+        <ol className={ui.timeline}>
           {d.events.map((e, k) => <li key={k}><strong>{S[e.status as keyof typeof S] ?? e.status}</strong><span>{when.format(e.at)}</span><span>{e.actor ? O.by(e.actor) : O.system}</span></li>)}
         </ol>
       </section>
