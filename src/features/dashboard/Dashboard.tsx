@@ -27,6 +27,8 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
     </Section>
   );
   const out = <form action={signOut}><Button type="submit" variant="text">{copy.auth.signOut}</Button></form>;
+  // F-12.R23: a buyer renames themselves here; an artist does it with their story («ویرایش معرفی»).
+  const buyerActions = <><Button variant="text" href="/dashboard/name">{d.editName}</Button>{out}</>;
   return (
     <div className={`${styles.frame} ${artist ? "side-artist" : ""}`}>
       <SiteHeader />
@@ -35,7 +37,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
           <ArtistAccount artist={artist} userId={user.id} published={Boolean(params.published)} orders={mine} signOut={out} />
         ) : (
           <>
-            <AccountHead name={user.name} actions={out} />
+            <AccountHead name={user.name} actions={buyerActions} />
             {mine}
             <Section id="dash-basket" title={d.basket} sub={d.basketSub}>
               <div><Button variant="text" icon="arrow" href="/cart" className={styles.flush}>{copy.common.cart.view}</Button></div>

@@ -38,7 +38,7 @@ export async function getArtistOps(id: string): Promise<ArtistOps | null> {
     from artists a left join verifications v on v.artist_id = a.id where a.id = ${id}`;
   if (!a) return null;
   const [works, orders, plans, subscription] = await Promise.all([
-    sql`select id, title, price, stock, hidden_at is not null hidden, featured_at is not null featured from works where artist_id = ${id} order by published_at desc`,
+    sql`select id, title, price, stock, hidden_at is not null hidden, featured_at is not null featured from works where artist_id = ${id} and removed_at is null order by published_at desc`,
     sql`select distinct o.id, u.name buyer, o.status, o.total, o.created_at "createdAt" from orders o join order_items i on i.order_id = o.id
       join users u on u.id = o.user_id where i.artist_id = ${id} order by o.created_at desc limit 200`,
     listPlanHistory(id), subscriptionIncome(null, id),

@@ -6,3 +6,4 @@
 .hiddenList { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); font-size: var(--text-small); }
 .end { padding-bottom: var(--section); }
 .flush { padding-inline: 0; }
+.hiddenItem { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }

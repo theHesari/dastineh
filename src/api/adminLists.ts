@@ -56,10 +56,11 @@ export const listArtists = async (): Promise<ArtistRow[]> => [...(await sql<Arti
 export type WorkRow = { id: string; title: string; artist: string; price: number; stock: number; hidden: boolean; featured: boolean; image: string | null };
 
 export async function listWorks(page = 1): Promise<{ rows: WorkRow[]; pages: number }> {
-  const [{ n }] = await sql`select count(*)::int n from works`;
+  // Works their artist removed (F-12.R24) are kept for order lines but not listed.
+  const [{ n }] = await sql`select count(*)::int n from works where removed_at is null`;
   const rows = await sql<WorkRow[]>`select w.id, w.title, a.name artist, w.price, w.stock, w.hidden_at is not null hidden,
       w.featured_at is not null featured, w.image_url image
-    from works w join artists a on a.id = w.artist_id order by w.published_at desc limit ${PAGE} offset ${at(page)}`;
+    from works w join artists a on a.id = w.artist_id where w.removed_at is null order by w.published_at desc limit ${PAGE} offset ${at(page)}`;
   return { rows: [...rows], pages: pages(n) };
 }
 

@@ -11,7 +11,7 @@
     <div class="wrap"><header class="acc-head">
       <div class="acc-head__who"><span class="acc-head__photo">${Q.frame(artist ? a.photo : "", { sq: true, craft: "user" })}</span>
         <div><h1>${artist ? a.name : "لیلا"}</h1>${artist ? `<span class="t-caption quiet">${a.craft} · ${a.city}</span>${U.badge()}` : ""}</div></div>
-      <div class="acc-head__actions">${artist ? `<a class="b b--pri" href="#screens">${A.newWork}</a><a class="b b--txt" href="#screens">${A.myPage}${I.arrow}</a>` : ""}${U.button(A.signOut, "text")}</div>
+      <div class="acc-head__actions">${artist ? `<a class="b b--pri" href="#screens">${A.newWork}</a><a class="b b--txt" href="#screens">${A.myPage}${I.arrow}</a>` : `<a class="b b--txt" href="#screens">${A.editName}</a>`}${U.button(A.signOut, "text")}</div>
     </header></div>`;
 
   // src/components/OrderList: one row per order — number and date, what was in it, the total, the status as a toned pill
@@ -57,7 +57,7 @@
   const account = (artist) => X.frame(`حساب من · /dashboard · ${artist ? "هنرمند" : "خریدار"}`, `
     ${X.header(artist ? "artist" : "buyer")}<div class="acc">${head(artist)}
     ${artist ? `
-      ${Q.rowSection(A.works, mine.map((p) => Q.card(p)).join(""))}
+      ${Q.rowSection(A.works, mine.map((p) => `<div class="acc-card">${Q.card(p)}<a class="b b--txt" href="#screens">${A.editWork}</a></div>`).join(""))}
       ${Q.section(A.story, c9(`<p class="t-body acc-story">${a.bio}</p><a class="b b--txt" href="#screens">${A.edit}${I.arrow}</a>`))}
       ${Q.section(A.verify, c9(`<p class="acc-status">${I.check}<span>${A.approved}</span></p>`))}
       ${Q.section([P2.title, P2.sub], c9(plans()))}

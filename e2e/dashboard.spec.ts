@@ -30,7 +30,7 @@ test("a signed-in buyer without an artist profile is pointed to /sell", async ({
   await expect(page.getByRole("link", { name: "فروش در دستینه" })).toHaveAttribute("href", "/go/sell"); // the band at the end of the buyer's «حساب من» (F-12.R20)
 });
 
-test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyers read it on the artist page", async ({ page }) => {
+test("F-12.R11, R23, F-07.R11: the artist edits their story from the dashboard; buyers read it on the artist page", async ({ page }) => {
   await signIn(page, "09130000032", { name: "لیلا", next: "/dashboard/works/new" });
   await page.goto("/dashboard");
   const panel = page.getByRole("region", { name: "درباره‌ی من" });
@@ -39,7 +39,8 @@ test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyer
   await expect(page.getByLabel("هنر شما")).toHaveValue("سفالگر");
   await page.getByLabel("داستان کارتان").fill("سفال لعابی می‌سازم.\n\nکارگاهم در همدان است.");
   await page.getByRole("button", { name: "ذخیره‌ی معرفی" }).click();
-  await expect(page).toHaveURL(/\/dashboard\/works\/new$/); // no works yet, so it leads on to the first work
+  await expect(page).toHaveURL(/\/dashboard$/); // editing always goes back to «حساب من», works or not (F-12.R23)
+  await expect(page.getByRole("region", { name: "درباره‌ی من" })).toContainText("کارگاهم در همدان است.");
   const sql = db();
   const [a] = await sql`select a.id from artists a join users u on u.id = a.user_id where u.phone = '09130000032'`;
   await sql.end();

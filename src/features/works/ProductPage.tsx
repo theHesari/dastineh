@@ -13,13 +13,13 @@ import { ProductMaker } from "./ProductMaker";
 import styles from "./ProductPage.module.css";
 
 type Props = {
-  work: WorkDetail; addToCart?: ReactNode; report?: ReactNode;
+  work: WorkDetail; addToCart?: ReactNode; report?: ReactNode; owner?: ReactNode; // owner: the artist's own «ویرایش» (F-12.R24)
   cardPhoto?: ComponentType<{ id: string }>; // the card's photo under the large one while it loads (F-06.R16)
 };
 
 // F-06, DESIGN-SYSTEM §6: breadcrumb → photo on 7 columns │ details on 5. Both columns are sticky on wide screens, so
 // the shorter one stays still while the other scrolls. One primary (add to cart); empty facts are left out (F-06.R11).
-export function ProductPage({ work, addToCart, report, cardPhoto: CardPhoto }: Props) {
+export function ProductPage({ work, addToCart, report, owner, cardPhoto: CardPhoto }: Props) {
   const w = copy.common.work;
   const facts = [
     [w.category, work.category.name],
@@ -50,6 +50,7 @@ export function ProductPage({ work, addToCart, report, cardPhoto: CardPhoto }: P
             <p className={styles.price}><bdi>{formatToman(work.price)}</bdi><small>{copy.common.toman}</small></p>
           </div>
           {addToCart}
+          {owner}
           {work.description && <p className={styles.description}>{work.description}</p>}
           <dl className={styles.facts}>
             {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}

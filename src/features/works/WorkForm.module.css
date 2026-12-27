@@ -14,3 +14,4 @@
 .optional { color: var(--stone); font-weight: 400; font-size: var(--text-caption); }
 .check { display: inline-flex; gap: var(--s-2); align-items: center; min-height: 48px; font-size: var(--text-small); }
 .check input { width: 20px; height: 20px; accent-color: var(--ink); }
+.current { width: 120px; height: 150px; object-fit: cover; border-radius: var(--r-media); background: var(--cream); }

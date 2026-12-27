@@ -6,13 +6,14 @@
   const sell = () => V2.sell("desktop");
 
   // A form page: start-aligned title and one column of fields on 7 columns; the side's one primary at its foot.
-  const formPage = (label, head, sub, fields, cta) => X.frame(label, `
-    ${X.header("artist")}
+  // after: anything under the form (the edit page's «حذف این کار»); side "buyer" for a buyer's own form (their name).
+  const formPage = (label, head, sub, fields, cta, { after = "", side = "artist" } = {}) => X.frame(label, `
+    ${X.header(side)}
     <div class="wrap page"><div class="g">
       <form class="form-screen c7" onsubmit="event.preventDefault()">
         <div class="form-screen__head"><h1>${head}</h1><p class="t-body quiet">${sub}</p></div>
-        ${fields}${U.button(cta, "artist")}
-      </form></div></div>`, "phone", { side: "artist" });
+        ${fields}${U.button(cta, side === "artist" ? "artist" : "primary")}
+      </form>${after ? `<div class="c7">${after}</div>` : ""}</div></div>`, "phone", { side });
   const field = (id, label, input = `<input id="${id}">`, hint = "") => `<div class="field"><label for="${id}">${label}</label>${input}${hint ? `<span class="field__note">${hint}</span>` : ""}</div>`;
 
   // src/app/dashboard/about: asked once after sign-up, before the first work; one indigo primary, no verse.
@@ -49,5 +50,5 @@
       : P.rowSection([W.works(a.name), ""], works)}`, "phone");
   };
 
-  window.DS.screensArtist = { sell, about, form, artistPage };
+  window.DS.screensArtist = { sell, about, form, artistPage, formPage, field };
 })();

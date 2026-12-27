@@ -22,7 +22,7 @@ export const EXPORTS = {
       from artists a left join sold s on s.artist_id = a.id group by a.id, a.name, a.plan order by sales desc`)]),
   works: async () => csv(["id", "title", "artist", "price", "stock", "hidden", "featured"],
     [...(await sql`select w.id, w.title, a.name artist, w.price, w.stock, w.hidden_at is not null hidden, w.featured_at is not null featured
-      from works w join artists a on a.id = w.artist_id order by w.published_at desc`)]),
+      from works w join artists a on a.id = w.artist_id where w.removed_at is null order by w.published_at desc`)]),
   users: async () => csv(["name", "phone", "role", "joined", "orders"],
     [...(await sql`select u.name, u.phone, coalesce(u.role, case when exists (select 1 from artists where user_id = u.id) then 'artist' else 'buyer' end) role,
       u.created_at joined, (select count(*)::int from orders where user_id = u.id) orders from users u order by u.created_at desc`)]),

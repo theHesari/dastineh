@@ -35,3 +35,6 @@
   .orders__row.sbox__head > :last-child { display: none; }
   .acc-head__actions { width: 100%; }
 }
+.acc-card { display: grid; justify-items: start; gap: var(--sp-1); }
+.acc-card > .card { width: 100%; }
+fieldset.my-plans { border: 0; margin: 0; padding: 0; min-width: 0; }

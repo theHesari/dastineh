@@ -16,6 +16,15 @@ export const about = {
     bio: { required: "چند جمله درباره‌ی کارتان بنویسید.", long: "داستانتان از ۱٬۲۰۰ حرف بیشتر است؛ کمی کوتاهش کنید." },
   },
   edit: "ویرایش معرفی",
+  // F-12.R23: the same form when editing, with the name and the photo buyers see.
+  editTitle: "ویرایش معرفی",
+  editSub: "نام، عکس، هنر و داستانتان؛ خریدارها همین‌ها را در صفحه‌تان می‌بینند.",
+  name: "نام",
+  photo: "عکس شما یا کارگاهتان",
+  photoHint: "عکسی روشن و مربع بهتر دیده می‌شود. JPG، PNG یا WebP، تا ۸ مگابایت.",
+  currentPhoto: "عکس فعلی",
+  removePhoto: "برداشتن عکس",
+  nameErrors: { required: "نامتان را بنویسید.", long: "نام را کوتاه‌تر بنویسید؛ تا ۶۰ حرف." },
   heading: (name: string) => `درباره‌ی ${name}`,
   readMore: (name: string) => `بیشتر درباره‌ی ${name}`,
 } as const;
