@@ -1,4 +1,8 @@
 .panel { display: grid; gap: var(--s-4); justify-items: start; }
-.intro { color: var(--stone); max-width: 60ch; }
-.status { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; color: var(--indigo); font-weight: 600; }
-.reason { width: 100%; color: var(--ink); font-weight: 400; font-size: var(--text-small); }
+.intro { color: var(--stone); }
+.state { display: grid; gap: var(--s-2); justify-items: start; }
+/* DESIGN-SYSTEM §6 status pill: caption, 24px, the state's colour pair. */
+.status { display: inline-flex; align-items: center; gap: var(--s-1); height: 24px; padding-inline: var(--s-2); border-radius: var(--r-pill); font-size: var(--text-caption); line-height: 1; background: var(--sand); color: var(--ink); }
+.status[data-tone="ok"] { background: var(--success-bg); color: var(--success); }
+.status[data-tone="err"] { background: var(--error-bg); color: var(--error); }
+.reason { font-size: var(--text-small); line-height: 1.7; }

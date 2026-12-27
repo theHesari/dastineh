@@ -10,9 +10,10 @@ for (const [width, height] of sizes) {
     expect(Math.abs(doors.y + doors.height - height)).toBeLessThanOrEqual(1);
   });
 
-  for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
+  for (const [path, sel] of [["/shop", "main blockquote"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
     // Landing heroes put the verse beside the photo on wide screens (F-02.R1a); they centre only when stacked.
     if (width >= 900 && (path === "/shop" || path === "/sell")) continue;
+    // /sell reads from the start edge (DESIGN-SYSTEM §3): e2e/artist-layout.spec.ts.
     test(`${path} content is centered at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);

@@ -1,0 +1,17 @@
+/* Kit /sell hero: text on 7 columns, the photo on the last 5; the first line --page-top under the header. */
+.hero { padding-top: var(--page-top); row-gap: var(--s-6); align-items: center; }
+.text { grid-column: span 7; display: grid; gap: var(--s-5); justify-items: start; min-width: 0; }
+/* The verse is the landing heading: display voice and size (DESIGN-SYSTEM §2). */
+.text :global(blockquote) p { font: var(--display-weight) var(--text-display) / 1.25 var(--font-display); }
+.text :global(blockquote) cite { font-size: var(--text-caption); line-height: 1.6; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.photo { grid-column: 8 / span 5; margin: 0; display: grid; gap: var(--s-2); min-width: 0; }
+.frame { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--cream); overflow: hidden; }
+.frame img { object-fit: cover; }
+.photo figcaption a { font-size: var(--text-caption); line-height: 1.6; color: var(--stone); text-decoration: none; }
+.photo figcaption a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 899px) {
+  .text, .photo { grid-column: 1 / -1; }
+  .photo { max-width: 480px; }
+}
+@media (max-width: 599px) { .acts { display: grid; width: 100%; justify-items: start; } }

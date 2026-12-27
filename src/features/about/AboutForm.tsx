@@ -12,7 +12,8 @@ import styles from "./AboutForm.module.css";
 
 type Props = { initial: Partial<About>; next: "/dashboard/works/new" | "/dashboard"; first: boolean };
 
-// F-11.R14: craft, city and the story; one indigo primary. First time it leads on to the first work.
+// F-11.R14: craft, city and the story in one column; one indigo primary. First time it leads on to the first work.
+// The intro line sits under the page title (FormHead).
 export function AboutForm({ initial, next, first }: Props) {
   const [state, action, pending] = useActionState<AboutState, FormData>(saveAbout, {});
   const router = useRouter();
@@ -26,15 +27,12 @@ export function AboutForm({ initial, next, first }: Props) {
   }, [state.saved, router, next, c.saved]);
   return (
     <form action={action} className={styles.form} noValidate>
-      <p className={styles.sub}>{c.sub}</p>
-      <div className={styles.pair}>
-        <Field id="ab-craft" label={c.craft} error={err("craft")}>
-          <input id="ab-craft" name="craft" placeholder={c.craftPh} maxLength={ABOUT_LIMITS.craft} defaultValue={v.craft} />
-        </Field>
-        <Field id="ab-city" label={c.city} optional={copy.artist.form.optional} error={err("city")}>
-          <input id="ab-city" name="city" autoComplete="address-level2" maxLength={ABOUT_LIMITS.city} defaultValue={v.city} />
-        </Field>
-      </div>
+      <Field id="ab-craft" label={c.craft} error={err("craft")}>
+        <input id="ab-craft" name="craft" placeholder={c.craftPh} maxLength={ABOUT_LIMITS.craft} defaultValue={v.craft} />
+      </Field>
+      <Field id="ab-city" label={c.city} optional={copy.artist.form.optional} error={err("city")}>
+        <input id="ab-city" name="city" autoComplete="address-level2" maxLength={ABOUT_LIMITS.city} defaultValue={v.city} />
+      </Field>
       <Field id="ab-bio" label={c.bio} hint={c.bioHint} error={err("bio")}>
         <textarea id="ab-bio" name="bio" rows={7} maxLength={ABOUT_LIMITS.bio} defaultValue={v.bio} />
       </Field>

@@ -10,15 +10,15 @@ import { publishWork, type PublishState } from "./actions";
 import { OptionalFields } from "./OptionalFields";
 import styles from "./WorkForm.module.css";
 
-// F-11: four required fields, the rest folded away; «انتشار» is the only (indigo) primary.
-export function WorkForm({ categories, occasions, first = true }: { categories: Term[]; occasions: Term[]; first?: boolean }) {
+// F-11: four required fields in one column, the rest folded away; «انتشار» is the only (indigo) primary. The photo
+// standard (DESIGN-SYSTEM §4) sits under the upload.
+export function WorkForm({ categories, occasions }: { categories: Term[]; occasions: Term[] }) {
   const [state, action, pending] = useActionState<PublishState, FormData>(publishWork, {});
   const f = copy.artist.form;
   const e = state.errors ?? {};
   const v = state.values ?? {};
   return (
     <form action={action} className={styles.form}>
-      <p className={styles.sub}>{first ? f.sub : f.subMore}</p>
       {state.photo && <><input type="hidden" name="photoUrl" value={state.photo.url} /><input type="hidden" name="photoName" value={state.photo.name} /></>}
       <UploadDrop
         key={state.photo?.url ?? "none"}
@@ -26,6 +26,10 @@ export function WorkForm({ categories, occasions, first = true }: { categories: 
         maxBytes={8 * 1024 * 1024} tooBig={f.errors.photo.size}
         error={e.photo && f.errors.photo[e.photo as "required"]}
       />
+      <div className={styles.standard}>
+        <p>{f.photoStandardTitle}</p>
+        <ul>{f.photoStandard.map((line) => <li key={line}>{line}</li>)}</ul>
+      </div>
       <Field id="w-title" label={f.itemTitle} error={e.title && f.errors.title.required}>
         <input id="w-title" name="title" placeholder={f.itemTitlePh} maxLength={120} defaultValue={v.title} />
       </Field>

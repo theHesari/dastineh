@@ -1,5 +1,8 @@
+/* The page frame carries the side (artist: .side-artist) without adding a box: header and main stay body's children. */
+.frame { display: contents; }
 .alert { padding-top: var(--s-6); }
-.hidden { display: grid; gap: var(--s-2); }
-.later { color: var(--stone); font-size: var(--text-small); }
-.hiddenList { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
+.hidden { display: grid; gap: var(--s-2); } /* a block and its note */
+.later { color: var(--stone); font-size: var(--text-caption); line-height: 1.6; }
+.hiddenList { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); font-size: var(--text-small); }
 .end { padding-bottom: var(--section); }
+.flush { padding-inline: 0; }

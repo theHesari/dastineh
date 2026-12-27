@@ -1,9 +1,10 @@
-.wrap { display: grid; gap: var(--s-4); width: 100%; }
-.plans { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 640px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.plan { display: grid; gap: var(--s-2); justify-items: start; align-content: start; padding: var(--s-5); border: 1px solid var(--dust); border-radius: var(--r-card); }
-.plan[data-current] { border-color: var(--sand); background: var(--cream); }
-.plan strong { color: var(--indigo); }
-.fee { font-size: var(--text-h3); font-weight: 600; font-variant-numeric: tabular-nums; }
-.pct, .note { color: var(--stone); font-size: var(--text-small); }
-.current { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; font-weight: 600; color: var(--indigo); }
+/* «طرح من» (the /sell plans' twin): square panels under a 2px ink rule on column lines, the note in the third column. */
+.plans { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); } }
+.plan { display: grid; gap: var(--s-2); justify-items: start; align-content: start; padding-top: var(--s-4); border-top: 2px solid var(--sand); }
+.plan[data-current] { border-top-color: var(--ink); }
+.fee { font-size: var(--text-lead); line-height: 1.6; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pct { color: var(--stone); font-size: var(--text-small); line-height: 1.7; }
+.note { align-self: end; color: var(--stone); font-size: var(--text-caption); line-height: 1.6; }
+.plan > :last-child { margin-top: var(--s-2); }
+.current { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 48px; font-size: var(--text-small); font-weight: 600; }

@@ -9,7 +9,7 @@ export function AboutPanel({ artist }: { artist: ArtistDetail }) {
   return (
     <div className={styles.panel}>
       {artist.bio ? <p className={styles.bio}>{artist.bio}</p> : <p className={styles.meta}>{c.sub}</p>}
-      <Button variant="ghostArtist" icon="arrow" href="/dashboard/about">{c.edit}</Button>
+      <Button variant="text" icon="arrow" href="/dashboard/about">{c.edit}</Button>
     </div>
   );
 }
