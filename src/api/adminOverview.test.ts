@@ -9,8 +9,10 @@ it("sums only paid, unreturned orders and takes each line's commission (F-21.R3)
   const all = await getOverview(null);
   const [{ sales }] = await sql`select coalesce(sum(total), 0)::bigint sales from orders where status in ('paid', 'shipped', 'delivered')`;
   expect(all.sales).toBe(Number(sales));
-  expect(all.income).toBeGreaterThan(0);
-  expect(all.income).toBeLessThan(all.sales * 0.11);
+  expect(all.commission).toBeGreaterThan(0);
+  expect(all.commission).toBeLessThan(all.sales * 0.11);
+  expect(all.subscription).toBeGreaterThan(0);
+  expect(all.income).toBe(all.commission + all.subscription); // F-21.R3: commission + subscription fees
   const week = await getOverview(7);
   expect(week.orders).toBeLessThanOrEqual(all.orders);
   expect(all.todo.messages).toBeGreaterThanOrEqual(0);

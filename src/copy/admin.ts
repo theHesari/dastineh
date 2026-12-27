@@ -6,6 +6,7 @@ export const admin = {
   nav: {
     overview: "نمای کلی", orders: "سفارش‌ها", artists: "هنرمندان", works: "کارها", users: "کاربران",
     verifications: "درخواست‌های تأیید", reports: "گزارش‌ها", messages: "پیام‌ها", occasions: "مناسبت‌ها و پیشنهادها",
+    team: "تیم", log: "گزارش فعالیت",
   },
   navLabel: "بخش‌های مدیریت",
   periods: { 7: "۷ روز", 30: "۳۰ روز", all: "همه" },

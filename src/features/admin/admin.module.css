@@ -25,3 +25,22 @@
 .rowActions { display: flex; flex-wrap: nowrap; gap: var(--s-1); }
 .work { display: flex; align-items: center; gap: var(--s-3); }
 .work img { width: 40px; height: 40px; object-fit: cover; border-radius: var(--r-control); flex: none; }
+.back { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--stone); font-size: var(--text-small); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.facts { display: grid; gap: var(--s-2); margin: 0; }
+.facts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-2); border-bottom: 1px solid var(--sand); }
+.facts dt { color: var(--stone); font-size: var(--text-small); }
+.facts dd { margin: 0; }
+.scroll { position: relative; overflow: auto; max-height: 70vh; }
+.scroll thead th { position: sticky; top: 0; z-index: 1; background: var(--paper); box-shadow: inset 0 -1px 0 var(--sand); }
+.table th { padding: var(--s-3); border-bottom: 1px solid var(--sand); text-align: start; color: var(--stone); font-weight: 600; white-space: nowrap; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.timeline li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: var(--s-3); padding-block: var(--s-2); border-bottom: 1px solid var(--sand); font-size: var(--text-small); }
+.timeline li span:last-child { color: var(--stone); }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: var(--text-small); font-weight: 600; }
+.inlineForm { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-3); max-width: 560px; }
+.inlineForm > div { flex: 1; min-width: 220px; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chips a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: var(--s-4); border: 1px solid var(--dust); border-radius: 999px; color: var(--ink); font-size: var(--text-small); text-decoration: none; }
+.chips a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chips a:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }

@@ -1,9 +1,9 @@
 # F-12 Artist dashboard
 
-**Status:** partly built — «حساب من»: works, hidden works, story, verification, the user's own orders («سفارش‌های من») and sign-out are built; the artist's sales, earnings and payout details wait for online payment · **Phase:** 3 (works), 4 (verification panel), 6 (story panel), after payments (orders, earnings) · **Depends on:** F-10, F-11 · **Used by:** F-13, F-16, F-17
+**Status:** partly built — «حساب من»: works, hidden works, story, verification, «طرح من» (plan choice), the user's own orders («سفارش‌های من»), the artist's sales, commission, subscription and net («سفارش‌ها و درآمد») and sign-out are built; per-order earnings, «آماده‌ی ارسال» and payout details wait for online payment · **Phase:** 3 (works), 4 (verification panel), 6 (story panel), 8 (plan, earnings totals), after payments (per-order earnings, payouts) · **Depends on:** F-10, F-11 · **Used by:** F-13, F-16, F-17
 
 ## 1. Summary
-«حساب من» (`/dashboard`), the account page after sign-in. For an artist: their works, their story as buyers read it, their verification status, and sales and earnings to come once online payment is live; for a buyer: the basket and an invitation to sell. Anyone who has ordered also sees «سفارش‌های من». Each sale will show Dastineh's commission for the artist's plan (Studio 10%, Pro 4%) and the artist's net amount, so the fee is never a surprise. Payout details are asked for only when earnings first become payable; the payouts themselves are F-17.
+«حساب من» (`/dashboard`), the account page after sign-in. For an artist: their works, their story as buyers read it, their verification status, their plan (F-17), and their sales and earnings so far; for a buyer: the basket and an invitation to sell. Anyone who has ordered also sees «سفارش‌های من». Each sale will show Dastineh's commission for the artist's plan (Studio 10%, Pro 4%) and the artist's net amount, so the fee is never a surprise. Payout details are asked for only when earnings first become payable; the payouts themselves are F-17.
 
 ## 2. Definitions
 - **orders** — sales of the artist's works, each with its status and amounts (not built for artists; the team sees all orders in F-21).
@@ -13,9 +13,10 @@
 - **hidden works** — the artist's works the Dastineh team has hidden (F-18); listed apart, by title only.
 - **story panel** — «درباره‌ی من»: the story as buyers see it (F-11.R14); craft and city sit in the account head.
 - **verification panel** — «دست‌ساز تأییدشده»: the artist's verification request and status (F-13).
-- **earnings** — what the artist has made: per-order gross, commission and net (not built).
+- **earnings** — what the artist has made: sales, commission, subscription and net, as totals (R22); per-order gross, commission and net are not built.
+- **subscription** — the plan's monthly fee counted by the day from the plan history (F-17.R13).
 - **commission** — the artist's plan rate of a sale (Studio 10%, Pro 4%; `src/lib/plans.ts`), taken only when a piece sells (F-17).
-- **net amount** — sale amount minus commission.
+- **net amount** — sale amount minus commission; in the totals (R22) also minus the subscription.
 - **payout details** — where the artist is paid; asked for once, before the first payout.
 
 ## 3. Users and entry points
@@ -24,7 +25,7 @@
 - Signed-in users without an artist profile see the buyer view with a band to «فروش در دستینه» (`/go/sell`).
 
 ## 4. Requirements
-- **F-12.R1** The artist's dashboard MUST show, in this order: the account head, the success note (after publishing), works («کارهای من») with hidden works under them (when there are any), «درباره‌ی من», «دست‌ساز تأییدشده», «سفارش‌های من» (only when the artist has ordered something themselves), and «سفارش‌ها و درآمد» with the note that sales and earnings come later (changed 2026-12-26: the verification panel (F-13, Phase 4) and the story panel (Phase 6) were added to the three parts of Product Spec §C.5) (changed 2026-12-27: account head first; «سفارش‌های من» added).
+- **F-12.R1** The artist's dashboard MUST show, in this order: the account head, the success note (after publishing), works («کارهای من») with hidden works under them (when there are any), «درباره‌ی من», «دست‌ساز تأییدشده», «طرح من», «سفارش‌های من» (only when the artist has ordered something themselves), and «سفارش‌ها و درآمد» with the earnings totals and the wallet note (R22) (changed 2026-12-26: the verification panel (F-13, Phase 4) and the story panel (Phase 6) were added to the three parts of Product Spec §C.5) (changed 2026-12-27: account head first; «سفارش‌های من» added; «طرح من» added and «سفارش‌ها و درآمد» shows the totals instead of «later»).
 - **F-12.R2** Every order MUST show the commission (the artist's plan rate: Studio 10%, Pro 4%) and the artist's net amount (Product Spec §F.1). Not built for artists; the rate is already copied onto each order line (`order_items.commission_pct`, F-09.R12). (changed 2026-12-27: plan-based, not 15%)
 - **F-12.R3** Amounts MUST be in Toman with Persian digits, bidi-isolated (Technical Spec §1.4).
 - **F-12.R4** The artist MUST be able to mark an order «آماده‌ی ارسال»; nothing more is needed from them for shipping (Product Spec §F.2; F-16). Not built.
@@ -43,8 +44,9 @@
 - **F-12.R17** A signed-in user without an artist profile MUST see the buyer view: the account head (person icon, name, «خروج»), «سفارش‌های من» first when they have orders, «سبد خرید» («کارهایی که برای خرید برداشته‌اید.») with «دیدن سبد» to `/cart`, and the «هنرمند هستید؟» band (`SideBand`) with «هنوز صفحه‌ی هنرمند ندارید. …» and «فروش در دستینه» to `/go/sell`. (changed 2026-12-27: was a pointer to /sell)
 - **F-12.R18** The verification panel MUST follow F-13.R4 and F-13.R10: one status, and a request button only when none is open. A verified artist with no request row (seeded, or verified by the team directly) shows «تأیید شد», never the request button. (changed 2026-12-27: verified-without-request fallback)
 - **F-12.R19** When every work of the artist is hidden, the empty state says so («فعلاً هیچ کارتان دیده نمی‌شود؛ …») instead of «هنوز کاری منتشر نکرده‌اید.» (Phase 7).
-- **F-12.R20** (owner's pick 2026-12-27, kit «حساب من» option الف) `/dashboard` («حساب من») is built from kit pieces: `AccountHead` — workshop photo (72px, 12px corners; person icon without one), name, craft · city and the verified badge, with «کار تازه بگذارید» (indigo primary), «دیدن صفحه‌ی من» (to their public page) and «خروج» — over a thin rule; then margin sections (`Section`, titles in first person, lines with «شما»): «کارهای من» («آنچه خریدارها می‌بینند.», works in three columns, hidden works listed under them), «درباره‌ی من» (the story, «ویرایش معرفی»), «دست‌ساز تأییدشده» (status or the request), «سفارش‌ها و درآمد» («به‌زودی.»); «سفارش‌های من» joins when the user has orders (R21). Section subs: «آنچه خریدارها می‌بینند.», «داستانی که در صفحه‌تان می‌خوانند.», «نشانِ تأییدی که کنار نامتان می‌آید.», «به‌زودی.». A signed-in buyer without an artist profile gets the head with «خروج», «سبد خرید» with «دیدن سبد», and the «هنرمند هستید؟» band (`SideBand`) to `/go/sell`. (changed 2026-12-27: was a centred column of tinted panels.)
-- **F-12.R21** (2026-12-27) Anyone signed in who has orders MUST see «سفارش‌های من» («آنچه خریده‌اید و اینکه به کجا رسیده است.»): one row per order, newest first (up to 50) — «سفارش <n>، <date>» (Persian calendar), the titles ordered, the total in Toman and the status as a pill with words (`common.orderStatus`: «در انتظار پرداخت», «پرداخت‌شده», …). Buyers see it first; artists see it after verification. Only the user's own orders (`listMyOrders`, user from the session). With no orders the section is absent.
+- **F-12.R20** (owner's pick 2026-12-27, kit «حساب من» option الف) `/dashboard` («حساب من») is built from kit pieces: `AccountHead` — workshop photo (72px, 12px corners; person icon without one), name, craft · city and the verified badge, with «کار تازه بگذارید» (indigo primary), «دیدن صفحه‌ی من» (to their public page) and «خروج» — over a thin rule; then margin sections (`Section`, titles in first person, lines with «شما»): «کارهای من» («آنچه خریدارها می‌بینند.», works in three columns, hidden works listed under them), «درباره‌ی من» (the story, «ویرایش معرفی»), «دست‌ساز تأییدشده» (status or the request), «طرح من» («هزینه‌ی ماهانه و کارمزد هر فروش.», R22), «سفارش‌ها و درآمد» («فروش‌های پرداخت‌شده‌ی کارهای شما و آنچه به شما می‌رسد.», R22); «سفارش‌های من» joins when the user has orders (R21), between «طرح من» and «سفارش‌ها و درآمد». Section subs: «آنچه خریدارها می‌بینند.», «داستانی که در صفحه‌تان می‌خوانند.», «نشانِ تأییدی که کنار نامتان می‌آید.», «هزینه‌ی ماهانه و کارمزد هر فروش.», «فروش‌های پرداخت‌شده‌ی کارهای شما و آنچه به شما می‌رسد.». A signed-in buyer without an artist profile gets the head with «خروج», «سبد خرید» with «دیدن سبد», and the «هنرمند هستید؟» band (`SideBand`) to `/go/sell`. (changed 2026-12-27: was a centred column of tinted panels.) (changed 2026-12-27: «طرح من» added; «سفارش‌ها و درآمد» no longer «به‌زودی.», see R22.)
+- **F-12.R21** (2026-12-27) Anyone signed in who has orders MUST see «سفارش‌های من» («آنچه خریده‌اید و اینکه به کجا رسیده است.»): one row per order, newest first (up to 50) — «سفارش <n>، <date>» (Persian calendar), the titles ordered, the total in Toman and the status as a pill with words (`common.orderStatus`: «در انتظار پرداخت», «پرداخت‌شده», …). Buyers see it first; artists see it after «طرح من» (changed 2026-12-27: was after verification). Only the user's own orders (`listMyOrders`, user from the session). With no orders the section is absent.
+- **F-12.R22** (owner, 2026-12-27) An artist's «حساب من» MUST have «طرح من» after «دست‌ساز تأییدشده»: both plans with the current one marked and the switch behind a confirm (`PlanPicker`, F-17.R12). «سفارش‌ها و درآمد» MUST show one ruled row (`Ledger`) of the artist's own all-time figures in Toman — «فروش (تومان)» (paid, shipped and delivered lines of their works), «کارمزد (تومان)» (each line's kept commission), «اشتراک (تومان)» (F-17.R13) and «خالص پرداختی به هنرمند (تومان)» = sales − commission − subscription — the same figures the team sees (`getArtistOps`, `src/api/adminDetails.ts`; F-21.R14), then the note «مبلغ شما ماهانه به کیف پولتان واریز می‌شود و هزینه‌ی ماهانه‌ی طرح از همین مبلغ کم می‌شود.». The artist is taken from the session only.
 
 ## 5. Use cases
 - **F-12.UC1 (was UC-5)** Given an artist has received their first order, When earnings become payable, Then they are asked for payout details — and not before.
@@ -58,7 +60,9 @@
 - [x] F-12.R21, UC5: the order shows «در انتظار پرداخت» and its title in «سفارش‌های من» (`e2e/checkout.spec.ts`, F-09.UC1).
 - [ ] F-12.R15: `?published` dropped so the note shows once (not covered by a test; `e2e/add-work.spec.ts` only checks the note appears).
 - [ ] F-12.R18: verified artist without a request row shows «تأیید شد» (not covered by a test).
-- [ ] F-12.R1: dashboard sections and their order (e2e).
+- [ ] F-12.R1: dashboard sections and their order (not covered by a test).
+- [x] F-12.R22: «طرح من» shows the current plan and switches after the confirm (`e2e/admin-ops.spec.ts` «an artist switches plan»).
+- [ ] F-12.R22: the earnings row on the dashboard (not covered by a test; the same figures on the admin artist page are checked in `e2e/admin-ops.spec.ts`).
 - [ ] F-12.R2, UC2: commission and net per order (unit on the money calculation + e2e).
 - [ ] F-12.R4, UC3: status change persisted (api + e2e).
 - [ ] F-12.R6, UC1: no payout prompt before earnings are payable (e2e).
@@ -72,15 +76,14 @@
 - [x] axe clean on `/dashboard` (artist view) (`e2e/a11y.spec.ts`); sales and earnings parts not built.
 
 ## 7. Copy keys
-`dashboard.*` (myWorks, myPage, storyTitle, worksSub, storySub, verifySub, orders, ordersSub, myOrders, myOrdersSub, orderLine, basket, basketSub, newWork, noWorks, allHidden, ordersLater, notArtist, toSell, hidden), `home.sections.sellTitle`, `common.cart.view`, `common.orderStatus`, `common.metaSeparator`, `artist.alerts.success`, `auth.signOut`, `about.edit`, `about.sub`, `verification.*` (F-13), `common.listSeparator`, `common.toman`. Not used by the code: `about.dashTitle` (was «معرفی شما»). New copy needed (translation-quality review): orders and earnings section titles, commission and net labels, order statuses (Product Spec quotes «آماده‌ی ارسال»), payout-details prompt and form labels, their empty states.
+`ops.plan.*`, `ops.artist.figures.*` (R22), `dashboard.*` (myWorks, myPage, storyTitle, worksSub, storySub, verifySub, orders, ordersSub, myOrders, myOrdersSub, orderLine, basket, basketSub, newWork, noWorks, allHidden, ordersLater, notArtist, toSell, hidden), `home.sections.sellTitle`, `common.cart.view`, `common.orderStatus`, `common.metaSeparator`, `artist.alerts.success`, `auth.signOut`, `about.edit`, `about.sub`, `verification.*` (F-13), `common.listSeparator`, `common.toman`. Not used by the code: `about.dashTitle` (was «معرفی شما»). New copy needed (translation-quality review): per-order commission and net labels, order statuses (Product Spec quotes «آماده‌ی ارسال»), payout-details prompt and form labels, their empty states.
 
 ## 8. References
 - Product Spec §C.5, §C.6, §F.1, §F.2, UC-5 · Brand Spec §3 (glossary), §4 rule 3, §5 rule 2, §8.1 (page spacing) · Technical Spec §1.4, §2.5, §5.3, §5.4.
-- Code: `src/app/dashboard/page.tsx`, `src/features/dashboard/Dashboard.tsx`, `src/features/dashboard/ForgetPublished.tsx`, `src/components/AccountHead/`, `src/components/Section/`, `src/components/SideBand/`, `src/components/OrderList/`, `src/components/ResultsGrid/`, `src/features/about/AboutPanel.tsx`, `src/features/verification/VerificationPanel.tsx`, `src/api/artists.ts` (`getArtistForUser`), `src/api/orders.ts` (`listMyOrders`), `src/api/verification.ts` (`getVerification`), `src/lib/plans.ts`, `src/copy/dashboard.ts`, `src/lib/money.ts`.
+- Code: `src/app/dashboard/page.tsx`, `src/features/dashboard/Dashboard.tsx`, `src/features/dashboard/ForgetPublished.tsx`, `src/components/AccountHead/`, `src/components/Section/`, `src/components/SideBand/`, `src/components/OrderList/`, `src/components/ResultsGrid/`, `src/features/about/AboutPanel.tsx`, `src/features/verification/VerificationPanel.tsx`, `src/api/artists.ts` (`getArtistForUser`), `src/api/plans.ts` (`getOwnPlan`), `src/api/adminDetails.ts` (`getArtistOps`), `src/features/plan/PlanPicker.tsx`, `src/components/Ledger/`, `src/api/orders.ts` (`listMyOrders`), `src/api/verification.ts` (`getVerification`), `src/lib/plans.ts`, `src/copy/dashboard.ts`, `src/lib/money.ts`.
 
 ## 9. Open questions
 - When can UC-5 happen: orders are recorded as awaiting payment (F-09.R12) but payments are not live in v1, so nothing becomes payable (Product Spec §E.4)?
-- Should artists see their own sales (from `order_items.artist_id`) before payments go live?
 - When do earnings become "payable" (on delivery, after a return window)?
 - Commission rounding on amounts not divisible to a whole Toman.
 - Which payout details are collected (card number, Sheba/IBAN, holder name)?
@@ -88,7 +91,7 @@
 - Can the artist unpublish or edit a work from here? Not built yet.
 
 ## 10. Decisions and implementation notes
-- Until payments go live the dashboard shows works, hidden works, the story and verification panels, the user's own orders, and the note «سفارش‌ها و درآمدتان پس از فعال شدن پرداخت آنلاین همین‌جا نشان داده می‌شود.» (Phase 3, extended in Phases 4, 6 and 8).
+- (changed 2026-12-27) The dashboard shows works, hidden works, the story and verification panels, «طرح من», the user's own orders, and the artist's sales, commission, subscription and net with the wallet note (R22); the old note «… پس از فعال شدن پرداخت آنلاین …» is gone. Artists see their own sales before payments go live (owner, 2026-12-27; answers the open question). Code comment `F-12.R22` sits on the earnings row; the plan section cites F-17.R1.
 - Verification status is shown here, in the verification panel (Phase 4, F-13).
 - (changed 2026-12-27) «کار تازه بگذارید» (`indigo`) sits in the account head beside «دیدن صفحه‌ی من» (ghost) and «خروج» (text); the empty state carries no button. The story panel's edit link is a ghost button, the verification button an outline button, so the page keeps one primary.
 - Code comments and `e2e/add-work.spec.ts` cite «F-12.R4» for the shows-once note; the requirement is F-12.R15 (R4 is «آماده‌ی ارسال»).

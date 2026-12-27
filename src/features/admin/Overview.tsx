@@ -41,7 +41,7 @@ export async function Overview({ period }: { period: Period }) {
         { label: f.works, value: fa(o.works), note: f.hidden(fa(o.hidden)) },
         { label: f.orders, value: fa(o.orders), note: f.awaiting(fa(o.awaiting)) },
         { label: f.sales, value: formatToman(o.sales), note: f.salesNote },
-        { label: f.income, value: formatToman(o.income), note: f.incomeNote },
+        { label: f.income, value: formatToman(o.income), note: copy.ops.income.split(formatToman(o.commission), formatToman(o.subscription)) },
       ]} />
       <div className={styles.split}>
         <section aria-labelledby="todo-title">

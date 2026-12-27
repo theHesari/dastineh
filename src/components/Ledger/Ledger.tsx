@@ -5,7 +5,7 @@ type Figure = { label: string; value: string; note?: string };
 // F-21.R3: the business at a glance as one ruled row of figures — no cards (kit «مدیریت»).
 export function Ledger({ figures }: { figures: Figure[] }) {
   return (
-    <dl className={styles.ledger}>
+    <dl className={styles.ledger} style={{ "--n": figures.length } as React.CSSProperties}>
       {figures.map((f) => (
         <div key={f.label}>
           <dt>{f.label}</dt>

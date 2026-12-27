@@ -16,7 +16,7 @@ import styles from "./admin.module.css";
 const A = copy.admin.artists, W = copy.admin.works;
 const ac = createColumnHelper<SortedFeatures, ArtistRow>();
 const artistColumns = ac.columns([
-  ac.accessor("name", { header: A.cols.name, cell: ({ row }) => <Link href={publicUrl(`/artists/${row.original.id}`)} target="_blank">{row.original.name}</Link> }),
+  ac.accessor("name", { header: A.cols.name, cell: ({ row }) => <Link href={`/admin/artists/${row.original.id}`}>{row.original.name}</Link> }),
   ac.accessor("craft", { header: A.cols.craft, cell: ({ row }) => row.original.craft ?? "—" }),
   ac.accessor("city", { header: A.cols.city, cell: ({ row }) => row.original.city ?? "—" }),
   ac.accessor("verified", { header: A.cols.verified, cell: ({ row }) => (row.original.verified ? <span className={styles.pill} data-tone="seal"><Icon name="verified" size={14} /> {copy.verification.status.approved}</span> : "—") }),

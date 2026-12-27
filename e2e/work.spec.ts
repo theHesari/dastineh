@@ -29,7 +29,7 @@ test("F-05.UC1: from /shop, «یلدا» → a work → add to cart in three tap
 });
 
 test("F-06.R7: unknown work shows the not-found page", async ({ page }) => {
-  // Streamed not-found: status stays 200 with Cache Components; Next adds noindex instead.
+  // The proxy answers a missing work with 404 before the page streams (F-06.R7); the not-found page shows.
   await page.goto("/works/missing");
   await expect(page.getByRole("heading", { name: "این صفحه پیدا نشد" })).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();

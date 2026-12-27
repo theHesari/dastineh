@@ -32,6 +32,7 @@ export async function placeOrder(userId: string, addressId: string, raw: unknown
   return sql.begin(async (tx) => {
     const [o] = await tx<{ id: number }[]>`insert into orders ${sql({ user_id: userId, ...address, total })} returning id`;
     for (const i of items) await tx`insert into order_items ${sql({ order_id: o.id, ...i })}`;
+    await tx`insert into order_events ${sql({ order_id: o.id, status: "awaiting_payment", actor_id: userId })}`; // history starts here (F-21.R13)
     return o.id;
   });
 }

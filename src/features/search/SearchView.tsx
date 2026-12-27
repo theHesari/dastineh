@@ -33,7 +33,7 @@ export function SearchView({ initial, initialParams, occasions, categories }: Pr
   const suggestions = occasions.map((o) => ({ name: o.name, href: searchHref({}, { occasion: o.slug }) }));
   return (
     <>
-      <SearchBar key={params.q ?? ""} id="search-q" defaultValue={params.q} clearable onSearch={(q) => go(searchHref(params, { q }, false))} />
+      <SearchBar key={params.q ?? ""} id="search-q" action="/search" keep={{ occasion: params.occasion, category: params.category, min: params.min, max: params.max }} defaultValue={params.q} clearable onSearch={(q) => go(searchHref(params, { q }, false))} />
       <FilterBar params={params} occasions={occasions} categories={categories} onNavigate={go} />
       <p aria-live="polite" className="caption">{data.works.length ? copy.search.results(data.total) : ""}</p>
       <div className={styles.results} aria-busy={isPlaceholderData} data-pending={isPlaceholderData || undefined}>

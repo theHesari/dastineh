@@ -4,7 +4,7 @@
 
 ## 1. Summary
 (changed 2026-12-27: the team screens moved from `/team/*` on the public site to `/admin/*` in the admin app, F-21; `/team/wishes` is now `/admin/messages`.)
-The team queues the Dastineh team uses to keep the catalog handmade-only and the platform trustworthy: the verification queue, the report queue, the messages queue, and occasions with featured works. They are four of the nine screens of the admin app (F-21): `/admin/verifications`, `/admin/reports`, `/admin/messages`, `/admin/occasions`, inside `AdminShell` (`src/app/admin/layout.tsx`), served only on the admin port. The screens are Persian RTL, show sortable tables (TanStack Table), carry no `seal` or `indigo` primary, and whatever users see of the team's work is signed «تیم دستینه». On the public site these addresses (and the old `/team/*`) answer like missing pages.
+The team queues the Dastineh team uses to keep the catalog handmade-only and the platform trustworthy: the verification queue, the report queue, the messages queue, and occasions with featured works. They are four of the eleven screens in the admin app's navigation (F-21) (changed 2026-12-27: was nine): `/admin/verifications`, `/admin/reports`, `/admin/messages`, `/admin/occasions`, inside `AdminShell` (`src/app/admin/layout.tsx`), served only on the admin port. The screens are Persian RTL, show sortable tables (TanStack Table), carry no `seal` or `indigo` primary, and whatever users see of the team's work is signed «تیم دستینه». On the public site these addresses (and the old `/team/*`) answer like missing pages.
 
 ## 2. Definitions
 - **Dastineh team** — users with the `team` role (`users.role`), granted with `npm run team:add -- <phone>`; called «تیم دستینه» in user-facing copy, never «ادمین».
@@ -34,8 +34,8 @@ The team queues the Dastineh team uses to keep the catalog handmade-only and the
 - **F-18.R13** A hidden work MUST disappear from every public read (search, browse, occasion pages, artist page, `/shop` strip; its work page shows not-found) and be listed under «کارهای پنهان» with «نمایش دوباره» to restore it. Its artist still sees it on the dashboard, marked hidden (F-12, `dashboard.hidden`).
 - **F-18.R14** A switched-off occasion MUST vanish from buyer screens (chips, filters, its occasion page shows not-found) but stay available to artists when tagging a work.
 - **F-18.R15** Queues and lists are sortable tables (TanStack Table v9, `src/components/DataTable`), with `aria-sort` on the sorted column; dates in the Solar Hijri calendar with Persian digits.
-- **F-18.R16** Team actions MUST NOT reload the page, and team screens MUST pass axe with no violations. (changed 2026-12-27: axe covers all nine admin screens, F-21.)
-- **F-18.R17** `/team/wishes` «درخواست‌ها و سؤال‌ها»: buyers' requests (F-02.R13) and artists' questions (F-03.R14), newest first, with their kind, the mobile number when given, and the date; «انجام شد» closes one. Linked from the team nav. (changed 2026-12-27: the page is `/admin/messages`, titled and linked as «پیام‌ها»; the table caption stays «درخواست‌ها و سؤال‌ها»; kinds «درخواست خریدار» / «سؤال هنرمند».)
+- **F-18.R16** Team actions MUST NOT reload the page, and team screens MUST pass axe with no violations. (changed 2026-12-27: axe covers the nine original admin screens, F-21; «تیم», «گزارش فعالیت» and the detail pages are not in the axe run yet.)
+- **F-18.R17** `/team/wishes` «درخواست‌ها و سؤال‌ها»: buyers' requests (F-02.R13) and artists' questions (F-03.R14), newest first, with their kind, the mobile number when given, and the date; «انجام شد» closes one. Linked from the team nav. (changed 2026-12-27: the page is `/admin/messages`, titled and linked as «پیام‌ها»; the table caption stays «درخواست‌ها و سؤال‌ها»; kinds «درخواست خریدار» / «سؤال هنرمند».) (changed 2026-12-27: a message is closed with an optional reply note and «ثبت و بستن», and closed ones are listed under «بسته‌شده» with the note, who and when, F-21.R17.)
 
 ## 5. Use cases
 - **F-18.UC1** Given a sample under review, When a team member approves it, Then the artist's status shows «تأیید شد» and the badge appears (F-13.UC2).
@@ -68,7 +68,6 @@ The team queues the Dastineh team uses to keep the catalog handmade-only and the
 
 ## 9. Open questions
 - Should a report also allow contacting the artist or withdrawing verification from the report itself?
-- Is an audit log of team decisions needed (today only verification keeps `updated_by`)?
 - Should the number of featured works be capped ("small selection")? Nothing limits it today.
 
 ## 10. Decisions and implementation notes (Phase 4)
@@ -77,4 +76,4 @@ The team queues the Dastineh team uses to keep the catalog handmade-only and the
 - Occasions: rename, reorder, on/off — never delete; the team cannot add a new occasion from the screen. Featured works lead the `/shop` strip, then the newest; there is no way to pay for it. This answers F-02's question on «تازه از کارگاه‌ها».
 - Team screens are Persian RTL with the site header, like every other page. (changed 2026-12-27: they now sit in the admin frame `AdminShell` — brand, side navigation, «خروج» — without the public site header.)
 - No `ink` primary button was added: all team actions are text-style, so R1 holds with no primary at all.
-- No audit log yet (who did what is kept only for verification: `updated_by`).
+- (changed 2026-12-27) Every team action is in the activity log (`activity_log`, `/admin/log`, F-21.R12); reports keep who closed them (`resolved_by`) and can be reopened when dismissed (F-21.R18); team members are also managed in «تیم» (F-21.R16).

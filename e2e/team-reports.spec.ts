@@ -34,6 +34,11 @@ test("dismissing keeps the work public and clears the report", async ({ page }) 
   await signIn(page, "09130000081", { name: "عضو تیم", next: "/shop" });
   await makeTeam("09130000081");
   await page.goto(`${ADMIN}/admin/reports`);
-  await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "بستن گزارش" }).click();
-  await expect(page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ })).toHaveCount(0);
+  const open = page.getByRole("table", { name: "گزارش‌های باز" });
+  await open.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "بستن گزارش" }).click();
+  await expect(open.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ })).toHaveCount(0);
+  // F-21.R18: it moves to the closed reports, where a dismissed report can be reopened.
+  const closed = page.getByRole("table", { name: "گزارش‌های بسته‌شده" });
+  await closed.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: /بازگشایی/ }).click();
+  await expect(open.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ })).toBeVisible();
 });

@@ -19,6 +19,14 @@ export async function listOpenWishes(): Promise<OpenWish[]> {
   return [...(await sql<OpenWish[]>`select id, kind, body, phone, created_at "createdAt" from wishes where done_at is null order by created_at desc limit 200`)];
 }
 
-export async function closeWish(id: number): Promise<void> {
-  await sql`update wishes set done_at = now() where id = ${id} and done_at is null`;
+// F-21.R17: the team closes a message with a short note of what it did (e.g. the result of the call).
+export async function closeWish(id: number, reply: string | null = null, actorId: string | null = null): Promise<void> {
+  await sql`update wishes set done_at = now(), reply = ${reply}, done_by = ${actorId} where id = ${id} and done_at is null`;
+}
+
+export type ClosedWish = OpenWish & { reply: string | null; by: string | null; doneAt: Date };
+
+export async function listClosedWishes(): Promise<ClosedWish[]> {
+  return [...(await sql<ClosedWish[]>`select w.id, w.kind, w.body, w.phone, w.created_at "createdAt", w.reply, u.name "by", w.done_at "doneAt"
+    from wishes w left join users u on u.id = w.done_by where w.done_at is not null order by w.done_at desc limit 200`)];
 }

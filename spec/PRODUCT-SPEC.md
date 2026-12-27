@@ -115,7 +115,7 @@ Feature specs: F-08, F-09.
 
 ### F. Fees and shipping
 Feature specs: F-16, F-17.
-1. **Two plans** (changed 2026-12-26: owner decision; replaces the 15% commission). «استودیو»: 490,000 Toman a month + 10% per sale. «حرفه‌ای»: 1,490,000 Toman a month + 4% per sale (better above ~16.7M Toman of sales a month). Artists see the commission and their net amount on every order.
+1. **Two plans** (changed 2026-12-26: owner decision; replaces the 15% commission). «استودیو»: 490,000 Toman a month + 10% per sale. «حرفه‌ای»: 1,490,000 Toman a month + 4% per sale (better above ~16.7M Toman of sales a month). Artists see the commission and their net amount on every order. Artists choose their plan in «حساب من» and may change it at any time: the new plan applies from that moment to new sales (recorded order lines keep their commission) and the monthly fee is counted by the day (changed 2026-12-27: owner decision, F-17.R12). New artists start on Studio. «حساب من» shows the artist's sales, commission, subscription and net (F-12.R22).
 2. **Wallet and monthly settlement** (changed 2026-12-26: owner decision). Sales income collects in the artist's Dastineh wallet and is settled once a month; the monthly plan fee is deducted from the same wallet.
 3. **Returns** (changed 2026-12-26: owner decision). Within 7 days of delivery if the work arrives damaged or not as described; the Dastineh courier collects it.
 4. **Dastineh-managed shipping.** Dastineh arranges pickup from the artist and delivery to the buyer; the artist marks an order «آماده‌ی ارسال» and packs it — nothing more. Buyers see one delivery estimate and one tracking view.
@@ -125,8 +125,10 @@ Feature specs: F-18, F-21, F-20.
 1. The Dastineh team works in a private admin app (`/admin`, served on its own port); on the public site it looks like a page that doesn't exist, and on the admin port anyone signed in who isn't on the team sees the same (changed 2026-12-27: the team area moved from `/team` to the admin app, F-21).
 2. Team queues: verification requests (move an artist through the sample-review statuses, or record a reason), and listing reports (dismiss, hide the work, or show it again).
 3. Curation: hide a work that isn't handmade, feature a few works on `/shop`, and switch occasions on or off. Featuring is never paid placement (Principle 3).
-4. Business overview (F-21): new users, orders, sales and Dastineh's income for a chosen period, with a weekly chart and the latest activity.
-5. Lists (F-21): orders (move an order through its statuses, e.g. record a payment by hand until a gateway exists), artists (plan, verification, works, sales), works, users (role, orders), and buyers' requests and artists' questions («پیام‌ها»).
+4. Business overview (F-21): new users, orders, sales and Dastineh's income for a chosen period, with a weekly chart and the latest activity. Dastineh's income = commission on sales + subscription (plan fees by the day), shown split (changed 2026-12-27: was commission only).
+5. Lists (F-21): orders (move an order through its statuses, e.g. record a payment by hand until a gateway exists), artists (plan, verification, works, sales), works, users (role, orders), and buyers' requests and artists' questions («پیام‌ها», closed with a reply note; open and closed tabs). Long lists come in pages; orders, sales per artist, works and users download as CSV (changed 2026-12-27).
+6. Detail pages (F-21, 2026-12-27): one order (buyer, address, lines with commission, history with who moved it, next steps), one artist (plan and plan history, verification, sales, commission, subscription and net, works, orders), one user (mobile, role, orders, team membership).
+7. Team and accountability (F-21, 2026-12-27): the team adds members (by the mobile of someone who has signed in once) and removes them, never themselves; every team action and plan change is in the activity log; closed reports show how they ended and who closed them, and a dismissed one can be reopened.
 
 ---
 
@@ -146,6 +148,7 @@ Every feature has its own spec with requirements (`F-XX.Rn`) and use cases (`F-X
 - 2026-12-26 — Fee model replaced (owner): two plans, Studio 490,000 Toman/month + 10% and Pro 1,490,000 Toman/month + 4% (supersedes the 15% commission). Settlement monthly via the Dastineh wallet, plan fee deducted from it. Returns: 7 days, damaged or not as described. Research: Basalam ~10% handicrafts, Etsy ~10% total, Amazon Handmade 15%, Trouva 16–20%, concept stores ~30%.
 - 2026-12-25 — No orders until online payment is live (reviews, shipping, payouts wait; order records superseded 2026-12-27). Sign-in required at checkout.
 - 2026-12-27 — Orders are recorded (supersedes «No orders until online payment is live» for order records only): «پرداخت» saves the order as awaiting payment, buyers see «سفارش‌های من», and the team follows orders in the admin app (F-21, own port; `/team` replaced by `/admin`). Reviews, shipping and payouts still wait for payments.
+- 2026-12-27 — Plans chosen by artists (owner): each artist picks Studio or Pro in «حساب من» and may switch any time; the switch counts from that moment for new sales and the fee is prorated by the day; new artists start on Studio. Dastineh's income = commission + subscription (plan fees counted by the day from each artist's plan history; collected once the wallet exists). The admin gains order, artist and user pages, team management, an activity log, message replies, closed reports and CSV exports (F-21.R12–R19).
 - 2026-12-26 — Owner requests: cart is one list with quantities (no grouping by artist); checkout keeps up to 10 saved addresses; artists tell their story before the first work (F-11.R14); `/sell` shows the seller process, reasons and terms; an artist without a drawn signature shows only their name (no Nastaliq stand-in).
 
 ## Open Questions

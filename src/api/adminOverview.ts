@@ -1,12 +1,13 @@
 import "server-only";
 import { sql } from "@/db/client";
+import { subscriptionIncome } from "./plans";
 
 // F-21.R3–R6: what the admin overview shows. `days` limits period figures (null = all time). Money in Toman.
 const SOLD = sql`('paid', 'shipped', 'delivered')`; // paid for and not returned or cancelled
 
 export type Overview = {
   users: number; newUsers: number; artists: number; verified: number; works: number; hidden: number;
-  orders: number; awaiting: number; sales: number; income: number;
+  orders: number; awaiting: number; sales: number; income: number; commission: number; subscription: number;
   todo: { verifications: number; reports: number; messages: number };
 };
 
@@ -28,7 +29,9 @@ export async function getOverview(days: number | null): Promise<Overview> {
       'verifications', (select count(*)::int from verifications where status in ('requested', 'reviewing')),
       'reports', (select count(distinct work_id)::int from reports where resolved_at is null),
       'messages', (select count(*)::int from wishes where done_at is null)) todo`;
-  return { ...r, sales: Number(r.sales), income: Number(r.income) };
+  // F-21.R3: Dastineh's income = commission on sold lines + subscription fees (plan spans × monthly fee, by the day).
+  const commission = Number(r.income), subscription = await subscriptionIncome(days);
+  return { ...r, sales: Number(r.sales), commission, subscription, income: commission + subscription };
 }
 
 export type Week = { start: Date; users: number; works: number; orders: number };

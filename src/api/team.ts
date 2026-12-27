@@ -6,3 +6,8 @@ export async function isTeam(userId: string): Promise<boolean> {
   const [row] = await sql`select 1 from users where id = ${userId} and role = 'team'`;
   return Boolean(row);
 }
+
+export async function userIdByPhone(phone: string): Promise<string | null> {
+  const [row] = await sql`select id from users where phone = ${phone}`;
+  return row?.id ?? null;
+}

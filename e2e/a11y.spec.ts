@@ -27,7 +27,7 @@ test("no axe violations on the admin screens (F-21)", async ({ page }) => {
   await resetAuth();
   await signIn(page, "09130000041", { name: "عضو تیم", next: "/shop" });
   await makeTeam("09130000041");
-  for (const path of ["/admin", "/admin/orders", "/admin/artists", "/admin/works", "/admin/users", "/admin/verifications", "/admin/reports", "/admin/messages", "/admin/occasions"]) {
+  for (const path of ["/admin", "/admin/orders", "/admin/artists", "/admin/works", "/admin/users", "/admin/verifications", "/admin/reports", "/admin/messages", "/admin/occasions", "/admin/team", "/admin/log", "/admin/orders/1", "/admin/artists/narges", "/admin/users"]) {
     await page.goto(`${ADMIN}${path}`);
     await expect(page.locator("[aria-busy='true']")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).analyze();

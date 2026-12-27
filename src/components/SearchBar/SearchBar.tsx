@@ -6,10 +6,10 @@ import { Button } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 import styles from "./SearchBar.module.css";
 
-type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string; clearable?: boolean };
+type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string; clearable?: boolean; keep?: Record<string, string | undefined> };
 
 // With an action URL it is a next/form GET form: client-side navigation, no full page load.
-export function SearchBar({ id, onSearch, action, defaultValue, clearable }: Props) {
+export function SearchBar({ id, onSearch, action, defaultValue, clearable, keep }: Props) {
   const h = copy.home.hero;
   const submit = (e: FormEvent<HTMLFormElement>) => {
     const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
@@ -19,6 +19,8 @@ export function SearchBar({ id, onSearch, action, defaultValue, clearable }: Pro
   };
   const fields = (
     <>
+      {/* Without JavaScript the form submits to `action`; the active filters ride along (F-05.R15). */}
+      {keep && Object.entries(keep).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
       <label className="visually-hidden" htmlFor={id}>{h.search}</label>
       <span className={styles.icon} aria-hidden="true"><Icon name="search" /></span>
       <input className={styles.input} id={id} name="q" type="search" placeholder={h.searchPlaceholder} defaultValue={defaultValue} />
