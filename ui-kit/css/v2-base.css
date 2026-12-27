@@ -1,0 +1,85 @@
+/* Design system v2 (spec/DESIGN-SYSTEM.md): six type sizes, seven spacings, a 12-column grid.
+   Colours come from tokens.css; this file only adds the v2 roles and scales. Light only. */
+:root {
+  /* §2 Type: two voices, six sizes. --font-display is swapped live by the face switch. */
+  --font-text: "Dastineh Digits", "Vazirmatn", Tahoma, sans-serif;
+  --font-display: "Vazirmatn";
+  --display-weight: 800;
+  --display: "Dastineh Digits", var(--font-display), "Vazirmatn", serif;
+  --fs-display: 40px;
+  --fs-title: 28px;
+  --fs-lead: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-caption: 13px;
+
+  /* §3 Space: 4 · 8 · 16 · 24 · 32 · 64 · 96, nothing in between. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 64px;
+  --sp-7: 96px;
+  --gut: 24px;
+  --pm: 32px;
+  --group: var(--sp-6);
+  --sec: var(--sp-7);
+  --top: var(--sp-6);
+
+  /* §1 Accent: the buyer colour (switched by html[data-tone], default turquoise) and indigo on artist screens.
+     Replaces the old seal red, which read as an error. tokens.css stays untouched; the kit's old pages keep it. */
+  --buy: #0B6870; --buy-dark: #08525A; --buy-tint: #E2F0F0;
+  --accent: var(--buy);
+  --accent-dark: var(--buy-dark);
+  --accent-tint: var(--buy-tint);
+  --r: 8px;
+  --hair: 1px solid var(--sand);
+}
+html[data-tone="clay"] { --buy: #7A563F; --buy-dark: #5C3F2E; --buy-tint: #F3ECE6; }
+html[data-tone="ink"] { --buy: var(--ink); --buy-dark: #3A332E; --buy-tint: #F1EFED; } /* ink: hover is lighter */
+html[data-face="kufi"] { --font-display: "Noto Kufi Arabic"; --display-weight: 700; }
+html[data-face="markazi"] { --font-display: "Markazi Text"; --display-weight: 600; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 400 var(--fs-body) / 1.8 var(--font-text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+svg { flex: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The six sizes. Display voice for H1/H2 only. */
+.t-display, .t-title { font-family: var(--display); font-weight: var(--display-weight); color: var(--ink); }
+.t-display { font-size: var(--fs-display); line-height: 1.25; }
+.t-title { font-size: var(--fs-title); line-height: 1.3; }
+.t-lead { font-size: var(--fs-lead); line-height: 1.6; }
+.t-body { font-size: var(--fs-body); line-height: 1.8; }
+.t-small { font-size: var(--fs-small); line-height: 1.7; }
+.t-caption { font-size: var(--fs-caption); line-height: 1.6; }
+.t-strong { font-weight: 600; }
+.quiet { color: var(--stone); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* §3 Grid: 12 columns, max 1200px, gutter 24 (16), page margin 32 (16). */
+.wrap { width: 100%; max-width: calc(1200px + 2 * var(--pm)); margin-inline: auto; padding-inline: var(--pm); }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); }
+.sub { display: grid; grid-template-columns: subgrid; }
+.c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; }
+.c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c9 { grid-column: span 9; } .c12 { grid-column: 1 / -1; }
+
+/* A screen is a container: phone rules follow its own width, so the 390px frame and a real phone agree. */
+.scr { container: scr / inline-size; background: var(--paper); }
+.scr--sell { --accent: var(--indigo); --accent-dark: var(--indigo-dark); --accent-tint: var(--indigo-tint); }
+@container scr (max-width: 599px) {
+  .scr-in { --fs-display: 28px; --fs-title: 22px; --gut: 16px; --pm: 16px; --group: var(--sp-5); --sec: var(--sp-6); --top: var(--sp-5); }
+  .scr-in .c3, .scr-in .c4, .scr-in .c5, .scr-in .c6, .scr-in .c7, .scr-in .c9 { grid-column: 1 / -1; }
+}
+
+/* Motion (§7): colour and border changes only, quick; photos settle slowly. Reduced motion: none. */
+a, button, .chip, .b, .field input, .seg button { transition: color var(--t-quick), background-color var(--t-quick), border-color var(--t-quick), box-shadow var(--t-quick); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

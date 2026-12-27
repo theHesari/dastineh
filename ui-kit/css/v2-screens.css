@@ -1,0 +1,103 @@
+/* The four screens: hero, margin section, search, product page, sell parts. Every gap is a scale value. */
+
+/* Screens list: full width on desktop, 390px frames side by side in phone mode. */
+.screens { display: grid; gap: var(--sp-7); padding-bottom: var(--sp-7); }
+.screens.is-phone { display: flex; flex-wrap: wrap; align-items: start; gap: var(--sp-6) var(--sp-5); padding-inline: var(--sp-5); }
+.shot { display: grid; gap: var(--sp-2); min-width: 0; }
+.shot__label { padding-inline: var(--sp-5); font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); }
+.shot__label bdi { font-family: ui-monospace, Menlo, monospace; }
+.shot .scr { border-block: 1px solid var(--sand); }
+.is-phone .shot { width: 390px; }
+.is-phone .shot__label { padding-inline: 0; }
+.is-phone .shot .scr { border: 1px solid var(--sand); }
+
+/* Hero: text on 7 columns, the maker's photo on the last 5; first line 64 under the header. */
+.hero { padding-top: var(--top); row-gap: var(--sp-5); align-items: center; }
+.hero__text { display: grid; gap: var(--sp-5); align-content: center; }
+.hero__verse { display: grid; gap: var(--sp-2); }
+.hero__text .srch { max-width: 560px; }
+.hero__photo { grid-column: 8 / span 5; display: grid; gap: var(--sp-2); }
+.hero__photo figcaption, .cap { font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); }
+.hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
+
+/* Margin section: title, lead and «بیشتر ببینید» in the start 3 columns; content on 9, same top line. */
+.ms { padding-top: var(--sec); row-gap: var(--sp-5); align-items: start; }
+.ms__head { display: grid; gap: var(--sp-2); justify-items: start; padding-top: var(--sp-3); border-top: 2px solid var(--ink); position: sticky; top: var(--sp-5); }
+.ms__head .b { margin-top: var(--sp-2); }
+.ms__body { grid-column: span 9; row-gap: var(--sp-6); }
+.ms__body > .c9 { grid-column: 1 / -1; }
+
+/* Occasion tiles: the same frame as a work, the name under it. */
+.tile { display: grid; gap: var(--sp-1); }
+.tile .ph { margin-bottom: var(--sp-2); }
+
+/* Artist line: portrait on 3 columns, the sentence on the next 6. */
+.al { align-items: start; row-gap: var(--sp-4); }
+.al__text { display: grid; gap: var(--sp-4); justify-items: start; padding-top: var(--sp-2); }
+.al__who { display: grid; }
+
+/* Search results */
+.srp { padding-top: 0; }
+.srp__head { display: grid; gap: var(--sp-4); padding-top: var(--sp-5); }
+.srp__filters { display: grid; gap: var(--sp-3); padding-top: var(--sp-5); }
+.srp__count { padding-top: var(--sp-6); padding-bottom: var(--sp-4); border-bottom: var(--hair); margin-bottom: var(--sp-5); display: flex; justify-content: space-between; align-items: center; }
+.grid4 { row-gap: var(--sp-6); }
+.grid4 > .card { grid-column: span 3; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: var(--hair); }
+
+/* Product page: photo 7 │ details 5. */
+.pp { padding-top: var(--sp-5); row-gap: var(--sp-5); align-items: start; }
+.pp__media { display: grid; gap: var(--sp-3); }
+.pp__thumbs { display: flex; gap: var(--sp-2); }
+.pp__thumbs .ph { width: 64px; }
+.pp__thumbs [aria-current] { outline: 1px solid var(--ink); outline-offset: 2px; }
+.pp__info { grid-column: 8 / span 5; display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-5); }
+.pp__head { display: grid; gap: var(--sp-2); }
+.pp__price { font-size: var(--fs-lead); line-height: 1.6; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pp__price small { font-size: var(--fs-caption); font-weight: 400; color: var(--stone); margin-inline-start: var(--sp-1); }
+.pp__badge { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-small); line-height: 1.7; }
+.pp__badge svg { width: 20px; height: 20px; }
+.pp__buy { display: grid; gap: var(--sp-2); justify-items: start; }
+.facts > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--sp-3); padding-block: var(--sp-3); border-bottom: var(--hair); font-size: var(--fs-small); line-height: 1.7; }
+.facts > div:first-child { border-top: var(--hair); }
+.facts dt { color: var(--stone); }
+.maker { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); align-items: start; }
+.maker__id { display: grid; gap: var(--sp-1); }
+.maker p { font-size: var(--fs-small); line-height: 1.7; }
+.report { font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); text-decoration: underline; text-underline-offset: 4px; justify-self: start; }
+
+/* Sell: process steps, makers, plans. */
+.step, .plan, .seller { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-3); border-top: var(--hair); }
+.step__n { font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); font-variant-numeric: tabular-nums; }
+.step h3, .plan h3, .outcome h3 { font-size: var(--fs-body); font-weight: 600; line-height: 1.8; }
+.step p, .outcome p, .plan p { font-size: var(--fs-small); line-height: 1.7; color: var(--stone); }
+.step .pill { justify-self: start; }
+.outcome { display: grid; gap: var(--sp-1); align-content: start; }
+.outcomes { row-gap: var(--sp-2); }
+.outcomes__label { font-size: var(--fs-small); font-weight: 600; line-height: 1.7; }
+.plan { border-top: 2px solid var(--ink); gap: var(--sp-3); }
+.plan .plan__price { color: var(--ink); font-size: var(--fs-lead); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.plan__price small { font-size: var(--fs-caption); color: var(--stone); margin-inline-start: var(--sp-1); }
+.plan .b { justify-self: start; margin-top: var(--sp-2); }
+.plans__note { align-self: end; font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); }
+.seller .ph { margin-bottom: var(--sp-2); }
+
+/* Phones (the screen's own width): one column, title above content, two cards per row. */
+@container scr (max-width: 599px) {
+  .hero__photo { grid-column: 1 / -1; }
+  .hero__text .srch { max-width: none; }
+  .ms__head { position: static; }
+  .ms__body > .card, .ms__body > .tile, .grid4 > .card, .ms__body > .seller { grid-column: span 6; }
+  .ms__body > .step, .ms__body > .plan, .ms__body > .outcome, .ms__body > .plans__note { grid-column: 1 / -1; }
+  .ms__body { grid-column: 1 / -1; row-gap: var(--sp-5); }
+  .pp__info { grid-column: 1 / -1; position: static; }
+  .al__photo { grid-column: span 6; }
+  .srp__count { padding-top: var(--sp-5); }
+  .hd__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hd__switch { display: none; }
+  .ft .c2 { grid-column: span 6; }
+}
+@container scr (min-width: 600px) and (max-width: 1199px) {
+  .grid4 > .card { grid-column: span 4; }
+}
+.c2 { grid-column: span 2; }

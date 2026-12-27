@@ -1,0 +1,44 @@
+/* Buttons (§6): three styles under html[data-btn]. «تیز» (sharp) is the default; «قاب» (frame) and «خط» (line)
+   override it. Every style: 48px, body 600, focus = 2px ink ring 2px off. Accent only through --accent. */
+.b { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: 0 var(--sp-4); border: 1px solid transparent; border-radius: 0; background: none; color: var(--ink); font-size: var(--fs-body); font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.b svg { width: 20px; height: 20px; }
+.b:focus-visible, .b.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.b:disabled { cursor: not-allowed; }
+.b--full { width: 100%; }
+
+/* «تیز»: square corners, solid primary, 1px ink outline secondary, ink text button with an icon. */
+.b--pri { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.b--pri:hover, .b--pri.is-hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.b--sec { border-color: var(--ink); background: var(--paper); }
+.b--sec:hover, .b--sec.is-hover { background: var(--ink); color: var(--paper); }
+.b--txt { padding: 0; border: 0; }
+.b--txt:hover, .b--txt.is-hover { text-decoration: underline; text-underline-offset: 6px; }
+.b--pri:disabled, .b--sec:disabled { background: var(--sand); border-color: var(--sand); color: var(--stone); }
+.b--txt:disabled { color: var(--stone); text-decoration: none; }
+
+/* «قاب»: primary is a 1.5px accent frame with accent text; it fills on hover and focus. Secondary: 1px ink frame. */
+[data-btn="frame"] .b--pri { background: var(--paper); border: 1.5px solid var(--accent); color: var(--accent); }
+[data-btn="frame"] .b--pri:hover, [data-btn="frame"] .b--pri.is-hover,
+[data-btn="frame"] .b--pri:focus-visible, [data-btn="frame"] .b--pri.is-focus { background: var(--accent); color: var(--paper); }
+[data-btn="frame"] .b--pri:disabled { background: var(--paper); border-color: var(--sand); color: var(--stone); }
+[data-btn="frame"] .b--sec:disabled { background: var(--paper); border-color: var(--sand); }
+
+/* «خط»: primary solid with a trailing arrow (points left: the reading direction), 4px corners.
+   Secondary and text buttons become underlined links with an arrow, no box; one with its own icon keeps it. */
+[data-btn="line"] .b--pri { border-radius: 4px; }
+[data-btn="line"] .b--pri > svg { display: none; }
+[data-btn="line"] .b--pri::after,
+[data-btn="line"] .b--sec:not(:has(svg))::after,
+[data-btn="line"] .b--txt:not(:has(svg))::after {
+  content: ""; flex: none; width: 20px; height: 20px; background: currentColor;
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+}
+[data-btn="line"] .b--sec, [data-btn="line"] .b--txt { min-height: 48px; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+[data-btn="line"] .b--sec:hover, [data-btn="line"] .b--sec.is-hover,
+[data-btn="line"] .b--txt:hover, [data-btn="line"] .b--txt.is-hover { background: none; color: var(--ink); text-decoration-thickness: 2px; }
+[data-btn="line"] .b--sec:disabled, [data-btn="line"] .b--txt:disabled { background: none; color: var(--stone); text-decoration-color: var(--sand); }
+:root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5'/%3E%3Cpath d='M11 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+
+/* The search button keeps the pill (owner's pick) in every style; it nests inside the pill box. */
+html .srch .b { border-radius: 999px; }
+html[data-btn="line"] .srch .b--sec { padding-inline: var(--sp-3); }
