@@ -2,11 +2,11 @@ import { ChevronLeftIcon, MoreHorizontalIcon } from "lucide-react";
 import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
-import { uiLabels } from "./labels";
+import { copy } from "@/copy";
 
 // DESIGN-SYSTEM §6: caption, stone, chevron separators, the current item in ink; 32px under the header (page's job).
 // The chevron points along the reading direction: left in RTL (and mirrors to the right in an LTR block).
-function Breadcrumb({ "aria-label": label = uiLabels.breadcrumb, ...props }: ComponentProps<"nav">) {
+function Breadcrumb({ "aria-label": label = copy.ui.breadcrumb, ...props }: ComponentProps<"nav">) {
   return <nav data-slot="breadcrumb" aria-label={label} {...props} />;
 }
 
@@ -39,7 +39,7 @@ function BreadcrumbEllipsis({ className, ...props }: ComponentProps<"span">) {
   return (
     <span data-slot="breadcrumb-ellipsis" className={cn("flex size-6 items-center justify-center", className)} {...props}>
       <MoreHorizontalIcon className="size-4" strokeWidth={1.5} aria-hidden />
-      <span className="sr-only">{uiLabels.more}</span>
+      <span className="sr-only">{copy.ui.more}</span>
     </span>
   );
 }

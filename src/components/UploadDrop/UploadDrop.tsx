@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { copy } from "@/copy";
 import { Icon } from "../Icon/Icon";
-import styles from "./UploadDrop.module.css";
 
 // maxBytes/tooBig: refuse oversized files at once (they would exceed the request limit). chosenName: kept across a server round-trip.
 type Props = {
@@ -24,9 +23,13 @@ export function UploadDrop({ id, label, onFiles, hint, name, error, maxBytes, to
   };
   const shownError = localError ?? (error !== dismissed ? error : undefined);
   return (
-    <div className={styles.wrap}>
+    <div className="group grid gap-1">
       <label
-        className={styles.drop}
+        className={[
+          "grid min-h-35 cursor-pointer place-items-center gap-2 rounded-none border border-dashed border-stone bg-cream p-6",
+          "text-center text-(length:--text-small) text-stone [&_svg]:text-ink",
+          "group-focus-within:outline-2 group-focus-within:outline-offset-2 group-focus-within:outline-ink",
+        ].join(" ")}
         htmlFor={id}
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -48,8 +51,8 @@ export function UploadDrop({ id, label, onFiles, hint, name, error, maxBytes, to
         aria-describedby={shownError ? `${id}-error` : undefined}
         onChange={(e) => pick([...(e.target.files ?? [])], e.target)}
       />
-      {hint && <span className={styles.hint}>{hint}</span>}
-      {shownError && <span id={`${id}-error`} role="alert" className={styles.error}><Icon name="error" size={16} />{shownError}</span>}
+      {hint && <span className="text-(length:--text-caption) text-stone">{hint}</span>}
+      {shownError && <span id={`${id}-error`} role="alert" className="flex items-center gap-1 text-(length:--text-caption) text-error"><Icon name="error" size={16} />{shownError}</span>}
     </div>
   );
 }

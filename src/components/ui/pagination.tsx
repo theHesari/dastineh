@@ -2,12 +2,12 @@ import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-re
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button-variants";
-import { uiLabels } from "./labels";
+import { copy } from "@/copy";
 
 // Page numbers as 48px text buttons; the current page is filled ink with paper digits (a choice, not the accent).
 // «قبلی» sits at the inline start with its chevron pointing there (right in RTL); «بعدی» at the end (left in RTL).
 function Pagination({ className, ...props }: ComponentProps<"nav">) {
-  return <nav data-slot="pagination" aria-label={uiLabels.pages} className={cn("flex w-full justify-center", className)} {...props} />;
+  return <nav data-slot="pagination" aria-label={copy.ui.pages} className={cn("flex w-full justify-center", className)} {...props} />;
 }
 
 function PaginationContent({ className, ...props }: ComponentProps<"ul">) {
@@ -36,7 +36,7 @@ function PaginationLink({ className, isActive, ...props }: PaginationLinkProps) 
   );
 }
 
-function PaginationPrevious({ className, children = uiLabels.pagePrev, ...props }: ComponentProps<"a">) {
+function PaginationPrevious({ className, children = copy.ui.pagePrev, ...props }: ComponentProps<"a">) {
   return (
     <a data-slot="pagination-previous" className={cn(buttonVariants({ variant: "text" }), "gap-1", className)} {...props}>
       <ChevronLeftIcon strokeWidth={1.5} className="rtl:rotate-180" aria-hidden />
@@ -45,7 +45,7 @@ function PaginationPrevious({ className, children = uiLabels.pagePrev, ...props 
   );
 }
 
-function PaginationNext({ className, children = uiLabels.pageNext, ...props }: ComponentProps<"a">) {
+function PaginationNext({ className, children = copy.ui.pageNext, ...props }: ComponentProps<"a">) {
   return (
     <a data-slot="pagination-next" className={cn(buttonVariants({ variant: "text" }), "gap-1", className)} {...props}>
       <span>{children}</span>
@@ -58,7 +58,7 @@ function PaginationEllipsis({ className, ...props }: ComponentProps<"span">) {
   return (
     <span data-slot="pagination-ellipsis" aria-hidden className={cn("flex size-12 items-center justify-center text-stone", className)} {...props}>
       <MoreHorizontalIcon className="size-5" strokeWidth={1.5} />
-      <span className="sr-only">{uiLabels.morePages}</span>
+      <span className="sr-only">{copy.ui.morePages}</span>
     </span>
   );
 }

@@ -1,7 +1,0 @@
-/* States keep their own colour pairs and appear only in messages (DESIGN-SYSTEM §1); square like every panel. */
-.alert { display: flex; gap: var(--s-2); align-items: flex-start; padding: var(--s-4); border-radius: 0; font-size: var(--text-small); line-height: 1.7; }
-.alert svg { margin-top: 3px; }
-.alert strong { display: block; }
-.success { background: var(--success-bg); color: var(--success); }
-.warning { background: var(--warning-bg); color: var(--warning); }
-.error { background: var(--error-bg); color: var(--error); }

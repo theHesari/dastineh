@@ -1,6 +1,0 @@
-/* Ink line drawings; their one detail is a quiet stone, never the accent (DESIGN-SYSTEM §1: accent is for the one action). */
-.art { stroke: var(--ink); }
-.large { width: 140px; height: 140px; }
-.small { width: 88px; height: 88px; }
-.accent { fill: var(--stone); stroke: none; }
-.accentLine { stroke: var(--stone); }

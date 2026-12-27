@@ -1,6 +1,0 @@
-/* DESIGN-SYSTEM §6 band: full-width cream, 64px padding, title + one line + a secondary button; one per page. */
-.band { margin-top: var(--section); padding-block: var(--s-8); background: var(--cream); }
-.inner { display: grid; gap: var(--s-2); justify-items: start; text-align: start; }
-.inner p { max-width: 48ch; }
-.inner a { margin-top: var(--s-4); }
-@media (min-width: 900px) { .inner > * { max-width: calc(50% - var(--gutter) / 2); } }

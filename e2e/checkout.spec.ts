@@ -44,7 +44,7 @@ test("F-09.UC1: signed-out buyer signs in, adds two addresses, picks one, confir
 
   await expect(page.getByTestId("checkout-total")).toHaveText(/۴۸۰٬۰۰۰/);
   await page.getByRole("button", { name: "پرداخت" }).click();
-  const dialog = page.getByRole("dialog", { name: "برویم سراغ پرداخت؟" });
+  const dialog = page.getByRole("alertdialog", { name: "برویم سراغ پرداخت؟" });
   await expect(dialog).toContainText("سارا محمدی");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
@@ -67,10 +67,10 @@ test("deleting an address asks first and shows a toast", async ({ page }) => {
   await fillAddress(page, "رضا کریمی", "شیراز");
   await expect(page.getByRole("radio")).toHaveCount(1);
   await page.getByRole("button", { name: "حذف نشانی رضا کریمی" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "انصراف" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "انصراف" }).click();
   await expect(page.getByRole("radio")).toHaveCount(1);
   await page.getByRole("button", { name: "حذف نشانی رضا کریمی" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "حذف" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "حذف" }).click();
   await expect(page.getByRole("status").filter({ hasText: "نشانی حذف شد." })).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "نام گیرنده" })).toBeVisible();

@@ -72,7 +72,7 @@ test("F-21.R8: a payment received another way is recorded after a confirm, with 
     await page.goto(`${ADMIN}/admin/orders`);
     const row = page.getByRole("row").filter({ has: page.getByRole("cell", { name: fa(o.id), exact: true }) });
     await row.getByRole("button", { name: /^ثبت پرداخت/ }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "بله، ثبت شود" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "بله، ثبت شود" }).click();
     await expect(page.getByRole("status").filter({ hasText: `سفارش ${fa(o.id)}: پرداخت‌شده` })).toBeVisible();
     await expect(row).toContainText("پرداخت‌شده");
   } finally {

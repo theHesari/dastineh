@@ -1,6 +1,0 @@
-/* One tight group, centered: drawing → title and text → actions. */
-.notice { display: grid; justify-items: center; align-content: start; gap: var(--s-5); text-align: center; padding-block: var(--page-top) var(--section); }
-.art { width: min(100%, 360px); height: auto; }
-.text { display: grid; gap: var(--s-2); justify-items: center; }
-.text p { color: var(--stone); max-width: 46ch; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: center; align-items: center; }

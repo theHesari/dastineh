@@ -5,7 +5,7 @@ import { Dialog as SheetPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
-import { uiLabels } from "./labels";
+import { copy } from "@/copy";
 import { descriptionText, headerStack, panel, titleText, veil } from "./overlay-styles";
 
 // Sides are logical: "end" opens from the inline end (the LEFT edge in RTL, where a menu or the basket belongs),
@@ -47,7 +47,7 @@ function SheetContent({
         {children}
         {showCloseButton && (
           <SheetPrimitive.Close asChild>
-            <Button variant="text" size="icon" className="absolute top-2 end-2" aria-label={uiLabels.close}>
+            <Button variant="text" size="icon" className="absolute top-2 end-2" aria-label={copy.ui.close}>
               <XIcon strokeWidth={1.5} aria-hidden />
             </Button>
           </SheetPrimitive.Close>

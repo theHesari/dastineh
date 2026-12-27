@@ -18,7 +18,7 @@ export function Doors() {
       <h1 id="chooser-title" className="visually-hidden">{h.title}</h1>
       {doors.map((door) => (
         <div key={door.side} className={`${styles.door} ${door.side === "artist" ? "side-artist" : ""}`}>
-          <DoorArt side={door.side} size={96} />
+          <DoorArt side={door.side} />
           <blockquote className={styles.verse}>
             <p>{door.verse}</p>
             <cite>{door.poet}</cite>

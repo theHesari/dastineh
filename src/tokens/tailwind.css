@@ -41,6 +41,7 @@
   --color-indigo: var(--indigo);
   --color-indigo-dark: var(--indigo-dark);
   --color-indigo-tint: var(--indigo-tint);
+  --color-clay: var(--clay); /* drawings only */
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
   --color-warning: var(--warning);
@@ -119,6 +120,10 @@
      = steps 1 2 4 6 8 16 24 for p-/m-/gap-/space-; src/components/ui/spacing.test.ts holds ui/ to it. */
   --spacing: 4px;
 }
+
+/* field-control: the text controls inside a wrapper (components/Field). :where() keeps the look at the wrapper's
+   specificity, so a page can still restyle its own control. */
+@custom-variant field-control (& :where(input:not([type="file"]), select, textarea));
 
 /* shadcn parts get a small reset of their own instead of Tailwind's preflight (which would restyle the whole
    site). :where() keeps it at zero specificity, so every utility and every CSS Module still wins. */

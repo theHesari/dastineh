@@ -10,7 +10,7 @@ it("links every step but the last, which is the current page", async () => {
   const { container } = render(<Breadcrumb items={items} />);
   expect(screen.getByRole("navigation", { name: copy.common.breadcrumb })).toBeInTheDocument();
   expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/shop", "/search?category=kitchen"]);
-  expect(screen.getByText("کاسه‌ی سفالی")).toHaveAttribute("aria-current", "page");
+  expect(screen.getByText("کاسه‌ی سفالی").closest("[aria-current]")).toHaveAttribute("aria-current", "page");
   expect(container.querySelectorAll("li[aria-hidden] svg")).toHaveLength(2);
   expect(await violations(container)).toEqual([]);
 });

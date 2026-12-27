@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type Compo
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { useDirection } from "./direction";
-import { uiLabels } from "./labels";
+import { copy } from "@/copy";
 
 // Horizontal product rows (DESIGN-SYSTEM §6 grid gaps): items snap to the inline start, 24px apart; the row scrolls by
 // drag, swipe, the arrow buttons or the keyboard. Direction comes from DirectionProvider, so in RTL the row starts on
@@ -64,7 +64,7 @@ function Carousel({
         data-slot="carousel"
         role="region"
         aria-roledescription="carousel"
-        aria-label={uiLabels.carousel}
+        aria-label={copy.ui.carousel}
         onKeyDownCapture={onKeyDown}
         className={cn("relative flex flex-col gap-4", className)}
         {...props}
@@ -86,13 +86,13 @@ function CarouselContent({ className, ...props }: ComponentProps<"div">) {
 
 // Width per item comes from the row: e.g. className="basis-1/2 md:basis-1/3 lg:basis-1/4" (2 · 3 · 4 cards, §6).
 function CarouselItem({ className, ...props }: ComponentProps<"div">) {
-  return <div role="group" aria-roledescription={uiLabels.slide} data-slot="carousel-item" className={cn("min-w-0 shrink-0 grow-0 basis-full ps-6", className)} {...props} />;
+  return <div role="group" aria-roledescription={copy.ui.slide} data-slot="carousel-item" className={cn("min-w-0 shrink-0 grow-0 basis-full ps-6", className)} {...props} />;
 }
 
 function CarouselPrevious({ className, ...props }: ComponentProps<typeof Button>) {
   const { prev, canPrev } = useCarousel();
   return (
-    <Button data-slot="carousel-previous" variant="secondary" size="icon" aria-label={uiLabels.previous} disabled={!canPrev} onClick={prev} className={className} {...props}>
+    <Button data-slot="carousel-previous" variant="secondary" size="icon" aria-label={copy.ui.previous} disabled={!canPrev} onClick={prev} className={className} {...props}>
       <ChevronLeftIcon strokeWidth={1.5} className="rtl:rotate-180" aria-hidden />
     </Button>
   );
@@ -101,7 +101,7 @@ function CarouselPrevious({ className, ...props }: ComponentProps<typeof Button>
 function CarouselNext({ className, ...props }: ComponentProps<typeof Button>) {
   const { next, canNext } = useCarousel();
   return (
-    <Button data-slot="carousel-next" variant="secondary" size="icon" aria-label={uiLabels.next} disabled={!canNext} onClick={next} className={className} {...props}>
+    <Button data-slot="carousel-next" variant="secondary" size="icon" aria-label={copy.ui.next} disabled={!canNext} onClick={next} className={className} {...props}>
       <ChevronRightIcon strokeWidth={1.5} className="rtl:rotate-180" aria-hidden />
     </Button>
   );

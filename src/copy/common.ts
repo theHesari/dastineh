@@ -23,7 +23,7 @@ export const common = {
   metaSeparator: " · ", // between a maker's name, craft and city — never beside digits (reads as Persian zero)
   artist: { works: (name: string) => `کارهای ${name}`, noWorks: (name: string) => `${name} هنوز کاری منتشر نکرده است.`, browseAll: "دیدن همه‌ی کارها" },
   cart: { added: "به سبد اضافه شد.", view: "دیدن سبد", inBasket: (n: string) => `${n} عدد از این کار در سبد شماست.`, soldOut: "فعلاً موجود نیست", allInBasket: "همه‌ی موجودی در سبد شماست" },
-  feedback: { cancel: "انصراف", close: "بستن پیام" },
+  feedback: { cancel: "انصراف", close: "بستن پیام", region: "پیام‌ها" },
   work: { maker: "هنرمند", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
   // Order statuses, the same words for buyers («حساب من») and the team (admin).
   orderStatus: { awaiting_payment: "در انتظار پرداخت", paid: "پرداخت‌شده", shipped: "ارسال‌شده", delivered: "تحویل‌شده", cancelled: "لغوشده", returned: "مرجوع‌شده" },

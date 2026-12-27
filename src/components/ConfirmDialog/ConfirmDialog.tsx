@@ -1,32 +1,40 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { Button } from "../Button/Button";
-import styles from "./ConfirmDialog.module.css";
+import { AlertDialog as Primitive } from "radix-ui";
+import { useRef, useState } from "react";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogDescription, AlertDialogFooter, AlertDialogOverlay,
+  AlertDialogPortal, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { centered, panel } from "@/components/ui/overlay-styles";
+import { cn } from "@/lib/utils";
 
 type Props = { title: string; body?: string; confirmLabel: string; cancelLabel: string; onAnswer: (ok: boolean) => void };
 
-// Native modal <dialog>: focus is trapped and Escape cancels; focus goes back to whatever opened it.
+// ui/alert-dialog: focus is trapped, Escape and a click on the veil cancel, focus goes back to whatever opened it.
+// The answer button takes the focus first (the question was asked because the person meant to act).
 export function ConfirmDialog({ title, body, confirmLabel, cancelLabel, onAnswer }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    const opener = document.activeElement as HTMLElement | null;
-    if (dialog && !dialog.open) dialog.showModal?.();
-    return () => { dialog?.close?.(); opener?.focus?.(); };
-  }, []);
+  const confirm = useRef<HTMLButtonElement>(null);
+  // Whatever asked the question (no Radix trigger here): focus goes back to it when the dialog leaves.
+  const [opener] = useState(() => (typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null)));
   return (
-    <dialog ref={ref} className={styles.dialog} aria-labelledby="confirm-title" aria-describedby={body ? "confirm-body" : undefined}
-      open={typeof HTMLDialogElement !== "undefined" && !HTMLDialogElement.prototype.showModal ? true : undefined}
-      onCancel={(e) => { e.preventDefault(); onAnswer(false); }}
-      onClick={(e) => e.target === e.currentTarget && onAnswer(false)}>
-      <div className={styles.inner}>
-        <h2 id="confirm-title">{title}</h2>
-        {body && <p id="confirm-body">{body}</p>}
-        <div className={styles.actions}>
-          <Button onClick={() => onAnswer(true)} autoFocus>{confirmLabel}</Button>
-          <Button variant="text" onClick={() => onAnswer(false)}>{cancelLabel}</Button>
-        </div>
-      </div>
-    </dialog>
+    <AlertDialog open onOpenChange={(open) => !open && onAnswer(false)}>
+      <AlertDialogPortal>
+        <AlertDialogOverlay onClick={() => onAnswer(false)} />
+        <Primitive.Content
+          data-slot="alert-dialog-content"
+          className={cn(panel, centered)}
+          {...(body ? {} : { "aria-describedby": undefined })} // no description: say so, rather than point at none
+          onOpenAutoFocus={(e) => { e.preventDefault(); confirm.current?.focus(); }}
+          onCloseAutoFocus={(e) => { e.preventDefault(); opener?.focus(); }}
+        >
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          {body ? <AlertDialogDescription>{body}</AlertDialogDescription> : null}
+          <AlertDialogFooter>
+            <AlertDialogAction ref={confirm} onClick={() => onAnswer(true)}>{confirmLabel}</AlertDialogAction>
+            <AlertDialogCancel onClick={() => onAnswer(false)}>{cancelLabel}</AlertDialogCancel>
+          </AlertDialogFooter>
+        </Primitive.Content>
+      </AlertDialogPortal>
+    </AlertDialog>
   );
 }

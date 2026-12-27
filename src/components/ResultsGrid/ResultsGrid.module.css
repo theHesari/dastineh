@@ -1,9 +1,0 @@
-/* DESIGN-SYSTEM §6: 2 columns on phones, 3 from 900px, 4 from 1200px; 24px gaps; rows start at the start edge. */
-.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: start; }
-@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* fill: inside a margin Section (9 of 12 columns) — three per row from 600px, so cards land on column lines. */
-@media (min-width: 600px) { .grid.fill { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* A card with its action under it (cardAction): the action starts at the card's edge. */
-.cell { display: grid; align-content: start; justify-items: start; gap: var(--s-1); }
-.cell > :first-child { width: 100%; }

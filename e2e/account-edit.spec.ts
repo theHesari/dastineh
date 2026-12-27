@@ -73,10 +73,10 @@ test("F-12.R24: the artist edits a work (prefilled, photo kept) and removes anot
   await expect(main(page).getByLabel("عنوان")).toHaveValue("بشقاب قرمز");
   const url = page.url();
   await main(page).getByRole("button", { name: "حذف این کار" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "انصراف" }).click(); // asked first; nothing happens on cancel
+  await page.getByRole("alertdialog").getByRole("button", { name: "انصراف" }).click(); // asked first; nothing happens on cancel
   await expect(page).toHaveURL(url);
   await main(page).getByRole("button", { name: "حذف این کار" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "بله، حذف شود" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "بله، حذف شود" }).click();
   await expect(page.getByRole("status").filter({ hasText: "کار حذف شد." })).toBeVisible();
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(main(page).getByText("بشقاب قرمز")).toHaveCount(0);

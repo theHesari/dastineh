@@ -58,7 +58,7 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await page.getByRole("textbox", { name: "کد پستی" }).fill("1234567890");
   await page.getByRole("button", { name: "ذخیره‌ی نشانی" }).click();
   await page.getByRole("button", { name: "پرداخت" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "پرداخت" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "پرداخت" }).click();
   await expect(page).toHaveURL(/checkout\/unavailable/);
   await stillAlive(page, "address and pay");
   await page.getByRole("link", { name: "بازگشت به سبد" }).click();
