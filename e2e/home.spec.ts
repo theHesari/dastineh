@@ -29,14 +29,10 @@ test("keyboard reaches both doors with a visible outline", async ({ page }) => {
   }
 });
 
-test("chooser doors are text-and-icon buttons whose icon turns on hover; header shows the seal and the name (DESIGN-SYSTEM §6)", async ({ page }) => {
+test("chooser doors are outline buttons, one per side; header shows the seal and the name (DESIGN-SYSTEM §6)", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('[data-variant^="ghost"]')).toHaveCount(2);
-  const door = page.getByRole("link", { name: copy.home.chooser.buyerDoor });
-  const icon = door.locator("svg");
-  const before = await icon.evaluate((el) => getComputedStyle(el).transform);
-  await door.hover();
-  await expect.poll(() => icon.evaluate((el) => getComputedStyle(el).transform)).not.toBe(before);
+  await expect(page.locator('main [data-variant="secondary"]')).toHaveCount(2);
+  await expect(page.getByRole("link", { name: copy.home.chooser.buyerDoor })).toHaveAttribute("href", /shop/);
   await expect(page.locator("header").getByRole("link", { name: copy.common.name })).toHaveAttribute("href", "/");
   await expect(page.locator("header").getByRole("img", { name: copy.common.name })).toBeVisible();
 });
