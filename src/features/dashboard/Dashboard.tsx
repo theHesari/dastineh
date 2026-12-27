@@ -3,7 +3,7 @@ import { getVerification } from "@/api/verification";
 import { Alert } from "@/components/Alert/Alert";
 import { Button } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
-import { ProductList } from "@/components/ProductList/ProductList";
+import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { copy } from "@/copy";
 import { signOut } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
@@ -43,7 +43,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
           {shown.length > 0 && <Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>}
         </div>
         {shown.length ? (
-          <ProductList works={shown} />
+          <ResultsGrid works={shown} />
         ) : (
           <EmptyState text={hidden.length ? d.allHidden : d.noWorks} actions={<Button variant="artist" href="/dashboard/works/new">{d.newWork}</Button>} />
         )}

@@ -53,26 +53,3 @@ test("crafted URLs render the page, never an error", async ({ page }) => {
     await expect(page.getByRole("searchbox")).toBeVisible();
   }
 });
-
-test("F-05.R17: «پاک کردن فیلترها» appears with a filter on, clears them in place and keeps the search text", async ({ page }) => {
-  await page.goto("/search?q=کاسه");
-  await expect(page.getByRole("link", { name: "پاک کردن فیلترها" })).toHaveCount(0);
-  await page.getByRole("link", { name: "یلدا" }).click();
-  await expect(page).toHaveURL(/occasion=yalda/);
-  await page.evaluate(() => ((window as unknown as { alive: number }).alive = 1));
-  await page.getByRole("link", { name: "پاک کردن فیلترها" }).click();
-  await expect(page).toHaveURL(/\/search\?q=/);
-  await expect(page).not.toHaveURL(/occasion/);
-  await expect(page.getByRole("searchbox")).toHaveValue("کاسه");
-  await expect(page.getByRole("link", { name: "پاک کردن فیلترها" })).toHaveCount(0);
-  expect(await page.evaluate(() => (window as unknown as { alive?: number }).alive)).toBe(1); // no reload
-});
-
-test("F-05.R16: results show three rows' worth, then «کارهای بیشتر» adds the rest in place", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/search");
-  await expect(page.locator(card)).toHaveCount(12);
-  await page.getByRole("button", { name: "کارهای بیشتر" }).click();
-  await expect(page.locator(card)).toHaveCount(21);
-  await expect(page.getByRole("button", { name: "کارهای بیشتر" })).toHaveCount(0);
-});

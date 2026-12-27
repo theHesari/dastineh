@@ -15,7 +15,7 @@ export default function ArtistPage({ params }: { params: Promise<{ id: string }>
   return (
     <>
       <SiteHeader switchLink={{ href: "/go/sell", label: copy.home.switchToSell }} />
-      <main>
+      <main className="container page-center page-pad">
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: "60vh" }} />}>
           <Artist params={params} />
         </Suspense>

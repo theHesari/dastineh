@@ -45,12 +45,6 @@
       </div>
     </a>`;
 
-  // src/components/ProductList (owner, 2026-12-27): 2–3 rows of cards; while there are more, the last row fades into
-  // the page (a soft shadow) and «کارهای بیشتر» adds the next rows in place.
-  const productList = (items, more = true) => `
-    <div class="plist ${more ? "plist--more" : ""}"><div class="strip__grid">${items.map(productCard).join("")}</div>
-      ${more ? `<button type="button" class="btn btn--outline plist__more">${C.landing ? C.landing.loadMore : ""}</button>` : ""}</div>`;
-
   const search = (idSuffix) => `
     <form class="search" role="search" onsubmit="event.preventDefault()">
       <label class="visually-hidden" for="q-${idSuffix}">${C.hero.search}</label>
@@ -62,5 +56,5 @@
   const chips = (items) =>
     `<div class="chips">${items.map((t) => `<button type="button" class="chip" aria-pressed="false">${t}</button>`).join("")}</div>`;
 
-  window.DS.ui = { price, section, badge, verifiedMark, productList, verse, button, lockup, productCard, search, chips };
+  window.DS.ui = { price, section, badge, verifiedMark, verse, button, lockup, productCard, search, chips };
 })();

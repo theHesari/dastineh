@@ -62,18 +62,3 @@
 .ms .terms > h3 { margin: 0; position: static; }
 .ms .plans { margin-top: 0; }
 .frame--phone .lh__photo img { aspect-ratio: 4 / 3; }
-
-/* FilterBar (search) */
-.fbar { display: grid; gap: var(--s-4); justify-items: center; }
-.fbar__price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; }
-.fbar__price .input { width: 8rem; }
-.fbar__clear { color: var(--stone); }
-.fbar__clear svg { width: 18px; height: 18px; }
-.fbar .chip svg { width: 16px; height: 16px; }
-
-/* ArtistProfile (owner, 2026-12-27): the landing hero shape — who, where, the badge and one line beside the workshop. */
-.ph__text { display: grid; gap: var(--s-4); justify-items: start; text-align: start; }
-.ph__text .caption { font-size: var(--text-small); }
-.ph__line { margin: var(--s-4) 0 0; max-width: 26ch; font-size: var(--text-h2); font-weight: 600; line-height: 1.9; color: var(--ink); }
-.story { display: grid; gap: var(--s-4); max-width: 60ch; line-height: 2; }
-.frame--phone .ph__text { justify-items: center; text-align: center; }

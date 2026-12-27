@@ -4,10 +4,8 @@
   const body = `
     <div class="frames">${B.chooser()}</div>
     <div class="frames">${B.shop(false)}</div>
-    <div class="frames">${window.DS.screensSearch.search()}</div>
     <div class="frames">${B.work()}</div>
     <div class="frames frames--phones">${B.shop(true)}${A.artistPage()}</div>
-    <div class="frames">${A.artistPage(false)}</div>
     <div class="frames">${Y.occasion()}</div>
     <div class="frames">${O.cart()}</div>
     <div class="frames">${O.checkout()}</div>

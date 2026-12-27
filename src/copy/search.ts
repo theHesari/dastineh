@@ -8,5 +8,6 @@ export const search = {
   priceMin: "از",
   priceMax: "تا",
   apply: "اعمال فیلترها",
-  clear: "پاک کردن فیلترها",
+  prev: "صفحه‌ی قبل",
+  next: "صفحه‌ی بعد",
 } as const;

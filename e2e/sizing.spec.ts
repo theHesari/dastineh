@@ -12,7 +12,7 @@ for (const [width, height] of sizes) {
 
   for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
     // Landing heroes put the verse beside the photo on wide screens (F-02.R1a); they centre only when stacked.
-    if (width >= 900 && (path === "/shop" || path === "/sell" || path.startsWith("/artists"))) continue;
+    if (width >= 900 && (path === "/shop" || path === "/sell")) continue;
     test(`${path} content is centered at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
@@ -58,7 +58,7 @@ for (const path of ["/shop", "/sell"]) {
 test("wide screens keep a section's title in the margin while its content scrolls (Brand §8.1)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await page.goto("/shop");
-  const title = page.getByRole("heading", { level: 2, name: "بر اساس نوع کار" });
+  const title = page.getByRole("heading", { level: 2, name: "تازه از کارگاه‌ها" });
   const section = page.locator("section", { has: title });
   await section.scrollIntoViewIfNeeded();
   const top = (await section.boundingBox())!.y;
@@ -66,7 +66,6 @@ test("wide screens keep a section's title in the margin while its content scroll
   await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(top + 600);
   await expect(title).toBeInViewport();
   await expect(section.getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
-  await expect(page.locator("#works").getByRole("button", { name: "کارهای بیشتر" })).toBeVisible(); // product lists load more in place
 });
 
 test("/shop sections come in order: fresh works, occasions, types, an artist, tell us, the makers band", async ({ page }) => {

@@ -5,7 +5,7 @@ import { searchWorks } from "@/api/works";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { LinkChips } from "@/components/LinkChips/LinkChips";
 import { OccasionArt } from "@/components/OccasionArt/OccasionArt";
-import { ProductList } from "@/components/ProductList/ProductList";
+import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { Verse } from "@/components/Verse/Verse";
 import { copy } from "@/copy";
 import { SiteHeader } from "@/features/cart/SiteHeader";
@@ -25,7 +25,7 @@ async function Occasion({ params }: { params: Params }) {
       <h1 className={verse ? "visually-hidden" : undefined}>{occasion.name}</h1>
       {verse && <Verse text={verse.text} poet={verse.poet} mode="hero" />}
       {works.length ? (
-        <ProductList works={works} />
+        <ResultsGrid works={works} />
       ) : (
         <EmptyState text={copy.occasions.empty} actions={<LinkChips id="occ-others" label={copy.occasions.others} chips={others} />} />
       )}

@@ -4,7 +4,7 @@ import { listOccasions } from "@/api/taxonomy";
 import { ArtistLine } from "@/components/ArtistLine/ArtistLine";
 import { CategoryTiles } from "@/components/CategoryTiles/CategoryTiles";
 import { OccasionTiles } from "@/components/OccasionTiles/OccasionTiles";
-import { ProductList } from "@/components/ProductList/ProductList";
+import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { Section } from "@/components/Section/Section";
 import { copy } from "@/copy";
 import { searchHref } from "@/lib/searchHref";
@@ -14,8 +14,8 @@ const s = h.sections;
 
 // F-02.R9–R12, F-03: the data-backed landing sections, each streamed in its own Suspense boundary by the page.
 export async function FreshSection() {
-  const works = await listRecentWorks(18);
-  return <Section id="works" title={h.strip} sub={s.fresh}><ProductList works={works} rows={6} fill /></Section>;
+  const works = await listRecentWorks(6);
+  return <Section id="works" title={h.strip} sub={s.fresh} more={{ href: "/search", label: h.more }}><ResultsGrid works={works} fill /></Section>;
 }
 
 export async function OccasionsSection() {
@@ -51,5 +51,5 @@ export async function ArtistSection({ side, index }: { side: "buy" | "sell"; ind
 export async function heroMaker(index: number) {
   const makers = await listMakers(4);
   const m = makers[index % Math.max(1, makers.length)];
-  return m?.artist.photoUrl ? { href: `/artists/${m.artist.id}`, src: m.artist.photoUrl, caption: h.hands(m.artist.name, m.artist.craft, m.artist.city) } : null;
+  return m?.artist.photoUrl ? { href: `/artists/${m.artist.id}`, photo: m.artist.photoUrl, caption: h.hands(m.artist.name, m.artist.craft, m.artist.city) } : null;
 }

@@ -32,7 +32,7 @@
 
   const strip = (count, title = C.strip) => `
     <section class="strip"><h2>${title}</h2>
-      ${U.productList(window.DS.data.products.slice(0, count))}
+      <div class="strip__grid">${window.DS.data.products.slice(0, count).map(U.productCard).join("")}</div>
     </section>`;
 
   window.DS.shell = { header, frame, stepper, strip };
