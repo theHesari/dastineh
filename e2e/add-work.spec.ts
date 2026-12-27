@@ -17,7 +17,7 @@ test("F-11.UC2: required fields publish; the work shows in search and on the art
   await page.getByLabel("جنس").fill("سرامیک");
   await page.getByLabel("هدیه").check();
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R4)
+  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R15)
   await page.goto("/search?q=گلدان سرامیکی");
   const card = page.locator('a[href^="/works/"]:visible');
   await expect(card).toHaveCount(1);
@@ -61,5 +61,5 @@ test("a server-side error keeps what the artist entered, photo included", async 
   await expect(page.getByLabel("قیمت (تومان)")).toHaveValue(/۲۵۰/);
   await page.getByLabel("نوع کار").selectOption("kitchen");
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R4)
+  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R15)
 });

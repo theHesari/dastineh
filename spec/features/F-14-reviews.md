@@ -1,6 +1,6 @@
 # F-14 Reviews
 
-**Status:** blocked — needs online payment and delivered orders (v1 creates no orders); no review code, table or copy exists · **Phase:** after payments · **Depends on:** F-09, F-10, F-16 · **Used by:** F-06, F-07
+**Status:** blocked — needs online payment and delivered orders (orders are recorded as awaiting payment, F-09.R12; the team can mark one «تحویل‌شده» in the admin, F-21.R8, but nothing offers a review); no review code, table or copy exists · **Phase:** after payments · **Depends on:** F-09, F-10, F-16 · **Used by:** F-06, F-07
 
 ## 1. Summary
 After an order is delivered, the buyer can say what they thought of the work. The prompt asks what they liked as well as what could be better, so reviews help other buyers and are fair to the artist. It builds trust on both sides.
@@ -46,4 +46,4 @@ None yet; the prompt is only in Brand Spec §3, not in `src/copy`. New copy need
 - How is the buyer reminded to review without spam (one message? none?)
 
 ## 10. Decisions and implementation notes
-- Blocked: v1 creates no orders (Product Spec §E.4, F-09.R3), and delivery depends on F-16, so reviews can only start once payments go live. Nothing is built.
+- Blocked: v1 records orders as «در انتظار پرداخت» (F-09.R12) but takes no payment (Product Spec §E.4), and real delivery depends on F-16, so reviews can only start once payments go live. Nothing is built. (changed 2026-12-27: orders are now recorded; the `delivered` status exists in `orders.status`, set by the team by hand)

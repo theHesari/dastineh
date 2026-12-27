@@ -3,7 +3,7 @@
 > How the product must behave technically: non-functional requirements and architecture decisions. No implementation details.
 > What we build: [Product Spec](PRODUCT-SPEC.md). Identity: [Brand Spec](BRAND-SPEC.md).
 
-Status: draft v0.2 · Last updated: 2026-12-26
+Status: draft v0.2 · Last updated: 2026-12-27
 
 Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision says otherwise, **MAY** = optional.
 
@@ -40,7 +40,7 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 2. One-time codes (5 digits, stored hashed) MUST expire (≤ 2 minutes) and be rate-limited per number and per IP (at most 3 codes per number per 10 minutes and 10 per IP per hour; a new code cancels the previous one). Each guess claims an attempt atomically (5 per code) and wrong guesses are capped per number across codes (10 per hour). The client IP comes from the rightmost `X-Forwarded-For` entry only when `TRUST_PROXY=1` (deployed behind our own proxy); otherwise the header is ignored.
    - Post-sign-in redirects accept only same-site paths (no control characters or backslashes; origin re-checked).
    - Sessions last 30 days: an `httpOnly`, `SameSite=Lax` cookie (`Secure` in production) whose token is stored only as a hash.
-3. Personal data (phone, address, payout details) MUST be visible only to the owner and, where needed for an order, to the other party of that order. Every address query is scoped to the signed-in owner; an id from another account is simply not found (up to 10 addresses per user).
+3. Personal data (phone, address, payout details) MUST be visible only to the owner and, where needed for an order, to the other party of that order, and to the Dastineh team in the admin app (users, artists and orders lists show phone numbers; orders show the delivery city) (changed 2026-12-27: the admin app shows phones to the team). Every address query is scoped to the signed-in owner; an id from another account is simply not found (up to 10 addresses per user).
 4. Payout details MUST be stored encrypted and never shown in full after entry.
 5. Uploaded images MUST be validated (type, size) and stripped of location metadata. Work photos (2026-12-25): up to 8 MB and 40 megapixels; the real format is checked (JPEG, PNG or WebP, not the claimed type); sharp rotates, resizes to fit 1600px and re-encodes to WebP, which drops EXIF/GPS. Files go to local `uploads/` (`UPLOAD_DIR`) under random names and are served at `/media/<uuid>.webp`, which accepts no other name. Local disk is a shortcut: move to the Iranian cloud's object storage before launch.
 
@@ -48,7 +48,7 @@ Wording: **MUST** = required, **SHOULD** = expected unless a recorded decision s
 1. Products MUST NOT be publicly listed until they pass the publishing rules (required fields present). Verification («دست‌ساز تأییدشده») is a separate, admin-granted status.
 2. Listing reports MUST be queued for admin review with the reporter's reason. The team can dismiss a report or hide the work; a hidden work is not public anywhere.
 3. No ad or paid-placement system exists in v1.
-4. Team role (2026-12-26): the Dastineh team is users with `role = 'team'`, granted with `npm run team:add -- <mobile>` to someone who has signed in once. For anyone else, `/team/*` answers exactly like a missing page (404 status and body): checked in the request proxy and again on each team page.
+4. Team role (2026-12-26): the Dastineh team is users with `role = 'team'`, granted with `npm run team:add -- <mobile>` to someone who has signed in once. The team works in the admin app at `/admin/*` (F-21; `/team` is gone). On the public port `/admin` and `/team` answer exactly like a missing page (404 status and body); on the admin port a signed-out visitor (or an expired session) is sent to `/sign-in?next=…` and a signed-in non-team user gets the missing page. Checked in the request proxy and again on each admin page (`requireTeam`) (changed 2026-12-27: /team → /admin).
 
 ## 7. Tech Stack & Architecture
 Decisions (one line each, with reason):
@@ -84,14 +84,14 @@ Decisions (one line each, with reason):
 7. **Currently switched off** (2026-12-25, owner testing): the redirect runs only when `REMEMBER_PATH=on`. The cookie is still set. Turn on before launch.
 
 ## 10. Navigation without full page loads
-1. No click on any link or button may reload the whole page (owner request, 2026-12-25). Internal links MUST use `next/link`; GET forms (search, filters) MUST use `next/form`; writes go through Server Actions or TanStack Query mutations.
+1. No click on any link or button may reload the whole page (owner request, 2026-12-25). Internal links MUST use `next/link`; GET forms (search, filters) MUST use `next/form` (on `/search` they are intercepted and update in place, §10.6); writes go through Server Actions or TanStack Query mutations.
 2. Pages stay server-rendered (fast first load, readable by search engines); only navigation and updates happen in the browser.
 3. Guarded by `e2e/no-reload.spec.ts`, which walks the buyer and artist journeys and fails on any full page load.
 4. **Cache Components** (2026-12-25): `cacheComponents` and `partialPrefetching` are on in `next.config.ts`. Each page is a prerendered shell; runtime data (session, cookies, database reads) renders inside `<Suspense>` with a fallback that keeps the layout's height.
 5. Server Actions accept bodies up to 9 MB, so a work photo (8 MB) and its fields fit (§5.5).
 6. Only opening a work animates (React `<ViewTransition>`, React 19.3, no Next flag since 16.3): card links carry `transitionTypes={["open-work"]}`; card and product photos share the name `work-<id>` (`share="morph"`, `default="none"`); CSS fades the old root only for that type, and every other page change has no animation. A capture click listener (`src/features/works/opening.ts`, Zustand) remembers the card's loaded photo so the product page's Suspense fallback and the photo slot can show it at once; `RevealDetails` sits directly inside the Suspense boundary (React animates `enter` only on the outermost new element). One element per page per name: card grids set `morph`, secondary lists do not. `/search` updates in place (F-05.R15): `history.pushState` + `useSearchParams` + TanStack Query over the `loadSearch` Server Action.
 
-7. **Admin app** (F-21): the same build served a second time with `ADMIN_SITE=on` (`npm run admin` on 3001 in development, `npm run admin:start` in production; e2e starts both on 3100 and 3101). `src/proxy.ts` (now on every page, never on assets) keeps `/admin` off the public port and everything but `/admin` and `/sign-in` off the admin port; development uses a separate `distDir` (`.next-admin`) because two `next dev` servers cannot share one.
+7. **Admin app** (F-21): the same build served a second time with `ADMIN_SITE=on`. Scripts (`package.json`): `npm run dev` (public site, 3000, `DEV_OTP=on`), `npm run admin` (admin, 3001, `DEV_OTP=on`), `npm run start` / `npm run admin:start` (production, 3000 / 3001 from one `next build`); e2e builds once and starts the public site on 3100 and the admin on 3101 (`playwright.config.ts`). `src/proxy.ts` runs on every page (matcher excludes `_next/`, `media/`, `samples/`, `illustrations/`, `icon.svg`, `favicon.ico`): on the admin port `/sign-in` passes, `/admin/*` needs a team session (§6.4) and every other path redirects to `/admin`; on the public port `/admin` and `/team` are not found. Links from the admin to public pages (an artist, a work) use `NEXT_PUBLIC_SITE_URL` (`src/lib/publicUrl.ts`, default `http://localhost:3000`; e2e sets `http://localhost:3100`), set at build time. Development uses a separate `distDir` (`.next-admin`) because two `next dev` servers cannot share one. Other scripts: `npm run db:reset` (rebuild and seed the dev database, `scripts/db.mts`), `npm run team:add -- <mobile>` (§6.4).
 
 ## 11. Data model and migrations
 1. The schema is plain SQL in `db/migrations`, applied in order; `npm run db:reset` rebuilds and seeds the development database.
@@ -101,8 +101,8 @@ Decisions (one line each, with reason):
    - `004_addresses` — delivery addresses per user (10-digit postal code).
    - `005_artist_story` — artist photo; the story is at most 1,200 characters.
    - `006_wishes` — buyers' requests (F-02.R13) and artists' questions (F-03.R14), `kind` `wish`|`question`: text 2–300 characters, optional mobile `09xxxxxxxxx`, anonymous requester id (capped at five a day), closed by the team (`done_at`).
-   - `007_orders` — artist plan (`studio`|`pro`); orders (status `awaiting_payment`, `paid`, `shipped`, `delivered`, `cancelled`, `returned`; the delivery address copied in; total in Toman) and order lines (work, artist, title, price, quantity 1–99, commission percent as it was).
-2. Sample data (development and tests only, 2026-12-26): fictional artists and their stories with Unsplash photos in `public/samples/`, credited in `public/samples/CREDITS.md`. Seeding is idempotent.
+   - `007_orders` — `artists.plan` (`studio`|`pro`, default `studio`); `orders` (buyer, status `awaiting_payment` by default, `paid`, `shipped`, `delivered`, `cancelled`, `returned`; the delivery address copied in; total in Toman ≥ 0; `created_at`, `paid_at` (set when payment is recorded), `updated_at`) and `order_items` (work and artist kept as `set null` if deleted, title, price > 0, quantity 1–99, `commission_pct` as it was: Studio 10, Pro 4, `src/lib/plans.ts`). An order is written when the buyer presses «پرداخت» (`placeOrder`, `src/api/orders.ts`; Product Spec §E.3).
+2. Sample data (development and tests only, 2026-12-26): fictional artists and their stories with Unsplash photos in `public/samples/`, credited in `public/samples/CREDITS.md`. Seeding is idempotent. Sample business data (F-21.R11, 2026-12-27): `seed()` ends with `seedBusiness()` (`src/db/seedBusiness.ts`, data in `src/db/sample/business.ts`): artist plans, sample buyers, orders across all statuses over recent weeks, open verifications, reports and wishes. It runs on every reset (`npm run db:reset`, the e2e global setup, the Vitest global setup) and only when `orders` is empty.
 
 ## Open Questions
 - Iranian cloud provider (ArvanCloud, Liara, …).

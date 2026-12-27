@@ -3,7 +3,7 @@ import styles from "./WeekChart.module.css";
 
 type Props = { label: string; series: { name: string; values: number[] }[]; weeks: string[] };
 
-// F-21.R5: weekly bars, one group per week (RTL: newest at the start side), with a legend and a table for screen readers.
+// F-21.R5: weekly bars, one group per week (RTL: oldest at the start side, time runs toward the end), with a legend and a table for screen readers.
 export function WeekChart({ label, series, weeks }: Props) {
   const max = Math.max(1, ...series.flatMap((s) => s.values));
   const groupW = 560 / weeks.length, barW = Math.min(18, (groupW - 12) / series.length);

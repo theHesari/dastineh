@@ -59,4 +59,4 @@ A page for each active seasonal occasion (یلدا، نوروز، هدیه) at `
 - هدیه is treated like the other occasions: on by default, and the team can switch it off (F-18).
 - (changed 2026-12-26) Every occasion now has its own verse (Yalda: Hafez 183; gift: Saadi, Golestan preface), not Nowruz only; copy pinned in `src/copy/copy.test.ts`.
 - Concept line art (pomegranate, sabzeh, gift box) in `ink` with `seal` as the single accent, 140px, until the illustrator's files arrive.
-- `home.hero.occasions` (a fixed list of names) is no longer used by any screen; names come from the database.
+- (changed 2026-12-27) Occasion names always come from the database; there is no fixed list of names in copy.

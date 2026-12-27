@@ -6,6 +6,7 @@ import { SESSION_COOKIE } from "@/lib/sessionCookie";
 
 const ADMIN = process.env.ADMIN_SITE === "on"; // F-21.R1: the admin app is the same code on its own port
 
+const under = (path: string, base: string) => path === base || path.startsWith(`${base}/`);
 const notFound = (request: NextRequest) => NextResponse.rewrite(new URL("/_team-not-found", request.url));
 
 // Who is asking: no live session (none, or expired) → "signed-out"; signed in → whether they are on the team.
@@ -20,8 +21,8 @@ async function visitor(request: NextRequest): Promise<"signed-out" | "team" | "o
 // sign-in itself is allowed; every other page leads to the admin home.
 async function adminSite(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (pathname.startsWith("/sign-in")) return NextResponse.next();
-  if (!pathname.startsWith("/admin")) return NextResponse.redirect(new URL("/admin", request.url));
+  if (pathname === "/sign-in") return NextResponse.next();
+  if (!under(pathname, "/admin")) return NextResponse.redirect(new URL("/admin", request.url));
   const who = await visitor(request);
   if (who === "team") return NextResponse.next();
   if (who === "signed-out") return NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(pathname + search)}`, request.url));
@@ -33,7 +34,7 @@ async function adminSite(request: NextRequest) {
 export async function proxy(request: NextRequest) {
   if (ADMIN) return adminSite(request);
   const { pathname } = request.nextUrl;
-  if (pathname.startsWith("/admin") || pathname.startsWith("/team")) return notFound(request);
+  if (under(pathname, "/admin") || under(pathname, "/team")) return notFound(request);
   if (pathname !== "/" || process.env.REMEMBER_PATH !== "on") return NextResponse.next();
   const path = request.cookies.get(PATH_COOKIE)?.value;
   return isUserPath(path) ? NextResponse.redirect(new URL(`/${path}`, request.url), 307) : NextResponse.next();

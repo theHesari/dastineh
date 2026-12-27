@@ -17,5 +17,24 @@ it("records an order from the buyer's own address with database prices and the a
   expect(items.find((i) => i.work_id === "kilim")?.pct).toBe(4); // Narges is on the Pro plan
   expect(o.total).toBe(items.reduce((t, i) => t + i.price * i.qty, 0));
   expect(await placeOrder(u.id, "not-my-address", [{ id: "bowl", qty: 1 }])).toBeNull();
+  // The same basket pressed again reuses the open order (no duplicates).
+  expect(await placeOrder(u.id, a.id, [{ id: "kilim", qty: 1 }, { id: "bowl", qty: 2 }])).toBe(id);
+  await sql`delete from users where id = ${u.id}`;
+});
+
+it("recording a payment takes the pieces out of stock, and refuses when a work no longer has enough (F-21.R8)", async () => {
+  const { setOrderStatus } = await import("./adminLists");
+  const [u] = await sql`insert into users (phone, name) values ('09139990002', 'خریدار ۲') on conflict (phone) do update set name = excluded.name returning id`;
+  const [a] = await sql`insert into addresses (user_id, recipient, phone, province, city, street, postal_code)
+    values (${u.id}, 'خریدار', '09139990002', 'تهران', 'تهران', 'خیابان ۲', '1234567890') returning id`;
+  const [{ stock }] = await sql`select stock from works where id = 'jug'`;
+  const id = (await placeOrder(u.id, a.id, [{ id: "jug", qty: 1 }]))!;
+  expect(await setOrderStatus(id, "awaiting_payment", "paid")).toBe(true);
+  expect((await sql`select stock from works where id = 'jug'`)[0].stock).toBe(stock - 1);
+  const other = (await placeOrder(u.id, a.id, [{ id: "jug", qty: stock }]))!;
+  await sql`update works set stock = 0 where id = 'jug'`;
+  expect(await setOrderStatus(other, "awaiting_payment", "paid")).toBe(false);
+  expect((await sql`select status from orders where id = ${other}`)[0].status).toBe("awaiting_payment");
+  await sql`update works set stock = ${stock} where id = 'jug'`;
   await sql`delete from users where id = ${u.id}`;
 });

@@ -20,7 +20,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 ## 4. Requirements
 - **F-11.R1** Sign-up MUST ask only for mobile number, verification code and name; the name is asked only after a correct code for a new number (Product Spec §C.2).
 - **F-11.R2** After a correct code, a new artist MUST land on the story step (R14) and then the first-work screen, with no other step between (changed 2026-12-26: owner request; replaces "directly on the first-work screen").
-- **F-11.R3** The first-work screen MUST be titled «اولین کارتان را بگذارید».
+- **F-11.R3** The first-work screen MUST be titled «اولین کارتان را بگذارید» (sub «فقط چهار مورد لازم است…»); once the artist has a work, the same screen is titled «کار تازه بگذارید» (sub `artist.form.subMore`). (changed 2026-12-27: second title for later works)
 - **F-11.R4** Required fields MUST be one photo, a title, a price and a category chosen from the fixed category list; with these present the artist MUST be able to publish.
 - **F-11.R5** All other fields MUST be optional, marked «(اختیاری)», and fillable later.
 - **F-11.R6** Price input MUST accept Persian, Arabic-Indic or Latin digits, with or without separators, show the value as Toman with Persian digits on blur, and show the price error otherwise (`PriceInput`).
@@ -36,8 +36,9 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - **F-11.R16** When publishing fails on any field, the form MUST keep what the artist entered, including an already accepted photo, so nothing is typed or uploaded twice.
 - **F-11.R17** A photo over 8 MB MUST be refused in the browser, before upload, with the size error.
 - **F-11.R18** Field limits: title ≤ 120 characters, description ≤ 2,000, materials, dimensions and alt text ≤ 200. Stock is 1 when left empty. Occasions are checkboxes from the occasion list, including occasions the team has switched off (F-18).
-- **F-11.R19** Both screens MUST require sign-in (signed-out visitors go to sign-in and come back). The artist profile is created on first visit, and the artist always comes from the session, never from the form.
+- **F-11.R19** Both screens MUST require sign-in (signed-out visitors go to `/sign-in?next=…&side=artist` and come back). Opening `/dashboard/about` does not create the artist profile — saving the story does (`saveAbout` → `ensureArtist`), so a buyer who looks and leaves stays a buyer; `/dashboard/works/new` redirects to `/dashboard/about` until there is a story. The artist always comes from the session, never from the form. (changed 2026-12-27: profile created on first save, not on first visit)
 - **F-11.R20** Stock is optional (empty means one piece); anything other than a whole number 0–999 is refused with «موجودی را با یک عدد بین ۰ تا ۹۹۹ بنویسید.» and the optional section opens to show it — never silently replaced (Phase 7). Test: `validate.test.ts`.
+- **F-11.R21** Picking a new photo MUST clear the server's earlier photo error under the field (`UploadDrop`), and a photo accepted on an earlier failed attempt is reused only if it is one of our own `/media/<uuid>.webp` files that still exists.
 
 ## 5. Use cases
 - **F-11.UC1 (was UC-3)** Given a new visitor taps the "start selling" button, When they enter their phone, the verification code and their name, Then they tell their story (craft, city, a few sentences) and land on "add your first work".
@@ -58,11 +59,14 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - [x] F-11.R15: toast after saving, then the first-work screen (`e2e/onboarding.spec.ts`, `e2e/dashboard.spec.ts`).
 - [x] F-11.R16: a server-side error keeps the entered values and photo (`e2e/add-work.spec.ts`).
 - [x] F-11.R17: oversized photo refused right away (`e2e/add-work.spec.ts`).
-- [ ] F-11.R18, R19: field limits, stock default, sign-in redirect (no dedicated test).
+- [ ] F-11.R18: field limits, stock default (not covered by a test).
+- [x] F-11.R19: opening the story step keeps a buyer a buyer (`e2e/dashboard.spec.ts`, «F-11.R19: opening the story step…»); signed-out → sign-in with `side=artist` (`e2e/onboarding.spec.ts`); [ ] `/dashboard/works/new` → `/dashboard/about` without a story (not covered by a test).
+- [x] F-11.R3: «اولین کارتان را بگذارید» for the first work (`e2e/onboarding.spec.ts`), «کار تازه بگذارید» once there are works (`e2e/dashboard.spec.ts`).
+- [ ] F-11.R21: a new pick clears the server photo error (not covered by a test).
 - [x] axe clean on `/dashboard/works/new` and `/dashboard/about` (`e2e/a11y.spec.ts`).
 
 ## 7. Copy keys
-`artist.form.*` (title, sub, photo, upload, chosen, photoHint, itemTitle, itemTitlePh, price, pricePlaceholder, priceError, category, categoryPh, more, optional, description, materials, dimensions, stock, occasions, alt, altHint, errors.*), `artist.alerts.success`, `common.buttons.publish`, `home.hero.startSelling`, `about.*` (title, sub, craft, craftPh, city, bio, bioHint, continue, save, saved, errors.*). Not used by the code: `artist.alerts.warning` (blurry photo), `artist.alerts.error`, `artist.form.moreBody`, `about.errors.city.required`. New copy still needed (translation-quality review): photo tips.
+`artist.form.*` (title, sub, titleMore, subMore, photo, upload, chosen, photoHint, itemTitle, itemTitlePh, price, pricePlaceholder, priceError, category, categoryPh, more, optional, description, materials, dimensions, stock, occasions, alt, altHint, errors.*), `artist.alerts.success`, `common.buttons.publish`, `home.hero.startSelling`, `about.*` (title, sub, craft, craftPh, city, bio, bioHint, continue, save, saved, errors.*). Not used by the code: `artist.alerts.warning` (blurry photo), `artist.alerts.error`, `artist.form.moreBody`, `about.errors.city.required`. New copy still needed (translation-quality review): photo tips.
 
 ## 8. References
 - Product Spec §C.1–§C.4, §C.6, UC-3, UC-4, Anti-goals · Brand Spec §3 (first product CTA, buttons), §8.1 (form spacing), §10, §11, §12 (kit screens «از هنرتان بگویید», «اولین کار») · Technical Spec §2.6, §5.5, §6.1.
@@ -75,7 +79,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - Blur detection: `artist.alerts.warning` exists but nothing uses it. Keep the copy for a later check, or drop it?
 
 ## 10. Decisions and implementation notes
-- The artist profile is created when a signed-in user opens the story step or the first-work screen (`ensureArtist`); craft and story are filled in the story step, city is optional.
+- (changed 2026-12-27) The artist profile is created when the story is first saved (`saveAbout` → `ensureArtist`; publishing a work also calls `ensureArtist`); opening the story step creates nothing. Craft and story are filled in the story step, city is optional.
 - Category is a fixed list (`listCategories`), not free text; `artist.form.categoryPh` is «انتخاب کنید».
 - Optional set: description, materials, dimensions, stock, occasions, photo alt text (answers the Product Spec §C.4 question; F-06 shows materials and dimensions).
 - One photo per work for now: JPEG/PNG/WebP up to 8 MB and 40 megapixels, real format checked, re-encoded to WebP (max 1600px) which drops EXIF/GPS; stored on local disk (`uploads/`, served at `/media/<uuid>.webp`) until object storage is chosen.

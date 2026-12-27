@@ -8,13 +8,13 @@ Anyone who suspects a work isn't handmade can report it from the product page in
 ## 2. Definitions
 - **report** — a user's flag on one listing, with the reporter's reason; stored with the work, the reason, an anonymous reporter id and the time (`reports`).
 - **reason** — one choice from a fixed list of three: «کار کارخانه‌ای است، نه دست‌ساز» (`factory`)، «از جای دیگری خریده شده و دوباره فروخته می‌شود» (`resold`)، «عکس یا توضیحش گمراه‌کننده است» (`misleading`).
-- **report queue** — the list of open reports reviewed by the Dastineh team (F-18, `/team/reports`).
+- **report queue** — the list of open reports reviewed by the Dastineh team (F-18, `/admin/reports` on the admin app, F-21).
 - **report link** — «این کار دست‌ساز نیست؟ گزارش بدهید».
 - **reporter id** — a random id in the httpOnly cookie `dastineh_rid` (one year); not linked to an account.
 
 ## 3. Users and entry points
 - Anyone, signed in or not (Product §D.3; UC-6 names buyers), from the report link on the product page (F-06).
-- The Dastineh team, from the report queue (F-18).
+- The Dastineh team, from the report queue `/admin/reports` (F-18); hiding a work from the admin «کارها» list also closes its open reports (F-21.R9).
 
 ## 4. Requirements
 - **F-15.R1** A listing's product page MUST offer the report link «این کار دست‌ساز نیست؟ گزارش بدهید».
@@ -33,19 +33,20 @@ Anyone who suspects a work isn't handmade can report it from the product page in
 - **F-15.UC2** Given a buyer who already reported a work, When they send again (or double-tap «فرستادن گزارش»), Then only one report is stored.
 
 ## 6. Acceptance criteria
-- [ ] F-15.R1, R4: report link present on the product page in text style (e2e). One primary on the product page is checked in `e2e/work.spec.ts`.
+- [x] F-15.R1: the report link is on the product page (`e2e/report.spec.ts` opens it); [ ] R4 text style (not covered by a test). One primary on the product page is checked in `e2e/work.spec.ts`.
 - [x] F-15.R2, R7, R8 (sent), UC1, UC2: one reason, sent once, confirmation shown (`e2e/report.spec.ts`).
 - [x] F-15.R3, R7: one stored report per work and reporter; unknown works and reasons refused; the three reasons (`src/api/reports.test.ts`).
-- [ ] F-15.R5: axe clean with the report form open, and keyboard-only report (e2e).
-- [ ] F-15.R8 (failed message) (test).
-- [x] F-15.R9: the work stays public until the team dismisses or hides it (`e2e/team-reports.spec.ts`).
+- [ ] F-15.R5: axe clean with the report form open, and keyboard-only report (not covered by a test).
+- [ ] F-15.R8 (failed message) (not covered by a test).
+- [ ] F-15.R9: the work stays public while reported and after a dismissal (not covered by a test — `e2e/team-reports.spec.ts` checks hiding takes it off the site and «بستن گزارش» clears the row, not that the work is still public).
+- [x] F-15.R10: a hidden work takes no new reports (`src/api/reports.test.ts`).
 
 ## 7. Copy keys
 `report.link`, `report.legend`, `report.reasons.factory`, `report.reasons.resold`, `report.reasons.misleading`, `report.send`, `report.sent`, `report.failed` (`src/copy/report.ts`).
 
 ## 8. References
 - Product Spec §D.3, UC-6, Principle 2 · Brand Spec §3 (report link) · Technical Spec §5.3, §6.2 · Plan "Later phases", Phase 2.
-- Code: `src/features/report/ReportListing.tsx`, `src/features/report/actions.ts`, `src/api/reports.ts`, `src/app/works/[id]/page.tsx`, `src/copy/report.ts`; queue in `src/api/teamReports.ts` (F-18).
+- Code: `src/features/report/ReportListing.tsx`, `src/features/report/actions.ts`, `src/api/reports.ts`, `src/app/works/[id]/page.tsx`, `src/copy/report.ts`; queue in `src/api/teamReports.ts`, `src/app/admin/reports/page.tsx`, `src/features/team/ReportTables.tsx` (F-18); open-report count on the admin overview (F-21.R4).
 - Migrations: `db/migrations/001_catalog.sql` (`reports`), `db/migrations/003_team.sql` (`resolved_at`, `resolution`).
 
 ## 9. Open questions

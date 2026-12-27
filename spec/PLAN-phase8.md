@@ -1,10 +1,16 @@
 # Phase 8 Implementation Plan — Polish: motion, shop sections, search, badge, drawings
 
-**Status:** built on `phase8-polish` (second round, owner's picks from the UI kit 2026-12-27), waiting for the owner's look before merge.
+**Status:** built on `phase8-polish` (2026-12-27), not yet merged into `main`. Rounds:
+- Polish (round one): hover zoom, page transitions, fuller /shop, search box, seal-only card badge, chooser drawings, wish form — `7950037`; search filters update in place, only opening a work animates, kit options — `8c2bdc0`.
+- Owner's picks: verified icon, hands hero, margin sections, artist line, inline request box on /shop and /sell — `4be0415`.
+- Product lists loading more in place (ProductList) — `4660ddc`, reverted at the owner's request — `19976d2`; the search pager stays.
+- «حساب من» rebuilt from kit pieces (`AccountHead`, owner's pick الف) — `29b5292`.
+- Admin app (F-21) on its own port: kit drafts `cfe25b6`; overview, orders, artists, works, users and team queues, orders recorded at checkout (`007_orders`), sample business data — `8340e54`; e2e and kit fixes `6499ae7`; admin copy review `12c2a89`.
+- Audit fixes: round 1 (kit covers every page; checkout keeps the buyer when an order isn't saved; admin sign-in for expired sessions) — `9843e3d`; round 2 (buyer, artist and admin journeys, every action) — `c933f9c`.
 
 **Goal (owner, 2026-12-26):** the UI felt raw. Asked for: zoom on hover in product lists, smooth transitions, a fuller `/shop` banner, small drawings on the buy/sell chooser, a better search button, more home sections (clusters, an artist intro, "tell us what you couldn't find"), and the card badge without its text in a different colour. A first demo with tile patterns and load animations was declined ("a BIG NO"), so this phase keeps motion to hover, focus and page changes, and uses no patterns.
 
-**Spec:** F-02.R1a–R1b, R8–R14; F-01.R12; F-05.R14; F-06.R16; F-13.R14; F-18.R17; Brand §6, §8, §8.1 `/shop`, §9 (arch frame, drawings, motion), §12; Technical §10.6, §11 (`006_wishes`).
+**Spec:** F-02.R1a–R1b, R8–R14; F-01.R12; F-05.R14; F-06.R16; F-13.R14; F-18.R17; Brand §6, §8, §8.1 `/shop`, §9 (margin section, drawings, motion), §12; Technical §10.6, §11 (`006_wishes`).
 
 ## Owner's picks (2026-12-27, from the kit options)
 - Badge: a simple rosette-tick icon after the maker's name — not the seal ("using the logo misleads").
@@ -21,7 +27,7 @@
 - **Badge on cards:** the seal mark alone (24px, red) on a white round chip; on product and artist pages a white chip with a sand border.
 - **Chooser drawings:** one 112px line drawing per door, in the occasion-art hand.
 - **Sections:** fresh works → occasions → types → one artist (cream) → wish form → makers band (indigo-tint).
-- **Wish form:** text + optional mobile, five a day per anonymous cookie; the team reads them at `/team/wishes`.
+- **Wish form:** text + optional mobile, five a day per anonymous cookie; the team reads them in the admin app («پیام‌ها», F-21).
 - **Motion:** hover zoom 106% over 0.7s, page crossfade 0.25s, card → product photo morph 0.45s (React View Transitions). No load animations, nothing loops; reduced motion turns it off.
 
 ## Tasks

@@ -15,6 +15,7 @@ const s = h.sections;
 // F-02.R9–R12, F-03: the data-backed landing sections, each streamed in its own Suspense boundary by the page.
 export async function FreshSection() {
   const works = await listRecentWorks(6);
+  if (!works.length) return null;
   return <Section id="works" title={h.strip} sub={s.fresh} more={{ href: "/search", label: h.more }}><ResultsGrid works={works} fill /></Section>;
 }
 

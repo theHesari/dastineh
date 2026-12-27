@@ -22,6 +22,13 @@ export async function placeOrder(userId: string, addressId: string, raw: unknown
   });
   if (!items.length) return null;
   const total = items.reduce((n, i) => n + i.price * i.qty, 0);
+  // Pressing «پرداخت» again for the same basket (back from the payment page, a double tap) reuses the open order.
+  const key = items.map((i) => `${i.work_id}:${i.qty}`).sort().join(",");
+  const [open] = await sql<{ id: number }[]>`select o.id from orders o where o.user_id = ${userId} and o.status = 'awaiting_payment'
+    and o.created_at > now() - interval '1 day'
+    and (select string_agg(i.work_id || ':' || i.qty, ',' order by i.work_id || ':' || i.qty) from order_items i where i.order_id = o.id) = ${key}
+    order by o.created_at desc limit 1`;
+  if (open) return open.id;
   return sql.begin(async (tx) => {
     const [o] = await tx<{ id: number }[]>`insert into orders ${sql({ user_id: userId, ...address, total })} returning id`;
     for (const i of items) await tx`insert into order_items ${sql({ order_id: o.id, ...i })}`;

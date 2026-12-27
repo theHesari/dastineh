@@ -20,11 +20,11 @@ The root page asks one thing — buy or sell — with two equal, quiet doors. Ch
 - **F-01.R3** `/go/shop` and `/go/sell` MUST set `dastineh_path` (value `shop`|`sell`, Max-Age one year, SameSite=Lax, Path=/, Secure in production) and redirect 303 to the landing.
 - **F-01.R4** `/go/<anything else>` MUST redirect 303 to `/` without setting the cookie.
 - **F-01.R5** When remembering is on, `/` MUST redirect 307 to the remembered landing (`src/proxy.ts`); a missing or invalid cookie value MUST show the chooser.
-- **F-01.R6** Only `/` is redirected (proxy matcher `/`, plus `/team/*` for F-18); `/shop` and `/sell` asked for directly MUST always render.
+- **F-01.R6** Only `/` is redirected to a landing; `/shop` and `/sell` asked for directly MUST always render. The proxy runs on every page (matcher excludes `_next/`, `media/`, `samples/`, `illustrations/`, `icon.svg`, `favicon.ico`); on the public port it also answers `/admin` and `/team` as not found (F-21.R1). (changed 2026-12-27: matcher was `/` plus `/team/*`; the team pages moved to the admin app.)
 - **F-01.R7** Links to `/go/*` (doors and header switch links) MUST NOT be prefetched.
 - **F-01.R8** Remembering is switched on by `REMEMBER_PATH=on` (currently off for owner testing; MUST be on at launch). The e2e server runs with it on.
 - **F-01.R9** The chooser has no filled primary buttons: both doors are ghost buttons (Brand Spec §8 design update). (changed 2026-12-26: was "the only screen with two primary buttons"; the quieter chooser dropped the filled primaries.)
-- **F-01.R10** The page has a visually hidden H1 («دستینه، کار دست، با امضای سازنده‌اش»); the header shows the seal only, with no switch link.
+- **F-01.R10** The page has a visually hidden H1 («دستینه، کار دست، با امضای سازنده‌اش»); the header shows the seal (no written name) with the cart and account links, and no switch link. (changed 2026-12-27: named the cart and account links the header always carries.)
 - **F-01.R11** Both doors MUST be reachable by keyboard with a visible focus outline; the door icon turns on hover.
 - **F-01.R12** (Phase 8) Each door opens with a small line drawing (112px, decorative, `aria-hidden`) in the occasion-art hand (Brand §9): buyer — a glazed jar with a seal-red tag; artist — a pot rising on the wheel with indigo lines of motion (`DoorArt`).
 
@@ -38,7 +38,7 @@ The root page asks one thing — buy or sell — with two equal, quiet doors. Ch
 - [ ] F-01.R12: door drawings (visual check).
 - [x] F-01.R1, R9: two ghost doors, no `primary` and no `artist` button on `/` (`e2e/home.spec.ts`, `e2e/landings.spec.ts`); both doors in view at 1280px and buyer first at 390px (`e2e/home.spec.ts`).
 - [x] F-01.R2: doors reach the viewport bottom at 390 / 768 / 1920px (`e2e/sizing.spec.ts`).
-- [x] F-01.R3–R6: proxy and `/go` unit tests, incl. remembering off and the proxy matcher (`src/lib/path.test.ts`).
+- [x] F-01.R3–R6: proxy and `/go` unit tests, incl. remembering off, `/admin` and `/team` not found on the public port, and the matcher skipping assets (`src/lib/path.test.ts`).
 - [x] F-01.R6, UC1–UC4: `e2e/landings.spec.ts`.
 - [x] F-01.R7: UC1/UC2 e2e fail if prefetch is turned back on (`e2e/landings.spec.ts`).
 - [x] F-01.R10, R11: header shows the seal only; icon turns on hover; keyboard focus outline (`e2e/home.spec.ts`).

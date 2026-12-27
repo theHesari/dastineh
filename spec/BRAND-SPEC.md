@@ -3,7 +3,7 @@
 > The single source of truth for Dastineh's identity: idea, character, voice, poetry, color, logo, type and graphic elements.
 > Design elements and components (next phase) MUST follow this document. Product scope: [Product Spec](PRODUCT-SPEC.md).
 
-Status: draft v0.1 (approved direction) · Last updated: 2026-12-26
+Status: draft v0.1 (approved direction) · Last updated: 2026-12-27
 
 ---
 
@@ -204,11 +204,11 @@ White space is a primary design material.
 - Design update (owner, 2026-12-26):
   - Header shows the seal only (home link), not the full logo.
   - Ghost button: text + icon, no border or fill, the icon turns 45° on hover; seal text for buyers, indigo for artists. The chooser doors use it (no filled primaries on the chooser) with smaller type and more white space.
-  - Product lists read from the right (start-aligned text); the verified badge sits on the photo's top-left corner.
+  - Product lists read from the right (start-aligned text); on cards the verified badge is the rosette-tick icon inline after the maker's name, never on the photo (changed 2026-12-27, F-13.R7: the photo-corner badge is gone); product and artist pages show the icon with its words.
   - Digits use IBM Plex Sans Arabic (digit code points only, `Dastineh Digits`); text stays Vazirmatn.
-  - `/shop` hero starts at `--page-top` (verse, search, one chip row, arch shelf) and is followed by landing sections (F-02.R9). (changed 2026-12-26, Phase 8: was half a page of white space before the verse.)
-  - Product page follows Trouva's framework: photos | details side by side on wide screens, both sticky so the shorter column stays still while the longer scrolls; stacked on phones.
-- Content is centered on the page's center line, like the chooser (owner request, 2026-12-25): headings, heroes, chips, filters, card grids (centered columns, so short rows sit in the middle) and the product page (one centered column, max 640px). Form fields and cart lines stay start-aligned for reading, inside a centered block.
+  - `/shop` hero (`LandingHero`) starts at `--page-top`: verse, search and one chip row beside a maker's photo, followed by landing sections (F-02.R9). (changed 2026-12-26, Phase 8: was half a page of white space before the verse; changed 2026-12-27: the arch shelf was declined and removed.)
+  - Product page follows Trouva's framework: photo 7fr │ details 5fr side by side from 900px, both sticky so the shorter column stays still while the longer scrolls; stacked on phones (§8.1).
+- Content is centered on the page's center line, like the chooser (owner request, 2026-12-25): headings, heroes, chips, filters, card grids (centered columns, so short rows sit in the middle). The product page, landing sections, the account page and the admin app are start-aligned (changed 2026-12-27: the product page is two columns, 7fr │ 5fr, not one centred column). Form fields and cart lines stay start-aligned for reading, inside a centered block.
 - Phone header stays one row: brand line hidden, cart and sign-in as icons with hidden labels.
 - Product grids: 2 columns mobile, 3–4 desktop — never dense.
 - One primary action per screen, placed where the eye ends (RTL: bottom/left on forms per platform convention, full-width on mobile).
@@ -233,17 +233,21 @@ Every value below is a token from `src/tokens/tokens.css`; the UI kit (§12) and
 | Chooser `/` | Two doors fill the screen below the header ★; each: verse (H3 size) → ghost button, 24px apart; 96px air top and bottom on wide screens. |
 | Buyer landing `/shop` | Hero (`LandingHero`): `--page-top` ★, text 6fr │ photo 5fr with 64px between (wide; photo 4:5, caption 13px), stacked on phones (photo 4:3); verse → search (max 560px) → chip row, 32px apart; 48px under. Then margin sections (`Section`): title column 3fr │ content 9fr, 64px between, title sticky 32px from the top with a 2px `ink` rule above it; `--section` above each; 32px from content to «بیشتر ببینید». Fresh works: three equal columns. Artist line: quote at H1 size, 26ch, 48px air to the caption. Request box max 560px. Band: `--section` above, 64px padding. |
 | Artist landing `/sell` | Same as `/shop` (F-03.R7–R9): `LandingHero` with the indigo action, then margin sections — process (three 56px icons, a dashed rule, two outcomes), reasons (three columns), terms (two plan cards, label 12rem │ text rows), the artist line, the question box — and the `seal-tint` buyer band. |
+| Search `/search` | `--page-top` ★, centred column (`.page-center`), `--stack` between groups: search box (`SearchBar`, max 640px, 56px tall, pill, clearable) → filters (`FilterBar`: chip rows max 760px, 16px apart; price fields 8rem, 44px) → result count (caption) → `ResultsGrid` (2 columns on phones; from 640px columns 180–264px, centred) → `Pager`. While new results load the old ones dim to 55% (no blank state). Empty: `EmptyState` with occasion chips. |
+| Occasion `/occasions/[slug]` | `--page-top` ★, centred column, `--stack` between: `OccasionArt` (140px line drawing) → verse (H1 size, line-height 1.6) or the name as H1 → `ResultsGrid`; empty: `EmptyState` with chips to the other occasions. |
 | Product `/works/[id]` | `--page-top` ★; photo 7fr │ details 5fr with 64px between (wide), both sticky; details max 480px, groups 32px apart; stacked on phones with 48px between. |
 | Artist page `/artists/[id]` | `--page-top` ★; centred head (112px photo, name, craft · city, badge), the story (max 60ch, line-height 2), then works; each block separated by `--stack` and a rule. |
 | Basket `/cart` | `--page-top` ★; one list (max 800px), 24px row padding, 72px photo; summary row under it. |
 | Checkout `/checkout` | `--page-top` ★; address 3fr │ order card 2fr (max 960px, `--stack` between), card sticky, 24px padding. |
+| Account `/dashboard` («حساب من») | `AccountHead`: `--page-top` above, 32px under, 72px photo (12px corners; `cream` icon box when none), name (H1) and craft · city with the badge, actions at the inline end (phones: the primary full-width, the page link and «خروج» sharing the next row), a 1px rule under. Then margin sections (`Section`, as on `/shop`): artist — works (three equal columns, `ResultsGrid fill`), story, verification, «سفارش‌های من» (if any), orders and earnings («به‌زودی»); buyer — «سفارش‌های من» (if any), basket, then the `indigo-tint` band to `/go/sell` (`SideBand`, 64px padding). `OrderList` rows: 16px padding, `sand` rule, total and a status pill (third 9rem column from 640px). |
+| Admin `/admin/*` (F-21) | `AdminShell`: phones — a `cream` top bar (brand, a horizontally scrolling nav of 44px links) over the work area; from 900px a 240px sticky `cream` side column (brand, nav, sign-out) with a 1px rule. Work area: 32px padding on phones (16px gutter at the sides), 48px from 900px, 64px under; groups 48px apart. Overview: title and period switch (segmented, 40px) → `Ledger` (2 columns; 6 from 1100px) → action list │ weekly chart (`WeekChart`) side by side from 1100px (5fr │ 7fr, 64px) → activity. Lists: search box (max 420px, 48px pill) → `DataTable` (small text, 12px cells, sortable headers 44px, scrolls sideways when narrow), status pills, text-button actions. Ink and paper only; `seal` only in the brand mark. |
 | Forms (`/sign-in`, `/dashboard/about`, `/dashboard/works/new`) | `--page-top` ★; one column max 560px, fields 24px apart, primary centred. |
 | System pages (404, error, payment unavailable) | `--page-top` ★; drawing → title → text → actions, 16px apart. |
 
 ## 9. Graphic elements
 
 - **Signature stroke:** the tail of the wordmark's stroke, used as a thin divider or underline accent — sparingly.
-- **Seal:** the verified badge and small markers of trust.
+- **Seal:** the brand mark (header home link, favicon). The verified badge is a rosette-tick icon, not the seal (F-13.R14).
 - **Icons:** thin (1.5px) rounded line icons, `ink` or `stone`; filled only for selected state.
 - **Corners:** 8px for inputs and buttons, 12px for cards. Soft, not bubbly.
 - **Shadows:** none or one very soft elevation for overlays; prefer borders in `dust`.
@@ -271,25 +275,37 @@ Every journey is as short as it can be. One goal and one primary action per scre
 
 `ui-kit/` is the prototype of the built site, not a separate design: it uses the same tokens (`ui-kit/css/tokens.css` = `src/tokens/tokens.css`), the same copy and sample data, and one screen per built page. Each kit screen is named after the component that builds it.
 
-| Kit screen | Route | Built by |
+| Kit screen (frame label) | Route | Built by |
 |---|---|---|
-| صفحه‌ی آغاز | `/` | `ChooserDoors`, `DoorArt` |
-| خرید (desktop, phone) | `/shop` | `LandingHero`, `SearchBar`, `Section`, `ResultsGrid`, `OccasionTiles`, `CategoryTiles`, `ArtistLine`, `WishForm`, `SideBand` |
-| صفحه‌ی کار | `/works/[id]` | `WorkDetail`, `AddToCart`, `ArtistCard` |
-| صفحه‌ی هنرمند | `/artists/[id]` | `ArtistProfile` |
-| سبد خرید | `/cart` | `CartView`, `CartLine` |
-| تحویل و پرداخت | `/checkout` | `CheckoutFlow`, `AddressPicker` |
-| پرداخت | `/checkout/unavailable` | system page |
-| فروش | `/sell` | `LandingHero`, `Section`, `SellProcess`, `SellReasons`, `SellTerms`, `ArtistLine`, `WishForm`, `SideBand` |
-| از هنرتان بگویید | `/dashboard/about` | `AboutForm` |
-| اولین کار | `/dashboard/works/new` | `WorkForm` |
-| مناسبت | `/occasions/[slug]` | `OccasionArt`, `Verse`, `ResultsGrid` |
-| سبد خالی | `/cart` (empty) | `EmptyState` |
-| پیدا نشد | 404 | `Notice` (lost) |
-| خطا | `error.tsx` | `ErrorNotice` (spill) |
-| حساب من (artist, buyer) | `/dashboard` | `AccountHead`, `Section`, `ResultsGrid`, `AboutPanel`, `VerificationPanel`, `SideBand` |
-| تیم | `/team/*` | `TeamNav`, `DataTable`, `WishTable` |
-| حالت‌ها و بازخورد (kit section) | — | field focus, select (`controls.css`), `QuantityStepper`, `Toaster`, `ConfirmDialog`, address card, card hover zoom |
+| صفحه‌ی آغاز (desktop) | `/` | `ChooserDoors`, `DoorArt` |
+| خرید (desktop, phone) | `/shop` | `ShopHeroBlock` → `LandingHero`, `SearchBar`, `ShopChips`; `LandingSections` → `Section`, `ResultsGrid`, `OccasionTiles`, `CategoryTiles`, `ArtistLine`, `WishForm`, `SideBand` |
+| جست‌وجو (page 2, desktop) | `/search` | `SearchView` → `SearchBar`, `FilterBar`, `ResultsGrid`, `Pager` |
+| جست‌وجو · بدون نتیجه (phone) | `/search` | `EmptyState`, `LinkChips` |
+| صفحه‌ی کار (desktop; phone with the report form) | `/works/[id]` | `WorkDetail`, `AddToCart`, `ArtistCard`, `VerifiedBadge`, `ReportListing` |
+| صفحه‌ی هنرمند (phone; phone without works) | `/artists/[id]` | `ArtistProfile`, `ResultsGrid`, `EmptyState` |
+| مناسبت (desktop; phone without works) | `/occasions/[slug]` | `OccasionArt`, `Verse`, `ResultsGrid`, `EmptyState`, `LinkChips` |
+| سبد خرید | `/cart` | `CartView`, `CartLine`, `QuantityStepper` |
+| تحویل و پرداخت (saved addresses; new address) + summary states (prices failed, paying) | `/checkout` | `CheckoutFlow`, `AddressPicker`, `AddressForm`, `Alert` |
+| سبد خالی (phone) | `/cart` (empty) | `EmptyState` |
+| پیدا نشد (phone) | 404 | `Notice` (lost) |
+| پرداخت | `/checkout/unavailable` | `Notice` (waiting) |
+| خطا (phone) | `error.tsx` | `ErrorNotice` (spill) |
+| ورود: شماره، کد، شماره‌ی تازه، خطا (phone) | `/sign-in` | `SignInFlow`, `Field` |
+| فروش (desktop) | `/sell` | `SellHeroBlock` → `LandingHero`; `Section`, `SellProcess`, `SellReasons`, `SellTerms`, `ArtistLine`, `WishForm` (question), `SideBand` |
+| از هنرتان بگویید (phone) | `/dashboard/about` | `AboutForm`, `Field` |
+| اولین کار; کار تازه (phone) | `/dashboard/works/new` | `WorkForm`, `UploadDrop`, `PriceInput`, `OptionalFields` |
+| حساب من · هنرمند (desktop) | `/dashboard` | `Dashboard` → `AccountHead`, `VerifiedBadge`, `Section`, `ResultsGrid`, `AboutPanel`, `VerificationPanel`, `OrderList` |
+| حساب من · خریدار (desktop) | `/dashboard` | `Dashboard` → `AccountHead`, `OrderList`, `Section`, `SideBand` |
+| مدیریت · نمای کلی | `/admin` | `AdminShell`, `Overview` → `Ledger`, `WeekChart` |
+| مدیریت · سفارش‌ها (list, confirm and toast, empty) | `/admin/orders` | `AdminShell`, `OrdersTable` → `SearchTable`, `DataTable`; `ConfirmDialog`, `Toaster`; `EmptyState` |
+| مدیریت · هنرمندان | `/admin/artists` | `AdminShell`, `CatalogTables` (`ArtistsTable`) → `SearchTable`, `DataTable` |
+| مدیریت · کارها | `/admin/works` | `AdminShell`, `CatalogTables` (`WorksTable`) → `SearchTable`, `DataTable` |
+| مدیریت · کاربران | `/admin/users` | `AdminShell`, `UsersTable` → `SearchTable`, `DataTable` |
+| مدیریت · درخواست‌های تأیید | `/admin/verifications` | `AdminShell`, `VerificationTable` → `DataTable` |
+| مدیریت · گزارش‌ها | `/admin/reports` | `AdminShell`, `ReportTables` → `DataTable` |
+| مدیریت · پیام‌ها | `/admin/messages` | `AdminShell`, `WishTable` → `DataTable` |
+| مدیریت · مناسبت‌ها و پیشنهادها | `/admin/occasions` | `AdminShell`, `CurationTables` → `DataTable` |
+| حالت‌ها و بازخورد (kit section) | — | verification panel states, `WorkDetailSkeleton` (with and without photo), field focus, select (`controls.css`), `QuantityStepper`, `Toaster` (desktop, phone), `ConfirmDialog`, address card, card hover zoom |
 
 Rules: a page change that moves, adds or removes a block updates its kit screen in the same change; a page with no kit screen gets one before it ships; tokens are edited in `src/tokens/tokens.css` and copied to the kit.
 
