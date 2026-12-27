@@ -18,13 +18,13 @@ export const about = {
   edit: "ویرایش معرفی",
   // F-12.R23: the same form when editing, with the name and the photo buyers see.
   editTitle: "ویرایش معرفی",
-  editSub: "نام، عکس، هنر و داستانتان؛ خریدارها همین‌ها را در صفحه‌تان می‌بینند.",
+  editSub: "نام، عکس، هنر و داستان خودتان را این‌جا تغییر دهید؛ خریدارها همین‌ها را در صفحه‌تان می‌بینند.",
   name: "نام",
   photo: "عکس شما یا کارگاهتان",
-  photoHint: "عکسی روشن و مربع بهتر دیده می‌شود. JPG، PNG یا WebP، تا ۸ مگابایت.",
+  photoHint: "عکس روشن و مربعی بهتر دیده می‌شود. JPG، PNG یا WebP، تا ۸ مگابایت.",
   currentPhoto: "عکس فعلی",
   removePhoto: "برداشتن عکس",
-  nameErrors: { required: "نامتان را بنویسید.", long: "نام را کوتاه‌تر بنویسید؛ تا ۶۰ حرف." },
+  nameErrors: { required: "نامتان را بنویسید.", long: "نامتان را کوتاه‌تر بنویسید؛ تا ۶۰ حرف." },
   heading: (name: string) => `درباره‌ی ${name}`,
   readMore: (name: string) => `بیشتر درباره‌ی ${name}`,
 } as const;
