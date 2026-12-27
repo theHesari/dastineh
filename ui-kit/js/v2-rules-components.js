@@ -58,11 +58,14 @@
       ${state(K.cardStates[2], P.card(C.v2.extra[2]))}
     </div>`);
 
+  // The scrolling row (js/v2-row.js): the same component the screens use, in a 9-column frame (3.5 cards).
+  const rail = () => spec(K.rail, `<div class="scr spec-frame"><div class="scr-in">${P.rowSection(C.landing.buy.fresh, D.products.slice(0, 7).map((p) => P.card(p)).join(""), { more: C.landing.more })}</div></div>`);
+
   const pills = () => spec(K.pills, `<div class="states">${K.pillText.map(([tone, t]) => P.pill(tone, t)).join("")}</div>`);
 
   const band = () => spec(K.band, `<div class="scr spec-frame"><div class="scr-in">${P.band(C.landing.buy.band)}</div></div>`);
 
-  const all = () => P.section(R.partsHead, [headers, crumbs, buttons, field, search, chips, cards, pills, band].map((f) => f()).join(""), { cls: "rules-ms" });
+  const all = () => P.section(R.partsHead, [headers, crumbs, buttons, field, search, chips, cards, rail, pills, band].map((f) => f()).join(""), { cls: "rules-ms" });
 
   window.DS.v2rules.components = all;
 })();

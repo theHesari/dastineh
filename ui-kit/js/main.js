@@ -1,10 +1,10 @@
-/* Boot: the kit header with the link to the rules sheet, then the rules (the same sections as v2.html, from
+/* Boot: the kit header with the link to the rules sheet, then the owner's open options (js/options.js), then the rules (the same sections as v2.html, from
    js/v2-rules*.js), the foundations, components, states and every screen, into #kit. */
 (function () {
   const { copy: C, ui: U, icons: I, v2rules: R } = window.DS;
   const K = C.kit;
 
-  const nav = Object.entries(K.nav).map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
+  const nav = [["options", C.options.nav], ...Object.entries(K.nav)].map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
 
   const top = `
     <header class="kit-top">
@@ -22,7 +22,7 @@
     </section>`;
 
   document.getElementById("kit").innerHTML =
-    top + `<main>${rules}${window.DS.foundations()}${window.DS.components()}${window.DS.states()}${window.DS.screens()}</main>`;
+    top + `<main>${window.DS.options()}${rules}${window.DS.foundations()}${window.DS.components()}${window.DS.states()}${window.DS.screens()}</main>`;
 
   // Chips toggle their pressed state so the selected style can be tried; demo links go nowhere.
   document.addEventListener("click", (e) => {

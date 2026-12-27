@@ -36,7 +36,7 @@
 
   document.getElementById("v2").innerHTML = strip + rules + screens;
 
-  const setView = (v) => { document.querySelector(".screens").classList.toggle("is-phone", v === "phone"); write(VIEW, v); };
+  const setView = (v) => { document.querySelector(".screens").classList.toggle("is-phone", v === "phone"); write(VIEW, v); P.railRefresh(); };
   document.querySelectorAll("[data-seg]").forEach((group) => group.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]");
     if (!b) return;

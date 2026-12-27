@@ -43,7 +43,7 @@
           </div>
         </article>
       </div>
-      ${P.section(V.fromArtist, [D.products[4], V.extra[2]].map((w) => P.card(w, "c3")).join(""), { more: V.more })}`;
+      ${P.rowSection(V.fromArtist, [D.products[4], V.maryamMore[0], V.extra[2], V.maryamMore[1]].map((w) => P.card(w)).join(""), { more: V.more })}`;
     return P.screen(report ? C.flows.labels.workReport : V.labels.work, "buy", `${P.header("buy", { current: 2, cart: 2 })}${body}${P.footer()}`, kind);
   };
 

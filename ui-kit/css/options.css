@@ -1,0 +1,80 @@
+/* «گزینه‌ها برای انتخاب» (phase 9 options). Proposed colours for option 1 live here until one is picked; then they
+   move to tokens.css. Everything else is the system's own tokens and scale. */
+:root { --clay: #B8875F; --saffron: #D9A441; }
+
+/* Option blocks: a group title, then each option's letter, name, one line, and its screens. */
+.opt-group { display: grid; gap: var(--sp-3); }
+.opt-group .kit-group { margin: var(--sp-6) 0 0; }
+.opt-lead { max-width: 72ch; }
+.opt { display: grid; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 2px solid var(--ink); }
+.opt__head { display: grid; gap: var(--sp-2); max-width: 80ch; }
+.opt__head h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3); }
+.opt__letter { display: inline-grid; place-items: center; min-width: 64px; height: 40px; padding-inline: var(--sp-2); background: var(--ink); color: var(--paper); font-size: var(--fs-lead); }
+.opt__pad { height: var(--sp-6); }
+
+/* The comparison table: one row per hand, five drawings each. */
+.ocmp { display: grid; gap: var(--sp-3); }
+.ocmp__grid { display: grid; border-top: var(--hair); overflow-x: auto; }
+.ocmp__row { display: grid; grid-template-columns: 4rem repeat(5, minmax(112px, 1fr)); gap: var(--sp-3); align-items: center; padding-block: var(--sp-2); border-bottom: var(--hair); }
+.ocmp__row > span { display: grid; justify-items: center; }
+.ocmp__row > span:first-child { justify-items: start; }
+
+/* Drawings: tiles hold the 88px drawing in the 4:5 cream frame, centred. */
+.oart { display: block; flex: none; }
+.ph--art { display: grid; place-items: center; }
+.oart--tile { width: 88px; height: 88px; }
+
+/* Option 2: the coloured band (the page's one band). tint = side tint with paper panels; deep = side colour, paper text. */
+.oband { margin-top: var(--sec); padding-block: var(--sp-7); }
+.oband .ms { padding-top: 0; }
+.oband--tint { background: var(--accent-tint); }
+.oband--tint .opanel { background: var(--paper); padding: var(--sp-4); border-top: 0; }
+.oband--deep { background: var(--accent); color: var(--paper); }
+.oband--deep .t-title, .oband--deep .plan .plan__price, .oband--deep .t-body.t-strong { color: var(--paper); }
+.oband--deep .quiet, .oband--deep .plan p, .oband--deep .plans__note, .oband--deep small, .oband--deep .t-caption { color: var(--accent-tint); }
+.oband--deep .ms__head { border-top-color: var(--paper); }
+.oband--deep .opanel { padding: var(--sp-4); border: 1px solid rgb(255 255 255 / 0.4); border-top: 2px solid var(--paper); }
+.oband--deep .b--sec { background: transparent; border-color: var(--paper); color: var(--paper); }
+.oband--deep .b--sec:hover { background: var(--paper); color: var(--accent); }
+.oband--deep .ph { background: rgb(255 255 255 / 0.08); }
+.oband .plans__note { align-self: end; }
+
+/* 2الف: the numbered timeline — each number on a line that runs to the next step. */
+.tl { row-gap: var(--sp-4); }
+.tl__step { display: grid; gap: var(--sp-2); align-content: start; }
+.tl__n { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-lead); font-weight: 600; line-height: 1.6; }
+.tl__n::after { content: ""; flex: 1; height: 1px; background: var(--ink); }
+.tl__step:last-child .tl__n::after { background: none; border-top: 1px dashed var(--dust); }
+.tl__step h3 { font-size: var(--fs-body); font-weight: 600; }
+.tl__step p { font-size: var(--fs-small); line-height: 1.7; color: var(--stone); }
+.tl__step .pill { justify-self: start; }
+
+/* 2الف: reasons as large figures (display size in the text voice, 600). */
+.fig { display: grid; gap: var(--sp-1); align-content: start; padding-top: var(--sp-3); border-top: var(--hair); }
+.fig__n { font-size: var(--fs-display); line-height: 1.25; font-weight: 600; margin-bottom: var(--sp-2); }
+
+/* 2ب: one maker's sentence, large, with the photo at the end side. */
+.oq { padding-top: var(--sec); }
+.oq .g { align-items: center; row-gap: var(--sp-5); }
+.oq__text { display: grid; gap: var(--sp-4); justify-items: start; padding-top: var(--sp-3); border-top: 2px solid var(--ink); }
+.oq__q { line-height: 1.6; }
+.oq__photo { grid-column: 8 / span 5; }
+
+/* 2ب: questions that open in place (no motion: the answer appears; the chevron turns). */
+.faq { border-top: var(--hair); }
+.faq__item { border-bottom: var(--hair); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 56px; cursor: pointer; list-style: none; font-weight: 600; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary svg { width: 20px; height: 20px; transform: rotate(-90deg); }
+.faq__item[open] summary svg { transform: rotate(90deg); }
+.faq__item summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.faq__item p { padding-bottom: var(--sp-3); max-width: 60ch; font-size: var(--fs-small); line-height: 1.7; color: var(--stone); }
+
+@container scr (max-width: 599px) {
+  .oband { padding-block: var(--sp-6); }
+  .oband .ms__body > .plan, .oband .ms__body > .plans__note, .tl > .tl__step, .ms__body > .fig { grid-column: 1 / -1; }
+  .oband .ms__body > .tile { grid-column: span 6; }
+  .oband .ms__head { position: static; }
+  .oq__photo { grid-column: 1 / -1; order: -1; }
+  .tl__n::after { display: none; }
+}

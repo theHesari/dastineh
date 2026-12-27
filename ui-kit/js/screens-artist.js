@@ -36,7 +36,7 @@
   // story; their works in a margin section — or, with none yet, the centred empty state with a text button.
   const artistPage = (empty = false) => {
     const a = empty ? { name: "پرستو امینی", craft: "سفالگر", city: "همدان" } : D.artist, W = C.flows.artist;
-    const works = D.products.filter((p) => p.maker === a.name).map((p) => P.card(p, "c3")).join("");
+    const works = D.products.filter((p) => p.maker === a.name).concat(V.maryamMore, V.extra[2]).map((p) => P.card(p)).join("");
     return X.frame(empty ? C.flows.labels.artistEmpty : S.labels.artistPage, `
     ${X.header("buyer")}
     <div class="wrap">${P.crumbs([V.home, a.name])}
@@ -46,7 +46,7 @@
           ${a.bio ? `<p class="t-lead profile__story">${a.bio}</p>` : ""}</div>
       </header></div>
     ${empty ? `<div class="wrap"><div class="empty-state"><p class="t-body">${W.noWorks(a.name)}</p><a class="b b--txt" href="#screens">${W.browseAll}${I.arrow}</a></div></div>`
-      : P.section([W.works(a.name), ""], works)}`, "phone");
+      : P.rowSection([W.works(a.name), ""], works)}`, "phone");
   };
 
   window.DS.screensArtist = { sell, about, form, artistPage };
