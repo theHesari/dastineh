@@ -3,7 +3,9 @@
 (function () {
   const { icons: I, copy: C, data: D } = window.DS;
   const A = C.admin;
+  const fa = new Intl.NumberFormat("fa-IR");
 
+  // src/components/AdminShell + features/team/TeamPage: brand, side nav, sign out; the page title, then its content.
   const shell = (label, current, body) => `
     <div class="frame frame--desktop"><div class="frame__label"><bdi dir="ltr">localhost:3001${label}</bdi></div><div class="frame__screen">
       <div class="adm">
@@ -13,39 +15,60 @@
         <main class="adm__main">${body}</main>
       </div></div></div>`;
 
-  const bars = (a, b) => {
-    const max = Math.max(...a, ...b), h = (v) => Math.round((v / max) * 120);
-    return `<svg class="adm-chart" viewBox="0 0 560 160" role="img" aria-label="${A.growth}">${a.map((v, i) => `
-      <rect x="${520 - i * 70}" y="${140 - h(v)}" width="22" height="${h(v)}" class="adm-chart__a"/>
-      <rect x="${494 - i * 70}" y="${140 - h(b[i])}" width="22" height="${h(b[i])}" class="adm-chart__b"/>`).join("")}
-      <line x1="0" y1="140.5" x2="560" y2="140.5" class="adm-chart__axis"/></svg>`;
+  // src/components/WeekChart: one group of three bars per week (newest at the start side), week ticks, a legend.
+  const weeks = ["۶ دی", "۲۹ آذر", "۲۲ آذر", "۱۵ آذر", "۸ آذر", "۱ آذر"];
+  const series = [[2, 1, 0, 2, 1, 0], [5, 3, 2, 6, 4, 1], [3, 0, 0, 0, 0, 0]];
+  const chart = () => {
+    const max = Math.max(1, ...series.flat()), gw = 560 / weeks.length, bw = Math.min(18, (gw - 12) / 3);
+    return `<figure class="adm-chart"><svg viewBox="0 0 560 170" role="img" aria-label="${A.growth}">${weeks.map((w, i) => {
+      const x0 = 560 - (i + 1) * gw + 6;
+      return series.map((s, k) => { const h = Math.round((s[i] / max) * 130); return `<rect class="adm-chart__s${k}" x="${x0 + k * bw}" y="${140 - h}" width="${bw - 2}" height="${h}" rx="2"/>`; }).join("")
+        + `<text x="${x0 + (3 * bw) / 2}" y="162" text-anchor="middle" class="adm-chart__tick">${w}</text>`;
+    }).join("")}<line x1="0" y1="140.5" x2="560" y2="140.5" class="adm-chart__axis"/></svg>
+      <figcaption class="adm-legend">${A.growthLegend.map((n, k) => `<span><i class="adm-chart__s${k}"></i>${n}</span>`).join("")}</figcaption></figure>`;
   };
 
   const overview = () => shell("/admin", 0, `
-    <div class="adm__head"><h1>${A.overview}</h1><div class="seg" role="group">${A.periods.map((p, i) => `<button type="button" ${i === 1 ? 'aria-pressed="true"' : ""}>${p}</button>`).join("")}</div></div>
-    <dl class="adm-ledger">${A.figures.map(([k, v, n]) => `<div><dt>${k}</dt><dd>${v}</dd><dd class="adm-ledger__note">${n}</dd></div>`).join("")}</dl>
+    <div class="adm__head"><h1>${A.overview}</h1><nav class="seg">${A.periods.map((p, i) => `<a href="#screens" ${i === 1 ? 'aria-current="true"' : ""}>${p}</a>`).join("")}</nav></div>
+    <dl class="adm-ledger">${A.figures.map(([k, v, n]) => `<div><dt>${k}</dt><dd><bdi>${v}</bdi></dd><dd class="adm-ledger__note">${n}</dd></div>`).join("")}</dl>
     <div class="adm-grid">
-      <section><h2>${A.action}</h2><ul class="adm-todo">${A.actions.map(([n, t, a]) => `<li><strong>${n}</strong><span>${t}</span><a href="#screens">${a}${I.arrow}</a></li>`).join("")}</ul></section>
-      <section><h2>${A.growth}</h2>${bars([2, 3, 1, 4, 2, 5, 3], [4, 6, 3, 8, 5, 9, 6])}
-        <p class="adm-legend"><span class="adm-legend__a"></span>${A.growthLegend[0]}<span class="adm-legend__b"></span>${A.growthLegend[1]}</p></section>
+      <section><h2>${A.action}</h2><ul class="adm-todo">${A.actions.map(([n, t]) => `<li ${n === "۰" ? "data-zero" : ""}><strong>${n}</strong><span>${t}</span><a href="#screens">${A.go}${I.arrow}</a></li>`).join("")}</ul></section>
+      <section><h2>${A.growth}</h2>${chart()}</section>
     </div>
     <section><h2>${A.activity}</h2><table class="adm-table"><tbody>${A.events.map(([w, e, t]) => `<tr><td><strong>${w}</strong></td><td>${e}</td><td class="adm-muted">${t}</td></tr>`).join("")}</tbody></table></section>`);
 
-  const table = (cols, rows) => `<div class="table-scroll"><table class="adm-table"><thead><tr>${cols.map((c) => `<th>${c ? `<button type="button" class="sort">${c}</button>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  const tools = `<div class="adm__tools"><div class="search"><span class="search__icon" aria-hidden="true">${I.search}</span><input class="search__input" placeholder="${A.search}" aria-label="${A.search}"></div></div>`;
-  const makers = [["مریم احمدی", "سفالگر", "لالجین", true, "۲"], ["علی رضایی", "مسگر", "کاشان", true, "۴"], ["فاطمه ریگی", "سوزن‌دوز", "زاهدان", false, "۲"], ["کاوه یزدانی", "سفالگر", "میبد", false, "۳"]];
-  const artists = () => shell("/admin/artists", 2, `
-    <div class="adm__head"><h1>${A.artists}</h1></div>${tools}
-    ${table(A.artistCols, makers.map(([n, c, city, v, w]) => `<tr><td><strong>${n}</strong></td><td>${c}</td><td>${city}</td><td>${v ? `<span class="adm-ok">${I.verified}${A.verified}</span>` : A.notVerified}</td><td>${w}</td><td class="adm-muted">آذر ۱۴۰۵</td><td><button type="button" class="btn btn--text">${A.open}</button></td></tr>`).join(""))}`);
+  // src/components/DataTable: sortable headers (↕), cells from the caller. sort=false for a column TanStack can't sort.
+  const table = (cols, rows, unsorted = []) => `<div class="table-scroll"><table class="adm-table"><thead><tr>${cols.map((c, i) =>
+    `<th>${unsorted.includes(i) ? c : `<button type="button" class="sort">${c} <span aria-hidden="true">↕</span></button>`}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  // src/features/admin/SearchTable: one rounded search box over the row text, no button.
+  const tools = `<div class="adm-search">${I.search}<input type="search" placeholder="${A.search}" aria-label="${A.search}"></div>`;
+  const pill = (text, tone) => `<span class="adm-pill" ${tone ? `data-tone="${tone}"` : ""}>${text}</span>`;
+  const btns = (labels) => `<div class="adm-actions">${labels.map((l) => `<button type="button" class="btn btn--text">${l}</button>`).join("")}</div>`;
+  const page = (title, body) => `<h1>${title}</h1>${body}`;
 
-  const works = () => shell("/admin/works", 3, `
-    <div class="adm__head"><h1>${A.works}</h1></div>${tools}
-    ${table(A.workCols, D.products.slice(0, 6).map((p, i) => `<tr><td><span class="adm-work"><img src="img/${p.img}.webp" alt="">${p.title}</span></td><td>${p.maker}</td><td>${new Intl.NumberFormat("fa-IR").format(p.price)}</td><td>${["۸", "۸", "۱", "۸", "۲", "۸"][i]}</td>
-      <td><span class="adm-pill ${i === 0 ? "adm-pill--featured" : ""}">${i === 0 ? A.status.featured : A.status.public}</span></td>
-      <td><button type="button" class="btn btn--text">${A.feature}</button><button type="button" class="btn btn--text">${A.hide}</button></td></tr>`).join(""))}`);
+  const makers = [["مریم احمدی", "سفالگر", "لالجین", true, "studio", 2, 960000], ["علی رضایی", "مسگر", "کاشان", true, "pro", 4, 2240000], ["فاطمه ریگی", "سوزن‌دوز", "زاهدان", false, "studio", 2, 0], ["کاوه یزدانی", "سفالگر", "میبد", false, "studio", 3, 0], ["حمید صالحی", null, null, false, "studio", 1, 0]];
+  const artists = () => shell("/admin/artists", 2, page(A.nav[2], `<div class="adm-wrap">${tools}
+    ${table(A.artistCols, makers.map(([n, c, city, v, plan, w, sold]) => `<tr><td><a href="#screens">${n}</a></td><td>${c ?? "—"}</td><td>${city ?? "—"}</td>
+      <td>${v ? pill(`${I.verified} ${A.approved}`, "seal") : "—"}</td><td>${A.plan[plan]}</td><td>${fa.format(w)}</td><td><bdi>${fa.format(sold)}</bdi></td></tr>`).join(""))}</div>`));
 
-  const orders = () => shell("/admin/orders", 1, `
-    <div class="adm__head"><h1>${A.orders}</h1></div><div class="empty-state"><p>${A.ordersEmpty}</p></div>`);
+  const works = () => shell("/admin/works", 3, page(A.nav[3], `<div class="adm-wrap">${tools}
+    ${table(A.workCols, D.products.slice(0, 6).map((p, i) => {
+      const featured = i === 0, hidden = i === 5;
+      return `<tr><td><span class="adm-work"><img src="img/${p.img}.webp" alt=""><a href="#screens">${p.title}</a></span></td><td>${p.maker}</td><td><bdi>${fa.format(p.price)}</bdi></td><td>${fa.format([8, 8, 1, 8, 2, 0][i])}</td>
+      <td>${hidden ? pill(A.status.hidden, "off") : featured ? pill(A.status.featured, "seal") : pill(A.status.public)}</td>
+      <td>${btns(hidden ? [A.show] : [featured ? A.unfeature : A.feature, A.hide])}</td></tr>`;
+    }).join(""), [4, 5])}</div>`));
 
-  window.DS.screensAdmin = { overview, artists, works, orders };
+  const ordersEmpty = () => shell("/admin/orders", 1, page(A.nav[1], `<div class="empty-state on-sand"><p>${A.ordersEmpty}</p></div>`));
+
+  // src/features/admin/OrdersTable: newest first; the status as a toned pill; the next move(s) as text buttons.
+  const tone = { awaiting_payment: "warn", paid: "seal", shipped: "seal", delivered: "ok", cancelled: "off", returned: "off" };
+  const next = { awaiting_payment: ["cancelled"], paid: ["shipped"], shipped: ["delivered"], delivered: ["returned"] };
+  const orderRows = [[1006, "سارا محمدی", "تهران", 3, 1350000, "awaiting_payment", "۶ دی ۱۴۰۵"], [1005, "لیلا کریمی", "شیراز", 1, 1850000, "paid", "۵ دی ۱۴۰۵"], [1004, "رضا موسوی", "اصفهان", 2, 780000, "shipped", "۳ دی ۱۴۰۵"],
+    [1003, "مهسا تهرانی", "رشت", 1, 450000, "delivered", "۱ دی ۱۴۰۵"], [1002, "امید نیکو", "مشهد", 1, 960000, "returned", "۲۸ آذر ۱۴۰۵"], [1001, "سارا محمدی", "کرج", 2, 720000, "cancelled", "۲۵ آذر ۱۴۰۵"]];
+  const orders = () => shell("/admin/orders", 1, page(A.nav[1], `<div class="adm-wrap">${tools}
+    ${table(A.orderCols, orderRows.map(([id, who, city, n, total, st, date]) => `<tr><td><bdi>${fa.format(id).replace(/٬/g, "")}</bdi></td><td>${who}</td><td>${city}</td><td>${fa.format(n)}</td><td><bdi>${fa.format(total)}</bdi></td>
+      <td>${pill(A.orderStatus[st], tone[st])}</td><td>${date}</td><td>${btns((next[st] ?? []).map((to) => A.move[to]))}</td></tr>`).join(""), [7])}</div>`));
+
+  window.DS.screensAdmin = { overview, artists, works, orders, ordersEmpty, shell, table, tools, pill, btns, page };
 })();

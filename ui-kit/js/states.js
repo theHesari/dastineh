@@ -1,8 +1,22 @@
-/* States and feedback, as in the app: field focus, select, quantity stepper, toast, confirm dialog, address card, scroll arrow. */
+/* States and feedback, as in the app: field focus, select, quantity stepper, toast, confirm dialog, address card,
+   the verification panel's states and the product page while it loads. */
 (function () {
   const { icons: I, copy: C, ui: U, shell: X } = window.DS;
   const T = C.screen.states;
   const A = C.screen.checkout.addresses[0];
+  const V = C.flows.verification, L = C.flows.states, p = window.DS.data.products[0];
+
+  // src/features/verification/VerificationPanel: not asked yet, waiting for the sample, declined with the team's reason.
+  const verify = (title, body) => `<div class="specimen stack"><span class="kit-label">${L.verification} · ${title}</span><div class="acc-verify">${body}</div></div>`;
+  const outline = (t) => `<button type="button" class="btn btn--artist-outline">${t}</button>`;
+  const verifyStates = `
+      ${verify(V.request, `<p>${V.intro}</p>${outline(V.request)}`)}
+      ${verify(V.status.requested, `<p class="acc-status" role="status">${I.image}<span>${V.status.requested}</span></p>`)}
+      ${verify(V.status.declined, `<p class="acc-status" role="status">${I.error}<span>${V.status.declined}</span><span class="acc-status__reason">${V.reasonBy(V.sampleReason)}</span></p>${outline(V.again)}`)}`;
+  // src/components/WorkDetail/WorkDetailSkeleton: aria-busy, two columns; the card's photo carries over when there is one.
+  const skeleton = (img) => `<div class="skeleton" aria-busy="true"><div class="skeleton__media">${img ? `<img src="img/${p.img}.webp" alt="">` : ""}</div><div></div></div>`;
+  const loading = `<div class="specimen stack"><span class="kit-label">${L.skeleton} · ${L.withPhoto}</span>${skeleton(true)}</div>
+      <div class="specimen stack"><span class="kit-label">${L.skeleton} · ${L.noPhoto}</span>${skeleton(false)}</div>`;
 
   const body = `
     <div class="grid-auto">
@@ -17,8 +31,8 @@
         <div class="picker-demo" aria-hidden="true">${T.provinces.map((p, i) => `<span class="${i === 1 ? "is-chosen" : ""}">${p}</span>`).join("")}</div>
       </div>
       <div class="specimen stack">
-        <span class="kit-label">${T.stepper} · ${T.cue}</span>
-        <div class="row">${X.stepper(2)}<button type="button" class="scroll-cue scroll-cue--static" aria-label="${C.screen.seeWorks}">${I.down}</button></div>
+        <span class="kit-label">${T.stepper}</span>
+        <div class="row">${X.stepper(2)}</div>
       </div>
       <div class="specimen stack">
         <span class="kit-label">${T.toast}</span>
@@ -37,6 +51,8 @@
           <span class="address-card__text"><strong>${A.who}</strong><span>${A.where}</span></span>
           <button type="button" class="btn btn--text">${C.screen.checkout.delete}</button></label>
       </div>
+      ${verifyStates}
+      ${loading}
     </div>`;
 
   window.DS.states = () => U.section("states", T.title, body);

@@ -43,8 +43,9 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
     if (!chosen) return;
     const body = c.payConfirmBody(chosen.recipient, [chosen.city, chosen.street].join(copy.common.listSeparator), formatToman(total));
     if (!(await confirmAction({ title: c.payConfirm, body, confirm: c.pay }))) return;
-    await recordOrder(chosen.id, lines);
-    router.push("/checkout/unavailable");
+    // F-09.R12: only a recorded order goes on to payment; otherwise (sold out meanwhile, address gone) say so and stay.
+    if (await recordOrder(chosen.id, lines)) router.push("/checkout/unavailable");
+    else { toast(c.orderFailed); query.refetch(); }
   };
 
   if (!lines.length) {

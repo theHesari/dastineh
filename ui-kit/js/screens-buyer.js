@@ -20,8 +20,8 @@
   const shop = (phone) => {
     const G = window.DS.landing, L = C.landing, M = D.makers;
     return X.frame(phone ? S.labels.shopPhone : S.labels.shop, `
-    ${X.header("buyer", { phone })}
-    ${G.hero("buy", U.search(phone ? "shop-p" : "shop-d"), M.narges)}
+    ${X.header("buyer", { phone, signedIn: false })}
+    ${G.hero("buy", `${U.search(phone ? "shop-p" : "shop-d")}${U.chipRow()}`, M.narges)}
     ${G.section(L.buy.fresh, `<div class="strip__grid">${D.products.slice(0, phone ? 4 : 6).map(U.productCard).join("")}</div>`, L.more)}
     ${G.section(L.buy.occasions, G.occasionTiles([["yalda", H.occasions[0]], ["nowruz", H.occasions[1]], ["gift", H.occasions[2]]]))}
     ${G.section(L.buy.types, G.typeTiles([["candle-holder", H.spaces[0], "۱۱ کار"], ["jewel-earrings-green", H.spaces[1], "۴ کار"], ["wood-bowls", H.spaces[2], "۶ کار"]]), L.more)}
@@ -31,10 +31,18 @@
   };
 
   // src/components/WorkDetail: photo | details, both sticky on wide screens; one primary (add to basket).
-  const work = () => {
+  // report: src/features/report/ReportListing opened — three reasons as radios, «فرستادن گزارش» as a text button.
+  const reportListing = (open) => {
+    const R = C.flows.report;
+    return `<details class="report" ${open ? "open" : ""}><summary>${R.link}</summary>
+      <form class="report__form" onsubmit="event.preventDefault()"><fieldset><legend>${R.legend}</legend>
+        ${R.reasons.map((r, i) => `<label class="report__reason"><input type="radio" name="kit-reason-${open ? "o" : "c"}" ${open && i === 0 ? "checked" : ""}> ${r}</label>`).join("")}</fieldset>
+        <button type="submit" class="btn btn--text">${R.send}</button></form></details>`;
+  };
+  const work = (report = false) => {
     const p = D.products[0];
-    return X.frame(S.labels.work, `
-      ${X.header("buyer", { cartCount: 2 })}
+    return X.frame(report ? C.flows.labels.workReport : S.labels.work, `
+      ${X.header("buyer", { cartCount: 2, phone: report })}
       <div class="page-pad"><article class="work">
         <div class="work__media"><img src="img/${p.img}.webp" alt=""></div>
         <div class="work__info">
@@ -54,9 +62,9 @@
             <p class="maker__story">${D.artist.bio}</p>
             <a class="maker__more" href="#screens">${S.work.readMore}</a>
           </div>
-          <a class="report-link" href="#screens">${S.work.report}</a>
+          ${reportListing(report)}
         </div>
-      </article></div>`);
+      </article></div>`, report ? "phone" : "desktop");
   };
 
   window.DS.screensBuyer = { chooser, shop, work, buyerArt, artistArt };

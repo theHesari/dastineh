@@ -1,8 +1,5 @@
 /* Artist screens — values copied from the app's CSS modules (named on each block). */
 
-/* SellPitch: same opening as /shop — 45% air, verse, one indigo action. */
-.sell-hero { display: grid; gap: var(--s-6); justify-items: center; text-align: center; padding: calc(45 * var(--vh)) var(--gutter) var(--s-8); }
-.sell-section { display: grid; gap: var(--s-7); padding: var(--section) var(--gutter); text-align: center; max-width: var(--max); margin-inline: auto; }
 .why { display: grid; gap: var(--s-6); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .why div { display: grid; gap: var(--s-2); justify-items: center; align-content: start; }
 .why p, .flow__step p { color: var(--stone); font-size: var(--text-small); max-width: 26ch; margin-inline: auto; }
@@ -26,6 +23,7 @@
 .plan__name { font-weight: 600; color: var(--indigo); }
 .plan__amount { font-size: var(--text-h2); font-weight: 600; }
 .plan__amount small, .plan__pct { font-size: var(--text-small); color: var(--stone); font-weight: 400; }
+.plan__note { color: var(--stone); font-size: var(--text-small); }
 .terms__items { display: grid; gap: var(--s-5); }
 .terms__item { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--s-5); padding-top: var(--s-5); border-top: var(--line); }
 .terms__item p { color: var(--stone); }
@@ -45,4 +43,5 @@ textarea.input { resize: vertical; }
 .profile__meta { color: var(--stone); }
 .profile__about { display: grid; gap: var(--s-4); justify-items: center; padding-bottom: var(--stack); border-bottom: var(--line); }
 .profile__about p { max-width: 60ch; line-height: 2; white-space: pre-line; }
-.page-pad > .profile + .profile__about { margin-top: 0; }
+.profile__photo { display: grid; place-items: center; color: var(--stone); } .profile__photo svg { width: 40px; height: 40px; }
+.profile__works { display: grid; gap: var(--s-6); }

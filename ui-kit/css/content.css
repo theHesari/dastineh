@@ -1,4 +1,4 @@
-/* Content components: badge, product card, artist card, alerts, empty state, steps, verse. */
+/* Content components: badge, product card, artist card, alerts, empty state, verse. */
 
 /* Verified handmade (F-13.R14): a rosette-tick icon, never the logo. Pages: icon + words on a white chip. */
 .badge {
@@ -57,16 +57,6 @@
 /* Empty state */
 .empty { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-6); border-radius: var(--r-card); background: var(--sand); }
 .empty p { color: var(--ink); }
-
-/* Selling steps */
-.steps { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.steps li { display: flex; gap: var(--s-3); align-items: center; counter-increment: step; }
-.steps li::before {
-  content: counter(step, persian);
-  width: 32px; height: 32px; flex: none; border-radius: 50%;
-  display: grid; place-items: center;
-  border: 1px solid currentColor; font-size: var(--text-small); font-weight: 600;
-}
 
 /* Verse — hero headline or quiet accent (BRAND-SPEC §4 rule 6) */
 .verse { margin: 0; display: grid; gap: var(--s-2); }

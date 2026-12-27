@@ -8,10 +8,12 @@ const ADMIN = process.env.ADMIN_SITE === "on"; // F-21.R1: the admin app is the 
 
 const notFound = (request: NextRequest) => NextResponse.rewrite(new URL("/_team-not-found", request.url));
 
-async function teamUser(request: NextRequest) {
+// Who is asking: no live session (none, or expired) → "signed-out"; signed in → whether they are on the team.
+async function visitor(request: NextRequest): Promise<"signed-out" | "team" | "other"> {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const user = token ? await getUserBySession(token) : null;
-  return user && (await isTeam(user.id)) ? user : null;
+  if (!user) return "signed-out";
+  return (await isTeam(user.id)) ? "team" : "other";
 }
 
 // Admin port: «/admin» for the team (signed out → sign-in, back to the admin; signed in but not team → not found);
@@ -20,8 +22,9 @@ async function adminSite(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname.startsWith("/sign-in")) return NextResponse.next();
   if (!pathname.startsWith("/admin")) return NextResponse.redirect(new URL("/admin", request.url));
-  if (await teamUser(request)) return NextResponse.next();
-  if (!request.cookies.get(SESSION_COOKIE)) return NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(pathname + search)}`, request.url));
+  const who = await visitor(request);
+  if (who === "team") return NextResponse.next();
+  if (who === "signed-out") return NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(pathname + search)}`, request.url));
   return notFound(request);
 }
 

@@ -1,5 +1,0 @@
-.lockup { display: inline-flex; align-items: center; gap: var(--s-3); }
-.ink { color: var(--ink); }
-.paper { color: var(--paper); }
-.wordmark { font-family: var(--font-mark); font-size: 1.5rem; line-height: 1.9; min-width: 80px; }
-.lg .wordmark { font-size: 2.25rem; }

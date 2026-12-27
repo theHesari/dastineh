@@ -50,7 +50,7 @@
 .on-dark .btn.is-focus { outline: var(--focus-light); }
 
 /* Text field */
-.field { display: grid; gap: var(--s-1); min-width: 0; }
+.field { display: grid; gap: var(--s-1); min-width: 0; text-align: start; }
 .field label { font-size: var(--text-small); font-weight: 600; }
 .field .hint { font-size: var(--text-caption); color: var(--stone); }
 .field .optional { color: var(--stone); font-weight: 400; }
@@ -107,3 +107,11 @@ select.input {
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
 .on-sand .chip { border-color: var(--stone); }
+.chip[aria-current="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
+.chip svg { width: 16px; height: 16px; flex: none; }
+/* LinkChips: a labelled group; compact groups join one row (label hidden, smaller chips). */
+.chip-group { display: grid; gap: var(--s-3); justify-items: center; }
+.chip-group__label { font-size: var(--text-caption); color: var(--stone); }
+.chip-group .chips { justify-content: center; }
+.chip-group--compact, .chip-group--compact .chips { display: contents; }
+.chip--compact { padding-inline: var(--s-3); font-size: var(--text-caption); }

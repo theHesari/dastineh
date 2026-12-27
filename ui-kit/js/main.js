@@ -23,7 +23,7 @@
 
   // Chips toggle their pressed state so the selected style can be tried.
   document.addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip");
+    const chip = e.target.closest("button.chip");
     if (chip) chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
   });
 })();

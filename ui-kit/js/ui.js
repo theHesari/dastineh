@@ -56,5 +56,15 @@
   const chips = (items) =>
     `<div class="chips">${items.map((t) => `<button type="button" class="chip" aria-pressed="false">${t}</button>`).join("")}</div>`;
 
-  window.DS.ui = { price, section, badge, verifiedMark, verse, button, lockup, productCard, search, chips };
+  // src/components/LinkChips: chips that navigate; the current one carries aria-current and a check icon (never colour
+  // alone). compact: smaller chips, the label for screen readers only, so two groups share one row.
+  const linkChips = (label, items, { current = -1, compact = false } = {}) => `
+    <div role="group" aria-label="${label}" class="${compact ? "chip-group--compact" : "chip-group"}">${compact ? "" : `<span class="chip-group__label">${label}</span>`}
+      <div class="chips">${items.map((t, i) => `<a class="chip ${compact ? "chip--compact" : ""}" href="#screens" ${i === current ? 'aria-current="true"' : ""}>${i === current ? I.check : ""}${t}</a>`).join("")}</div></div>`;
+
+  // src/features/shop/ShopChips and FilterBar's chip row: occasions │ types of work, one compact row.
+  const chipRow = ({ occasion = -1, type = -1 } = {}) => `
+    <div class="chip-row">${linkChips(C.hero.occasionsLabel, C.hero.occasions, { current: occasion, compact: true })}<span class="chip-divider" aria-hidden="true"></span>${linkChips(C.hero.spacesLabel, C.hero.spaces, { current: type, compact: true })}</div>`;
+
+  window.DS.ui = { price, section, badge, verifiedMark, verse, button, lockup, productCard, search, chips, linkChips, chipRow };
 })();

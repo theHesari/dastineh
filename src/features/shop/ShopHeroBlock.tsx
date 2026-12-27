@@ -17,7 +17,7 @@ export async function ShopHeroBlock({ chips }: { chips: React.ReactNode }) {
 export async function SellHeroBlock({ action }: { action: React.ReactNode }) {
   const h = copy.home.hero;
   return (
-    <LandingHero id="sell-title" title={h.title} side="sell" maker={await heroMaker(2)}
+    <LandingHero id="sell-title" title={h.title} side="sell" maker={await heroMaker(1)}
       verse={<Verse text={h.artistVerse} poet={h.artistPoet} mode="hero" />} action={action} />
   );
 }

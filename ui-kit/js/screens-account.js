@@ -19,10 +19,10 @@
     ${artist ? `
       ${G.section(A.works, `<div class="strip__grid">${mine.map(U.productCard).join("")}</div>`)}
       ${G.section(A.story, `<p class="acc-story">${a.bio}</p><a class="btn btn--ghost-artist" href="#screens">${A.edit}${I.arrow}</a>`)}
-      ${G.section(A.verify, `<p class="acc-status">${I.check}<span>${A.approved}</span></p>`)}
+      ${G.section(A.verify, `<div class="acc-verify"><p class="acc-status">${I.check}<span>${A.approved}</span></p></div>`)}
       ${G.section(A.orders, `<p class="caption">${A.ordersLater}</p>`)}` : `
       ${G.section(A.basket, `<a class="btn btn--ghost" href="#screens">${A.basketLink}${I.arrow}</a>`)}`}
-    </div>${artist ? "" : G.band("artist", C.landing.buy.band, window.DS.screensBuyer.artistArt)}`);
+    </div>${artist ? "" : G.band("artist", [C.landing.buy.band[0], A.buyerNote, A.toSell], window.DS.screensBuyer.artistArt)}`);
 
   window.DS.screensAccount = { account };
 })();

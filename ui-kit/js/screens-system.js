@@ -1,4 +1,4 @@
-/* Occasion page, empty basket, not-found, error and the team queue — built like the app. */
+/* Occasion page (and its empty variant), empty basket, not-found and error — built like the app. */
 (function () {
   const { icons: I, copy: C, data: D, ui: U, shell: X } = window.DS;
   const S = C.screen;
@@ -36,17 +36,15 @@
   const notFound = () => notice(S.labels.notFound, "lost", S.notFound.title, S.notFound.body, U.button(S.notFound.home));
   const error = () => notice(S.labels.error, "spill", S.error.title, S.error.body, `${U.button(S.error.retry)}${ghostHome}`);
 
-  // src/features/team: ink screens — the team nav, then a sortable TanStack table with text actions per row.
-  const team = () => X.frame(S.labels.team, `
-    ${X.header("none")}
-    <div class="page-pad page-center"><h1>${S.team.title}</h1>
-      <nav class="team-nav">${S.team.nav.map((n) => `<a href="#screens">${n}</a>`).join("")}</nav>
-      <div class="table-scroll"><table class="team-table">
-        <thead><tr>${S.team.columns.map((c, i) => `<th>${i < 3 ? `<button type="button" class="sort">${c}</button>` : c}</th>`).join("")}</tr></thead>
-        <tbody>${S.team.rows.map(([who, st, when, acts]) => `<tr><td>${who}</td><td>${st}</td><td>${when}</td>
-          <td><span class="team-actions">${acts.map((a) => `<button type="button" class="btn btn--text">${a}</button>`).join("")}</span></td></tr>`).join("")}</tbody>
-      </table></div>
-    </div>`);
+  // The occasion with no works yet: same drawing and verse (nowruz), then EmptyState with the other occasions as chips.
+  const occasionEmpty = () => X.frame(C.flows.labels.occasionEmpty, `
+    ${X.header("buyer", { phone: true })}
+    <div class="page-pad page-center">
+      <svg class="occasion-art" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 92h68l-6 14H32z"/>${[34, 44, 54, 64, 74, 84].map((x, i) => `<path d="M${x} 92c${i % 2 ? 4 : -4}-18 ${i % 2 ? -2 : 2}-34 ${i % 2 ? 6 : -6}-52"/>`).join("")}<path class="occasion-art__accent" d="M30 98h60"/></svg>
+      <h1 class="visually-hidden">${C.hero.occasions[1]}</h1>
+      ${U.verse(S.nowruz.verse, S.nowruz.poet, "hero")}
+      <div class="empty-state on-sand"><p>${C.flows.occasions.empty}</p>${U.linkChips(C.flows.occasions.others, [C.hero.occasions[0], C.hero.occasions[2]])}</div>
+    </div>`, "phone");
 
-  window.DS.screensSystem = { occasion, emptyCart, notFound, error, team };
+  window.DS.screensSystem = { occasion, occasionEmpty, emptyCart, notFound, error };
 })();

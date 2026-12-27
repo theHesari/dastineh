@@ -1,7 +1,7 @@
 /* Landing pieces (owner's picks, 2026-12-27). Wide = desktop frames; phone frames stack everything. */
 /* LandingHero */
-.lh { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; padding: var(--s-8) var(--gutter) var(--section); }
-.lh__text { display: grid; gap: var(--s-6); justify-items: start; text-align: start; }
+.lh { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; padding: var(--page-top) var(--gutter) var(--s-7); }
+.lh__text { display: grid; gap: var(--s-6); justify-items: start; text-align: start; min-width: 0; }
 .lh__text .search { max-width: 560px; }
 .lh__photo { margin: 0; display: grid; gap: var(--s-2); }
 .lh__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
@@ -39,7 +39,10 @@
 .sb--artist { background: var(--indigo-tint); }
 .sb--buyer { background: var(--seal-tint); }
 
-.frame--phone .lh, .frame--phone .ms, .frame--phone .sb { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.frame--phone .ms, .frame--phone .sb { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+/* LandingHero on phones: verse and action first, centred; the photo (4:3) under them. */
+.frame--phone .lh { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+.frame--phone .lh__text { justify-items: center; text-align: center; }
 .frame--phone .ms__title { position: static; }
 .frame--phone .ms .strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .frame--phone .al blockquote { font-size: var(--text-h2); }
@@ -74,6 +77,10 @@
 .acc-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
 .acc .ms { padding-inline: 0; }
 .acc-story { max-width: 60ch; line-height: 2; }
-.acc-status { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 600; }
-.acc-status svg { width: 20px; height: 20px; color: var(--success); }
+/* VerificationPanel: one status with an icon and words, in indigo; the team's reason under it. */
+.acc-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); color: var(--indigo); font-weight: 600; }
+.acc-status svg { width: 20px; height: 20px; }
+.acc-status__reason { width: 100%; color: var(--ink); font-weight: 400; font-size: var(--text-small); }
+.acc-verify { display: grid; gap: var(--s-4); justify-items: start; }
+.acc-verify > p:not(.acc-status) { color: var(--stone); max-width: 60ch; }
 .acc .strip__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
