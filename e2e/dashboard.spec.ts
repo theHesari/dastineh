@@ -27,13 +27,13 @@ test("F-12: an artist sees their works, adds one, gets a success note, and can s
 
 test("a signed-in buyer without an artist profile is pointed to /sell", async ({ page }) => {
   await signIn(page, "09130000031", { name: "علی", next: "/dashboard" });
-  await expect(page.getByRole("link", { name: "فروش در دستینه" })).toHaveAttribute("href", "/sell");
+  await expect(page.getByRole("link", { name: "فروش در دستینه" })).toHaveAttribute("href", "/go/sell"); // the band at the end of the buyer's «حساب من» (F-12.R20)
 });
 
 test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyers read it on the artist page", async ({ page }) => {
   await signIn(page, "09130000032", { name: "لیلا", next: "/dashboard/works/new" });
   await page.goto("/dashboard");
-  const panel = page.getByRole("region", { name: "معرفی شما" });
+  const panel = page.getByRole("region", { name: "درباره‌ی من" });
   await expect(panel).toContainText("کاسه و بشقاب سفالی می‌سازم");
   await panel.getByRole("link", { name: "ویرایش معرفی" }).click();
   await expect(page.getByLabel("هنر شما")).toHaveValue("سفالگر");

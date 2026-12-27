@@ -12,6 +12,13 @@ export async function setKnownCode(phone: string, code = "12345") {
   await sql.end();
 }
 
+// Parallel specs all ask for codes from 127.0.0.1; the 10-an-hour address limit (F-10) would trip in a full run.
+export async function clearCodes() {
+  const sql = db();
+  await sql`delete from otp_codes`;
+  await sql.end();
+}
+
 export async function resetAuth(phonePrefix = "0913") {
   const sql = db();
   await sql`delete from otp_codes`;
@@ -25,6 +32,7 @@ export async function resetAuth(phonePrefix = "0913") {
 export async function signIn(page: Page, phone: string, opts: { name?: string; next?: string } = {}) {
   await page.goto(`/sign-in${opts.next ? `?next=${encodeURIComponent(opts.next)}` : ""}`);
   await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill(phone);
+  await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode(phone);

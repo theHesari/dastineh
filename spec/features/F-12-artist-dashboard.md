@@ -40,6 +40,7 @@ The artist's workspace after sign-in (`/dashboard`): their works, their story as
 - **F-12.R17** A signed-in user without an artist profile MUST see «هنوز صفحه‌ی هنرمند ندارید. …» with a link «فروش در دستینه» to `/sell`, plus sign-out.
 - **F-12.R18** The verification panel MUST follow F-13.R4 and F-13.R10: one status, and a request button only when none is open.
 - **F-12.R19** When every work of the artist is hidden, the empty state says so («فعلاً هیچ کارتان دیده نمی‌شود؛ …») instead of «هنوز کاری منتشر نکرده‌اید.» (Phase 7).
+- **F-12.R20** (owner's pick 2026-12-27, kit «حساب من» option الف) `/dashboard` is built from kit pieces: `AccountHead` — workshop photo (72px, 12px corners; person icon without one), name, craft · city and the verified badge, with «کار تازه بگذارید» (indigo primary), «دیدن صفحه‌ی من» (to their public page) and «خروج» — over a thin rule; then margin sections (`Section`, titles in first person, lines with «شما»): «کارهای من» («آنچه خریدارها می‌بینند.», works in three columns, hidden works listed under them), «درباره‌ی من» (the story, «ویرایش معرفی»), «دست‌ساز تأییدشده» (status or the request), «سفارش‌ها و درآمد» («به‌زودی.»). A signed-in buyer without an artist profile gets the head with «خروج», «سبد خرید» with «دیدن سبد», and the «هنرمند هستید؟» band (`SideBand`) to `/go/sell`. (changed 2026-12-27: was a centred column of tinted panels.)
 
 ## 5. Use cases
 - **F-12.UC1 (was UC-5)** Given an artist has received their first order, When earnings become payable, Then they are asked for payout details — and not before.
@@ -48,6 +49,7 @@ The artist's workspace after sign-in (`/dashboard`): their works, their story as
 - **F-12.UC4** Given an artist with no works, When they open the dashboard and tap «کار تازه بگذارید» and publish, Then they come back to the dashboard with «کارتان منتشر شد.» and see the work.
 
 ## 6. Acceptance criteria
+- [x] F-12.R20: story section and edit (`e2e/dashboard.spec.ts`), buyer band (`e2e/dashboard.spec.ts`), axe (`e2e/a11y.spec.ts`).
 - [ ] F-12.R1: dashboard sections and their order (e2e).
 - [ ] F-12.R2, UC2: commission and net per order (unit on the money calculation + e2e).
 - [ ] F-12.R4, UC3: status change persisted (api + e2e).

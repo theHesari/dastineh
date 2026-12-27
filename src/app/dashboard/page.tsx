@@ -6,7 +6,7 @@ export default function DashboardPage({ searchParams }: { searchParams: Promise<
   return (
     <>
       <SiteHeader />
-      <main className="container page-center page-pad">
+      <main>
         <Suspense fallback={<div aria-busy="true" style={{ minHeight: 240 }} />}>
           <Dashboard searchParams={searchParams} />
         </Suspense>

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
+import { clearCodes, makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
 
 // Works created here must not leak into other specs' search results.
 test.afterAll(() => resetAuth());
@@ -41,6 +41,7 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await expect(page).toHaveURL(/sign-in\?next=%2Fcheckout/);
   await stillAlive(page, "continue to sign-in");
   await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000080");
+  await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000080");
@@ -68,11 +69,13 @@ test("buyer journey never reloads the page", async ({ page }) => {
 });
 
 test("artist journey never reloads the page", async ({ page }) => {
+  test.slow(); // sign-up, story, first work and sign-out in one walk: ~18s alone, longer under a full parallel run
   await resetAuth();
   await page.goto("/sell");
   await mark(page);
   await page.getByRole("link", { name: "فروش را شروع کنید" }).click();
   await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000050");
+  await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000050");

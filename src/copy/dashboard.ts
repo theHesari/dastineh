@@ -1,5 +1,15 @@
 export const dashboard = {
   myWorks: "کارهای من",
+  // F-12.R20 (owner's pick 2026-12-27): margin sections, each with a short line under its title.
+  myPage: "دیدن صفحه‌ی من",
+  storyTitle: "درباره‌ی من",
+  worksSub: "آنچه خریدارها می‌بینند.",
+  storySub: "داستانی که در صفحه‌تان می‌خوانند.",
+  verifySub: "نشانِ تأییدی که کنار نامتان می‌آید.",
+  orders: "سفارش‌ها و درآمد",
+  ordersSub: "به‌زودی.",
+  basket: "سبد خرید",
+  basketSub: "کارهایی که برای خرید برداشته‌اید.",
   newWork: "کار تازه بگذارید",
   noWorks: "هنوز کاری منتشر نکرده‌اید.",
   ordersLater: "سفارش‌ها و درآمدتان پس از فعال شدن پرداخت آنلاین همین‌جا نشان داده می‌شود.",

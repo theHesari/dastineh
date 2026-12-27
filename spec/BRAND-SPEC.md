@@ -287,6 +287,7 @@ Every journey is as short as it can be. One goal and one primary action per scre
 | سبد خالی | `/cart` (empty) | `EmptyState` |
 | پیدا نشد | 404 | `Notice` (lost) |
 | خطا | `error.tsx` | `ErrorNotice` (spill) |
+| حساب من (artist, buyer) | `/dashboard` | `AccountHead`, `Section`, `ResultsGrid`, `AboutPanel`, `VerificationPanel`, `SideBand` |
 | تیم | `/team/*` | `TeamNav`, `DataTable`, `WishTable` |
 | حالت‌ها و بازخورد (kit section) | — | field focus, select (`controls.css`), `QuantityStepper`, `Toaster`, `ConfirmDialog`, address card, card hover zoom |
 

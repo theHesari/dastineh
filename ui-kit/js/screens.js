@@ -14,6 +14,8 @@
     <div class="frames frames--phones">${Y.error()}</div>
     <div class="frames">${A.sell()}</div>
     <div class="frames frames--phones">${A.about()}${A.form()}</div>
+    <div class="frames">${window.DS.screensAccount.account(true)}</div>
+    <div class="frames">${window.DS.screensAccount.account(false)}</div>
     <div class="frames">${Y.team()}</div>`;
   window.DS.screens = () => U.section("screens", C.kit.screens, body);
 })();
