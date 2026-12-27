@@ -44,6 +44,6 @@ test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyer
   const [a] = await sql`select a.id from artists a join users u on u.id = a.user_id where u.phone = '09130000032'`;
   await sql.end();
   await page.goto(`/artists/${a.id}`);
-  const about = page.getByRole("region", { name: "درباره‌ی لیلا" });
+  const about = page.getByRole("region", { name: "داستان لیلا" }); // the rest of the story, after the first line in the hero (F-07)
   await expect(about).toContainText("کارگاهم در همدان است.");
 });

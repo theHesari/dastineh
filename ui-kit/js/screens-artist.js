@@ -55,15 +55,20 @@
       </form>
     </div>`, "phone");
 
-  // src/components/ArtistProfile: workshop photo, name, craft and city, badge; the story; their works.
-  const artistPage = () => X.frame(S.labels.artistPage, `
-    ${X.header("buyer", { phone: true })}
-    <div class="page-pad page-center">
-      <header class="profile"><span class="profile__photo"><img src="img/${D.artist.photo}.webp" alt=""></span>
-        <h1>${D.artist.name}</h1><p class="profile__meta">${D.artist.craft} · ${D.artist.city}</p>${U.badge()}</header>
-      <section class="profile__about"><h2>${S.artistPage.about}</h2><p>${D.artist.bio}</p></section>
-      ${X.strip(2, S.artistPage.works)}
-    </div>`, "phone");
+  // src/components/ArtistProfile (owner, 2026-12-27): built from the landing pieces — the hero shape (name, craft and
+  // city, the badge, the first line of their story beside the workshop photo), then margin sections for the rest of the
+  // story and the works (ProductList: «کارهای بیشتر» only when they have more than three rows).
+  const artistPage = (phone = true) => {
+    const G = window.DS.landing, P = C.landing.profile, a = D.artist;
+    const head = `
+      <section class="lh"><div class="ph__text"><h1>${a.name}</h1><span class="caption">${a.craft} · ${a.city}</span>${U.badge()}
+        <p class="ph__line">«${D.makers.maryam.line}»</p></div>
+        <figure class="lh__photo"><img src="img/${a.photo}.webp" alt=""></figure></section>`;
+    return X.frame(phone ? S.labels.artistPage : S.labels.artistPage.replace("موبایل", "دسکتاپ"), `
+      ${X.header("buyer", { phone })}${head}
+      ${G.section([P.story(a.name), P.storySub], `<div class="story"><p>${a.bio.slice(D.makers.maryam.line.length).trim()}</p></div>`)}
+      ${G.section([P.works(a.name), P.worksSub], U.productList(D.products.filter((p) => p.maker === a.name), false))}`, phone ? "phone" : "desktop");
+  };
 
   window.DS.screensArtist = { sell, about, form, artistPage };
 })();

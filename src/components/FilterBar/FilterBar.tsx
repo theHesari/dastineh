@@ -1,9 +1,11 @@
 import Form from "next/form";
+import Link from "next/link";
 import { copy } from "@/copy";
 import { searchHref, type SearchParams } from "@/lib/searchHref";
 import type { Term } from "@/types/listing";
 import { Button } from "../Button/Button";
-import { LinkChips } from "../LinkChips/LinkChips";
+import { Icon } from "../Icon/Icon";
+import { LinkChips, inPlace } from "../LinkChips/LinkChips";
 import styles from "./FilterBar.module.css";
 
 type Props = { params: SearchParams; occasions: Term[]; categories: Term[]; onNavigate?: (href: string) => void };
@@ -21,6 +23,8 @@ export function FilterBar({ params, occasions, categories, onNavigate }: Props) 
   });
   const h = copy.home.hero;
   const s = copy.search;
+  // F-05.R17: shown once any filter is on; clears occasion, type and price, keeps the search text.
+  const filtered = Boolean(params.occasion || params.category || params.min || params.max);
   return (
     <div className={styles.bar}>
       <div className={styles.chipRow}>
@@ -36,6 +40,7 @@ export function FilterBar({ params, occasions, categories, onNavigate }: Props) 
         <label className="visually-hidden" htmlFor="f-max">{s.price} {s.priceMax}</label>
         <input id="f-max" name="max" inputMode="numeric" placeholder={s.priceMax} defaultValue={params.max} className={styles.input} />
         <Button type="submit" variant="ghost" icon="arrow">{s.apply}</Button>
+        {filtered && <Link className={styles.clear} href={searchHref({ q: params.q }, {})} onClick={inPlace(onNavigate)}><Icon name="no" size={18} />{s.clear}</Link>}
       </Form>
     </div>
   );

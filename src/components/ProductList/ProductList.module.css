@@ -1,0 +1,8 @@
+/* While more works exist, the last row fades into the page (the owner's "shadow") and the button sits on the fade. */
+.list { display: grid; justify-items: center; gap: var(--s-5); width: 100%; }
+.list > :first-child { width: 100%; position: relative; }
+.more > :first-child::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 45%; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), var(--paper) 85%);
+}
+.button { position: relative; z-index: 1; margin-top: calc(-1 * var(--s-8)); min-width: 200px; }

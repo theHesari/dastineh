@@ -1,11 +1,7 @@
-.head { display: grid; gap: var(--s-5); justify-items: center; text-align: center; padding-bottom: var(--stack); border-bottom: var(--line); }
-.photo { width: 112px; height: 112px; flex: none; border-radius: 50%; background: var(--sand); color: var(--stone); display: grid; place-items: center; overflow: hidden; }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.info { display: grid; gap: var(--s-3); justify-items: center; min-width: 0; }
-.info h1 { overflow-wrap: anywhere; }
+/* The hero's words: name, then quieter craft، city, the badge, and the first line of the story given room. */
+.name { overflow-wrap: anywhere; font-size: var(--text-display); }
 .meta { color: var(--stone); }
 .signImg { height: 48px; width: auto; }
-/* The story reads like a letter: one centred column, paragraphs kept. */
-.about { display: grid; gap: var(--s-4); justify-items: center; padding-block: var(--stack); border-bottom: var(--line); }
-.about p { max-width: 60ch; white-space: pre-line; line-height: 2; }
-.works { display: grid; gap: var(--s-6); padding-top: var(--stack); }
+.line { max-width: 26ch; margin-top: var(--s-3); font-size: var(--text-h2); font-weight: 600; line-height: 1.9; text-wrap: balance; }
+/* The rest of the story reads like a letter: paragraphs kept, a comfortable measure. */
+.story { max-width: 60ch; white-space: pre-line; line-height: 2; }

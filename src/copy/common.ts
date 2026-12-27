@@ -20,5 +20,7 @@ export const common = {
   cart: { added: "به سبد اضافه شد.", view: "دیدن سبد", inBasket: (n: string) => `${n} عدد از این کار در سبد شماست.`, soldOut: "فعلاً موجود نیست", allInBasket: "همه‌ی موجودی در سبد شماست" },
   feedback: { cancel: "انصراف", close: "بستن پیام" },
   work: { maker: "هنرمند", category: "نوع کار", materials: "جنس", dimensions: "اندازه", occasions: "مناسبت" },
+  loadMore: "کارهای بیشتر",
+  shownMore: (n: string) => `${n} کار دیگر نشان داده شد.`,
   buttons: { addToCart: "افزودن به سبد", publish: "انتشار", details: "جزئیات بیشتر" },
 } as const;

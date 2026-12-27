@@ -9,10 +9,13 @@ it("suggests a next step when an artist has no works yet", () => {
   expect(screen.getByRole("link", { name: copy.common.artist.browseAll })).toHaveAttribute("href", "/shop");
 });
 
-it("lets buyers read the artist's story under its own heading, paragraphs kept", () => {
+it("puts the first line of the story beside the photo and the rest under its own heading (F-07)", () => {
   const bio = "از کودکی کنار چرخ پدرم بزرگ شدم.\n\nلعاب‌ها را خودم می‌سازم.";
   const { container } = render(<ArtistProfile artist={{ id: "a", name: "مریم", craft: "سفالگر", city: "لالجین", verified: false, bio, works: [], photoUrl: "/samples/artists/maryam.webp" }} />);
-  const about = screen.getByRole("region", { name: copy.about.heading("مریم") });
-  expect(about).toHaveTextContent("لعاب‌ها را خودم می‌سازم.");
-  expect(container.querySelector("header img")?.getAttribute("src")).toContain(encodeURIComponent("/samples/artists/maryam.webp"));
+  expect(screen.getByRole("heading", { level: 1, name: "مریم" })).toBeInTheDocument();
+  expect(screen.getByText("«از کودکی کنار چرخ پدرم بزرگ شدم.»")).toBeInTheDocument();
+  const story = screen.getByRole("region", { name: copy.about.profile.story("مریم") });
+  expect(story).toHaveTextContent("لعاب‌ها را خودم می‌سازم.");
+  expect(story).not.toHaveTextContent("از کودکی");
+  expect(container.querySelector("figure img")?.getAttribute("src")).toContain(encodeURIComponent("/samples/artists/maryam.webp"));
 });

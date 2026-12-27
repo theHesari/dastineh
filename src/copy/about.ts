@@ -18,5 +18,7 @@ export const about = {
   dashTitle: "معرفی شما",
   edit: "ویرایش معرفی",
   heading: (name: string) => `درباره‌ی ${name}`,
+  // F-07 (owner, 2026-12-27): the artist page's margin sections.
+  profile: { story: (name: string) => `داستان ${name}`, storySub: "به قلم خودش.", worksSub: "هر کدام ساخته‌ی دست خودش." },
   readMore: (name: string) => `بیشتر درباره‌ی ${name}`,
 } as const;

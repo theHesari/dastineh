@@ -28,6 +28,7 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 - **F-07.R11** The artist's story (F-11.R14) MUST appear under its own heading «درباره‌ی {name}», between the head and the works, with its paragraphs kept (owner request, 2026-12-26). The photo slot shows a workshop or hands photo when there is one; sample artists never use a stranger's face.
 - **F-07.R12** An artist with no public works MUST see «{name} هنوز کاری منتشر نکرده است.» with «دیدن همه‌ی کارها» to `/shop` instead of an empty grid (UC3).
 - **F-07.R13** An unknown artist id MUST show the not-found page (F-20).
+- **F-07.R20** (owner, 2026-12-27) The artist page is built from kit pieces: `LandingHero` — name (display size), craft · city, the drawn signature if any, the verified badge with its explanation, and the first sentence of their story set large — beside their workshop photo (stacked on phones); then margin sections «داستان {name}» («به قلم خودش.», the rest of the story, paragraphs kept) and «کارهای {name}» («هر کدام ساخته‌ی دست خودش.», `ProductList`). (changed 2026-12-27: was a centred head with a round 112px photo.)
 
 ## 5. Use cases
 - **F-07.UC1** Given a buyer on a product page, When they tap the maker link, Then they see that artist's page with their works.
@@ -35,6 +36,7 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 - **F-07.UC3** Given an artist with no published works, When their page loads, Then it shows a next step instead of an empty grid.
 
 ## 6. Acceptance criteria
+- [x] F-07.R20: first line in the hero, the rest under «داستان …» (`ArtistProfile.test.tsx`, `e2e/dashboard.spec.ts`); spacing (`e2e/spacing.spec.ts`).
 - [ ] F-07.R1, R6: full and minimal profiles both render cleanly (unit).
 - [ ] F-07.R2, UC2: signature image shown when present, nothing when absent (unit).
 - [x] F-07.R3, UC1: the maker's works listed, product page links to the artist (`e2e/artist.spec.ts`).

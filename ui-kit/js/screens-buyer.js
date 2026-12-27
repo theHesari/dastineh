@@ -22,7 +22,7 @@
     return X.frame(phone ? S.labels.shopPhone : S.labels.shop, `
     ${X.header("buyer", { phone })}
     ${G.hero("buy", U.search(phone ? "shop-p" : "shop-d"), M.narges)}
-    ${G.section(L.buy.fresh, `<div class="strip__grid">${D.products.slice(0, phone ? 4 : 6).map(U.productCard).join("")}</div>`, L.more)}
+    ${G.section(L.buy.fresh, U.productList(D.products.slice(0, phone ? 4 : 6)))}
     ${G.section(L.buy.occasions, G.occasionTiles([["yalda", H.occasions[0]], ["nowruz", H.occasions[1]], ["gift", H.occasions[2]]]))}
     ${G.section(L.buy.types, G.typeTiles([["candle-holder", H.spaces[0], "۱۱ کار"], ["jewel-earrings-green", H.spaces[1], "۴ کار"], ["wood-bowls", H.spaces[2], "۶ کار"]]), L.more)}
     ${G.section(L.buy.artist, G.artistLine(M.maryam), L.fullStory)}

@@ -72,6 +72,7 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.goto("/sell");
   await mark(page);
   await page.getByRole("link", { name: "فروش را شروع کنید" }).click();
+  await expect(page).toHaveURL(/\/sign-in/); // /sell has its own mobile field (the question box)
   await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000050");
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
