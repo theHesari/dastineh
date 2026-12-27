@@ -1,11 +1,14 @@
-.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
-@media (min-width: 640px) { .tiles { gap: var(--s-6) var(--s-5); } }
-.tile { display: grid; gap: var(--s-1); color: inherit; text-decoration: none; text-align: start; }
-.media { position: relative; aspect-ratio: 1;  margin-bottom: var(--s-2); border-radius: var(--r-card); overflow: hidden; background: var(--cream); color: var(--stone); display: grid; place-items: center; }
+/* DESIGN-SYSTEM §4–§6 (kit tile): the same 4:5 cream frame as a work, then 16px, the name and how many works it holds.
+   No box; on hover the photo settles to 104%, nothing else moves. Three across at every width, so none is left alone. */
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.tile { display: grid; align-content: start; color: inherit; text-decoration: none; text-align: start; }
+.media { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-media); overflow: hidden; background: var(--cream); color: var(--stone); display: grid; place-items: center; }
 .media img { object-fit: cover; transition: transform var(--t-calm) var(--ease-out); }
-.tile:hover .media img, .tile:focus-visible .media img { transform: scale(1.06); }
-.tile:focus-visible { outline: var(--focus-dark); outline-offset: 4px; border-radius: var(--r-card); }
-.name { font-weight: 600; transition: color var(--t-quick) ease; }
-.tile:hover .name { text-decoration: underline; text-underline-offset: 4px; } /* never the accent on hover (DESIGN-SYSTEM §1) */
-.count { font-size: var(--text-small); color: var(--stone); }
-@media (min-width: 640px) { .media { aspect-ratio: 4 / 3; } }
+.media > svg { width: 56%; height: auto; transition: transform var(--t-calm) var(--ease-out); }
+.tile:hover .media img, .tile:focus-visible .media img, .tile:hover .media > svg, .tile:focus-visible .media > svg { transform: scale(1.04); }
+.tile:focus-visible { outline: var(--focus-dark); outline-offset: 4px; }
+.text { display: grid; gap: var(--s-1); padding-top: var(--s-4); min-width: 0; }
+.name { font-size: var(--text-body); font-weight: 600; line-height: 1.6; }
+.tile:hover .name, .tile:focus-visible .name { text-decoration: underline; text-underline-offset: 4px; } /* never the accent (§1) */
+.count { font-size: var(--text-caption); line-height: 1.6; color: var(--stone); }
+@media (max-width: 599px) { .name { font-size: var(--text-small); line-height: 1.7; } }

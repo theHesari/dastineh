@@ -15,7 +15,7 @@
 .lineTotal { grid-column: 3; font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lineTotal small, .total small { font-size: var(--text-caption); font-weight: 400; color: var(--stone); margin-inline-start: var(--s-1); }
 /* A text button in ink (§1: never the accent), underlined on hover. */
-.remove { min-height: 44px; padding-inline: var(--s-4); border: 0; background: transparent; color: var(--ink); font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
+.remove { min-height: 44px; padding: 0 var(--s-4); border: 0; background: transparent; color: var(--ink); font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
 .remove:hover { text-decoration: underline; text-underline-offset: 4px; }
 .remove:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
 .summary { display: grid; gap: var(--s-4); justify-items: start; padding-top: var(--s-4); border-top: 2px solid var(--ink); }

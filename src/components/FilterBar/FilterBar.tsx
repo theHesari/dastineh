@@ -24,6 +24,17 @@ export function FilterBar({ params, occasions, categories, onNavigate }: Props) 
     (f.elements.namedItem("min") as HTMLInputElement).value = params.min ?? "";
     (f.elements.namedItem("max") as HTMLInputElement).value = params.max ?? "";
   }, [params.min, params.max]);
+  // Back/Forward also read the address bar directly: useSearchParams can miss a pushState made while the router is busy,
+  // and then never sees the change to undo.
+  useEffect(() => {
+    const sync = () => {
+      const f = form.current;
+      const q = new URLSearchParams(window.location.search);
+      if (f) for (const k of ["min", "max"]) (f.elements.namedItem(k) as HTMLInputElement).value = q.get(k) ?? "";
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
   const submitPrice = onNavigate && ((e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);

@@ -1,6 +1,5 @@
 import { listRecentWorks } from "@/api/works";
-import { listCategoryCovers, listMakers } from "@/api/showcase";
-import { listOccasions } from "@/api/taxonomy";
+import { listCategoryCovers, listMakers, listOccasionCovers } from "@/api/showcase";
 import { ArtistLine } from "@/components/ArtistLine/ArtistLine";
 import { CategoryTiles } from "@/components/CategoryTiles/CategoryTiles";
 import { OccasionTiles } from "@/components/OccasionTiles/OccasionTiles";
@@ -20,9 +19,9 @@ export async function FreshSection() {
 }
 
 export async function OccasionsSection() {
-  const occasions = await listOccasions();
+  const occasions = await listOccasionCovers();
   if (!occasions.length) return null;
-  return <Section id="occasions" title={s.occasions} sub={s.occasionsSub}><OccasionTiles occasions={occasions} /></Section>;
+  return <Section id="occasions" title={s.occasions} sub={s.occasionsSub}><OccasionTiles occasions={occasions} countLabel={s.works} /></Section>;
 }
 
 export async function CategoriesSection() {

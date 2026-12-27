@@ -1,7 +1,14 @@
-/* The sentence leads: large, short measure, generous air above and between; the name is small and quiet. */
-.line { margin: 0; display: grid; gap: var(--s-7); padding-block: var(--s-6) var(--s-4); }
-.line blockquote { margin: 0; max-width: 26ch; font-size: var(--text-h1); font-weight: 600; line-height: 1.9; text-wrap: balance; }
-.line figcaption { display: flex; align-items: center; gap: var(--s-3); }
-.line img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--r-control); }
-.line figcaption > span { display: grid; font-size: var(--text-small); }
-.line figcaption > span > span { color: var(--stone); }
+/* Kit «آشنایی با هنرمند» (.al), the same on /shop and /sell: a square portrait on 3 of the section's 9 columns, the
+   sentence from their story in the lead size on the next 6, who said it quietly under it. Phones: portrait on half. */
+.line { margin: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; }
+.photo { grid-column: span 3; position: relative; aspect-ratio: 1; border-radius: var(--r-media); background: var(--cream); overflow: hidden; }
+.photo img { object-fit: cover; }
+.text { grid-column: span 6; display: grid; gap: var(--s-5); align-content: start; }
+.text blockquote { margin: 0; max-width: 30ch; font-size: var(--text-lead); line-height: 1.6; text-wrap: balance; }
+.text figcaption { display: grid; gap: var(--s-1); font-size: var(--text-body); font-weight: 600; line-height: 1.6; }
+.text figcaption span { font-size: var(--text-caption); font-weight: 400; line-height: 1.6; color: var(--stone); }
+@media (max-width: 599px) {
+  .line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo { grid-column: span 1; }
+  .text { grid-column: 1 / -1; }
+}

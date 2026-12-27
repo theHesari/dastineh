@@ -42,7 +42,7 @@ export function CartView() {
         <p className={styles.count}>{c.count(toPersianDigits(count))}</p>
         <p className={styles.total}>
           <span className={styles.totalLabel}>{c.total}</span>
-          <bdi data-testid="cart-total">{formatToman(total)} {copy.common.toman}</bdi>
+          <bdi data-testid="cart-total">{formatToman(total)} <small>{copy.common.toman}</small></bdi>
         </p>
         <Button href="/checkout">{c.continue}</Button>
       </div>

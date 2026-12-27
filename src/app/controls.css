@@ -48,3 +48,6 @@ select option { color: var(--ink); }
   select option:checked { background: var(--sand); font-weight: 600; }
   select option:disabled { display: none; }
 }
+
+/* Checkboxes and radios: no browser margin; their label's gap spaces them (DESIGN-SYSTEM §3, scale only). */
+input:is([type="checkbox"], [type="radio"]) { margin: 0; }

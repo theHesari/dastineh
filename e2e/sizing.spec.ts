@@ -10,19 +10,19 @@ for (const [width, height] of sizes) {
     expect(Math.abs(doors.y + doors.height - height)).toBeLessThanOrEqual(1);
   });
 
-  for (const [path, sel] of [["/shop", "main blockquote"]] as const) { // /sell reads from the start: e2e/artist-layout.spec.ts
-    // Landing heroes put the verse beside the photo on wide screens (F-02.R1a); they centre only when stacked.
-    if (width >= 900) continue;
-    test(`${path} content is centered at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      await page.goto(path);
-      const el = page.locator(sel).first();
-      await expect(el).toBeVisible();
-      const box = (await el.boundingBox())!;
-      expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(2);
-      expect(await el.evaluate((n) => getComputedStyle(n).textAlign)).toBe("center");
+  // DESIGN-SYSTEM §3, §8: /shop's hero reads from the start edge at every width, like its /sell twin (artist-layout.spec).
+  test(`/shop hero verse starts at the start edge at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/shop");
+    const verse = page.locator("main blockquote p").first();
+    await expect(verse).toBeVisible();
+    const [text, box] = await verse.evaluate((n) => {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      return [r.getBoundingClientRect().right, n.getBoundingClientRect().right];
     });
-  }
+    expect(Math.abs(text - box)).toBeLessThanOrEqual(2);
+  });
 
   // DESIGN-SYSTEM §3: buyer pages read from the start edge (right in RTL); only empty states and system pages centre.
   for (const path of ["/search?occasion=yalda", "/artists/maryam", "/works/bowl", "/occasions/yalda", "/cart", "/sign-in"]) {
