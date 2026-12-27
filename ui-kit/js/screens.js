@@ -16,6 +16,11 @@
     <div class="frames frames--phones">${A.about()}${A.form()}</div>
     <div class="frames">${window.DS.screensAccount.account(true)}</div>
     <div class="frames">${window.DS.screensAccount.account(false)}</div>
-    <div class="frames">${Y.team()}</div>`;
+    <div class="frames">${Y.team()}</div>
+    <h3 class="kit-group">مدیریت · Admin app (port 3001) — draft for review</h3>
+    <div class="frames">${window.DS.screensAdmin.overview()}</div>
+    <div class="frames">${window.DS.screensAdmin.artists()}</div>
+    <div class="frames">${window.DS.screensAdmin.works()}</div>
+    <div class="frames">${window.DS.screensAdmin.orders()}</div>`;
   window.DS.screens = () => U.section("screens", C.kit.screens, body);
 })();
