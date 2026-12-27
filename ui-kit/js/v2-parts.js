@@ -29,7 +29,8 @@
     </a>`;
 
   // Header: seal + «دستینه» | search, basket (count), account; then the section links, the current one underlined.
-  const header = (side = "buy", { current = -1, cart = 0 } = {}) => {
+  // links: false for pages outside the two sides (chooser, sign-in, system pages); account: «حساب من» once signed in.
+  const header = (side = "buy", { current = -1, cart = 0, links: withLinks = true, account = false } = {}) => {
     const links = side === "buy" ? [...C.screen.categories, V.occasions] : V.artistLinks;
     const sw = side === "buy" ? C.screen.nav.toSell : C.screen.nav.toShop;
     return `
@@ -39,13 +40,13 @@
         <nav class="hd__acts" aria-label="${C.name}">
           <a class="hd__act" href="#" aria-label="${V.search}">${I.search}</a>
           <a class="hd__act" href="#">${I.cart}<span class="hd__lbl">${C.nav.cart}</span>${cart ? `<span class="num">${fa.format(cart)}</span>` : ""}</a>
-          <a class="hd__act" href="#">${I.user}<span class="hd__lbl">${C.nav.signIn}</span></a>
+          <a class="hd__act" href="#">${I.user}<span class="hd__lbl">${account ? C.screen.nav.account : C.nav.signIn}</span></a>
         </nav>
       </div>
-      <nav class="hd__nav" aria-label="${side === "buy" ? C.hero.spacesLabel : C.hero.startSelling}"><div class="wrap">
+      ${withLinks ? `<nav class="hd__nav" aria-label="${side === "buy" ? C.hero.spacesLabel : C.hero.startSelling}"><div class="wrap">
         <div class="hd__links">${links.map((t, i) => `<a href="#" ${i === current ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</div>
         <a class="hd__switch" href="#">${sw}</a>
-      </div></nav>
+      </div></nav>` : ""}
     </header>`;
   };
 
@@ -92,10 +93,18 @@
         <p class="ft__base c12 t-caption quiet">${V.footer.base}</p>
       </div></div></footer>`;
 
-  // One screen: a container with its own phone rules, and the label above it.
-  const screen = (label, side, body) => `
-    <article class="shot" aria-label="${label}"><p class="shot__label">${label.replace(/(\/[\w/[\]?=-]*)/, '<bdi dir="ltr">$1</bdi>')}</p>
+  // A request box (WishForm / the artist's question): the search pill with «بفرستید» inside, as an outline button.
+  const ask = (id, ph, { phone = false } = {}) => `
+    <form class="ask" onsubmit="event.preventDefault()">
+      ${phone ? `<div class="field"><label for="${id}-tel">${C.landing.phone}</label><input id="${id}-tel" type="tel" dir="ltr" inputmode="tel"></div>` : ""}
+      <div class="srch"><label class="vh" for="${id}">${ph}</label><input id="${id}" placeholder="${ph}"><button class="b b--sec" type="submit">${C.landing.send}</button></div>
+      ${phone ? "" : `<button type="button" class="b b--txt">${C.landing.addPhone}</button>`}
+    </form>`;
+
+  // One screen: a container with its own phone rules, and the label above it. kind "phone" pins it to 390px.
+  const screen = (label, side, body, kind = "") => `
+    <article class="shot ${kind === "phone" ? "shot--phone" : ""}" aria-label="${label}"><p class="shot__label">${label.replace(/(\/[\w/[\]?=-]*)/, '<bdi dir="ltr">$1</bdi>')}</p>
       <div class="scr ${side === "sell" ? "scr--sell" : ""}" data-screen="${label}"><div class="scr-in">${body}</div></div></article>`;
 
-  window.DS.v2 = { fa, ic, price, vmark, frame, card, header, crumbs, btn, search, chip, chipRow, pill, section, band, footer, screen };
+  window.DS.v2 = { fa, ic, price, vmark, frame, card, header, crumbs, btn, search, chip, chipRow, pill, section, band, footer, ask, screen };
 })();

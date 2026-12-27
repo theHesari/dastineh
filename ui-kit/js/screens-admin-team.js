@@ -7,7 +7,7 @@
   const digits = (s) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const { shell, table, pill, btns, page, tools, listPage, pager } = S;
   const O = C.ops;
-  const btn = (l) => `<button type="button" class="btn btn--text">${l}</button>`;
+  const btn = (l) => `<button type="button" class="b b--txt">${l}</button>`;
 
   // UsersTable: name, phone (ltr), role as a pill (team in seal), how often they ordered, when they joined; searchable.
   const people = [["لیلا کریمی", "09121234567", "buyer", 1, "۶ دی ۱۴۰۵"], ["نرگس بهرامی", "09173456789", "artist", 0, "۴ دی ۱۴۰۵"], ["سارا محمدی", "09125557788", "buyer", 2, "۲ دی ۱۴۰۵"],
@@ -19,11 +19,11 @@
   // VerificationTable: status in words (with the team's reason when declined); actions by status; decline needs a reason.
   // src/api/verification listVerifications: waiting rows first; artists verified before requests were tracked come in
   // as «تأیید شد» with no date, so the badge can still be withdrawn.
-  const decline = (label, id) => `<span class="adm-inline"><label class="visually-hidden" for="${id}">${T.verify.reason}</label><input id="${id}" class="adm-input" placeholder="${T.verify.reason}"><button type="button" class="btn btn--text">${label}</button></span>`;
+  const decline = (label, id) => `<span class="adm-inline"><label class="visually-hidden" for="${id}">${T.verify.reason}</label><input id="${id}" class="adm-input" placeholder="${T.verify.reason}"><button type="button" class="b b--txt">${label}</button></span>`;
   const vRows = [["کاوه یزدانی", "requested", null, "۵ دی ۱۴۰۵"], ["نرگس بهرامی", "reviewing", null, "۴ دی ۱۴۰۵"], ["فاطمه ریگی", "declined", "نمونه‌ی رسیده با عکس‌های کار یکی نبود.", "۳ دی ۱۴۰۵"], ["مریم احمدی", "approved", null, "۲ دی ۱۴۰۵"], ["علی رضایی", "approved", null, "—"]];
   const verifications = () => shell("/admin/verifications", 5, page(A.nav[5],
     table(T.columns, vRows.map(([n, st, why, d], i) => `<tr><td>${n}</td><td>${T.vStatus[st]}${why ? `<span class="adm-reason">${T.reasonBy(why)}</span>` : ""}</td><td>${d}</td>
-      <td><div class="adm-actions">${st === "requested" ? `<button type="button" class="btn btn--text">${T.verify.received}</button>` : ""}${st !== "approved" ? `<button type="button" class="btn btn--text">${T.verify.approve}</button>` : ""}
+      <td><div class="adm-actions">${st === "requested" ? `<button type="button" class="b b--txt">${T.verify.received}</button>` : ""}${st !== "approved" ? `<button type="button" class="b b--txt">${T.verify.approve}</button>` : ""}
         ${decline(st === "approved" ? T.verify.withdraw : T.verify.decline, `adm-v${i}`)}</div></td></tr>`).join(""), [3])));
 
   // ReportTables: open reports (reasons joined, count), then hidden works with «نمایش دوباره».
@@ -44,7 +44,7 @@
   // reply note with «ثبت و بستن». Closed → ClosedWishTable: kind, message, the note, who closed it, the close date.
   const W = A.wish, M = O.messages;
   const wishes = [["wish", "سرویس چای‌خوری مسی برای شش نفر", "09121234567", "۶ دی ۱۴۰۵"], ["question", "کار شکستنی را چطور بسته‌بندی کنم؟", "09173456789", "۵ دی ۱۴۰۵"], ["wish", "رومیزی ترمه‌ی بزرگ برای میز هشت‌نفره", null, "۳ دی ۱۴۰۵"]];
-  const reply = (id) => `<span class="adm-inline"><label class="visually-hidden" for="${id}">${M.reply}</label><input id="${id}" class="adm-input adm-input--wide" maxlength="500" placeholder="${M.reply}"><button type="button" class="btn btn--text">${M.close}</button></span>`;
+  const reply = (id) => `<span class="adm-inline"><label class="visually-hidden" for="${id}">${M.reply}</label><input id="${id}" class="adm-input adm-input--wide" maxlength="500" placeholder="${M.reply}"><button type="button" class="b b--txt">${M.close}</button></span>`;
   const shut = [["wish", "قاب آینه‌ی خاتم برای هدیه‌ی عروسی", "تماس گرفتیم؛ به علی رضایی معرفی شد.", "پویا شریفی", "۲ دی ۱۴۰۵"], ["question", "عکس کار را از کجا عوض کنم؟", "راهنمایی تلفنی شد.", "نگار فرهادی", "۱ دی ۱۴۰۵"]];
   const tabs = (cur) => `<nav class="adm-chips" aria-label="${A.nav[7]}">${[M.open, M.closed].map((t, i) => `<a href="#screens" ${i === cur ? 'aria-current="true"' : ""}>${t}</a>`).join("")}</nav>`;
   const messages = (closedTab = false) => shell(`/admin/messages${closedTab ? "?tab=closed" : ""}`, 7, `<h1>${A.nav[7]}</h1>${tabs(closedTab ? 1 : 0)}${closedTab

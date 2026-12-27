@@ -101,3 +101,15 @@
   .grid4 > .card { grid-column: span 4; }
 }
 .c2 { grid-column: span 2; }
+
+/* Request box (WishForm, the artist's question), the opened ReportListing, and the kit's fixed 390px phone frame. */
+.ask { display: grid; gap: var(--sp-3); justify-items: start; max-width: 640px; }
+.ask > .srch, .ask > .field { width: 100%; }
+.rl { display: grid; gap: var(--sp-2); justify-items: start; padding-top: var(--sp-3); border-top: var(--hair); }
+.rl fieldset { display: grid; gap: var(--sp-1); margin: 0; padding: 0; border: 0; }
+.rl legend { margin-bottom: var(--sp-2); }
+.rl__reason { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; }
+.rl__reason input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.shot--phone { width: min(100%, 390px); }
+.shot--phone .scr { border: 1px solid var(--sand); }
+.shot--phone .shot__label { padding-inline: 0; }

@@ -4,7 +4,7 @@
   const V = C.v2, L = C.landing, H = C.hero, S = C.screen.sell;
 
   // Accent moments: the logo and «فروش را شروع کنید» (no nav item is current on the landing).
-  const sell = () => {
+  const sell = (kind) => {
     const M = D.makers, m = M.maryam;
     const hero = `
       <section class="wrap"><div class="g hero">
@@ -31,7 +31,9 @@
       <div class="plan c3"><h3>${name}</h3><p class="plan__price num">${price}<small>${S.perMonth}</small></p><p>${fee}</p>
         ${P.btn(V.choosePlan, "sec")}</div>`).join("") + `<p class="plans__note c3">${S.plansNote}</p>`);
 
-    return P.screen(V.labels.sell, "sell", `${P.header("sell")}${hero}${process}${sellers}${plans}${P.band(L.sell.band)}${P.footer()}`);
+    const terms = P.section([S.termsTitle, V.termsLead], `<dl class="facts c9">${S.items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
+    const ask = P.section(L.sell.ask, `<div class="c9">${P.ask("question", L.sell.askPh, { phone: true })}</div>`);
+    return P.screen(V.labels.sell, "sell", `${P.header("sell")}${hero}${process}${sellers}${plans}${terms}${ask}${P.band(L.sell.band)}${P.footer()}`, kind);
   };
 
   window.DS.v2screens = Object.assign(window.DS.v2screens || {}, { sell });

@@ -1,54 +1,18 @@
-/* Design system v2 (spec/DESIGN-SYSTEM.md): six type sizes, seven spacings, a 12-column grid.
-   Colours come from tokens.css; this file only adds the v2 roles and scales. Light only. */
-:root {
-  /* §2 Type: two voices, six sizes. --font-display is swapped live by the face switch. */
-  --font-text: "Dastineh Digits", "Vazirmatn", Tahoma, sans-serif;
-  --font-display: "Vazirmatn";
-  --display-weight: 800;
-  --display: "Dastineh Digits", var(--font-display), "Vazirmatn", serif;
-  --fs-display: 40px;
-  --fs-title: 28px;
-  --fs-lead: 20px;
-  --fs-body: 16px;
-  --fs-small: 14px;
-  --fs-caption: 13px;
-
-  /* §3 Space: 4 · 8 · 16 · 24 · 32 · 64 · 96, nothing in between. */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 16px;
-  --sp-4: 24px;
-  --sp-5: 32px;
-  --sp-6: 64px;
-  --sp-7: 96px;
-  --gut: 24px;
-  --pm: 32px;
-  --group: var(--sp-6);
-  --sec: var(--sp-7);
-  --top: var(--sp-6);
-
-  /* §1 Accent: the buyer colour (switched by html[data-tone], default turquoise) and indigo on artist screens.
-     Replaces the old seal red, which read as an error. tokens.css stays untouched; the kit's old pages keep it. */
-  --buy: #0B6870; --buy-dark: #08525A; --buy-tint: #E2F0F0;
-  --accent: var(--buy);
-  --accent-dark: var(--buy-dark);
-  --accent-tint: var(--buy-tint);
-  --r: 8px;
-  --hair: 1px solid var(--sand);
-}
-html[data-tone="clay"] { --buy: #7A563F; --buy-dark: #5C3F2E; --buy-tint: #F3ECE6; }
-html[data-tone="ink"] { --buy: var(--ink); --buy-dark: #3A332E; --buy-tint: #F1EFED; } /* ink: hover is lighter */
-html[data-face="kufi"] { --font-display: "Noto Kufi Arabic"; --display-weight: 700; }
-html[data-face="markazi"] { --font-display: "Markazi Text"; --display-weight: 600; }
-
+/* Design system v2 (spec/DESIGN-SYSTEM.md): base elements, the six sizes, the 12-column grid, the screen container.
+   Every value comes from tokens.css. Light only. Shared by index.html (the kit) and v2.html (the rules sheet). */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); }
 body { font: 400 var(--fs-body) / 1.8 var(--font-text); -webkit-font-smoothing: antialiased; }
+/* Headings: H1 = display, H2 = title (display voice); H3 = body 600, not a new size. */
+h1, h2 { font-family: var(--display); font-weight: var(--display-weight); text-wrap: balance; }
+h1 { font-size: var(--fs-display); line-height: 1.25; }
+h2 { font-size: var(--fs-title); line-height: 1.3; }
+h3 { font-size: var(--fs-body); font-weight: 600; line-height: 1.8; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 svg { flex: none; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -81,5 +45,5 @@ svg { flex: none; }
 }
 
 /* Motion (§7): colour and border changes only, quick; photos settle slowly. Reduced motion: none. */
-a, button, .chip, .b, .field input, .seg button { transition: color var(--t-quick), background-color var(--t-quick), border-color var(--t-quick), box-shadow var(--t-quick); }
+a, button, .chip, .b, .field input, .input, .seg button { transition: color var(--t-quick), background-color var(--t-quick), border-color var(--t-quick), box-shadow var(--t-quick); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

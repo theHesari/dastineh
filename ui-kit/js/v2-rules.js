@@ -10,7 +10,7 @@
   // The buyer row is live (swatch = colour │ hover │ tint); every text or control colour shows its contrast on white.
   const L = () => window.DS.v2live;
   const SURFACE = ["paper", "cream", "sand"];
-  const codeCell = (tok) => tok === "buy"
+  const codeCell = (tok) => tok === "seal"
     ? `${L().live("toneCode", "bdi", 'dir="ltr" class="code"')}${L().live("toneContrast", "span", 'class="t-caption quiet"')}`
     : `<bdi dir="ltr" class="code">${tok} ${hex[tok]}</bdi>${SURFACE.includes(tok) ? "" : `<span class="t-caption quiet">با سفید ${L().r(hex[tok])}</span>`}`;
 
@@ -19,7 +19,7 @@
       <div class="rrow rrow--head" role="row">${R.roleHead.map((h) => `<span role="columnheader">${h}</span>`).join("")}</div>
       ${R.roles.map(([tok, role, use, never]) => `
       <div class="rrow" role="row">
-        <span role="cell"><span class="sw ${tok === "buy" ? "sw--buy" : ""}" style="background:var(--${tok})"></span></span>
+        <span role="cell"><span class="sw ${tok === "seal" ? "sw--buy" : ""}" style="background:var(--${tok})"></span></span>
         <span role="cell" class="t-strong">${role}</span>
         <span role="cell" class="rcode">${codeCell(tok)}</span>
         <span role="cell">${use}</span>
@@ -42,8 +42,8 @@
     </div>${rule(R.spaceRule)}`, { cls: "rules-ms" });
 
   const shape = () => P.section(R.shape, `
-    <div class="c9 sub shapes">
-      ${R.shapes.map(([label, v], i) => `<figure class="c3 shape"><span class="shape__demo shape__demo--${i}"></span><figcaption><span class="t-small t-strong">${label}</span><span class="t-caption quiet">${v}</span></figcaption></figure>`).join("")}
+    <div class="c9 shapes">
+      ${R.shapes.map(([label, v], i) => `<figure class="shape"><span class="shape__demo shape__demo--${i}"></span><figcaption><span class="t-small t-strong">${label}</span><span class="t-caption quiet">${v}</span></figcaption></figure>`).join("")}
     </div>${rule(R.shapeRule)}`, { cls: "rules-ms" });
 
   window.DS.v2rules = { colour, type, space, shape, rule };

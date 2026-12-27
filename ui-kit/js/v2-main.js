@@ -1,10 +1,9 @@
-/* v2 demo: header strip with the face, colour, button and phone/desktop switches, the «قاعده‌ها» sheet, the four screens. */
+/* v2 rules sheet: header strip with the phone/desktop switch, the «قاعده‌ها» sheet, the four screens.
+   The face, colour and button choices were made on 2026-12-27, so their switches are gone. */
 (function () {
-  const { copy: C, v2: P, v2rules: R, v2screens: S, v2live: LV } = window.DS;
+  const { copy: C, v2: P, v2rules: R, v2screens: S } = window.DS;
   const V = C.v2;
-  const root = document.documentElement;
-  // The owner picked Vazirmatn ExtraBold: a new key so an older trial choice does not override it.
-  const KEY = "dastineh-v2-face-picked", VIEW = "dastineh-v2-view", TONE = "dastineh-v2-tone", BTN = "dastineh-v2-btn";
+  const VIEW = "dastineh-v2-view";
   const read = (k, fallback) => { try { return localStorage.getItem(k) || fallback; } catch { return fallback; } };
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: the choice lasts for this visit */ } };
 
@@ -12,17 +11,15 @@
   const seg = (name, label, items, current) => `
     <div class="seg-group"><span class="t-small t-strong" id="seg-${name}">${label}</span>
       <div class="seg" role="group" aria-labelledby="seg-${name}" data-seg="${name}">
-        ${items.map(([v, t, en]) => `<button type="button" data-v="${v}" aria-pressed="${v === current}" ${en ? `title="${en}" class="seg__face seg__face--${v}"` : ""}>${name === "tone" ? `<span class="seg__sw" style="background:${LV.TONES[v].hex}" aria-hidden="true"></span>` : ""}${t}</button>`).join("")}
+        ${items.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === current}">${t}</button>`).join("")}
       </div></div>`;
 
-  const pick = (k, list, fallback) => { const v = read(k, fallback); return list.some(([x]) => x === v) ? v : fallback; };
-  const face = pick(KEY, V.faces, "vazir"), view = pick(VIEW, V.views, "desktop");
-  const tone = pick(TONE, V.tones, "turq"), btn = pick(BTN, V.btns, "sharp");
-  root.dataset.tone = tone; root.dataset.btn = btn; // before rendering, so the live captions start right
+  const view = ((v) => (V.views.some(([x]) => x === v) ? v : "desktop"))(read(VIEW, "desktop"));
   const strip = `
     <header class="strip"><div class="wrap g">
-      <div class="strip__text c7"><h1 class="t-title">${V.title}</h1><p class="t-body quiet">${V.changed}</p></div>
-      <div class="strip__ctrl c5">${seg("face", V.faceLabel, V.faces, face)}${seg("tone", V.toneLabel, V.tones, tone)}${seg("btn", V.btnLabel, V.btns, btn)}${seg("view", V.viewLabel, V.views, view)}</div>
+      <div class="strip__text c7"><h1 class="t-title">${V.title}</h1><p class="t-body quiet">${V.changed}</p>
+        <a class="b b--txt" href="index.html">${V.toKit}${window.DS.icons.arrow}</a></div>
+      <div class="strip__ctrl c5">${seg("view", V.viewLabel, V.views, view)}</div>
     </div></header>`;
 
   const rules = `
@@ -39,18 +36,12 @@
 
   document.getElementById("v2").innerHTML = strip + rules + screens;
 
-  const setFace = (v) => { root.dataset.face = v; write(KEY, v); };
   const setView = (v) => { document.querySelector(".screens").classList.toggle("is-phone", v === "phone"); write(VIEW, v); };
-  const setTone = (v) => { root.dataset.tone = v; write(TONE, v); LV.refresh(); };
-  const setBtn = (v) => { root.dataset.btn = v; write(BTN, v); LV.refresh(); };
-  const setters = { face: setFace, view: setView, tone: setTone, btn: setBtn };
-  setFace(face);
-
   document.querySelectorAll("[data-seg]").forEach((group) => group.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-v]");
     if (!b) return;
     group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    setters[group.dataset.seg](b.dataset.v);
+    setView(b.dataset.v);
   }));
 
   // Demo only: chips toggle in place (filters change results without motion, §7); links go nowhere.
@@ -64,5 +55,4 @@
     }
     if (e.target.closest('a[href="#"]')) e.preventDefault();
   });
-  window.DS.v2demo = setters;
 })();

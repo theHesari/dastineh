@@ -1,4 +1,4 @@
-/* Demo chrome: the header strip, the segmented switches and the «قواعد» sheet. Same scales as the screens. */
+/* Demo chrome: the header strip, the phone/desktop switch and the «قاعده‌ها» sheet. Same scales as the screens. */
 .strip { border-bottom: var(--hair); padding-block: var(--sp-5); }
 .strip .g { row-gap: var(--sp-4); align-items: end; }
 .strip__text { display: grid; gap: var(--sp-2); }
@@ -10,11 +10,7 @@
 .seg button:hover { background: var(--cream); }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .seg button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
-.seg__face--vazir { font-family: "Vazirmatn"; font-weight: 800; }
-.seg__face--kufi { font-family: "Noto Kufi Arabic"; font-weight: 700; }
-.seg__face--markazi { font-family: "Markazi Text"; font-weight: 600; }
 .seg button { display: inline-flex; align-items: center; gap: var(--sp-2); }
-.seg__sw { width: 16px; height: 16px; border: 1px solid var(--paper); outline: 1px solid var(--sand); }
 
 /* The sheet itself is a set of margin sections. */
 .rules, .screens-wrap { container: scr / inline-size; }
@@ -29,7 +25,7 @@
 .rrow { display: grid; grid-template-columns: 48px 8rem 12rem minmax(0, 1fr) minmax(0, 0.8fr); gap: var(--sp-3); align-items: center; padding-block: var(--sp-2); border-bottom: var(--hair); }
 .rrow--head { font-size: var(--fs-caption); color: var(--stone); }
 .sw { display: block; width: 32px; height: 32px; border: 1px solid var(--sand); }
-.sw--buy { background: linear-gradient(to left, var(--buy) 0 50%, var(--buy-dark) 50% 75%, var(--buy-tint) 75%) !important; }
+.sw--buy { background: linear-gradient(to left, var(--seal) 0 50%, var(--seal-dark) 50% 75%, var(--seal-tint) 75%) !important; }
 .rcode { display: grid; gap: var(--sp-1); }
 .rcode [data-live="toneCode"] { white-space: pre-line; }
 .code { font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-caption); color: var(--stone); }
@@ -47,12 +43,13 @@
 .grid-demo span { height: 64px; background: var(--cream); border-top: 2px solid var(--sand); font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); padding: var(--sp-1); }
 
 /* Shapes */
-.shapes { row-gap: var(--sp-4); }
+.shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4) var(--gut); }
 .shape { display: grid; gap: var(--sp-2); }
 .shape figcaption { display: grid; }
 .shape__demo { display: block; height: 96px; border: 1px solid var(--dust); background: var(--cream); }
-.shape__demo--1 { border-radius: var(--r); background: var(--paper); height: 48px; }
-.shape__demo--2 { border-radius: 999px; background: var(--paper); height: 56px; }
+.shape__demo--1 { border-radius: var(--r-btn); background: var(--paper); height: 48px; }
+.shape__demo--2 { border-radius: var(--r); background: var(--paper); height: 48px; }
+.shape__demo--3 { border-radius: 999px; background: var(--paper); height: 56px; }
 
 /* Component specimens */
 .spec { display: grid; gap: var(--sp-3); padding-top: var(--sp-3); border-top: var(--hair); }
@@ -76,6 +73,7 @@
   .rrow > :nth-child(n + 3) { grid-column: 2; }
   .tspec__row { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
   .states--3 { grid-template-columns: minmax(0, 1fr); }
+  .shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-demo { gap: var(--sp-1); }
   .grid-demo span { padding: 0; text-align: center; }

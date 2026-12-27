@@ -3,8 +3,16 @@
   const { copy: C, data: D, icons: I, v2: P } = window.DS;
   const V = C.v2, S = C.screen.work, H = C.hero;
 
+  const reportOpen = () => {
+    const R = C.flows.report;
+    return `<form class="rl" onsubmit="event.preventDefault()"><fieldset><legend class="t-small t-strong">${R.legend}</legend>
+      ${R.reasons.map((r, i) => `<label class="rl__reason t-small"><input type="radio" name="kit-reason" ${i === 0 ? "checked" : ""}>${r}</label>`).join("")}</fieldset>
+      <button type="submit" class="b b--txt">${R.send}</button></form>`;
+  };
+
   // Accent moments: the logo, «افزودن به سبد», the current category in the nav.
-  const work = () => {
+  // report: the ReportListing opened (kit only) — three reasons as radios, «فرستادن گزارش» as a text button.
+  const work = (kind, { report = false } = {}) => {
     const p = D.products[0], a = D.artist;
     const thumbs = [p.img, "bowl-closeup", a.photo].map((img, i) => `<a href="#" ${i === 0 ? 'aria-current="true"' : ""}>${P.frame(img)}</a>`).join("");
     const body = `
@@ -31,12 +39,12 @@
                 <p>${D.makers.maryam.line}</p>
                 <a class="b b--txt" href="#">${S.readMore}${I.arrow}</a></div>
             </div>
-            <a class="report" href="#">${S.report}</a>
+            ${report ? reportOpen() : `<a class="report" href="#">${S.report}</a>`}
           </div>
         </article>
       </div>
       ${P.section(V.fromArtist, [D.products[4], V.extra[2]].map((w) => P.card(w, "c3")).join(""), { more: V.more })}`;
-    return P.screen(V.labels.work, "buy", `${P.header("buy", { current: 2, cart: 2 })}${body}${P.footer()}`);
+    return P.screen(report ? C.flows.labels.workReport : V.labels.work, "buy", `${P.header("buy", { current: 2, cart: 2 })}${body}${P.footer()}`, kind);
   };
 
   window.DS.v2screens = Object.assign(window.DS.v2screens || {}, { work });

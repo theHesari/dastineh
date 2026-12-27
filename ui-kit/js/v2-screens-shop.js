@@ -4,7 +4,7 @@
   const V = C.v2, L = C.landing, H = C.hero, F = C.flows.search;
 
   // Accent moments: the logo and the search button (no nav item is current on the home page).
-  const shop = () => {
+  const shop = (kind) => {
     const M = D.makers;
     const hero = `
       <section class="wrap"><div class="g hero">
@@ -27,11 +27,12 @@
           <figcaption class="al__who"><span class="t-body t-strong">${m.name}</span><span class="t-caption quiet">${m.craft}، ${m.city}</span></figcaption>
           <a class="b b--txt" href="#">${L.fullStory}${I.arrow}</a></figure>
       </div>`);
-    return P.screen(V.labels.shop, "buy", `${P.header("buy")}${hero}${fresh}${occasions}${artist}${P.band(L.buy.band)}${P.footer()}`);
+    const wish = P.section(L.buy.wish, `<div class="c9">${P.ask("wish", L.buy.wishPh)}</div>`);
+    return P.screen(V.labels.shop, "buy", `${P.header("buy")}${hero}${fresh}${occasions}${artist}${wish}${P.band(L.buy.band)}${P.footer()}`, kind);
   };
 
   // Accent moments: the logo and the current category in the nav. The search button is an outline here.
-  const search = () => {
+  const search = (kind) => {
     const pick = [0, 6, 9, 4].map((i) => D.products[i]).concat(V.extra.slice(0, 2), D.products[5], V.extra[2]);
     const body = `
       <div class="wrap srp">
@@ -47,7 +48,7 @@
           <a class="b b--txt" href="#">${F.next}${I.arrow}</a>
         </nav>
       </div>`;
-    return P.screen(V.labels.search, "buy", `${P.header("buy", { current: 2 })}${body}${P.footer()}`);
+    return P.screen(V.labels.search, "buy", `${P.header("buy", { current: 2 })}${body}${P.footer()}`, kind);
   };
 
   window.DS.v2screens = Object.assign(window.DS.v2screens || {}, { shop, search });

@@ -1,30 +1,7 @@
-/* Search, sign-in and the loading/verification specimens — values from SearchBar, FilterBar, Pager, SearchView,
-   SignInFlow, VerificationPanel and WorkDetail CSS modules. */
-.caption { font-size: var(--text-caption); color: var(--stone); }
+/* Search with no results and sign-in. Results, filters and the pager are the v2 search screen (v2-screens.css). */
+.srp .empty-state { margin-top: var(--group); }
 
-/* SearchBar on /search: up to 640px, centred. */
-.search-page__box .search { max-width: 640px; margin-inline: auto; }
-
-/* FilterBar: chip row, then the price pair and a ghost apply. */
-.filter-bar { display: grid; gap: var(--s-4); justify-items: center; }
-.filter-price { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: center; }
-.filter-price__label { font-size: var(--text-caption); color: var(--stone); margin-inline-end: var(--s-2); }
-.filter-price__input { width: 8rem; min-height: 44px; padding: var(--s-1) var(--s-3); border: 1px solid var(--dust); border-radius: var(--r-control); background: var(--paper); color: var(--ink); font: 400 var(--text-small) / 1.6 var(--font-ui); }
-.filter-price__input::placeholder { color: var(--stone); }
-
-/* SearchView results and Pager. */
-.search-results { display: grid; gap: var(--stack); width: 100%; }
-.frame--desktop .search-results .strip__grid { grid-template-columns: repeat(auto-fit, minmax(180px, 264px)); }
-.pager { display: flex; gap: var(--s-3); justify-content: center; }
-
-/* SignInFlow: one column up to 420px, the primary centred, two underlined text links. */
-.signin { display: grid; gap: var(--s-5); max-width: 420px; margin-inline: auto; }
-.signin > .btn { justify-self: center; }
-.signin__sent { color: var(--stone); font-size: var(--text-small); }
-.signin__links { display: flex; gap: var(--s-4); justify-content: center; }
-.signin__link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; font: 400 var(--text-small) / 1.5 var(--font-ui); cursor: pointer; }
-
-/* WorkDetailSkeleton: the same two columns; the photo the card showed (or cream), the details column empty. */
-.skeleton { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-.skeleton__media { aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: var(--cream); }
-.skeleton__media img { width: 100%; height: 100%; object-fit: cover; }
+/* SignInFlow: start-aligned on 7 columns; the primary at the foot of each step, then two text buttons. */
+.signin { display: grid; gap: var(--sp-4); justify-items: stretch; }
+.signin > .b--pri { justify-self: start; }
+.signin__links { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
