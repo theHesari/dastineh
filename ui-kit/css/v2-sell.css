@@ -1,0 +1,28 @@
+/* /sell (spec/DESIGN-SYSTEM.md §10, option الف): the plans' indigo-tint band, the numbered timeline, the figures.
+   Sell side only; /shop keeps the cream band and its own sections. */
+
+/* The page's one band: full width in the side tint (indigo-tint on /sell), the two plans as paper panels on it. */
+.tint-band { margin-top: var(--sec); padding-block: var(--sp-7); background: var(--accent-tint); }
+.tint-band .ms { padding-top: 0; }
+.tint-band .plan { background: var(--paper); padding: var(--sp-4); border-top: 0; }
+.tint-band .plans__note { align-self: end; }
+
+/* The process: each number on a line that runs to the next step; the last line is dashed (that step is «به‌زودی»). */
+.tl { row-gap: var(--sp-4); }
+.tl__step { display: grid; gap: var(--sp-2); align-content: start; }
+.tl__n { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-lead); font-weight: 600; line-height: 1.6; }
+.tl__n::after { content: ""; flex: 1; height: 1px; background: var(--ink); }
+.tl__step:last-child .tl__n::after { background: none; border-top: 1px dashed var(--dust); }
+.tl__step h3 { font-size: var(--fs-body); font-weight: 600; }
+.tl__step p { font-size: var(--fs-small); line-height: 1.7; color: var(--stone); }
+.tl__step .pill { justify-self: start; }
+
+/* The reasons as large figures: display size in the text voice (600), the unit and one line under it. */
+.fig { display: grid; gap: var(--sp-1); align-content: start; padding-top: var(--sp-3); border-top: var(--hair); }
+.fig__n { font-size: var(--fs-display); line-height: 1.25; font-weight: 600; margin-bottom: var(--sp-2); }
+
+@container scr (max-width: 599px) {
+  .tint-band { padding-block: var(--sp-6); }
+  .tint-band .ms__body > .plan, .tint-band .ms__body > .plans__note, .tl > .tl__step, .ms__body > .fig { grid-column: 1 / -1; }
+  .tl__n::after { display: none; }
+}

@@ -1,17 +1,14 @@
 /* Occasion page (and its empty variant), empty basket, not-found and error — built like the app.
    The occasion page is start-aligned with a breadcrumb; the empty and system pages are the centred exceptions (§3). */
 (function () {
-  const { icons: I, copy: C, data: D, ui: U, shell: X, v2: P } = window.DS;
+  const { icons: I, copy: C, data: D, ui: U, shell: X, v2: P, art: A } = window.DS;
   const S = C.screen, V = C.v2;
 
-  // src/components/OccasionArt: ink lines with one accent detail (the pomegranate's seeds, the sabzeh's cloth).
-  const svg = (body) => `<svg class="occasion-art" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
-  const pomegranate = svg(`<path d="M60 30c-22 0-36 16-36 36s16 38 36 38 36-18 36-38-14-36-36-36z"/><path d="M52 30l8-12 8 12"/>
-    <g class="occasion-art__seeds">${[[50, 60], [62, 56], [70, 68], [56, 74], [64, 84], [48, 82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join("")}</g>`);
-  const sabzeh = svg(`<path d="M26 92h68l-6 14H32z"/>${[34, 44, 54, 64, 74, 84].map((x, i) => `<path d="M${x} 92c${i % 2 ? 4 : -4}-18 ${i % 2 ? -2 : 2}-34 ${i % 2 ? 6 : -6}-52"/>`).join("")}<path class="occasion-art__accent" d="M30 98h60"/>`);
+  // src/components/OccasionArt: the hand-print drawings from js/art.js (the pomegranate for Yalda, the sabzeh for Nowruz).
+  const pomegranate = A.svg("yalda", "occasion-art"), sabzeh = A.svg("nowruz", "occasion-art");
 
   // src/app/occasions/[slug]: breadcrumb → the verse as the page's display line (the name is the h1 for readers and
-  // search) with the drawing at the end → its works. Accent moments: the logo, «مناسبت‌ها» in the nav, the drawing.
+  // search) with the drawing at the end → its works. Accent moments: the logo and «مناسبت‌ها» in the nav; the drawing does not count (§1).
   const head = (name, verse, poet, art) => `
     <div class="wrap">${P.crumbs([V.home, V.occasions, name])}
       <div class="g occ">

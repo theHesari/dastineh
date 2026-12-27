@@ -16,6 +16,7 @@
       { token: "indigo", fa: "نیل", hex: "#2B3A67", role: "اقدام اصلی هنرمند", text: "paper" },
       { token: "indigo-dark", fa: "نیل تیره", hex: "#1F2B4F", role: "حالت هاور و فشردن", text: "paper" },
       { token: "indigo-tint", fa: "نیل روشن", hex: "#E8EBF3", role: "زمینه‌ی سمت هنرمند", text: "indigo" },
+      { token: "clay", fa: "گِل", hex: "#B8875F", role: "فقط در تصویرها، کنار فیروزه‌ای، نیل و کرم", text: "ink" },
       { token: "error", fa: "انار", hex: "#9B2C5A", role: "خطا — جدا از رنگ‌های دو سمت", text: "paper" },
     ],
     pairs: [

@@ -1,11 +1,9 @@
-/* System screens — the occasion head (OccasionArt) and the drawings' accent detail. */
+/* System screens — the occasion head with its hand-print drawing (OccasionArt, js/art.js). */
 .occ { padding-top: var(--top); row-gap: var(--sp-4); align-items: center; }
 .occ__text { display: grid; gap: var(--sp-2); align-content: center; }
 .occ__verse { white-space: pre-line; }
 .occ__art { display: flex; justify-content: flex-end; }
-.occasion-art { width: 160px; height: 160px; stroke: var(--ink); }
-.occasion-art__seeds { fill: var(--seal); stroke: none; }
-.occasion-art__accent { stroke: var(--seal); }
+.occasion-art { width: 160px; height: 160px; }
 @container scr (max-width: 599px) {
   .occ__art { justify-content: flex-start; order: -1; }
   .occasion-art { width: 96px; height: 96px; }

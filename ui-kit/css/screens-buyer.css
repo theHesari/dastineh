@@ -11,10 +11,9 @@
   .doors__half { min-height: 0; padding-block: var(--sp-6); }
 }
 
-/* src/components/DoorArt: ink lines, one accent stroke per drawing. */
-.door-art { width: 112px; height: 112px; stroke: var(--ink); }
-.door-art .da-seal { stroke: var(--seal); }
-.door-art .da-indigo { stroke: var(--indigo); }
+/* src/components/DoorArt: the hand-print drawing (js/art.js) at 112px; its colours are set in the drawing. */
+.art { display: block; flex: none; }
+.door-art { width: 112px; height: 112px; }
 
 /* CartView on 9 columns: one flat list (square thumbnails in the cream frame), then the summary row. */
 .cart { display: grid; gap: var(--group); }
