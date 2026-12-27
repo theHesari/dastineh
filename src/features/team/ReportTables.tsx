@@ -6,11 +6,12 @@ import { DataTable } from "@/components/DataTable/DataTable";
 import type { SortedFeatures } from "@/components/DataTable/features";
 import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
+import { publicUrl } from "@/lib/publicUrl";
 import { resolveReport, unhideWork } from "./actions";
 import styles from "./team.module.css";
 
-export type OpenReport = { workId: string; title: string; artistName: string; count: number; reasons: string[]; latest: string };
-export type HiddenWork = { workId: string; title: string; artistName: string; hidden: string };
+export type OpenReport = { workId: string; title: string; artistName: string; count: number; reasons: string[]; latest: string; at: number };
+export type HiddenWork = { workId: string; title: string; artistName: string; hidden: string; at: number };
 
 const t = copy.team;
 const reasonText = (r: string) => copy.report.reasons[r as keyof typeof copy.report.reasons] ?? r;
@@ -24,11 +25,11 @@ const act = (action: (f: FormData) => Promise<void>, workId: string, label: stri
 
 const open = createColumnHelper<SortedFeatures, OpenReport>();
 const openColumns = open.columns([
-  open.accessor("title", { header: t.reports.work, cell: ({ row }) => <Link href={`/works/${row.original.workId}`}>{row.original.title}</Link> }),
+  open.accessor("title", { header: t.reports.work, cell: ({ row }) => <Link href={publicUrl(`/works/${row.original.workId}`)} target="_blank">{row.original.title}</Link> }),
   open.accessor("artistName", { header: t.columns.artist }),
   open.accessor("reasons", { header: t.reports.reasons, enableSorting: false, cell: ({ row }) => row.original.reasons.map(reasonText).join(copy.common.listSeparator) }),
   open.accessor("count", { header: t.reports.count, cell: ({ row }) => toPersianDigits(row.original.count) }),
-  open.accessor("latest", { header: t.columns.updated }),
+  open.accessor("at", { header: t.columns.updated, cell: ({ row }) => row.original.latest }),
   open.display({
     id: "actions",
     header: t.columns.actions,
@@ -45,7 +46,7 @@ const hidden = createColumnHelper<SortedFeatures, HiddenWork>();
 const hiddenColumns = hidden.columns([
   hidden.accessor("title", { header: t.reports.work }),
   hidden.accessor("artistName", { header: t.columns.artist }),
-  hidden.accessor("hidden", { header: t.columns.updated }),
+  hidden.accessor("at", { header: t.columns.updated, cell: ({ row }) => row.original.hidden }),
   hidden.display({ id: "actions", header: t.columns.actions, cell: ({ row }) => act(unhideWork, row.original.workId, t.reports.unhide, row.original.title) }),
 ]);
 

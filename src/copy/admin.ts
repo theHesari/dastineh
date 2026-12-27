@@ -1,3 +1,5 @@
+import { common } from "./common";
+
 // F-21: the admin app (port 3001, team accounts only). Strings reviewed with the kit draft «مدیریت».
 export const admin = {
   brand: "دستینه · مدیریت",
@@ -34,8 +36,16 @@ export const admin = {
   },
   orders: {
     cols: { id: "شماره", buyer: "خریدار", city: "شهر", items: "تعداد", total: "مبلغ (تومان)", status: "وضعیت", date: "تاریخ" },
-    status: { awaiting_payment: "در انتظار پرداخت", paid: "پرداخت‌شده", shipped: "ارسال‌شده", delivered: "تحویل‌شده", cancelled: "لغوشده", returned: "مرجوع‌شده" },
-    move: { cancelled: "لغو سفارش", shipped: "ثبت ارسال", delivered: "ثبت تحویل", returned: "ثبت مرجوعی" },
+    status: common.orderStatus,
+    move: { paid: "ثبت پرداخت", cancelled: "لغو سفارش", shipped: "ثبت ارسال", delivered: "ثبت تحویل", returned: "ثبت مرجوعی" },
+    confirm: {
+      paid: (n: string) => `پرداخت سفارش ${n} دریافت شده است؟`,
+      cancelled: (n: string) => `سفارش ${n} لغو شود؟ این تصمیم برگشت‌پذیر نیست.`,
+      returned: (n: string) => `سفارش ${n} به‌عنوان مرجوعی ثبت شود؟ این تصمیم برگشت‌پذیر نیست.`,
+      yes: "بله، ثبت شود",
+    },
+    moved: (n: string, s: string) => `سفارش ${n}: ${s}`,
+    stale: "این سفارش در این میان تغییر کرده بود؛ فهرست به‌روز شد.",
     empty: "هنوز سفارشی ثبت نشده. وقتی خریدار «پرداخت» را بزند، سفارش با وضعیت «در انتظار پرداخت» اینجا نمایش داده می‌شود.",
   },
   artists: { cols: { name: "هنرمند", craft: "رشته", city: "شهر", verified: "تأییدشده", plan: "طرح", works: "کارها", sold: "فروش (تومان)" }, plan: { studio: "استودیو", pro: "حرفه‌ای" }, open: "صفحه‌ی هنرمند" },

@@ -16,8 +16,10 @@
       <td>${pill(A.role[role], role === "team" ? "seal" : "")}</td><td>${fa.format(o)}</td><td>${d}</td></tr>`).join(""))}</div>`));
 
   // VerificationTable: status in words (with the team's reason when declined); actions by status; decline needs a reason.
+  // src/api/verification listVerifications: waiting rows first; artists verified before requests were tracked come in
+  // as «تأیید شد» with no date, so the badge can still be withdrawn.
   const decline = (label, id) => `<span class="adm-inline"><label class="visually-hidden" for="${id}">${T.verify.reason}</label><input id="${id}" class="adm-input" placeholder="${T.verify.reason}"><button type="button" class="btn btn--text">${label}</button></span>`;
-  const vRows = [["کاوه یزدانی", "requested", null, "۵ دی ۱۴۰۵"], ["نرگس بهرامی", "reviewing", null, "۴ دی ۱۴۰۵"], ["فاطمه ریگی", "declined", "نمونه‌ی رسیده با عکس‌های کار یکی نبود.", "۳ دی ۱۴۰۵"], ["مریم احمدی", "approved", null, "۲ دی ۱۴۰۵"]];
+  const vRows = [["کاوه یزدانی", "requested", null, "۵ دی ۱۴۰۵"], ["نرگس بهرامی", "reviewing", null, "۴ دی ۱۴۰۵"], ["فاطمه ریگی", "declined", "نمونه‌ی رسیده با عکس‌های کار یکی نبود.", "۳ دی ۱۴۰۵"], ["مریم احمدی", "approved", null, "۲ دی ۱۴۰۵"], ["علی رضایی", "approved", null, "—"]];
   const verifications = () => shell("/admin/verifications", 5, page(A.nav[5],
     table(T.columns, vRows.map(([n, st, why, d], i) => `<tr><td>${n}</td><td>${T.vStatus[st]}${why ? `<span class="adm-reason">${T.reasonBy(why)}</span>` : ""}</td><td>${d}</td>
       <td><div class="adm-actions">${st === "requested" ? `<button type="button" class="btn btn--text">${T.verify.received}</button>` : ""}${st !== "approved" ? `<button type="button" class="btn btn--text">${T.verify.approve}</button>` : ""}
@@ -32,10 +34,10 @@
     <section class="adm-section"><h2>${R.hidden}</h2>${table([R.work, T.columns[0], T.columns[2], T.columns[3]],
       `<tr><td>کاسه‌ی چینی گل‌سرخی</td><td>حمید صالحی</td><td>۲۹ آذر ۱۴۰۵</td><td>${btns([R.unhide])}</td></tr>`, [3])}</section>`));
 
-  // WishTable (title «درخواست‌ها و سؤال‌ها»): kind, the message, the phone if left, date, «انجام شد».
+  // /admin/messages (heading «پیام‌ها», copy.admin.nav.messages) → WishTable: kind, the message, the phone if left, date, «انجام شد».
   const W = A.wish;
   const wishes = [["wish", "سرویس چای‌خوری مسی برای شش نفر", "09121234567", "۶ دی ۱۴۰۵"], ["question", "کار شکستنی را چطور بسته‌بندی کنم؟", "09173456789", "۵ دی ۱۴۰۵"], ["wish", "رومیزی ترمه‌ی بزرگ برای میز هشت‌نفره", null, "۳ دی ۱۴۰۵"]];
-  const messages = () => shell("/admin/messages", 7, page(W.title,
+  const messages = () => shell("/admin/messages", 7, page(A.nav[7],
     table([W.kind, W.body, W.phone, W.date, T.columns[3]], wishes.map(([k, b, ph, d]) => `<tr><td>${W.kinds[k]}</td><td>${b}</td>
       <td>${ph ? `<bdi dir="ltr">${digits(ph)}</bdi>` : "—"}</td><td>${d}</td><td>${btns([W.done])}</td></tr>`).join(""), [1, 2, 4])));
 

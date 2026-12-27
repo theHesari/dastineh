@@ -61,6 +61,19 @@
       </div>
     </div>`);
 
+  // CheckoutFlow, two states of the summary card: prices failed to load (error Alert + outline retry; «پرداخت» stays
+  // disabled until they arrive), and «پرداخت» busy (disabled, aria-busy) while the order is being recorded.
+  const end = (busy) => `<p class="checkout__total">${S.cart.count}، ${S.cart.total}: ${U.price(total)}</p>
+    <a class="btn btn--text" href="#screens">${S.checkout.editCart}</a>
+    <button type="button" class="btn btn--primary btn--block" disabled ${busy ? 'aria-busy="true"' : ""}>${S.checkout.pay}</button>`;
+  const summaryStates = () => `<div class="grid-auto checkout-states adm-feedback">
+    <div class="specimen stack"><span class="kit-label">${S.labels.summaryError}</span>
+      <aside class="checkout__summary"><h2>${S.checkout.summary}</h2>
+        <div class="checkout__note"><div class="alert alert--error" role="status">${I.error}<div><strong>${S.cart.loadFailed}</strong></div></div>${U.button(S.cart.retry, "outline")}</div>${end(false)}</aside></div>
+    <div class="specimen stack"><span class="kit-label">${S.labels.payBusy}</span>
+      <aside class="checkout__summary"><h2>${S.checkout.summary}</h2>
+        <ul>${lines.map(([p, n]) => `<li><span>${p.title} × ${fa.format(n)}</span><span>${U.price(p.price * n)}</span></li>`).join("")}</ul>${end(true)}</aside></div></div>`;
+
   // src/app/checkout/unavailable (Notice): one drawing (Open Doodles), title and text, then the primary and a ghost.
   const payment = () => X.frame(S.labels.payment, `
     ${X.header("buyer", { cartCount: 3 })}
@@ -70,5 +83,5 @@
       <div class="row"><a class="btn btn--primary" href="#screens">${C.payment.back}</a><a class="btn btn--ghost" href="#screens">${C.payment.browse}${I.arrow}</a></div>
     </div>`);
 
-  window.DS.screensOrder = { cart, checkout, payment };
+  window.DS.screensOrder = { cart, checkout, payment, summaryStates };
 })();

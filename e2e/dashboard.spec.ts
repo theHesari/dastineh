@@ -47,3 +47,20 @@ test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyer
   const about = page.getByRole("region", { name: "درباره‌ی لیلا" });
   await expect(about).toContainText("کارگاهم در همدان است.");
 });
+
+test("F-11.R19: opening the story step and leaving keeps a buyer a buyer; an artist with works gets «کار تازه بگذارید»", async ({ page }) => {
+  await signIn(page, "09130000036", { name: "رها", next: "/dashboard/about" });
+  await expect(page.getByRole("heading", { level: 1, name: "از هنرتان بگویید" })).toBeVisible();
+  await page.goto("/dashboard");
+  await expect(page.getByRole("link", { name: "دیدن سبد" })).toBeVisible();
+  const sql = db();
+  const [u] = await sql`select id from users where phone = '09130000036'`;
+  await sql`update artists set user_id = ${u.id} where id = 'maryam'`;
+  try {
+    await page.goto("/dashboard/works/new");
+    await expect(page.getByRole("heading", { level: 1, name: "کار تازه بگذارید" })).toBeVisible();
+  } finally {
+    await sql`update artists set user_id = null where id = 'maryam'`;
+    await sql.end();
+  }
+});

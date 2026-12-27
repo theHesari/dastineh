@@ -8,7 +8,7 @@ const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium"
 
 async function Users() {
   await requireTeam();
-  return <UsersTable users={(await listUsers()).map(({ joined, ...u }) => ({ ...u, joined: date.format(joined) }))} />;
+  return <UsersTable users={(await listUsers()).map(({ joined, ...u }) => ({ ...u, joined: date.format(joined), at: +joined }))} />;
 }
 
 export default function UsersPage() {

@@ -8,7 +8,7 @@ const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium"
 
 async function Queue() {
   await requireTeam();
-  const rows = (await listVerifications()).map(({ updatedAt, ...r }) => ({ ...r, updated: date.format(updatedAt) }));
+  const rows = (await listVerifications()).map(({ updatedAt, ...r }) => ({ ...r, updated: updatedAt ? date.format(updatedAt) : "—", at: updatedAt ? +updatedAt : 0 }));
   return <VerificationTable rows={rows} />;
 }
 

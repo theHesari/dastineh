@@ -1,9 +1,11 @@
 import { getArtistForUser } from "@/api/artists";
+import { listMyOrders } from "@/api/orders";
 import { getVerification } from "@/api/verification";
 import { AccountHead } from "@/components/AccountHead/AccountHead";
 import { Alert } from "@/components/Alert/Alert";
 import { Button } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
+import { OrderList } from "@/components/OrderList/OrderList";
 import { ResultsGrid } from "@/components/ResultsGrid/ResultsGrid";
 import { Section } from "@/components/Section/Section";
 import { SideBand } from "@/components/SideBand/SideBand";
@@ -13,20 +15,30 @@ import { signOut } from "@/features/auth/actions";
 import { requireUser } from "@/features/auth/session";
 import { AboutPanel } from "@/features/about/AboutPanel";
 import { VerificationPanel } from "@/features/verification/VerificationPanel";
+import { ForgetPublished } from "./ForgetPublished";
 import styles from "./Dashboard.module.css";
+
+const day = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium" });
 
 // F-12.R20 «حساب من» (owner's pick 2026-12-27, kit option الف): the account head, then margin sections like the landings.
 // Artists: works, story, verification, orders (later). Buyers: the basket and the band inviting them to sell.
 export async function Dashboard({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const user = await requireUser("/dashboard");
-  const [artist, params] = await Promise.all([getArtistForUser(user.id), searchParams]);
+  const [artist, params, orders] = await Promise.all([getArtistForUser(user.id), searchParams, listMyOrders(user.id)]);
   const d = copy.dashboard;
+  // F-12.R21: anyone who ordered sees their orders (buyers first, artists among their sections).
+  const mine = orders.length > 0 && (
+    <Section id="dash-my-orders" title={d.myOrders} sub={d.myOrdersSub}>
+      <OrderList orders={orders.map(({ createdAt, ...o }) => ({ ...o, date: day.format(createdAt) }))} />
+    </Section>
+  );
   const out = <form action={signOut}><Button type="submit" variant="text">{copy.auth.signOut}</Button></form>;
   if (!artist) {
     const s = copy.home.sections;
     return (
       <>
         <AccountHead name={user.name} actions={out} />
+        {mine}
         <Section id="dash-basket" title={d.basket} sub={d.basketSub}>
           <Button variant="ghost" icon="arrow" href="/cart">{copy.common.cart.view}</Button>
         </Section>
@@ -51,7 +63,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
   return (
     <>
       <AccountHead name={artist.name} photoUrl={artist.photoUrl} meta={meta} badge={artist.verified ? <VerifiedBadge /> : null} actions={actions} />
-      {params.published && <div className={`container ${styles.alert}`}><Alert tone="success" title={success.title} body={success.body} /></div>}
+      {params.published && <><div className={`container ${styles.alert}`}><Alert tone="success" title={success.title} body={success.body} /></div><ForgetPublished /></>}
       <Section id="dash-works" title={d.myWorks} sub={d.worksSub}>
         {shown.length ? <ResultsGrid works={shown} fill /> : <EmptyState text={hidden.length ? d.allHidden : d.noWorks} />}
         {hidden.length > 0 && (
@@ -63,6 +75,7 @@ export async function Dashboard({ searchParams }: { searchParams: Promise<Record
       </Section>
       <Section id="dash-story" title={d.storyTitle} sub={d.storySub}><AboutPanel artist={artist} /></Section>
       <Section id="dash-verify" title={copy.verification.title} sub={d.verifySub}><VerificationPanel verification={verification} /></Section>
+      {mine}
       <Section id="dash-orders" title={d.orders} sub={d.ordersSub}><p className={styles.later}>{d.ordersLater}</p></Section>
       <div className={styles.end} />
     </>

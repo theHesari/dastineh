@@ -39,17 +39,18 @@
     </div>`, "phone");
 
   // src/features/works/WorkForm: four required fields, the rest folded away; category is a select.
-  const form = () => X.frame(S.labels.form, `
+  // more: an artist who already has works sees titleMore / subMore instead of the first-work title.
+  const form = (more = false, k = more ? "s2" : "s") => X.frame(more ? S.labels.formMore : S.labels.form, `
     ${X.header("artist", { phone: true })}
-    <div class="page-pad page-center"><h1>${F.title}</h1>
+    <div class="page-pad page-center"><h1>${more ? F.titleMore : F.title}</h1>
       <form class="form-screen" onsubmit="event.preventDefault()">
-        <p class="form-screen__sub">${F.sub}</p>
+        <p class="form-screen__sub">${more ? F.subMore : F.sub}</p>
         <div class="field"><span class="visually-hidden">${F.photo}</span>
-          <label class="upload" for="s-photo">${I.image}<span>${F.upload}</span></label>
-          <input class="visually-hidden" id="s-photo" type="file" accept="image/*"><span class="hint">${F.photoHint}</span></div>
-        <div class="field"><label for="s-title">${F.itemTitle}</label><input class="input" id="s-title" placeholder="${F.itemTitlePh}"></div>
-        <div class="field"><label for="s-price">${F.price}</label><input class="input" id="s-price" inputmode="numeric" placeholder="۴۸۰٬۰۰۰"></div>
-        <div class="field"><label for="s-cat">${F.category}</label><select class="input" id="s-cat"><option value="" selected disabled>${F.categoryPh}</option>${S.categories.map((c) => `<option>${c}</option>`).join("")}</select></div>
+          <label class="upload" for="${k}-photo">${I.image}<span>${F.upload}</span></label>
+          <input class="visually-hidden" id="${k}-photo" type="file" accept="image/*"><span class="hint">${F.photoHint}</span></div>
+        <div class="field"><label for="${k}-title">${F.itemTitle}</label><input class="input" id="${k}-title" placeholder="${F.itemTitlePh}"></div>
+        <div class="field"><label for="${k}-price">${F.price}</label><input class="input" id="${k}-price" inputmode="numeric" placeholder="۴۸۰٬۰۰۰"></div>
+        <div class="field"><label for="${k}-cat">${F.category}</label><select class="input" id="${k}-cat"><option value="" selected disabled>${F.categoryPh}</option>${S.categories.map((c) => `<option>${c}</option>`).join("")}</select></div>
         <details class="more"><summary>${F.more}</summary><p class="hint">${F.moreBody}</p></details>
         ${U.button(C.buttons.publish, "artist")}
       </form>

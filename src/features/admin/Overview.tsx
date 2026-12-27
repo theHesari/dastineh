@@ -36,7 +36,7 @@ export async function Overview({ period }: { period: Period }) {
         </nav>
       </div>
       <Ledger figures={[
-        { label: f.users, value: fa(o.users), note: f.newUsers(fa(o.newUsers)) },
+        { label: f.users, value: fa(o.users), note: period === "all" ? undefined : f.newUsers(fa(o.newUsers)) },
         { label: f.artists, value: fa(o.artists), note: f.verified(fa(o.verified)) },
         { label: f.works, value: fa(o.works), note: f.hidden(fa(o.hidden)) },
         { label: f.orders, value: fa(o.orders), note: f.awaiting(fa(o.awaiting)) },

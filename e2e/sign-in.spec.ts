@@ -73,3 +73,9 @@ test("signed in, the header offers «حساب من» and /sign-in opens the dash
   await page.goto("/sign-in");
   await expect(page).toHaveURL(/\/dashboard$/);
 });
+
+test("F-10.R14: «ورود» in the header brings the buyer back to the page they were on", async ({ page }) => {
+  await page.goto("/works/teapot");
+  await page.getByRole("link", { name: "ورود" }).click();
+  await expect(page).toHaveURL(/sign-in\?next=%2Fworks%2Fteapot/);
+});

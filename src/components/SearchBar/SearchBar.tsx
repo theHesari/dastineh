@@ -6,15 +6,16 @@ import { Button } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 import styles from "./SearchBar.module.css";
 
-type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string };
+type Props = { id: string; onSearch?: (query: string) => void; action?: string; defaultValue?: string; clearable?: boolean };
 
 // With an action URL it is a next/form GET form: client-side navigation, no full page load.
-export function SearchBar({ id, onSearch, action, defaultValue }: Props) {
+export function SearchBar({ id, onSearch, action, defaultValue, clearable }: Props) {
   const h = copy.home.hero;
   const submit = (e: FormEvent<HTMLFormElement>) => {
     const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
     if (!q || onSearch) e.preventDefault();
-    if (q) onSearch?.(q);
+    // clearable (the /search page): submitting an empty box drops the search text (F-05.R15).
+    if (q || (clearable && onSearch)) onSearch?.(q);
   };
   const fields = (
     <>

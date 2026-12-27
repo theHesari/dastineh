@@ -18,6 +18,12 @@
   const loading = `<div class="specimen stack"><span class="kit-label">${L.skeleton} · ${L.withPhoto}</span>${skeleton(true)}</div>
       <div class="specimen stack"><span class="kit-label">${L.skeleton} · ${L.noPhoto}</span>${skeleton(false)}</div>`;
 
+  // src/components/Toaster on phones: the region sits under the header (top: header height + s-2), never over the
+  // add-to-basket row at the bottom.
+  const toastPhone = `<div class="frames frames--phones">${X.frame(T.toastPhone, `${X.header("buyer", { phone: true, cartCount: 1 })}
+      <div class="toast-region"><div class="toast" role="status">${I.check}<span>${T.toastText}</span><button type="button" aria-label="${T.close}">×</button></div></div>
+      <div class="page-pad toast-page"><img src="img/${p.img}.webp" alt=""><h1>${p.title}</h1><span class="card__price">${U.price(p.price)}</span>${U.button(C.buttons.addToCart, "primary btn--block")}</div>`, "phone")}</div>`;
+
   const body = `
     <div class="grid-auto">
       <div class="specimen stack">
@@ -53,7 +59,8 @@
       </div>
       ${verifyStates}
       ${loading}
-    </div>`;
+    </div>
+    ${toastPhone}`;
 
   window.DS.states = () => U.section("states", T.title, body);
 })();

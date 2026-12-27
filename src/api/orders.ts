@@ -28,3 +28,12 @@ export async function placeOrder(userId: string, addressId: string, raw: unknown
     return o.id;
   });
 }
+
+export type MyOrder = { id: number; status: "awaiting_payment" | "paid" | "shipped" | "delivered" | "cancelled" | "returned"; total: number; createdAt: Date; titles: string[] };
+
+// F-12.R21: a buyer's own orders, newest first, with the titles ordered.
+export async function listMyOrders(userId: string): Promise<MyOrder[]> {
+  return [...(await sql<MyOrder[]>`select o.id, o.status, o.total, o.created_at "createdAt",
+      coalesce((select array_agg(i.title order by i.title) from order_items i where i.order_id = o.id), '{}') titles
+    from orders o where o.user_id = ${userId} order by o.created_at desc limit 50`)];
+}

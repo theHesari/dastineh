@@ -1,4 +1,4 @@
-/* Copy for «حساب من» (/dashboard) drafts — the same strings as src/copy (dashboard, about, verification, auth). */
+/* Copy for «حساب من» (/dashboard) drafts — the same strings as src/copy (dashboard, about, verification, auth, common). */
 (function () {
   window.DS.copy.account = {
     signOut: "خروج",
@@ -15,5 +15,8 @@
     basket: ["سبد خرید", "کارهایی که برای خرید برداشته‌اید."],
     basketLink: "دیدن سبد",
     toSell: "فروش در دستینه",
+    myOrders: ["سفارش‌های من", "آنچه خریده‌اید و اینکه به کجا رسیده است."],
+    orderLine: (n, date) => `سفارش ${n}، ${date}`,
+    listSeparator: "، ",
   };
 })();

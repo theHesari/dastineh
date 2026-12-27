@@ -7,7 +7,7 @@ import { copy } from "@/copy";
 import { decideVerification } from "./actions";
 import styles from "./team.module.css";
 
-export type VerificationItem = { artistId: string; artistName: string; status: "requested" | "reviewing" | "approved" | "declined"; reason: string | null; updated: string };
+export type VerificationItem = { artistId: string; artistName: string; status: "requested" | "reviewing" | "approved" | "declined"; reason: string | null; updated: string; at: number };
 
 const t = copy.team;
 const statusText = copy.verification.status;
@@ -46,7 +46,7 @@ const columns = helper.columns([
       </>
     ),
   }),
-  helper.accessor("updated", { header: t.columns.updated }),
+  helper.accessor("at", { header: t.columns.updated, cell: ({ row }) => row.original.updated }),
   helper.display({ id: "actions", header: t.columns.actions, cell: ({ row }) => <Decide row={row.original} /> }),
 ]);
 

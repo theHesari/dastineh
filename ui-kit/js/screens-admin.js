@@ -63,12 +63,23 @@
 
   // src/features/admin/OrdersTable: newest first; the status as a toned pill; the next move(s) as text buttons.
   const tone = { awaiting_payment: "warn", paid: "seal", shipped: "seal", delivered: "ok", cancelled: "off", returned: "off" };
-  const next = { awaiting_payment: ["cancelled"], paid: ["shipped"], shipped: ["delivered"], delivered: ["returned"] };
+  // src/api/adminLists NEXT_STATUS: a waiting order is either paid (recorded by the team) or cancelled.
+  const next = { awaiting_payment: ["paid", "cancelled"], paid: ["shipped"], shipped: ["delivered"], delivered: ["returned"] };
   const orderRows = [[1006, "سارا محمدی", "تهران", 3, 1350000, "awaiting_payment", "۶ دی ۱۴۰۵"], [1005, "لیلا کریمی", "شیراز", 1, 1850000, "paid", "۵ دی ۱۴۰۵"], [1004, "رضا موسوی", "اصفهان", 2, 780000, "shipped", "۳ دی ۱۴۰۵"],
     [1003, "مهسا تهرانی", "رشت", 1, 450000, "delivered", "۱ دی ۱۴۰۵"], [1002, "امید نیکو", "مشهد", 1, 960000, "returned", "۲۸ آذر ۱۴۰۵"], [1001, "سارا محمدی", "کرج", 2, 720000, "cancelled", "۲۵ آذر ۱۴۰۵"]];
   const orders = () => shell("/admin/orders", 1, page(A.nav[1], `<div class="adm-wrap">${tools}
     ${table(A.orderCols, orderRows.map(([id, who, city, n, total, st, date]) => `<tr><td><bdi>${fa.format(id).replace(/٬/g, "")}</bdi></td><td>${who}</td><td>${city}</td><td>${fa.format(n)}</td><td><bdi>${fa.format(total)}</bdi></td>
       <td>${pill(A.orderStatus[st], tone[st])}</td><td>${date}</td><td>${btns((next[st] ?? []).map((to) => A.move[to]))}</td></tr>`).join(""), [7])}</div>`));
 
-  window.DS.screensAdmin = { overview, artists, works, orders, ordersEmpty, shell, table, tools, pill, btns, page };
+  // OrdersTable's Move: «ثبت پرداخت», «لغو سفارش» and «ثبت مرجوعی» ask first (ConfirmDialog, title only); every move
+  // ends in a toast that names the order and its new status.
+  const ordersFeedback = () => `<div class="grid-auto adm-feedback">
+    <div class="specimen sand stack"><span class="kit-label">${C.screen.states.confirm} · ${A.move.cancelled}</span>
+      <div class="confirm" role="dialog" aria-label="${A.confirm.cancelled(fa.format(1006).replace(/٬/g, ""))}"><h3>${A.confirm.cancelled(fa.format(1006).replace(/٬/g, ""))}</h3>
+        <div class="row"><button type="button" class="btn btn--primary">${A.confirm.yes}</button><button type="button" class="btn btn--text">${A.confirm.cancel}</button></div></div></div>
+    <div class="specimen stack"><span class="kit-label">${C.screen.states.toast} · ${A.move.shipped}</span>
+      <div class="toast" role="status">${I.check}<span>${A.moved(fa.format(15), A.orderStatus.shipped)}</span><button type="button" aria-label="${A.close}">×</button></div></div></div>`;
+
+  // src/features/admin/Overview: the kit shows «۳۰ روز»; with «همه» the users figure drops its «نفر تازه» note.
+  window.DS.screensAdmin = { overview, artists, works, orders, ordersEmpty, ordersFeedback, shell, table, tools, pill, btns, page };
 })();

@@ -10,14 +10,16 @@ export const listOrders = async (): Promise<OrderRow[]> => [...(await sql<OrderR
     o.total, o.status, o.created_at "createdAt"
   from orders o join users u on u.id = o.user_id order by o.created_at desc limit 500`)];
 
-// What may follow each status (F-21.R8): the team moves an order along, or cancels one still awaiting payment.
+// What may follow each status (F-21.R8): the team moves an order along, or cancels one still awaiting payment. Until a
+// payment gateway exists, a payment received another way (card to card) is recorded by hand: awaiting → paid.
 export const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus[]>> = {
-  awaiting_payment: ["cancelled"], paid: ["shipped"], shipped: ["delivered"], delivered: ["returned"],
+  awaiting_payment: ["paid", "cancelled"], paid: ["shipped"], shipped: ["delivered"], delivered: ["returned"],
 };
 
 export async function setOrderStatus(id: number, from: OrderStatus, to: OrderStatus): Promise<boolean> {
   if (!NEXT_STATUS[from]?.includes(to)) return false;
-  const rows = await sql`update orders set status = ${to}, updated_at = now() where id = ${id} and status = ${from} returning id`;
+  const rows = await sql`update orders set status = ${to}, updated_at = now(), paid_at = case when ${to} = 'paid' then now() else paid_at end
+    where id = ${id} and status = ${from} returning id`;
   return rows.length > 0;
 }
 

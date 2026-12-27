@@ -53,3 +53,18 @@ test("crafted URLs render the page, never an error", async ({ page }) => {
     await expect(page.getByRole("searchbox")).toBeVisible();
   }
 });
+
+test("F-05.R15: emptying the search box drops the search; the price fields follow Back", async ({ page }) => {
+  await page.goto("/search?q=کاسه");
+  await page.getByRole("searchbox").fill("");
+  await page.getByRole("searchbox").press("Enter");
+  await expect(page).not.toHaveURL(/q=/);
+  await page.goto("/search?category=decor");
+  await page.getByLabel("قیمت (تومان) از").fill("100000");
+  await page.getByRole("button", { name: "اعمال فیلترها" }).click();
+  await expect(page).toHaveURL(/min=100000/);
+  await page.waitForLoadState("networkidle"); // the filtered results have arrived (a person can't press Back faster)
+  await page.goBack();
+  await expect(page).not.toHaveURL(/min=/);
+  await expect(page.getByLabel("قیمت (تومان) از")).toHaveValue("");
+});

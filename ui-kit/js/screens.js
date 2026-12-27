@@ -14,6 +14,7 @@
     <div class="frames">${O.cart()}</div>
     <div class="frames">${O.checkout()}</div>
     <div class="frames">${O.checkout(true)}</div>
+    ${O.summaryStates()}
     <div class="frames frames--phones">${Y.emptyCart()}${Y.notFound()}</div>
     <div class="frames">${O.payment()}</div>
     <div class="frames frames--phones">${Y.error()}</div>
@@ -21,11 +22,13 @@
     <div class="frames frames--phones">${F.signName()}${F.signError()}</div>
     <div class="frames">${A.sell()}</div>
     <div class="frames frames--phones">${A.about()}${A.form()}</div>
+    <div class="frames frames--phones">${A.form(true)}</div>
     <div class="frames">${K.account(true)}</div>
     <div class="frames">${K.account(false)}</div>
     <h3 class="kit-group">مدیریت · Admin app (port 3001)</h3>
     <div class="frames">${M.overview()}</div>
     <div class="frames">${M.orders()}</div>
+    ${M.ordersFeedback()}
     <div class="frames">${M.ordersEmpty()}</div>
     <div class="frames">${M.artists()}</div>
     <div class="frames">${M.works()}</div>

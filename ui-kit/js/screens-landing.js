@@ -21,12 +21,17 @@
     <figure class="al"><blockquote>«${m.line}»</blockquote>
       <figcaption><img src="img/${m.img}.webp" alt=""><span><strong>${m.name}</strong><span>${m.craft}، ${m.city}</span></span></figcaption></figure>`;
 
-  // src/features/wish/WishForm: one rounded line like the search; the mobile number only when asked for (or required).
-  const ask = (ph, phoneRequired) => `
+  // src/features/wish/WishForm: one rounded line like the search with «بفرستید» inside. An artist's question needs the
+  // mobile number, so its field comes first and the button is the indigo outline; a buyer's wish keeps the line first
+  // and offers the number after it.
+  const ask = (ph, question) => {
+    const id = question ? "question" : "wish";
+    const line = `<div class="search"><input class="search__input" placeholder="${ph}" aria-label="${ph}"><button class="btn ${question ? "btn--artist-outline" : "btn--outline"} search__go" type="submit">${L.send}</button></div>`;
+    return `
     <form class="ask" onsubmit="event.preventDefault()">
-      <div class="search"><input class="search__input" placeholder="${ph}" aria-label="${ph}"><button class="btn btn--outline search__go" type="submit">${L.send}</button></div>
-      ${phoneRequired ? `<div class="field"><label>${L.phone}</label><input class="input" dir="ltr" inputmode="tel"></div>` : `<button type="button" class="ask__more">+ ${L.addPhone}</button>`}
+      ${question ? `<div class="field"><label for="${id}-phone">${L.phone}</label><input class="input" id="${id}-phone" type="tel" dir="ltr" inputmode="tel"></div>${line}` : `${line}<button type="button" class="ask__more">+ ${L.addPhone}</button>`}
     </form>`;
+  };
 
   // src/components/SideBand: each landing ends by inviting the other side, in that side's colour and drawing.
   const band = (side, [title, line, cta], art) => `

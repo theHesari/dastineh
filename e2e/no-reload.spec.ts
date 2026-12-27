@@ -95,7 +95,7 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.getByLabel("قیمت (تومان)").fill("200000");
   await page.getByLabel("نوع کار").selectOption("kitchen");
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page).toHaveURL(/\/dashboard\?published=/);
+  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R4)
   await stillAlive(page, "publish");
   await page.getByRole("button", { name: "خروج" }).click();
   await page.waitForURL((u) => u.pathname !== "/dashboard");

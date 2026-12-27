@@ -11,7 +11,7 @@ async function Orders() {
   await requireTeam();
   const orders = await listOrders();
   if (!orders.length) return <EmptyState text={copy.admin.orders.empty} />;
-  return <OrdersTable orders={orders.map(({ createdAt, ...o }) => ({ ...o, date: date.format(createdAt), next: NEXT_STATUS[o.status] ?? [] }))} />;
+  return <OrdersTable orders={orders.map(({ createdAt, ...o }) => ({ ...o, date: date.format(createdAt), at: +createdAt, next: NEXT_STATUS[o.status] ?? [] }))} />;
 }
 
 export default function OrdersPage() {

@@ -11,8 +11,8 @@ async function Queue() {
   const [reports, hidden] = await Promise.all([listOpenReports(), listHiddenWorks()]);
   return (
     <ReportTables
-      reports={reports.map(({ latest, ...r }) => ({ ...r, latest: date.format(latest) }))}
-      hiddenWorks={hidden.map(({ hiddenAt, ...h }) => ({ ...h, hidden: date.format(hiddenAt) }))}
+      reports={reports.map(({ latest, ...r }) => ({ ...r, latest: date.format(latest), at: +latest }))}
+      hiddenWorks={hidden.map(({ hiddenAt, ...h }) => ({ ...h, hidden: date.format(hiddenAt), at: +hiddenAt }))}
     />
   );
 }

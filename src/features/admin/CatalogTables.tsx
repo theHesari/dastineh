@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon/Icon";
 import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
+import { publicUrl } from "@/lib/publicUrl";
 import { toggleWork } from "./actions";
 import { SearchTable } from "./SearchTable";
 import styles from "./admin.module.css";
@@ -15,7 +16,7 @@ import styles from "./admin.module.css";
 const A = copy.admin.artists, W = copy.admin.works;
 const ac = createColumnHelper<SortedFeatures, ArtistRow>();
 const artistColumns = ac.columns([
-  ac.accessor("name", { header: A.cols.name, cell: ({ row }) => <Link href={`/artists/${row.original.id}`} target="_blank">{row.original.name}</Link> }),
+  ac.accessor("name", { header: A.cols.name, cell: ({ row }) => <Link href={publicUrl(`/artists/${row.original.id}`)} target="_blank">{row.original.name}</Link> }),
   ac.accessor("craft", { header: A.cols.craft, cell: ({ row }) => row.original.craft ?? "—" }),
   ac.accessor("city", { header: A.cols.city, cell: ({ row }) => row.original.city ?? "—" }),
   ac.accessor("verified", { header: A.cols.verified, cell: ({ row }) => (row.original.verified ? <span className={styles.pill} data-tone="seal"><Icon name="verified" size={14} /> {copy.verification.status.approved}</span> : "—") }),
@@ -32,7 +33,7 @@ const act = (id: string, what: string, label: string, title: string) => (
 const workColumns = wc.columns([
   wc.accessor("title", { header: W.cols.title, cell: ({ row }) => (
     // eslint-disable-next-line @next/next/no-img-element -- 40px thumbnails of already-optimised sample/upload images
-    <span className={styles.work}>{row.original.image && <img src={row.original.image} alt="" />}<Link href={`/works/${row.original.id}`} target="_blank">{row.original.title}</Link></span>
+    <span className={styles.work}>{row.original.image && <img src={row.original.image} alt="" />}<Link href={publicUrl(`/works/${row.original.id}`)} target="_blank">{row.original.title}</Link></span>
   ) }),
   wc.accessor("artist", { header: W.cols.artist }),
   wc.accessor("price", { header: W.cols.price, cell: ({ row }) => <bdi>{formatToman(row.original.price)}</bdi> }),

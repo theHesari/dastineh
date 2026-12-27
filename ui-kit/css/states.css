@@ -11,3 +11,12 @@
 .confirm .row { justify-content: center; margin-top: var(--s-3); }
 #states .grid-auto { align-items: start; }
 #states .specimen { align-content: start; }
+/* Toaster on phones (< 600px): under the header, centred, above the page — not at the bottom. */
+#states .frame__screen { position: relative; }
+.toast-region { position: absolute; inset-inline: 0; top: calc(var(--header-h) + var(--s-2)); z-index: 2; display: grid; justify-items: center; padding-inline: var(--gutter); }
+.toast-region .toast { justify-self: center; max-width: min(100%, 420px); }
+.toast-page { gap: var(--s-4); }
+.toast-page img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+/* CheckoutFlow summary states: the error note stacks the Alert over the outline retry. */
+.checkout__note { display: grid; gap: var(--s-3); justify-items: start; }
+.checkout-states .checkout__summary { display: grid; gap: var(--s-4); }

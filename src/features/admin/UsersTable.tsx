@@ -7,7 +7,7 @@ import { toPersianDigits } from "@/lib/digits";
 import { SearchTable } from "./SearchTable";
 import styles from "./admin.module.css";
 
-type Row = Omit<UserRow, "joined"> & { joined: string };
+type Row = Omit<UserRow, "joined"> & { joined: string; at: number };
 const U = copy.admin.users;
 const col = createColumnHelper<SortedFeatures, Row>();
 const columns = col.columns([
@@ -15,7 +15,7 @@ const columns = col.columns([
   col.accessor("phone", { header: U.cols.phone, cell: ({ row }) => <bdi dir="ltr">{toPersianDigits(row.original.phone)}</bdi> }),
   col.accessor("role", { header: U.cols.role, cell: ({ row }) => <span className={styles.pill} data-tone={row.original.role === "team" ? "seal" : undefined}>{U.role[row.original.role]}</span> }),
   col.accessor("orders", { header: U.cols.orders, cell: ({ row }) => toPersianDigits(row.original.orders) }),
-  col.accessor("joined", { header: U.cols.joined }),
+  col.accessor("at", { header: U.cols.joined, cell: ({ row }) => row.original.joined }),
 ]);
 
 // F-21.R10: everyone who signed up, newest first, with what they are on the site and how often they ordered.

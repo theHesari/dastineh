@@ -63,3 +63,37 @@ test("F-21.R9: hiding a work in the admin takes it off the public site; showing 
     await sql.end();
   }
 });
+
+test("F-21.R8: a payment received another way is recorded after a confirm, with a note", async ({ page }) => {
+  const sql = db();
+  const [o] = await sql`select id from orders where status = 'awaiting_payment' order by id limit 1`;
+  try {
+    await asTeam(page);
+    await page.goto(`${ADMIN}/admin/orders`);
+    const row = page.getByRole("row").filter({ has: page.getByRole("cell", { name: fa(o.id), exact: true }) });
+    await row.getByRole("button", { name: /^ثبت پرداخت/ }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "بله، ثبت شود" }).click();
+    await expect(page.getByRole("status").filter({ hasText: `سفارش ${fa(o.id)}: پرداخت‌شده` })).toBeVisible();
+    await expect(row).toContainText("پرداخت‌شده");
+  } finally {
+    await sql`update orders set status = 'awaiting_payment', paid_at = null where id = ${o.id}`;
+    await sql.end();
+  }
+});
+
+test("F-21.R9, F-18.R4: hiding a reported work from «کارها» closes its reports; verified artists can be withdrawn", async ({ page }) => {
+  const sql = db();
+  try {
+    await asTeam(page);
+    await page.goto(`${ADMIN}/admin/works`);
+    await page.getByLabel("جست‌وجو").fill("پتوی قلاب‌بافی");
+    await page.getByRole("row").filter({ hasText: "پتوی قلاب‌بافی رنگی" }).getByRole("button", { name: /^پنهان کردن/ }).click();
+    await expect.poll(async () => (await sql`select count(*)::int n from reports where work_id = 'blanket' and resolved_at is null`)[0].n).toBe(0);
+    await page.goto(`${ADMIN}/admin/verifications`);
+    await expect(page.getByRole("row", { name: /مریم احمدی/ })).toContainText("تأیید شد");
+  } finally {
+    await sql`update works set hidden_at = null where id = 'blanket'`;
+    await sql`update reports set resolved_at = null, resolution = null where work_id = 'blanket' and reporter like 'sample-%'`;
+    await sql.end();
+  }
+});

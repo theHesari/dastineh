@@ -54,6 +54,11 @@ test("F-09.UC1: signed-out buyer signs in, adds two addresses, picks one, confir
   await expect(page.getByRole("heading", { name: "پرداخت آنلاین هنوز فعال نیست" })).toBeVisible();
   await page.getByRole("link", { name: "بازگشت به سبد" }).click();
   await expect(page.getByRole("link", { name: "کاسه‌ی سفالی لعاب‌دار" })).toBeVisible();
+  // F-09.R12, F-12.R21: the order was recorded and the buyer finds it in «حساب من».
+  await page.goto("/dashboard");
+  const orders = page.getByRole("region", { name: "سفارش‌های من" });
+  await expect(orders).toContainText("در انتظار پرداخت");
+  await expect(orders).toContainText("کاسه‌ی سفالی لعاب‌دار");
 });
 
 test("deleting an address asks first and shows a toast", async ({ page }) => {

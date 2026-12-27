@@ -11,14 +11,14 @@ import { OptionalFields } from "./OptionalFields";
 import styles from "./WorkForm.module.css";
 
 // F-11: four required fields, the rest folded away; «انتشار» is the only (indigo) primary.
-export function WorkForm({ categories, occasions }: { categories: Term[]; occasions: Term[] }) {
+export function WorkForm({ categories, occasions, first = true }: { categories: Term[]; occasions: Term[]; first?: boolean }) {
   const [state, action, pending] = useActionState<PublishState, FormData>(publishWork, {});
   const f = copy.artist.form;
   const e = state.errors ?? {};
   const v = state.values ?? {};
   return (
     <form action={action} className={styles.form}>
-      <p className={styles.sub}>{f.sub}</p>
+      <p className={styles.sub}>{first ? f.sub : f.subMore}</p>
       {state.photo && <><input type="hidden" name="photoUrl" value={state.photo.url} /><input type="hidden" name="photoName" value={state.photo.name} /></>}
       <UploadDrop
         key={state.photo?.url ?? "none"}

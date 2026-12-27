@@ -9,9 +9,9 @@ const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium"
 async function Queue() {
   await requireTeam();
   const wishes = await listOpenWishes();
-  return <WishTable wishes={wishes.map(({ createdAt, ...w }) => ({ ...w, date: date.format(createdAt) }))} />;
+  return <WishTable wishes={wishes.map(({ createdAt, ...w }) => ({ ...w, date: date.format(createdAt), at: +createdAt }))} />;
 }
 
 export default function WishesPage() {
-  return <TeamPage title={copy.wish.team.title}><Queue /></TeamPage>;
+  return <TeamPage title={copy.admin.nav.messages}><Queue /></TeamPage>;
 }

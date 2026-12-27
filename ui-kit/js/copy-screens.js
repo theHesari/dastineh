@@ -7,7 +7,8 @@
       sell: "فروش · /sell · دسکتاپ", about: "از هنرتان بگویید · /dashboard/about · موبایل", form: "اولین کار · /dashboard/works/new · موبایل",
       artistPage: "صفحه‌ی هنرمند · /artists/[id] · موبایل", payment: "پرداخت · /checkout/unavailable",
       occasion: "مناسبت · /occasions/yalda · دسکتاپ", emptyCart: "سبد خالی · /cart · موبایل", notFound: "پیدا نشد · ۴۰۴ · موبایل",
-      error: "خطا · error.tsx · موبایل",
+      error: "خطا · error.tsx · موبایل", formMore: "کار تازه · /dashboard/works/new · هنرمندی که کار دارد · موبایل",
+      summaryError: "سفارش شما · قیمت‌ها نرسید", payBusy: "پرداخت · در حال ثبت سفارش",
     },
     nav: { account: "حساب من", toSell: "هنرمند هستید؟ فروش در دستینه", toShop: "خرید از دستینه" },
     doors: { buyer: "کارها را ببینید", artist: "فروش را شروع کنید" },
@@ -17,7 +18,8 @@
       inBasket: "۲ عدد از این کار در سبد شماست.", seeCart: "دیدن سبد", readMore: "بیشتر درباره‌ی مریم احمدی",
       report: "این کار دست‌ساز نیست؟ گزارش بدهید",
     },
-    cart: { title: "سبد خرید", remove: "حذف", count: "۳ کار", total: "جمع کل", continue: "ادامه‌ی خرید", unit: "قیمت هر عدد" },
+    cart: { title: "سبد خرید", remove: "حذف", count: "۳ کار", total: "جمع کل", continue: "ادامه‌ی خرید", unit: "قیمت هر عدد",
+      loadFailed: "قیمت‌های سبد به‌روز نشد. لطفاً اتصال اینترنت را بررسی کنید.", retry: "تلاش دوباره" },
     checkout: {
       title: "تحویل و پرداخت", addressTitle: "نشانی تحویل", addNew: "افزودن نشانی تازه", summary: "سفارش شما",
       editCart: "ویرایش سبد", pay: "پرداخت", delete: "حذف",
@@ -51,7 +53,7 @@
     error: { title: "مشکلی پیش آمد", body: "این صفحه باز نشد. دوباره امتحان کنید یا به صفحه‌ی اصلی برگردید.", retry: "تلاش دوباره" },
     states: {
       title: ["حالت‌ها و بازخورد", "States & feedback", "فوکوس، فهرست کشویی، تعداد، پیام کوتاه و پرسش تأیید — همان که در سایت است."],
-      focus: "فوکوس روی فیلد", select: "فهرست کشویی", stepper: "تعداد", toast: "پیام کوتاه (toast)", confirm: "پرسش تأیید",
+      focus: "فوکوس روی فیلد", select: "فهرست کشویی", stepper: "تعداد", toast: "پیام کوتاه (toast)", toastPhone: "پیام کوتاه روی موبایل · زیر سرِ صفحه", confirm: "پرسش تأیید",
       address: "کارت نشانی",
       toastText: "به سبد اضافه شد.", close: "بستن پیام",
       confirmTitle: "«کاسه‌ی سفالی لعاب‌دار» از سبد حذف شود؟", confirmBody: "هر وقت خواستید، می‌توانید دوباره اضافه‌اش کنید.", confirmOk: "حذف", cancel: "انصراف",

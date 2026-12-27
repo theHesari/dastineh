@@ -1,4 +1,6 @@
+"use client";
 import Form from "next/form";
+import { useEffect, useRef } from "react";
 import { copy } from "@/copy";
 import { searchHref, type SearchParams } from "@/lib/searchHref";
 import type { Term } from "@/types/listing";
@@ -14,6 +16,14 @@ const chips = (params: SearchParams, key: "occasion" | "category", terms: Term[]
 // Occasion and type chips toggle via links; price is a next/form GET form (works without JS). With onNavigate
 // (the search page) both update the results in place instead of navigating (F-05.R15).
 export function FilterBar({ params, occasions, categories, onNavigate }: Props) {
+  // The price fields follow the address bar, also after Back/Forward (F-05.R15).
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    const f = form.current;
+    if (!f) return;
+    (f.elements.namedItem("min") as HTMLInputElement).value = params.min ?? "";
+    (f.elements.namedItem("max") as HTMLInputElement).value = params.max ?? "";
+  }, [params.min, params.max]);
   const submitPrice = onNavigate && ((e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -28,7 +38,7 @@ export function FilterBar({ params, occasions, categories, onNavigate }: Props) 
         <span className={styles.divider} aria-hidden="true" />
         <LinkChips compact id="f-category" label={h.spacesLabel} chips={chips(params, "category", categories)} onNavigate={onNavigate} />
       </div>
-      <Form className={styles.price} action="/search" onSubmit={submitPrice}>
+      <Form ref={form} className={styles.price} action="/search" onSubmit={submitPrice}>
         {(["q", "occasion", "category"] as const).map((k) => params[k] && <input key={k} type="hidden" name={k} value={params[k]} />)}
         <span className={styles.label}>{s.price}</span>
         <label className="visually-hidden" htmlFor="f-min">{s.price} {s.priceMin}</label>

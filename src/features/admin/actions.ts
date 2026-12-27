@@ -2,21 +2,20 @@
 import { revalidatePath } from "next/cache";
 import { setOrderStatus, type OrderStatus } from "@/api/adminLists";
 import { setFeatured } from "@/api/curation";
-import { setWorkHidden } from "@/api/teamReports";
+import { resolveReports, setWorkHidden } from "@/api/teamReports";
 import { requireTeam } from "@/features/auth/session";
 
 const STATUSES: OrderStatus[] = ["awaiting_payment", "paid", "shipped", "delivered", "cancelled", "returned"];
 const isStatus = (v: unknown): v is OrderStatus => STATUSES.includes(v as OrderStatus);
 
-// F-21.R8: move an order one step along (or cancel one awaiting payment). A stale screen changes nothing.
-export async function moveOrder(form: FormData) {
+// F-21.R8: move an order one step along (or cancel one awaiting payment). A stale screen changes nothing and says so.
+export async function moveOrder(id: unknown, from: unknown, to: unknown): Promise<boolean> {
   await requireTeam();
-  const id = Number(form.get("id"));
-  const from = form.get("from"), to = form.get("to");
-  if (!Number.isSafeInteger(id) || !isStatus(from) || !isStatus(to)) return;
-  await setOrderStatus(id, from, to);
+  if (typeof id !== "number" || !Number.isSafeInteger(id) || !isStatus(from) || !isStatus(to)) return false;
+  const done = await setOrderStatus(id, from, to);
   revalidatePath("/admin/orders");
   revalidatePath("/admin");
+  return done;
 }
 
 // F-21.R9: hide or show a work everywhere; feature or unfeature it on /shop.
@@ -25,7 +24,9 @@ export async function toggleWork(form: FormData) {
   const id = String(form.get("id") ?? "");
   const what = form.get("what");
   if (!id) return;
-  if (what === "hide" || what === "show") await setWorkHidden(id, what === "hide");
+  if (what === "hide") await resolveReports(id, "hidden"); // hides the work and closes its open reports (F-18.R4)
+  if (what === "show") await setWorkHidden(id, false);
   if (what === "feature" || what === "unfeature") await setFeatured(id, what === "feature");
   revalidatePath("/admin/works");
+  revalidatePath("/admin/reports");
 }
