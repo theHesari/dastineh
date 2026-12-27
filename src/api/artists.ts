@@ -6,7 +6,7 @@ import { toListing, type WorkRow } from "./rows";
 
 export async function getArtist(id: string): Promise<ArtistDetail | null> {
   const rows = await sql<(WorkRow & { bio: string | null })[]>`select a.id artist_id, a.name artist_name, a.craft, a.city,
-    a.verified, a.signature_url, a.photo_url, a.bio, w.id, w.title, w.price, w.image_url, w.placeholder_icon
+    a.verified, a.signature_url, a.photo_url, a.bio, w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon
     from artists a left join works w on w.artist_id = a.id and w.hidden_at is null where a.id = ${id} order by w.published_at desc`;
   if (!rows.length) return null;
   const { artist } = toListing(rows[0]);
@@ -16,7 +16,9 @@ export async function getArtist(id: string): Promise<ArtistDetail | null> {
 // F-11: a signed-in user who starts selling gets an artist profile (craft and city come later).
 export async function ensureArtist(user: { id: string; name: string }): Promise<string> {
   const [row] = await sql<{ id: string }[]>`insert into artists (id, user_id, name) values (${user.id}, ${user.id}, ${user.name})
-    on conflict (user_id) do update set user_id = excluded.user_id returning id`;
+    on conflict (user_id) do update set user_id = excluded.user_id returning id, (xmax = 0) created`;
+  // A new artist starts on Studio from today (F-17.R1); the plan history drives subscription income.
+  if ((row as { created?: boolean }).created) await sql`insert into plan_changes (artist_id, plan) values (${row.id}, 'studio')`;
   return row.id;
 }
 

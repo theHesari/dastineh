@@ -1,5 +1,9 @@
 export const sell = {
   switchToShop: "خرید از دستینه",
+  // F-03 mirrors /shop (owner, 2026-12-27): hands hero, margin sections, a maker who sells here, questions, the buyer band.
+  makers: "هنرمندانی که اینجا می‌فروشند",
+  makersSub: "کسانی که پیش از شما به دستینه پیوسته‌اند.",
+  buyerBand: { title: "دنبال کار دست‌ساز هستید؟", body: "هر کار، امضای هنرمندش را دارد.", action: "کارها را ببینید" },
   whyTitle: "فروش در دستینه",
   why: [
     { title: "بدون تبلیغ پولی", body: "برای دیده‌شدن کارتان لازم نیست پولی بابت تبلیغ بدهید." },

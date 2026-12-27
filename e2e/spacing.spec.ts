@@ -13,9 +13,3 @@ for (const [w, h, top] of [[390, 844, 64], [1280, 900, 128]] as const) {
     });
   }
 }
-
-test("/sell opens with 45% of the window as air before the verse", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/sell");
-  expect((await page.locator("main blockquote").boundingBox())!.y).toBeGreaterThanOrEqual(900 * 0.45);
-});

@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
+import { Alert } from "@/components/Alert/Alert";
 import { Button } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { copy } from "@/copy";
@@ -10,7 +11,7 @@ import { toast } from "@/features/feedback/toast";
 import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
 import type { Address } from "@/types/address";
-import { removeAddress } from "./actions";
+import { recordOrder, removeAddress } from "./actions";
 import { AddressForm } from "./AddressForm";
 import { AddressPicker } from "./AddressPicker";
 import styles from "./Checkout.module.css";
@@ -22,6 +23,7 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
   const [addresses, setAddresses] = useState(initial);
   const [selected, setSelected] = useState<string | null>(initial[0]?.id ?? null);
   const [adding, setAdding] = useState(initial.length === 0);
+  const [paying, setPaying] = useState(false);
   const c = copy.checkout;
   const t = copy.common.toman;
 
@@ -42,7 +44,11 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
   const pay = async () => {
     if (!chosen) return;
     const body = c.payConfirmBody(chosen.recipient, [chosen.city, chosen.street].join(copy.common.listSeparator), formatToman(total));
-    if (await confirmAction({ title: c.payConfirm, body, confirm: c.pay })) router.push("/checkout/unavailable");
+    if (!(await confirmAction({ title: c.payConfirm, body, confirm: c.pay }))) return;
+    // F-09.R12: only a recorded order goes on to payment; otherwise (sold out meanwhile, address gone) say so and stay.
+    setPaying(true);
+    if (await recordOrder(chosen.id, lines)) router.push("/checkout/unavailable");
+    else { toast(c.orderFailed); query.refetch(); setPaying(false); }
   };
 
   if (!lines.length) {
@@ -65,11 +71,13 @@ export function CheckoutFlow({ initial }: { initial: Address[] }) {
               <li key={work.id}><span>{work.title} <bdi className={styles.qty}>× {toPersianDigits(qty)}</bdi></span><bdi>{formatToman(work.price * qty)} {t}</bdi></li>
             ))}
           </ul>
+        ) : query.isError ? (
+          <div className={styles.note}><Alert tone="error" title={copy.cart.loadFailed} /><Button variant="outline" onClick={() => query.refetch()}>{copy.cart.retry}</Button></div>
         ) : <div aria-busy="true" style={{ minHeight: 80 }} />}
         <p className={styles.total}>{copy.cart.count(toPersianDigits(count))}{copy.common.listSeparator}{copy.cart.total}: <bdi data-testid="checkout-total">{formatToman(total)} {t}</bdi></p>
         <Button variant="text" href="/cart">{c.editCart}</Button>
         {!chosen && <p className={styles.note}>{c.chooseAddress}</p>}
-        <Button block disabled={!chosen || !query.data} onClick={pay}>{c.pay}</Button>
+        <Button block disabled={!chosen || !query.data || paying} aria-busy={paying || undefined} onClick={pay}>{c.pay}</Button>
       </section>
     </div>
   );

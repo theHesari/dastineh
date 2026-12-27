@@ -24,7 +24,7 @@ A page for each active seasonal occasion (یلدا، نوروز، هدیه) at `
 - **F-19.R7** A buyer MUST be able to add a work to the cart in at most 3 taps from the buyer landing (Brand §11).
 - **F-19.R8** An occasion with no works MUST suggest a next step (Product §B.6): «هنوز کاری برای این مناسبت نیست.» with chips to the other active occasions («مناسبت‌های دیگر»).
 - **F-19.R9** No ads or paid placement among the works (Principle 3).
-- **F-19.R10** An inactive or unknown occasion MUST show the not-found page (F-20).
+- **F-19.R10** An inactive or unknown occasion MUST show the not-found page (F-20) (changed 2026-12-27: and answer with HTTP status 404 — the request proxy checks that the subject exists before the page streams, `pageExists`, `src/api/exists.ts`; Technical §10.7.)
 - **F-19.R11** The `/shop` occasion chips MUST link to `/occasions/[slug]`, using the team's current names and order; search keeps occasion as a filter (`/search?occasion=…`).
 - **F-19.R12** The page MUST keep one `h1`: the occasion's name, visually hidden when the verse is the hero, visible when there is no verse.
 - **F-19.R13** Occasion pages MUST pass axe with no violations and have no horizontal scroll from 320px; opening one from `/shop` MUST NOT reload the page.
@@ -38,6 +38,7 @@ A page for each active seasonal occasion (یلدا، نوروز، هدیه) at `
 - [x] F-19.R1, UC1: Nowruz and Yalda pages list their tagged works (`e2e/occasions.spec.ts`; price and maker on cards: `src/components/ProductCard/ProductCard.test.tsx`).
 - [x] F-19.R2–R3, UC2: verse text equals Brand §4 (`src/copy/copy.test.ts`); each page shows its own verse and poet (`e2e/occasions.spec.ts`).
 - [x] F-19.R8, R10, UC3: empty occasion suggests other occasions; inactive occasion is not found (`e2e/occasions.spec.ts`).
+- [ ] F-19.R10: the 404 status for an inactive or unknown occasion (not covered by a test).
 - [x] F-19.R11: `/shop` chips open occasion pages (`e2e/occasions.spec.ts`, `e2e/no-reload.spec.ts`); renamed occasion shows on `/shop` (`e2e/team-curation.spec.ts`).
 - [x] F-19.R13: axe clean on `/occasions/nowruz` and `/occasions/yalda` (`e2e/a11y.spec.ts`); no horizontal scroll on `/occasions/nowruz` (`e2e/layout.spec.ts`).
 - [ ] F-19.R7, UC1: ≤ 3 taps from `/shop` to cart (e2e).
@@ -48,7 +49,7 @@ A page for each active seasonal occasion (یلدا، نوروز، هدیه) at `
 
 ## 8. References
 - Product Spec §A.2.2, §B, UC-1 · Brand Spec §3 (occasion shortcuts), §4, §5, §8.1 (page spacing), §12 (prototypes), "Occasion pages (decided)", Open Questions · Plan "Later phases", Phases 2 and 4.
-- Code: `src/app/occasions/[slug]/page.tsx`, `src/components/OccasionArt/`, `src/components/Verse/`, `src/copy/occasions.ts`, `src/api/taxonomy.ts`.
+- Code: `src/app/occasions/[slug]/page.tsx`, `src/components/OccasionArt/`, `src/components/Verse/`, `src/copy/occasions.ts`, `src/api/taxonomy.ts`, `src/proxy.ts`, `src/api/exists.ts` (`pageExists`, 404 status).
 
 ## 9. Open questions
 - Illustrator and illustration style sheet (Brand Spec open question).
@@ -59,4 +60,4 @@ A page for each active seasonal occasion (یلدا، نوروز، هدیه) at `
 - هدیه is treated like the other occasions: on by default, and the team can switch it off (F-18).
 - (changed 2026-12-26) Every occasion now has its own verse (Yalda: Hafez 183; gift: Saadi, Golestan preface), not Nowruz only; copy pinned in `src/copy/copy.test.ts`.
 - Concept line art (pomegranate, sabzeh, gift box) in `ink` with `seal` as the single accent, 140px, until the illustrator's files arrive.
-- `home.hero.occasions` (a fixed list of names) is no longer used by any screen; names come from the database.
+- (changed 2026-12-27) Occasion names always come from the database; there is no fixed list of names in copy.

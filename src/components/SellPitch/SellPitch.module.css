@@ -1,7 +1,0 @@
-/* Same opening as /shop: about half a page of white space before the verse. */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); justify-items: center; text-align: center; padding-block: 45svh var(--s-8); }
-.section { display: grid; gap: var(--s-7); padding-block: var(--section); text-align: center; }
-.why { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.point { display: grid; gap: var(--s-2); align-content: start; justify-items: center; }
-.point p { color: var(--stone); }

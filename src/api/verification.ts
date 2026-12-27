@@ -24,9 +24,10 @@ export async function requestVerification(artistId: string): Promise<Verificatio
 export async function setVerification(artistId: string, status: VerificationStatus, reason?: string, teamUserId?: string, from?: VerificationStatus) {
   return sql.begin(async (tx) => {
     const [current] = await tx`select status from verifications where artist_id = ${artistId} for update`;
-    if (from && current?.status !== from) return false;
-    const [artist] = await tx`select 1 from artists where id = ${artistId}`;
+    const [artist] = await tx`select verified from artists where id = ${artistId}`;
     if (!artist) return false;
+    // Artists verified before requests were tracked have no row: their status is «approved».
+    if (from && (current?.status ?? (artist.verified ? "approved" : undefined)) !== from) return false;
     await tx`insert into verifications (artist_id, status, reason, updated_by) values (${artistId}, ${status}, ${reason ?? null}, ${teamUserId ?? null})
       on conflict (artist_id) do update set status = excluded.status, reason = excluded.reason, updated_by = excluded.updated_by, updated_at = now()`;
     await tx`update artists set verified = ${status === "approved"} where id = ${artistId}`;
@@ -34,9 +35,15 @@ export async function setVerification(artistId: string, status: VerificationStat
   });
 }
 
-export type VerificationRow = { artistId: string; artistName: string; status: VerificationStatus; reason: string | null; updatedAt: Date };
+export type VerificationRow = { artistId: string; artistName: string; status: VerificationStatus; reason: string | null; updatedAt: Date | null };
 
+// Every request, plus artists verified before requests were tracked (so the badge can be withdrawn); waiting ones first.
 export const listVerifications = async (): Promise<VerificationRow[]> => [
-  ...(await sql<VerificationRow[]>`select v.artist_id "artistId", a.name "artistName", v.status, v.reason, v.updated_at "updatedAt"
-    from verifications v join artists a on a.id = v.artist_id order by v.updated_at desc`),
+  ...(await sql<VerificationRow[]>`select * from (
+      select v.artist_id "artistId", a.name "artistName", v.status, v.reason, v.updated_at "updatedAt"
+      from verifications v join artists a on a.id = v.artist_id
+      union all
+      select a.id, a.name, 'approved', null, null from artists a
+      where a.verified and not exists (select 1 from verifications where artist_id = a.id)
+    ) r order by case status when 'requested' then 0 when 'reviewing' then 1 when 'declined' then 2 else 3 end, "updatedAt" desc nulls last`),
 ];

@@ -27,7 +27,9 @@ export async function getCurrentUser() {
 
 export async function requireUser(next: string) {
   const user = await getCurrentUser();
-  if (!user) redirect(`/sign-in?next=${encodeURIComponent(next)}`);
+  // Artist pages keep the artist colour through sign-in (F-10, F-11.R10).
+  const side = next.startsWith("/dashboard/") ? "&side=artist" : "";
+  if (!user) redirect(`/sign-in?next=${encodeURIComponent(next)}${side}`);
   return user;
 }
 

@@ -2,7 +2,6 @@ import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { violations } from "@/test/axe";
 import { EmptyState } from "../EmptyState/EmptyState";
-import { Steps } from "../Steps/Steps";
 import { Verse } from "../Verse/Verse";
 import { Alert } from "./Alert";
 
@@ -10,11 +9,6 @@ it.each([["success", "status"], ["warning", "status"], ["error", "alert"]] as co
   const { container } = render(<Alert tone={tone} title="عنوان" />);
   expect(screen.getByRole(role)).toHaveTextContent("عنوان");
   expect(container.querySelector("svg")).toBeInTheDocument();
-});
-
-it("renders steps as an ordered list", () => {
-  render(<Steps items={["یک", "دو", "سه"]} />);
-  expect(screen.getAllByRole("listitem")).toHaveLength(3);
 });
 
 it("credits the poet and passes axe", async () => {

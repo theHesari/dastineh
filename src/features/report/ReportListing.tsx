@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import { Button } from "@/components/Button/Button";
 import { copy } from "@/copy";
 import { reportListing, type ReportState } from "./actions";
 import styles from "./ReportListing.module.css";
@@ -23,7 +24,7 @@ export function ReportListing({ workId }: { workId: string }) {
           ))}
         </fieldset>
         {state === "invalid" && <p role="alert" className={styles.failed}>{r.failed}</p>}
-        <button type="submit" className={styles.send} disabled={pending}>{r.send}</button>
+        <Button type="submit" variant="text" disabled={pending}>{r.send}</Button>
       </form>
     </details>
   );

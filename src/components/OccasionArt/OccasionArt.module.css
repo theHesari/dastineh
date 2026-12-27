@@ -1,3 +1,5 @@
-.art { width: 140px; height: 140px; stroke: var(--ink); }
+.art { stroke: var(--ink); }
+.large { width: 140px; height: 140px; }
+.small { width: 88px; height: 88px; }
 .accent { fill: var(--seal); stroke: none; }
 .accentLine { stroke: var(--seal); }

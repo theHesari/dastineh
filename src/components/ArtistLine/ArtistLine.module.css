@@ -1,0 +1,7 @@
+/* The sentence leads: large, short measure, generous air above and between; the name is small and quiet. */
+.line { margin: 0; display: grid; gap: var(--s-7); padding-block: var(--s-6) var(--s-4); }
+.line blockquote { margin: 0; max-width: 26ch; font-size: var(--text-h1); font-weight: 600; line-height: 1.9; text-wrap: balance; }
+.line figcaption { display: flex; align-items: center; gap: var(--s-3); }
+.line img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--r-control); }
+.line figcaption > span { display: grid; font-size: var(--text-small); }
+.line figcaption > span > span { color: var(--stone); }

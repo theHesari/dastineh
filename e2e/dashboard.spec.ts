@@ -27,13 +27,13 @@ test("F-12: an artist sees their works, adds one, gets a success note, and can s
 
 test("a signed-in buyer without an artist profile is pointed to /sell", async ({ page }) => {
   await signIn(page, "09130000031", { name: "علی", next: "/dashboard" });
-  await expect(page.getByRole("link", { name: "فروش در دستینه" })).toHaveAttribute("href", "/sell");
+  await expect(page.getByRole("link", { name: "فروش در دستینه" })).toHaveAttribute("href", "/go/sell"); // the band at the end of the buyer's «حساب من» (F-12.R20)
 });
 
 test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyers read it on the artist page", async ({ page }) => {
   await signIn(page, "09130000032", { name: "لیلا", next: "/dashboard/works/new" });
   await page.goto("/dashboard");
-  const panel = page.getByRole("region", { name: "معرفی شما" });
+  const panel = page.getByRole("region", { name: "درباره‌ی من" });
   await expect(panel).toContainText("کاسه و بشقاب سفالی می‌سازم");
   await panel.getByRole("link", { name: "ویرایش معرفی" }).click();
   await expect(page.getByLabel("هنر شما")).toHaveValue("سفالگر");
@@ -46,4 +46,21 @@ test("F-12.R11, F-07.R11: the artist edits their story from the dashboard; buyer
   await page.goto(`/artists/${a.id}`);
   const about = page.getByRole("region", { name: "درباره‌ی لیلا" });
   await expect(about).toContainText("کارگاهم در همدان است.");
+});
+
+test("F-11.R19: opening the story step and leaving keeps a buyer a buyer; an artist with works gets «کار تازه بگذارید»", async ({ page }) => {
+  await signIn(page, "09130000036", { name: "رها", next: "/dashboard/about" });
+  await expect(page.getByRole("heading", { level: 1, name: "از هنرتان بگویید" })).toBeVisible();
+  await page.goto("/dashboard");
+  await expect(page.getByRole("link", { name: "دیدن سبد" })).toBeVisible();
+  const sql = db();
+  const [u] = await sql`select id from users where phone = '09130000036'`;
+  await sql`update artists set user_id = ${u.id} where id = 'maryam'`;
+  try {
+    await page.goto("/dashboard/works/new");
+    await expect(page.getByRole("heading", { level: 1, name: "کار تازه بگذارید" })).toBeVisible();
+  } finally {
+    await sql`update artists set user_id = null where id = 'maryam'`;
+    await sql.end();
+  }
 });

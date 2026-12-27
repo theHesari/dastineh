@@ -6,11 +6,11 @@ import styles from "./SellProcess.module.css";
 const stepIcons: IconName[] = ["user", "image", "spark"];
 
 // The seller journey as a flow (owner request: a real process, not numbers): three steps, then two outcomes.
+// Content only: /sell puts it in a margin Section (owner's pick 2026-12-27).
 export function SellProcess() {
   const p = copy.sell.process;
   return (
-    <section className={`container ${styles.section}`} aria-labelledby="sell-process">
-      <h2 id="sell-process">{p.title}</h2>
+    <div className={styles.process}>
       <ol className={styles.flow} aria-label={p.title}>
         {p.steps.map((step, i) => (
           <li key={step.title} className={styles.step}>
@@ -35,6 +35,6 @@ export function SellProcess() {
           <p>{p.outcomes[1].body}</p>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

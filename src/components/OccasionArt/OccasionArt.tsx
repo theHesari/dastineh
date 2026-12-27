@@ -25,8 +25,8 @@ const drawings: Record<string, React.ReactNode> = {
   ),
 };
 
-export function OccasionArt({ slug }: { slug: string }) {
+export function OccasionArt({ slug, size = "large" }: { slug: string; size?: "large" | "small" }) {
   const art = drawings[slug];
   if (!art) return null;
-  return <svg className={styles.art} viewBox="0 0 120 120" aria-hidden="true" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{art}</svg>;
+  return <svg className={`${styles.art} ${styles[size]}`} viewBox="0 0 120 120" aria-hidden="true" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{art}</svg>;
 }

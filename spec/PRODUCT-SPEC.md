@@ -3,7 +3,7 @@
 > What we build and why. No technical decisions here — see [Technical Spec](TECHNICAL-SPEC.md).
 > Brand, voice and visual identity live in [Brand Spec](BRAND-SPEC.md).
 
-Status: draft v0.2 · Last updated: 2026-12-26
+Status: draft v0.2 · Last updated: 2026-12-27
 
 ---
 
@@ -79,7 +79,7 @@ The root page asks one thing: buy or sell. Each visitor then gets a landing made
 
 Feature specs: F-01 (chooser), F-02 (buyer landing), F-03 (artist landing).
 
-> Signature usage: product cards show the maker's **name** plus the «دست‌ساز تأییدشده» seal when verified. The maker's **drawn signature** appears on their artist page and on product pages; if an artist has none, nothing stands in for it (owner, 2026-12-26: no Nastaliq name).
+> Signature usage: product cards show the maker's **name**, followed by the verified icon (a rosette with a tick, named «دست‌ساز تأییدشده» for screen readers) when verified; product and artist pages show the icon with the words. The maker's **drawn signature** appears on their artist page and on product pages; if an artist has none, nothing stands in for it (owner, 2026-12-26: no Nastaliq name).
 
 ### B. Buyer discovery
 Feature specs: F-04, F-05, F-06, F-07, F-19.
@@ -96,7 +96,7 @@ Feature specs: F-10, F-11, F-12.
 2. Sign-up asks only for what is needed to start (name, phone number, verification code). Before the first work, a new artist tells their story once: craft, city (optional) and a few sentences about their work («از هنرتان بگویید») (changed 2026-12-26: owner request, F-11.R14). Everything else is asked later, when needed.
 3. Profile: display name, photo, short bio, city, craft, and a **signature** (drawn or uploaded) shown on the artist's page.
 4. Add a product: photos, title, price, category (required); description, materials, dimensions, stock (optional, can be added later).
-5. Artist dashboard: orders, products, earnings — nothing more in v1. Until online payment is live it shows works, the story and the verification request; orders and earnings wait (see Decisions log, 2026-12-25).
+5. Artist dashboard: orders, products, earnings — nothing more in v1. Until online payment is live the account page («حساب من», `/dashboard`) shows works, the story and the verification request; the artist's orders and earnings wait (see Decisions log, 2026-12-25). Anyone who has placed an order (buyer or artist) also sees «سفارش‌های من»: their own orders with status, newest first (F-12.R21) (changed 2026-12-27: orders are recorded). A signed-in buyer who isn't an artist sees their orders, a link to the basket and an invitation to sell.
 6. Payout details are requested only before the first payout, not at sign-up.
 
 ### D. Trust
@@ -110,21 +110,25 @@ Feature specs: F-13, F-14, F-15.
 Feature specs: F-08, F-09.
 1. The cart is one list with a quantity per work (photo, title, maker, unit price, quantity, line total), then the item count and total (changed 2026-12-26: owner request; replaces grouping by artist). No account is needed to fill it.
 2. Checkout fits on as few steps as possible: address → payment → confirmation. Checkout needs sign-in; buyers keep up to 10 saved delivery addresses and pick one or add a new one. «پرداخت» asks for confirmation with the address and total first.
-3. **Payments are not live in v1.** Tapping «پرداخت» leads to a dedicated, calm page (styled like the 404 page) explaining that online payment is coming soon, keeping the cart intact and offering a way back. No order is created.
+3. **Payments are not live in v1.** Tapping «پرداخت» (after confirming) records the order as «در انتظار پرداخت» (awaiting payment) with the address copied in and prices, titles and the artist's commission taken from the catalog, then leads to a dedicated, calm page (styled like the 404 page) explaining that online payment is coming soon, keeping the cart intact and offering a way back. If the order can't be recorded (e.g. a work is no longer available), the buyer stays on checkout with a short message and the basket refreshes (changed 2026-12-27: orders are recorded so the team can follow them in the admin app, F-09, F-21; replaces «No order is created»).
 4. Prices are in Toman with Persian digits.
 
 ### F. Fees and shipping
 Feature specs: F-16, F-17.
-1. **Two plans** (changed 2026-12-26: owner decision; replaces the 15% commission). «استودیو»: 490,000 Toman a month + 10% per sale. «حرفه‌ای»: 1,490,000 Toman a month + 4% per sale (better above ~16.7M Toman of sales a month). Artists see the commission and their net amount on every order.
+1. **Two plans** (changed 2026-12-26: owner decision; replaces the 15% commission). «استودیو»: 490,000 Toman a month + 10% per sale. «حرفه‌ای»: 1,490,000 Toman a month + 4% per sale (better above ~16.7M Toman of sales a month). Artists see the commission and their net amount on every order. Artists choose their plan in «حساب من» and may change it at any time: the new plan applies from that moment to new sales (recorded order lines keep their commission) and the monthly fee is counted by the day (changed 2026-12-27: owner decision, F-17.R12). New artists start on Studio. «حساب من» shows the artist's sales, commission, subscription and net (F-12.R22).
 2. **Wallet and monthly settlement** (changed 2026-12-26: owner decision). Sales income collects in the artist's Dastineh wallet and is settled once a month; the monthly plan fee is deducted from the same wallet.
 3. **Returns** (changed 2026-12-26: owner decision). Within 7 days of delivery if the work arrives damaged or not as described; the Dastineh courier collects it.
 4. **Dastineh-managed shipping.** Dastineh arranges pickup from the artist and delivery to the buyer; the artist marks an order «آماده‌ی ارسال» and packs it — nothing more. Buyers see one delivery estimate and one tracking view.
 
 ### G. Team tools
-Feature specs: F-18, F-20.
-1. The Dastineh team works in a private team area; to anyone else it looks like a page that doesn't exist.
+Feature specs: F-18, F-21, F-20.
+1. The Dastineh team works in a private admin app (`/admin`, served on its own port); on the public site it looks like a page that doesn't exist, and on the admin port anyone signed in who isn't on the team sees the same (changed 2026-12-27: the team area moved from `/team` to the admin app, F-21).
 2. Team queues: verification requests (move an artist through the sample-review statuses, or record a reason), and listing reports (dismiss, hide the work, or show it again).
 3. Curation: hide a work that isn't handmade, feature a few works on `/shop`, and switch occasions on or off. Featuring is never paid placement (Principle 3).
+4. Business overview (F-21): new users, orders, sales and Dastineh's income for a chosen period, with a weekly chart and the latest activity. Dastineh's income = commission on sales + subscription (plan fees by the day), shown split (changed 2026-12-27: was commission only).
+5. Lists (F-21): orders (move an order through its statuses, e.g. record a payment by hand until a gateway exists), artists (plan, verification, works, sales), works, users (role, orders), and buyers' requests and artists' questions («پیام‌ها», closed with a reply note; open and closed tabs). Long lists come in pages; orders, sales per artist, works and users download as CSV (changed 2026-12-27).
+6. Detail pages (F-21, 2026-12-27): one order (buyer, address, lines with commission, history with who moved it, next steps), one artist (plan and plan history, verification, sales, commission, subscription and net, works, orders), one user (mobile, role, orders, team membership).
+7. Team and accountability (F-21, 2026-12-27): the team adds members (by the mobile of someone who has signed in once) and removes them, never themselves; every team action and plan change is in the activity log; closed reports show how they ended and who closed them, and a dismissed one can be reopened.
 
 ---
 
@@ -142,7 +146,9 @@ Every feature has its own spec with requirements (`F-XX.Rn`) and use cases (`F-X
 ## Decisions log
 - 2026-12-25 — Fee model: commission per sale. Verification: sample review. Shipping: Dastineh-managed. Payments: not live in v1 (explanation page). Verification: optional badge. Commission: 15% (superseded 2026-12-26).
 - 2026-12-26 — Fee model replaced (owner): two plans, Studio 490,000 Toman/month + 10% and Pro 1,490,000 Toman/month + 4% (supersedes the 15% commission). Settlement monthly via the Dastineh wallet, plan fee deducted from it. Returns: 7 days, damaged or not as described. Research: Basalam ~10% handicrafts, Etsy ~10% total, Amazon Handmade 15%, Trouva 16–20%, concept stores ~30%.
-- 2026-12-25 — No orders until online payment is live (reviews, shipping, payouts wait). Sign-in required at checkout.
+- 2026-12-25 — No orders until online payment is live (reviews, shipping, payouts wait; order records superseded 2026-12-27). Sign-in required at checkout.
+- 2026-12-27 — Orders are recorded (supersedes «No orders until online payment is live» for order records only): «پرداخت» saves the order as awaiting payment, buyers see «سفارش‌های من», and the team follows orders in the admin app (F-21, own port; `/team` replaced by `/admin`). Reviews, shipping and payouts still wait for payments.
+- 2026-12-27 — Plans chosen by artists (owner): each artist picks Studio or Pro in «حساب من» and may switch any time; the switch counts from that moment for new sales and the fee is prorated by the day; new artists start on Studio. Dastineh's income = commission + subscription (plan fees counted by the day from each artist's plan history; collected once the wallet exists). The admin gains order, artist and user pages, team management, an activity log, message replies, closed reports and CSV exports (F-21.R12–R19).
 - 2026-12-26 — Owner requests: cart is one list with quantities (no grouping by artist); checkout keeps up to 10 saved addresses; artists tell their story before the first work (F-11.R14); `/sell` shows the seller process, reasons and terms; an artist without a drawn signature shows only their name (no Nastaliq stand-in).
 
 ## Open Questions

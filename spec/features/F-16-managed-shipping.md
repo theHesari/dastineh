@@ -1,6 +1,6 @@
 # F-16 Managed shipping
 
-**Status:** blocked — until online payment (no orders in v1). Only the decided policy is built: it is stated on `/sell` (F-03). · **Phase:** after payments · **Depends on:** F-09, F-12 · **Used by:** F-03, F-06, F-13, F-14, F-17
+**Status:** blocked — until online payment. Orders are recorded as awaiting payment (F-09.R12) and the team moves them by hand through «ارسال‌شده», «تحویل‌شده», «مرجوع‌شده» in the admin (F-21.R8); no courier, estimate or tracking exists. The decided policy is stated on `/sell` (F-03). · **Phase:** after payments · **Depends on:** F-09, F-12 · **Used by:** F-03, F-06, F-13, F-14, F-17
 
 ## 1. Summary
 Dastineh arranges pickup from the artist and delivery to the buyer: «پیک دستینه» collects the work and brings it to the buyer. The artist only packs it and marks the order «آماده‌ی ارسال». The buyer sees one delivery estimate and one tracking view, whoever the carrier is. Within 7 days of delivery a buyer can return a work that arrived damaged or not as described; the courier collects it and brings it back to the artist. This policy is decided and shown on `/sell`; the shipping itself waits for payments.
@@ -25,7 +25,7 @@ Dastineh arranges pickup from the artist and delivery to the buyer: «پیک د�
 - **F-16.R3** A buyer MUST see one delivery estimate on the product page (Product §B.5) and on their order.
 - **F-16.R4** A buyer MUST have one tracking view per order, independent of the carrier used.
 - **F-16.R5** The same pickup service collects and returns verification samples (F-13).
-- **F-16.R6** The buyer's address and phone MUST be visible only to the buyer and, as needed for the order, to the other party (Tech §5.3). Built so far: saved delivery addresses (F-09) are readable and deletable only by their owner.
+- **F-16.R6** The buyer's address and phone MUST be visible only to the buyer and, as needed for the order, to the other party (Tech §5.3). Built so far: saved delivery addresses (F-09) are readable and deletable only by their owner; each order keeps a copy of the address; only the Dastineh team reaches it (the admin «سفارش‌ها» list shows the city and is searchable by the recipient's mobile; F-21). The buyer's «سفارش‌های من» shows no address, and artists see no order data.
 - **F-16.R7** Dates and estimates in the Solar Hijri calendar with Persian digits (Tech §1.4).
 - **F-16.R8** Carrier integrations MUST be reachable from Iran (Tech §4.1).
 - **F-16.R9** A buyer MUST be able to return a work within 7 days of delivery if it arrived damaged or does not match its photos and description; «پیک دستینه» collects it from the buyer and brings it back to the artist (decided 2026-12-26, `sell.terms.items` «مرجوعی»; commission side in F-17.R2b).
@@ -50,7 +50,7 @@ Dastineh arranges pickup from the artist and delivery to the buyer: «پیک د�
 
 ## 8. References
 - Product Spec §A.3, §B.5, §D.1, §F.2, Open Questions · Technical Spec §1.4, §4.1, §5.3, Open Questions · Plan "Later phases", Phase 4.
-- Code: `src/copy/sell.ts`, `src/components/SellTerms/SellTerms.tsx`, `src/api/addresses.ts`.
+- Code: `src/copy/sell.ts`, `src/components/SellTerms/SellTerms.tsx`, `src/api/addresses.ts`, `src/api/orders.ts` (address copied onto the order), `db/migrations/007_orders.sql` (`orders.status`: shipped, delivered, returned), `src/features/admin/OrdersTable.tsx` (manual status steps).
 
 ## 9. Open questions
 - Carrier behind «پیک دستینه» (Post, Tipax, own couriers) and its API; pickup scheduling.
@@ -62,4 +62,4 @@ Dastineh arranges pickup from the artist and delivery to the buyer: «پیک د�
 
 ## 10. Decisions and implementation notes
 - (2026-12-26) Policy decided by the owner and shown on `/sell`: «پیک دستینه» picks up and delivers, the artist only packs; 7-day returns for a damaged work or one not as described, collected by the courier. The feature itself stays blocked.
-- v1 creates no orders (Product §E.4), so shipping for orders starts only once online payment goes live.
+- (changed 2026-12-27) v1 records orders as awaiting payment (F-09.R12) but takes no payment (Product §E.4), so shipping for orders starts only once online payment goes live. Until then the team's manual status steps in the admin (F-21.R8) stand in for tracking; the buyer sees the status in «سفارش‌های من» (F-12.R21).

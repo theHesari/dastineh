@@ -2,6 +2,9 @@ import { createHash } from "node:crypto";
 import type { Page } from "@playwright/test";
 import postgres from "postgres";
 
+// F-21: the admin app runs on its own port in e2e (playwright.config); session cookies are per host, so one sign-in serves both.
+export const ADMIN = "http://localhost:3101";
+
 export const db = () => postgres(process.env.DATABASE_URL_TEST ?? "postgres://localhost/dastineh_test", { onnotice: () => {} });
 
 // The production build never reveals codes, so tests overwrite the latest code with a known one.
@@ -9,6 +12,13 @@ export async function setKnownCode(phone: string, code = "12345") {
   const sql = db();
   const hash = createHash("sha256").update(`${phone}:${code}`).digest("hex");
   await sql`update otp_codes set code_hash = ${hash} where id = (select max(id) from otp_codes where phone = ${phone})`;
+  await sql.end();
+}
+
+// Parallel specs all ask for codes from 127.0.0.1; the 10-an-hour address limit (F-10) would trip in a full run.
+export async function clearCodes() {
+  const sql = db();
+  await sql`delete from otp_codes`;
   await sql.end();
 }
 
@@ -24,7 +34,8 @@ export async function resetAuth(phonePrefix = "0913") {
 
 export async function signIn(page: Page, phone: string, opts: { name?: string; next?: string } = {}) {
   await page.goto(`/sign-in${opts.next ? `?next=${encodeURIComponent(opts.next)}` : ""}`);
-  await page.getByLabel("شماره‌ی موبایل").fill(phone);
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill(phone);
+  await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode(phone);

@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "DEV_OTP=on next dev",
+    "admin": "ADMIN_SITE=on DEV_OTP=on next dev -p 3001",
     "build": "next build",
     "start": "next start",
+    "admin:start": "ADMIN_SITE=on next start -p 3001",
     "lint": "eslint .",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

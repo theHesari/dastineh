@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
-import { makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
+import { ADMIN, clearCodes, makeTeam, resetAuth, setKnownCode, signIn, tellStory } from "./helpers/auth";
 
 // Works created here must not leak into other specs' search results.
 test.afterAll(() => resetAuth());
@@ -16,7 +16,7 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await page.getByRole("link", { name: "کارها را ببینید" }).click();
   await expect(page).toHaveURL(/\/shop$/);
   await stillAlive(page, "chooser door");
-  await page.getByRole("link", { name: "یلدا" }).click();
+  await page.getByRole("link", { name: "یلدا" }).first().click();
   await expect(page).toHaveURL(/\/occasions\/yalda$/);
   await stillAlive(page, "occasion chip");
   await page.goto("/search?occasion=yalda");
@@ -40,7 +40,8 @@ test("buyer journey never reloads the page", async ({ page }) => {
   await page.getByRole("link", { name: "ادامه‌ی خرید" }).click();
   await expect(page).toHaveURL(/sign-in\?next=%2Fcheckout/);
   await stillAlive(page, "continue to sign-in");
-  await page.getByLabel("شماره‌ی موبایل").fill("09130000080");
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000080");
+  await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000080");
@@ -72,7 +73,11 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.goto("/sell");
   await mark(page);
   await page.getByRole("link", { name: "فروش را شروع کنید" }).click();
-  await page.getByLabel("شماره‌ی موبایل").fill("09130000050");
+  await expect(page).toHaveURL(/\/sign-in/);
+  // /sell has its own mobile field (the question box) and stays on screen until sign-in has rendered.
+  await expect(page.getByRole("heading", { level: 1, name: "ورود" })).toBeVisible();
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000050");
+  await clearCodes();
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000050");
@@ -90,7 +95,7 @@ test("artist journey never reloads the page", async ({ page }) => {
   await page.getByLabel("قیمت (تومان)").fill("200000");
   await page.getByLabel("نوع کار").selectOption("kitchen");
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page).toHaveURL(/\/dashboard\?published=/);
+  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R15)
   await stillAlive(page, "publish");
   await page.getByRole("button", { name: "خروج" }).click();
   await page.waitForURL((u) => u.pathname !== "/dashboard");
@@ -101,7 +106,7 @@ test("team actions never reload the page", async ({ page }) => {
   await resetAuth();
   await signIn(page, "09130000051", { name: "عضو تیم", next: "/shop" });
   await makeTeam("09130000051");
-  await page.goto("/team");
+  await page.goto(`${ADMIN}/admin`);
   await mark(page);
   await page.getByRole("link", { name: "مناسبت‌ها و پیشنهادها" }).click();
   await page.getByRole("row", { name: /رومیزی سوزن‌دوزی بلوچ/ }).getByRole("button", { name: "افزودن به پیشنهادها" }).click();

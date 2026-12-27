@@ -58,6 +58,13 @@
       { title: "پتوی قلاب‌بافی رنگی", maker: "مینا رحیمی", city: "همدان", price: 2900000, verified: false, img: "crochet-blanket" },
       { title: "کاسه‌ی چوبی خراطی", maker: "حمید صالحی", city: "آباده", price: 420000, verified: false, img: "wood-bowls" },
     ],
+    // Verified makers with a workshop photo and a first sentence (landing heroes and the artist line).
+    makers: {
+      narges: { name: "نرگس بهرامی", craft: "گلیم‌باف", city: "شیراز", img: "artist-loom", line: "گلیم را روی دار افقی می‌بافم، با پشمی که خودم رنگ می‌کنم." },
+      maryam: { name: "مریم احمدی", craft: "سفالگر", city: "لالجین", img: "artist-potter2", line: "پانزده سال است پشت چرخ سفالگری می‌نشینم." },
+      ali: { name: "علی رضایی", craft: "مسگر", city: "کاشان", img: "artist-metal", line: "مسگری کار خانوادگی ماست و من نسل سوم این کارگاهم." },
+      sara: { name: "سارا نوری", craft: "نقره‌کار", city: "اصفهان", img: "artist-jeweler-bench", line: "کارهای نقره‌ام را در کارگاه کوچکی نزدیک میدان نقش جهان می‌سازم." },
+    },
     artist: { name: "مریم احمدی", craft: "سفالگر", city: "لالجین", photo: "artist-potter2", bio: "پانزده سال است پشت چرخ سفالگری می‌نشینم. خاک را از اطراف لالجین می‌آورم و لعاب فیروزه‌ای را خودم می‌سازم؛ برای همین هیچ دو کاسه‌ای مثل هم درنمی‌آید." },
   };
 })();

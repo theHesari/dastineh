@@ -3,7 +3,6 @@
 .picker-demo span { min-height: 44px; display: flex; align-items: center; padding-inline: var(--s-3); border-radius: var(--r-control); }
 .picker-demo span:hover { background: var(--cream); }
 .picker-demo .is-chosen { background: var(--seal-tint); font-weight: 600; }
-.scroll-cue--static { position: static; margin: 0; }
 .toast { display: flex; align-items: center; gap: var(--s-3); justify-self: start; padding-inline: var(--s-4) var(--s-2); border-radius: var(--r-card); background: var(--ink); color: var(--paper); box-shadow: var(--shadow-overlay); font-size: var(--text-small); }
 .toast svg { width: 20px; height: 20px; flex: none; }
 .toast button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 1.25rem; cursor: pointer; }
@@ -12,3 +11,12 @@
 .confirm .row { justify-content: center; margin-top: var(--s-3); }
 #states .grid-auto { align-items: start; }
 #states .specimen { align-content: start; }
+/* Toaster on phones (< 600px): under the header, centred, above the page — not at the bottom. */
+#states .frame__screen { position: relative; }
+.toast-region { position: absolute; inset-inline: 0; top: calc(var(--header-h) + var(--s-2)); z-index: 2; display: grid; justify-items: center; padding-inline: var(--gutter); }
+.toast-region .toast { justify-self: center; max-width: min(100%, 420px); }
+.toast-page { gap: var(--s-4); }
+.toast-page img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+/* CheckoutFlow summary states: the error note stacks the Alert over the outline retry. */
+.checkout__note { display: grid; gap: var(--s-3); justify-items: start; }
+.checkout-states .checkout__summary { display: grid; gap: var(--s-4); }

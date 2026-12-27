@@ -1,5 +1,4 @@
 export const team = {
-  title: "تیم دستینه",
   nav: { verifications: "درخواست‌های تأیید", reports: "گزارش‌ها", occasions: "مناسبت‌ها و پیشنهادها" },
   columns: { artist: "هنرمند", status: "وضعیت", updated: "آخرین تغییر", actions: "اقدام" },
   sort: "مرتب‌سازی",

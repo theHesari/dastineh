@@ -49,3 +49,17 @@ main { flex: 1; display: flex; flex-direction: column; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Motion only where it means something (Brand §9): no page-wide transition. Opening a work (type open-work, F-06.R16):
+   the old page gives way, the card photo grows into the product photo, then the details rise in. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+html:active-view-transition-type(open-work)::view-transition-old(root) { animation: vt-fade 0.2s ease-in both reverse; }
+::view-transition-group(.morph) { animation-duration: 0.45s; animation-timing-function: var(--ease-out); }
+::view-transition-new(.details-in) { animation: vt-fade 0.3s ease-out both, vt-rise 0.45s var(--ease-out) both; }
+::view-transition-old(.details-in) { animation: none; display: none; }
+::view-transition { pointer-events: none; } /* clicks during a transition reach the page */
+@keyframes vt-fade { from { opacity: 0; } }
+@keyframes vt-rise { from { transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

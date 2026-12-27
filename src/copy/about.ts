@@ -15,7 +15,6 @@ export const about = {
     city: { required: "شهرتان را بنویسید.", long: "نام شهر را کوتاه‌تر بنویسید." },
     bio: { required: "چند جمله درباره‌ی کارتان بنویسید.", long: "داستانتان از ۱٬۲۰۰ حرف بیشتر است؛ کمی کوتاهش کنید." },
   },
-  dashTitle: "معرفی شما",
   edit: "ویرایش معرفی",
   heading: (name: string) => `درباره‌ی ${name}`,
   readMore: (name: string) => `بیشتر درباره‌ی ${name}`,

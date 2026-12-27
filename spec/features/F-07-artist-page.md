@@ -17,7 +17,7 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 ## 4. Requirements
 - **F-07.R1** The page MUST show the artist's display name, photo, craft and city. (The short bio became the story, R11.)
 - **F-07.R2** (changed 2026-12-26: the Nastaliq name stand-in was removed, 5ac2ea3) The page MUST show the artist's signature when they have one; when they have none, nothing stands in for it (their name is already the page heading).
-- **F-07.R3** The page MUST list the artist's public works as product cards (photo, title, price in Toman, badge when verified), newest first, each linking to `/works/[id]` (F-06).
+- **F-07.R3** The page MUST list the artist's public works as product cards (photo with the artist's alt text, else the title; title; price in Toman; the inline verified icon after the name when verified, F-13), newest first, under «کارهای {name}», each linking to `/works/[id]` (F-06). (changed 2026-12-27: `getArtist` now reads `image_alt`, so card photos carry the artist's alt text like everywhere else.)
 - **F-07.R4** Works the team has hidden (F-18.R4) MUST NOT be listed (Technical Spec §6.1; works publish on creation, F-11).
 - **F-07.R5** When the artist is verified, the page MUST show «دست‌ساز تأییدشده» with its explanation (F-13; Brand glossary).
 - **F-07.R6** Optional profile fields the artist left empty (photo, craft, city, story, signature) MUST be omitted, not shown blank (Product Spec §C.2: "asked later, when needed"); a missing photo shows a neutral person icon.
@@ -27,7 +27,7 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 - **F-07.R10** The page SHOULD be server-rendered (Technical Spec §7).
 - **F-07.R11** The artist's story (F-11.R14) MUST appear under its own heading «درباره‌ی {name}», between the head and the works, with its paragraphs kept (owner request, 2026-12-26). The photo slot shows a workshop or hands photo when there is one; sample artists never use a stranger's face.
 - **F-07.R12** An artist with no public works MUST see «{name} هنوز کاری منتشر نکرده است.» with «دیدن همه‌ی کارها» to `/shop` instead of an empty grid (UC3).
-- **F-07.R13** An unknown artist id MUST show the not-found page (F-20).
+- **F-07.R13** An unknown artist id MUST show the not-found page (F-20) (changed 2026-12-27: and answer with HTTP status 404 — the request proxy checks that the subject exists before the page streams, `pageExists`, `src/api/exists.ts`; Technical §10.7.)
 
 ## 5. Use cases
 - **F-07.UC1** Given a buyer on a product page, When they tap the maker link, Then they see that artist's page with their works.
@@ -45,6 +45,7 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 - [x] F-07.R11: story under «درباره‌ی {name}», paragraphs kept, workshop photo (`src/components/ArtistProfile/ArtistProfile.test.tsx`).
 - [x] F-07.R12, UC3: no-works next step (`src/components/ArtistProfile/ArtistProfile.test.tsx`).
 - [x] F-07.R13: unknown artist → not-found (`e2e/artist.spec.ts`).
+- [ ] F-07.R13: the 404 status for an unknown artist (not covered by a test; `e2e/admin-ops.spec.ts` checks it for works).
 - [x] axe clean on `/artists/maryam` (`e2e/a11y.spec.ts`).
 
 ## 7. Copy keys
@@ -52,7 +53,7 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 
 ## 8. References
 - Product Spec §A (signature usage), §C.3, §D.1 · Brand Spec §1, §3 (glossary), §8, §8.1, §9, §12 · Technical Spec §5.3, §6.1, §7.
-- Code: `src/app/artists/[id]/page.tsx`, `src/components/ArtistProfile/`, `src/components/ResultsGrid/`, `src/components/VerifiedBadge/`, `src/api/artists.ts` (`getArtist`), `src/types/listing.ts` (`Artist`, `ArtistDetail`), `db/migrations/005_artist_story.sql`.
+- Code: `src/app/artists/[id]/page.tsx`, `src/components/ArtistProfile/`, `src/api/rows.ts` (`toListing`, alt fallback), `src/components/ResultsGrid/`, `src/components/VerifiedBadge/`, `src/api/artists.ts` (`getArtist`), `src/proxy.ts`, `src/api/exists.ts` (`pageExists`), `src/types/listing.ts` (`Artist`, `ArtistDetail`), `db/migrations/005_artist_story.sql`.
 
 ## 9. Open questions
 - Does the page show reviews (F-14) or a report link (F-15)? (Neither today.)
@@ -63,4 +64,6 @@ The public page of one artist at `/artists/[id]`: who they are, where they work,
 - No verse on the artist page (Brand §4 lists none for it).
 - No-works next step: «دیدن همه‌ی کارها» to `/shop` (R12).
 - Order of works: newest first (`published_at desc`).
+- 2026-12-27: `getArtist` selects `w.image_alt`; before, artist-page cards fell back to the title as alt text.
+- Header: the buyer switch link «هنرمند هستید؟ فروش در دستینه» to `/go/sell`; the profile streams inside a `Suspense` boundary.
 - The workshop photo has empty alt (decorative next to the name heading).

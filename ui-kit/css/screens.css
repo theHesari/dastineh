@@ -43,3 +43,5 @@
 .notice__art { width: 220px; height: auto; margin-bottom: var(--s-2); }
 .notice p { color: var(--stone); margin-inline: auto; }
 .notice .row { justify-content: center; }
+.page-center > .visually-hidden { width: 1px; }
+.page-center p { margin-inline: auto; }

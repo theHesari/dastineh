@@ -50,7 +50,7 @@
 .on-dark .btn.is-focus { outline: var(--focus-light); }
 
 /* Text field */
-.field { display: grid; gap: var(--s-1); min-width: 0; }
+.field { display: grid; gap: var(--s-1); min-width: 0; text-align: start; }
 .field label { font-size: var(--text-small); font-weight: 600; }
 .field .hint { font-size: var(--text-caption); color: var(--stone); }
 .field .optional { color: var(--stone); font-weight: 400; }
@@ -87,9 +87,13 @@ select.input {
 .upload svg { width: 28px; height: 28px; color: var(--ink); }
 
 /* Search */
-.search { display: flex; gap: var(--s-2); width: 100%; }
-.search .input { flex: 1; min-width: 0; }
-.search .btn { flex: none; }
+/* src/components/SearchBar (approved 2026-12-26): one rounded box — icon, query, the seal button resting inside. */
+.search { display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 56px; padding: var(--s-1); padding-inline-start: var(--s-4); border: 1px solid var(--dust); border-radius: 999px; background: var(--paper); }
+.search:focus-within { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.search__icon { display: grid; color: var(--stone); } .search__icon svg { width: 20px; height: 20px; }
+.search__input { flex: 1; min-width: 0; min-height: 44px; border: 0; padding: 0; background: transparent; font: 400 var(--text-body) / 1.6 var(--font-ui); color: var(--ink); }
+.search__input:focus-visible { outline: none; }
+.search__go { flex: none; border-radius: 999px; min-height: 46px; }
 
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
@@ -103,3 +107,11 @@ select.input {
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
 .on-sand .chip { border-color: var(--stone); }
+.chip[aria-current="true"] { background: var(--seal-tint); border-color: var(--seal); color: var(--seal); }
+.chip svg { width: 16px; height: 16px; flex: none; }
+/* LinkChips: a labelled group; compact groups join one row (label hidden, smaller chips). */
+.chip-group { display: grid; gap: var(--s-3); justify-items: center; }
+.chip-group__label { font-size: var(--text-caption); color: var(--stone); }
+.chip-group .chips { justify-content: center; }
+.chip-group--compact, .chip-group--compact .chips { display: contents; }
+.chip--compact { padding-inline: var(--s-3); font-size: var(--text-caption); }

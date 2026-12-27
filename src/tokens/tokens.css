@@ -68,6 +68,11 @@
   --focus-dark: 2px solid var(--ink);
   --focus-light: 2px solid var(--paper);
   --shadow-overlay: 0 8px 24px rgb(31 26 23 / 0.08);
+
+  /* Motion (BRAND-SPEC §10): slow, settling curves; nothing bounces. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-quick: 0.2s;
+  --t-calm: 0.7s;
 }
 
 @media (min-width: 900px) {

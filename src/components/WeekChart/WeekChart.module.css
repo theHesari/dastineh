@@ -1,0 +1,9 @@
+.chart { margin: 0; display: grid; gap: var(--s-3); }
+.chart svg { width: 100%; height: auto; }
+rect.s0 { fill: var(--ink); } rect.s1 { fill: var(--dust); } rect.s2 { fill: var(--seal); }
+.tick { font: 11px var(--font-ui); fill: var(--stone); }
+.axis { stroke: var(--sand); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-4); font-size: var(--text-caption); color: var(--stone); }
+.legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+i.s0 { background: var(--ink); } i.s1 { background: var(--dust); } i.s2 { background: var(--seal); }

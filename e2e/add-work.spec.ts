@@ -17,7 +17,7 @@ test("F-11.UC2: required fields publish; the work shows in search and on the art
   await page.getByLabel("جنس").fill("سرامیک");
   await page.getByLabel("هدیه").check();
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page).toHaveURL(/\/dashboard\?published=/);
+  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R15)
   await page.goto("/search?q=گلدان سرامیکی");
   const card = page.locator('a[href^="/works/"]:visible');
   await expect(card).toHaveCount(1);
@@ -25,7 +25,7 @@ test("F-11.UC2: required fields publish; the work shows in search and on the art
   await expect(page.getByRole("heading", { level: 1, name: "گلدان سرامیکی آبی" })).toBeVisible();
   await expect(page.getByText("سرامیک", { exact: true })).toBeVisible();
   // Served through next/image (responsive sizes, F-06.R9) from the uploaded /media/<uuid>.webp — and it really loads.
-  const photo = page.locator("article img");
+  const photo = page.locator("article img:not([aria-hidden])"); // the card photo may sit under it while it loads
   await expect(photo).toHaveAttribute("src", /url=%2Fmedia%2F[0-9a-f-]+\.webp/);
   await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
 });
@@ -61,5 +61,5 @@ test("a server-side error keeps what the artist entered, photo included", async 
   await expect(page.getByLabel("قیمت (تومان)")).toHaveValue(/۲۵۰/);
   await page.getByLabel("نوع کار").selectOption("kitchen");
   await page.getByRole("button", { name: "انتشار" }).click();
-  await expect(page).toHaveURL(/\/dashboard\?published=/);
+  await expect(page.getByText("کارتان منتشر شد.")).toBeVisible(); // the note shows once; the address drops ?published (F-12.R15)
 });

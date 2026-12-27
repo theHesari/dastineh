@@ -8,13 +8,13 @@ Calm full-page messages for when something is missing or goes wrong: the not-fou
 ## 2. Definitions
 - **Notice** — the shared layout: an illustration, title, short explanation and actions kept close together (`src/components/Notice`); spacing per Brand §8.1 "System pages".
 - **illustrations** — Open Doodles (CC0, `public/illustrations/LICENSE.txt`) recoloured to `ink` lines and `sand` fill, self-hosted in `public/illustrations/`, decorative (`alt=""`): `lost` not-found, `spill` error, `waiting` payment-unavailable (all via `Notice`), `unboxing` empty cart (via `EmptyState`).
-- **not-found page** — shown for any unknown address, and for pages that must look missing (inactive occasions, hidden works, `/team/*` for non-team users).
+- **not-found page** — shown for any unknown address, and for pages that must look missing (inactive occasions, hidden works, unknown artists). (changed 2026-12-27: on the public port `/admin/*` and `/team/*` answer with it (`src/proxy.ts` rewrites them to a path that doesn't exist); on the admin port signed-in non-team users get it for `/admin/*`, F-21.R1.)
 - **error page** — shown when a page fails unexpectedly (`src/app/error.tsx` → `src/features/app/ErrorNotice.tsx`).
 - **payment-unavailable page** — see F-09/payment-unavailable page; uses the Notice layout.
 - **empty cart** — the cart and checkout with nothing in them (F-08, F-09).
 
 ## 3. Users and entry points
-- Anyone: an unknown URL (not-found), a failing page (error), «پرداخت» in checkout (F-09), an empty cart or checkout (F-08, F-09).
+- Anyone: an unknown URL (not-found), a failing page (error), «پرداخت» in checkout once the order is recorded (F-09.R12), an empty cart or checkout (F-08, F-09).
 
 ## 4. Requirements
 - **F-20.R1** The not-found page MUST show the site header and the Notice with `common.notFound` title and body, and one primary action back to `/`.

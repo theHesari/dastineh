@@ -1,5 +1,6 @@
 "use server";
 import { addAddress, deleteAddress, listAddresses } from "@/api/addresses";
+import { placeOrder } from "@/api/orders";
 import { requireUser } from "@/features/auth/session";
 import type { Address } from "@/types/address";
 import { validateAddress, type AddressErrors } from "./validate";
@@ -23,4 +24,10 @@ export async function removeAddress(id: unknown): Promise<Address[]> {
   const user = await requireUser("/checkout");
   if (typeof id === "string") await deleteAddress(user.id, id);
   return listAddresses(user.id);
+}
+
+// F-09.R12: «پرداخت» records the order (awaiting payment) before the payment-unavailable page. Inputs are untrusted.
+export async function recordOrder(addressId: unknown, lines: unknown): Promise<number | null> {
+  const user = await requireUser("/checkout");
+  return typeof addressId === "string" ? placeOrder(user.id, addressId, lines) : null;
 }

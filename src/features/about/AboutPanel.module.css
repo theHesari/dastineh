@@ -1,4 +1,3 @@
-.panel { display: grid; gap: var(--s-3); justify-items: center; padding: var(--s-5); border-radius: var(--r-card); background: var(--cream); }
-.panel h2 { font-size: var(--text-h3); }
-.meta { color: var(--stone); font-size: var(--text-small); }
-.bio { white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.panel { display: grid; gap: var(--s-4); justify-items: start; }
+.meta { color: var(--stone); }
+.bio { max-width: 60ch; white-space: pre-line; line-height: 2; }

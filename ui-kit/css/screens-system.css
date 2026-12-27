@@ -1,7 +1,8 @@
-/* System screens — values from OccasionArt, EmptyState, Notice and the team CSS modules. */
+/* System screens — values from OccasionArt, EmptyState and Notice. */
 .occasion-art { width: 140px; height: 140px; stroke: var(--ink); justify-self: center; }
 .page-center > .occasion-art { width: 140px; }
 .occasion-art__seeds { fill: var(--seal); stroke: none; }
+.occasion-art__accent { stroke: var(--seal); }
 .page-pad .strip__grid { width: 100%; }
 
 .empty-state { display: grid; gap: var(--s-3); justify-items: center; text-align: center; padding: var(--s-7) var(--s-6); border-radius: var(--r-card); background: var(--sand); }
@@ -12,11 +13,3 @@
 .notice__text { display: grid; gap: var(--s-2); justify-items: center; }
 .notice__text p { max-width: 46ch; color: var(--stone); }
 
-.team-nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); justify-content: center; }
-.team-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
-.team-table { width: 100%; border-collapse: collapse; font-size: var(--text-small); text-align: start; }
-.team-table th, .team-table td { padding: var(--s-3); border-bottom: var(--line); text-align: start; vertical-align: middle; }
-.team-table th { color: var(--stone); font-weight: 600; white-space: nowrap; }
-.team-table .sort { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.team-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.team-actions .btn { min-height: 44px; font-size: var(--text-small); }

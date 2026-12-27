@@ -8,12 +8,12 @@ import styles from "./VerificationPanel.module.css";
 const icons = { requested: "image", reviewing: "search", approved: "check", declined: "error" } as const;
 
 // F-13.R4, R9: exactly one status, shown with an icon and words (never color alone).
+// Content only: the dashboard puts it in a margin Section titled «دست‌ساز تأییدشده».
 export function VerificationPanel({ verification }: { verification: Verification | null }) {
   const v = copy.verification;
   const canAsk = !verification || verification.status === "declined";
   return (
-    <section className={styles.panel} aria-labelledby="verify-title">
-      <h2 id="verify-title">{v.title}</h2>
+    <div className={styles.panel}>
       {verification ? (
         <p className={styles.status} role="status">
           <Icon name={icons[verification.status]} />
@@ -28,6 +28,6 @@ export function VerificationPanel({ verification }: { verification: Verification
           <Button type="submit" variant="artistOutline">{verification ? v.again : v.request}</Button>
         </form>
       )}
-    </section>
+    </div>
   );
 }

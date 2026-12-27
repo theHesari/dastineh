@@ -36,16 +36,18 @@ test("long maker names and titles stay inside their card at 320px", async ({ pag
   expect(escaped).toEqual([]);
 });
 
-test("product cards read from the right and carry the badge on the photo's top-left corner", async ({ page }) => {
+test("product cards read from the right; the verified icon follows the maker's name (F-13.R14)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/search?occasion=yalda");
   const card = page.locator('a[href="/works/bowl"]:visible');
   const title = card.locator("span").filter({ hasText: "کاسه‌ی سفالی لعاب‌دار" }).first();
   expect(await title.evaluate((el) => getComputedStyle(el).textAlign)).toMatch(/start|right/);
-  const media = (await card.locator("span").first().boundingBox())!;
-  const badge = (await card.getByText("دست‌ساز تأییدشده").boundingBox())!;
-  expect(badge.y - media.y).toBeLessThan(24);
-  expect(badge.x - media.x).toBeLessThan(24);
+  const name = (await card.getByText("مریم احمدی").boundingBox())!;
+  const mark = (await card.getByRole("img", { name: "دست‌ساز تأییدشده" }).boundingBox())!;
+  expect(Math.abs(mark.y + mark.height / 2 - (name.y + name.height / 2))).toBeLessThan(8); // same line
+  expect(mark.x).toBeLessThan(name.x); // RTL: right after the name
+  expect(await card.getByText("دست‌ساز تأییدشده").count()).toBe(0);
+  expect(await card.locator("svg rect[x='28']").count()).toBe(0); // not the seal
 });
 
 test("digits render in the number font (IBM Plex Sans Arabic), text stays Vazirmatn", async ({ page }) => {

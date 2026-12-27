@@ -9,7 +9,7 @@ test("F-11.UC1, R14: from /sell a new artist tells their story, then lands on th
   await page.getByRole("link", { name: "فروش را شروع کنید" }).click();
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fdashboard%2Fworks%2Fnew&side=artist/);
   await expect(page.locator('[data-variant="artist"]:visible')).toHaveCount(1);
-  await page.getByLabel("شماره‌ی موبایل").fill("09130000010");
+  await page.getByLabel("شماره‌ی موبایل", { exact: true }).filter({ visible: true }).fill("09130000010");
   await page.getByRole("button", { name: "دریافت کد" }).click();
   await page.getByLabel("کد تأیید").waitFor();
   await setKnownCode("09130000010");

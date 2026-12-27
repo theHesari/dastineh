@@ -48,7 +48,7 @@
       </div>
       <div class="specimen sand stack on-sand">
         <span class="kit-label">${K.onSand} · <span class="kit-code">stone border</span></span>
-        <div class="field"><label for="f-sand">${F.category}</label><input class="input" id="f-sand" placeholder="${F.categoryPh}"></div>
+        <div class="field"><label for="f-sand">${F.category}</label><select class="input" id="f-sand"><option value="" selected disabled>${F.categoryPh}</option>${C.hero.spaces.map((t) => `<option>${t}</option>`).join("")}</select></div>
         ${U.chips(C.hero.spaces)}
       </div>
     </div>`;
@@ -86,7 +86,6 @@
       <div class="specimen cream stack">
         ${U.verse(C.hero.buyerVerse, C.hero.buyerPoet, "quiet")}
         ${I.stroke}
-        <ol class="steps">${C.hero.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
       </div>
     </div>`);
 

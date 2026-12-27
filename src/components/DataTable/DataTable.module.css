@@ -1,4 +1,6 @@
-.scroll { width: 100%; overflow-x: auto; }
+.scroll { position: relative; width: 100%; overflow: auto; max-height: 70vh; }
+/* Long tables scroll inside their box; the header row stays in view. */
+.scroll thead th { position: sticky; top: 0; z-index: 1; background: var(--paper); box-shadow: inset 0 -1px 0 var(--sand); }
 .table { width: 100%; border-collapse: collapse; font-size: var(--text-small); text-align: start; }
 .table th, .table td { padding: var(--s-3); border-bottom: var(--line); text-align: start; vertical-align: middle; }
 .table th { color: var(--stone); font-weight: 600; white-space: nowrap; }

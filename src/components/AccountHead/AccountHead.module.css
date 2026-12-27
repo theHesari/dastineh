@@ -1,0 +1,14 @@
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); padding-block: var(--page-top) var(--s-6); }
+.head::after { content: ""; flex-basis: 100%; border-bottom: var(--line); margin-top: var(--s-2); }
+.who { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
+.photo, .icon { width: 72px; height: 72px; flex: none; border-radius: var(--r-card); object-fit: cover; }
+.icon { display: grid; place-items: center; background: var(--cream); color: var(--stone); }
+.text { display: grid; gap: var(--s-1); justify-items: start; min-width: 0; }
+.text h1 { overflow-wrap: anywhere; }
+.meta { color: var(--stone); font-size: var(--text-small); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+/* Phones: the primary takes the full row; the link to your page and «خروج» share the next one, at its two ends. */
+@media (max-width: 599px) {
+  .actions:has(> :nth-child(2)) { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .actions > :first-child { grid-column: 1 / -1; width: 100%; }
+}

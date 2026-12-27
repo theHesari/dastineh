@@ -13,14 +13,16 @@ type Props = {
 export function UploadDrop({ id, label, onFiles, hint, name, error, maxBytes, tooBig, chosenName }: Props) {
   const [chosen, setChosen] = useState<string | undefined>(chosenName);
   const [localError, setLocalError] = useState<string>();
+  const [dismissed, setDismissed] = useState<string>(); // the server error a new pick has answered
   const pick = (files: File[], input?: HTMLInputElement) => {
     const tooLarge = maxBytes !== undefined && files.some((f) => f.size > maxBytes);
     if (tooLarge && input) input.value = "";
     setLocalError(tooLarge ? tooBig : undefined);
+    setDismissed(error);
     setChosen(tooLarge ? undefined : files[0]?.name);
     if (!tooLarge) onFiles?.(files);
   };
-  const shownError = localError ?? error;
+  const shownError = localError ?? (error !== dismissed ? error : undefined);
   return (
     <div className={styles.wrap}>
       <label

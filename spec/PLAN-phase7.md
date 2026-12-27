@@ -1,6 +1,6 @@
 # Phase 7 — Code fixes from the spec sync
 
-**Status:** done — merged 2026-12-26.
+**Status:** done — merged into `main` 2026-12-26 (fast-forward; `main` at `5432573`).
 
 **Goal (owner, 2026-12-26: "start"):** fix the places where the code broke a deliberate spec rule, found when the specs were synced with the code.
 

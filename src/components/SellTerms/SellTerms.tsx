@@ -2,11 +2,11 @@ import { copy } from "@/copy";
 import styles from "./SellTerms.module.css";
 
 // Terms and policies (owner request, replaces the price box): plans, shipping, settlement, returns, review.
+// Content only: /sell puts it in a margin Section.
 export function SellTerms() {
   const t = copy.sell.terms;
   return (
-    <section className={`container ${styles.section}`} aria-labelledby="sell-terms">
-      <h2 id="sell-terms">{t.title}</h2>
+    <div className={styles.terms}>
       <div className={styles.block}>
         <h3>{t.plansTitle}</h3>
         <div className={styles.plans}>
@@ -28,6 +28,6 @@ export function SellTerms() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
