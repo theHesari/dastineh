@@ -108,3 +108,14 @@ one side exists on the other in the same shape.
 1. Greyscale screenshot: photos lead.  2. Accent count ≤ 3.  3. Only the six type sizes (computed styles).
 4. Only scale spacings; every block on a column line.  5. All text ≥ 4.5:1.  6. One primary action.
 7. Phone (390px) and wide (1440px), no sideways scroll.  8. The sell-side twin follows the same rules.
+
+## 10. Owner's picks (2026-12-27, kit «گزینه‌ها برای انتخاب»)
+
+- **Illustrations — option الف «چاپ دستی»:** the same drawings (chooser doors, occasions), 2px ink lines with flat
+  fills in turquoise, indigo, clay #B8875F and cream, set slightly off the line like a hand print. Drawings are not
+  counted as accent moments (§1), but stay small next to product photos.
+- **/sell — option الف:** pricing on a full-width `indigo-tint` #E8EBF3 band with the two plan panels in `paper` on it
+  (this is the page's one band); the process as a horizontal numbered timeline; the reasons as large figures.
+  **Sell side only** — the owner asked that /shop keep its current layout (an explicit exception to §8 parity).
+- **Product rows scroll sideways** (scroll-snap, ~4.5 cards visible on desktop, ~1.6 on phones, arrows at the section
+  title's end on desktop); long lists in «حساب من» scroll inside a box (max 480px) with a sticky header.
