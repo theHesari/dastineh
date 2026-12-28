@@ -18,7 +18,7 @@ A page for each active seasonal occasion (یلدا، نوروز، هدیه) at `
 - **F-19.R1** Each occasion page MUST show only published, handmade works tagged for that occasion, each with photo, price and maker (Product §B.1, §B.4); works hidden by the team are excluded (F-18.R13).
 - **F-19.R2** Every occasion page hero MUST use its own verse from Brand §4 — Yalda: Hafez, ghazal 183; Nowruz: Saadi, ghazal 313; gift: Saadi, Golestan preface (opening beyt only each) — set as headline in `ink` with the poet beneath in `stone` (owner request, 2026-12-26). The poet lines read «حافظ، غزلیات», «سعدی، غزلیات», «سعدی، گلستان».
 - **F-19.R3** Only verses listed in Brand §4 may be used, spelled as Ganjoor spells them. An occasion without one falls back to its name as a plain heading, and the verse is added to Brand §4 before the occasion goes live.
-- **F-19.R4** The illustration MUST be a thin line drawing in `ink`/`stone` with at most one palette accent; it MUST NOT sit behind text or replace product photos. It is decorative (`aria-hidden`) and sits above the verse.
+- **F-19.R4** The illustration MUST be the occasion's drawing in the owner's pick «دو رنگِ هر سمت» (DESIGN-SYSTEM §10): 2.25px `ink` lines over `seal` and `seal-tint` fills. It MUST NOT sit behind text or replace product photos. It is decorative (`aria-hidden`), counts as one of the page's accent moments, and sits beside the verse. (changed 2026-12-28: was a thin line drawing with one accent, then «چاپ دستی».)
 - **F-19.R5** Product photos MUST be real photos of the works.
 - **F-19.R6** Occasions are seasonal and editable by the Dastineh team (F-18).
 - **F-19.R7** A buyer MUST be able to add a work to the cart in at most 3 taps from the buyer landing (Brand §11).

@@ -4,7 +4,7 @@
   const { icons: I, copy: C, data: D, ui: U, shell: X, v2: P, art: A } = window.DS;
   const S = C.screen, V = C.v2;
 
-  // src/components/OccasionArt: the hand-print drawings from js/art.js (the pomegranate for Yalda, the sabzeh for Nowruz).
+  // src/components/OccasionArt: the two-colour drawings from js/art.js (the pomegranate for Yalda, the sabzeh for Nowruz).
   const pomegranate = A.svg("yalda", "occasion-art"), sabzeh = A.svg("nowruz", "occasion-art");
 
   // src/app/occasions/[slug]: breadcrumb → the verse as the page's display line (the name is the h1 for readers and

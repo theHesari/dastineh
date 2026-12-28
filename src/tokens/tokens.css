@@ -23,9 +23,6 @@
   --indigo-dark: #1F2B4F;
   --indigo-tint: #E8EBF3;
 
-  /* Drawings only (DESIGN-SYSTEM §10, «چاپ دستی»): the clay fill beside turquoise, indigo and cream. Never UI. */
-  --clay: #B8875F;
-
   /* Semantic */
   --success: #2F6B3F;
   --success-bg: #E8F1EA;

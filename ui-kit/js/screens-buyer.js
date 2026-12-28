@@ -4,7 +4,7 @@
   const { icons: I, copy: C, ui: U, shell: X, v2screens: V2, art: A } = window.DS;
   const H = C.hero, S = C.screen;
 
-  // src/components/DoorArt: the hand-print drawings from js/art.js (the jar for buyers, the potter's wheel for artists).
+  // src/components/DoorArt: the two-colour drawings from js/art.js (the jar for buyers, the potter's wheel for artists).
   const buyerArt = A.svg("jar", "door-art"), artistArt = A.svg("pot", "door-art");
 
   // src/components/ChooserDoors: two equal doors (the one centred layout besides empty and system pages), each a

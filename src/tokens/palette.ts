@@ -18,7 +18,6 @@ export const palette = {
   "warning-bg": "#FBF1DE",
   error: "#9B2C5A",
   "error-bg": "#F7E8EE",
-  clay: "#B8875F", // drawings only
 } as const;
 
 export type Token = keyof typeof palette;

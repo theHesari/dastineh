@@ -21,7 +21,7 @@ export type CategoryCover = Term & { count: number; image?: { src: string; alt: 
 
 type CoverRow = { slug: string; name: string; count: number; images: { src: string; alt: string }[] | null };
 
-// A stable cover per tile (hashed order, not the newest work), never a photo another tile on the page already shows.
+// A stable cover per tile (hashed order, not the newest work), never a photo another tile already shows.
 function pickCovers(rows: CoverRow[], used = new Set<string>()): CategoryCover[] {
   return rows.map((r) => {
     const image = r.images?.find((i) => !used.has(i.src)) ?? r.images?.[0];
@@ -41,15 +41,12 @@ export async function listCategoryCovers(): Promise<CategoryCover[]> {
   return pickCovers([...rows]);
 }
 
-// Shop by occasion (kit: the same 4:5 tile as a type): each active occasion with its number of works and a cover that
-// differs from the type tiles' covers further down the page.
+// Shop by occasion (kit: the same 4:5 tile as a type, DESIGN-SYSTEM §10): each active occasion with its number of works.
+// No cover photo: an occasion tile shows the occasion's drawing.
 export async function listOccasionCovers(): Promise<CategoryCover[]> {
-  const [rows, types] = await Promise.all([
-    sql<CoverRow[]>`select o.slug, o.name, count(w.id)::int count, ${images}
-      from occasions o left join work_occasions wo on wo.occasion_slug = o.slug
-        left join works w on w.id = wo.work_id and w.hidden_at is null
-      where o.active group by o.slug, o.name, o.position order by o.position`,
-    listCategoryCovers(),
-  ]);
-  return pickCovers([...rows], new Set(types.filter((t) => t.count > 0).flatMap((t) => (t.image ? [t.image.src] : []))));
+  const rows = await sql<CategoryCover[]>`select o.slug, o.name, count(w.id)::int count
+    from occasions o left join work_occasions wo on wo.occasion_slug = o.slug
+      left join works w on w.id = wo.work_id and w.hidden_at is null
+    where o.active group by o.slug, o.name, o.position order by o.position`;
+  return [...rows];
 }

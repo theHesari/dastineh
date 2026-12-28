@@ -11,7 +11,7 @@ from that. A screen that draws the eye to a button, a frame or a colour before t
 | Role | Token | Used for | Never for |
 |---|---|---|---|
 | Page | `paper` #FFFFFF | every page background | — |
-| Photo frame | `cream` #FAF6F0 | the frame behind every work photo; the empty-photo state | text blocks, buttons |
+| Photo frame | `cream` #FAF6F0 | the frame behind every work photo and occasion drawing; the empty-photo state | text blocks, buttons |
 | Bands | `cream` | at most one full-width band per page (the «هنرمند هستید؟» band and its sell-side twin) | — |
 | Text | `ink` #1F1A17 | titles, body, prices, primary icons | — |
 | Quiet text | `stone` #6B625A | maker · city, captions, helper text (5.9:1, passes) | prices, anything to act on |
@@ -111,9 +111,13 @@ one side exists on the other in the same shape.
 
 ## 10. Owner's picks (2026-12-27, kit «گزینه‌ها برای انتخاب»)
 
-- **Illustrations — option الف «چاپ دستی»:** the same drawings (chooser doors, occasions), 2px ink lines with flat
-  fills in turquoise, indigo, clay #B8875F and cream, set slightly off the line like a hand print. Drawings are not
-  counted as accent moments (§1), but stay small next to product photos.
+- **Illustrations — option ب «دو رنگِ هر سمت»** (2026-12-28; replaced الف «چاپ دستی» of 2026-12-27): the same
+  drawings (chooser doors, occasions), 2.25px `ink` lines over flat fills in the side's two colours, set exactly under the
+  lines — `seal` and `seal-tint` on buyer screens (the jar, every occasion), `indigo` and `indigo-tint` on artist screens
+  (the pot). A drawing shares the primary action's colour, so it **counts as one of the screen's three accent moments**
+  (§1). The clay colour is gone.
+- **Occasion tiles show the occasion's drawing**, never a work photo: the drawing at 56% of the 4:5 `cream` frame, settling
+  to 104% on hover like a photo (the icon only for an occasion that has no drawing yet).
 - **/sell — option الف:** pricing on a full-width `indigo-tint` #E8EBF3 band with the two plan panels in `paper` on it
   (this is the page's one band); the process as a horizontal numbered timeline; the reasons as large figures.
   **Sell side only** — the owner asked that /shop keep its current layout (an explicit exception to §8 parity).

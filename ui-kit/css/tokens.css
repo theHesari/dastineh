@@ -21,9 +21,6 @@
   --indigo-dark: #1F2B4F;
   --indigo-tint: #E8EBF3;
 
-  /* Drawings only (§10, «چاپ دستی»): the earth fill beside turquoise, indigo and cream. Never text or controls. */
-  --clay: #B8875F;
-
   /* The accent of the side a screen belongs to; .scr--sell swaps it to indigo, the admin app to ink. */
   --accent: var(--seal);
   --accent-dark: var(--seal-dark);

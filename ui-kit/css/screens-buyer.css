@@ -11,7 +11,7 @@
   .doors__half { min-height: 0; padding-block: var(--sp-6); }
 }
 
-/* src/components/DoorArt: the hand-print drawing (js/art.js) at 112px; its colours are set in the drawing. */
+/* src/components/DoorArt: the two-colour drawing (js/art.js) at 112px; its colours are set in the drawing. */
 .art { display: block; flex: none; }
 .door-art { width: 112px; height: 112px; }
 

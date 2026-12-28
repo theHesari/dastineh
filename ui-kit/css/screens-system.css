@@ -1,4 +1,4 @@
-/* System screens — the occasion head with its hand-print drawing (OccasionArt, js/art.js). */
+/* System screens — the occasion head with its two-colour drawing (OccasionArt, js/art.js). */
 .occ { padding-top: var(--top); row-gap: var(--sp-4); align-items: center; }
 .occ__text { display: grid; gap: var(--sp-2); align-content: center; }
 .occ__verse { white-space: pre-line; }

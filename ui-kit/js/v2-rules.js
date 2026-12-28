@@ -9,7 +9,7 @@
 
   // The buyer row is live (swatch = colour │ hover │ tint); every text or control colour shows its contrast on white.
   const L = () => window.DS.v2live;
-  const SURFACE = ["paper", "cream", "sand", "clay"]; // clay is a drawing fill, never text: no contrast shown
+  const SURFACE = ["paper", "cream", "sand"];
   const codeCell = (tok) => tok === "seal"
     ? `${L().live("toneCode", "bdi", 'dir="ltr" class="code"')}${L().live("toneContrast", "span", 'class="t-caption quiet"')}`
     : `<bdi dir="ltr" class="code">${tok} ${hex[tok]}</bdi>${SURFACE.includes(tok) ? "" : `<span class="t-caption quiet">با سفید ${L().r(hex[tok])}</span>`}`;

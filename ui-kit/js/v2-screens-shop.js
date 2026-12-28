@@ -17,8 +17,8 @@
           <figcaption>${L.hands(M.narges.name, M.narges.craft, M.narges.city)}</figcaption></figure>
       </div></section>`;
     const fresh = P.rowSection(L.buy.fresh, D.products.concat(V.extra.slice(0, 2)).map((p) => P.card(p)).join(""), { more: L.more });
-    const occasions = P.section(L.buy.occasions, V.occasionTiles.map(([img, name, n]) => `
-      <a class="tile c3" href="#">${P.frame(img)}<span class="t-body t-strong">${name}</span><span class="t-caption quiet">${n}</span></a>`).join(""));
+    const occasions = P.section(L.buy.occasions, V.occasionTiles.map(([k, name, n]) => `
+      <a class="tile c3" href="#"><div class="ph ph--art">${window.DS.art.svg(k)}</div><span class="t-body t-strong">${name}</span><span class="t-caption quiet">${n}</span></a>`).join(""));
     const m = M.maryam;
     const artist = P.section(L.buy.artist, `
       <div class="al c9 sub">

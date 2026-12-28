@@ -43,3 +43,11 @@ test("F-19.R8: an occasion with no works suggests other occasions; inactive ones
     await sql.end();
   }
 });
+
+test("DESIGN-SYSTEM §10: the /shop occasion tiles show each occasion's drawing, not a work photo", async ({ page }) => {
+  await page.goto("/shop");
+  const tiles = page.locator("#occasions li");
+  await expect(tiles).toHaveCount(3);
+  await expect(tiles.locator("svg")).toHaveCount(3);
+  await expect(tiles.locator("img")).toHaveCount(0);
+});
