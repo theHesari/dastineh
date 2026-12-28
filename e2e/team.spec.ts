@@ -21,6 +21,13 @@ test("F-21.R1: the admin port asks signed-out visitors to sign in and shows non-
   await expect(page).toHaveURL(/:3101\/admin/); // nothing but the admin on this port
 });
 
+test("F-21.R1: signed in with a non-team account on the admin port, «خروج» leads back to sign-in", async ({ page }) => {
+  await signIn(page, "09130000099", { name: "خریدار", next: "/shop" });
+  await page.goto(`${ADMIN}/admin`);
+  await page.getByRole("button", { name: "خروج" }).click();
+  await expect(page).toHaveURL(/:3101\/sign-in\?next=%2Fadmin/);
+});
+
 test("F-18.R2: the team moves a request to reviewing, declines with a reason, then approves", async ({ page }) => {
   const artistId = await addArtistRequest("09130000072", "هنرمند آزمایشی");
   await signIn(page, "09130000071", { name: "عضو تیم", next: "/shop" });
