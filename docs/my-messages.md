@@ -1,6 +1,6 @@
 # My messages — Dastineh
 
-Every message I sent to Claude Code while building Dastineh (24–27 Dec 2026), oldest first. Times are UTC.
+Every message I sent to Claude Code while building Dastineh (24–28 Dec 2026), oldest first. Times are UTC.
 
 ## 2026-12-24
 
@@ -266,3 +266,45 @@ Every message I sent to Claude Code while building Dastineh (24–27 Dec 2026), 
 **62.** `14:17`
 
 > now save all my messages in an md file
+
+**63.** `17:23`
+
+> ok, here is the main problem. the ui kit and design system is not well defined and instructed, therefore, the website itself looks more like a prototype rather than a proffetional product. so i need you to visit this website and undersand its design syystem to improve ours https://www.aassttiinn.ir/
+
+**64.** `17:34`
+
+> A but im not happy with our design, we dont copy the reference, job follow rules to improve dastineh.
+
+**65.** `17:59`
+
+> perfect. much better. but change the buttons. and the red color more feels like error or not good thing! can we change it?
+
+**66.** `18:13`
+
+> this one 0B6870. and i still dont like the buttons, just pick one and apply changes to ui kit then make sure the pages are well designed and implemented.
+
+**67.** `19:23`
+
+> 1. list component must be scrolled. 2. the edit sections in profile are not working, changing name, bio, products. 3. artists must choose their plan. 4. i like the current illustrations on homepage, but i need something with color and just a bit bolder! 5, the content in /sell page is too same! using a background for pricing section might be add some color to it! maybe! and finally! a big question! do we use shadcn in this project? if no, use it.
+
+**68.** `19:59`
+
+> 1, الف 2, الف but only apply on sell side not the buy side.
+
+**69.** `20:43`
+
+> so?
+
+**70.** `20:46`
+
+> is it gonna take long?
+
+## 2026-12-28
+
+**71.** `05:21`
+
+> ah change the illustrations to the second one you offered previously, and use teh illustrations for occasions.
+
+**72.** `05:42`
+
+> merge and then update the messages md file.
