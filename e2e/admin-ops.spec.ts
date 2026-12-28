@@ -58,7 +58,7 @@ test("F-17.R1: an artist switches plan in «حساب من» after a confirm", as
     const plans = page.getByRole("region", { name: "طرح من" });
     await expect(plans).toContainText("طرح فعلی شما");
     await plans.getByRole("button", { name: "تغییر به حرفه‌ای" }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "بله، تغییر کند" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "بله، تغییر کند" }).click();
     await expect(plans.getByRole("button", { name: "تغییر به استودیو" })).toBeVisible();
     expect((await sql`select plan from artists where id = 'maryam'`)[0].plan).toBe("pro");
   } finally {

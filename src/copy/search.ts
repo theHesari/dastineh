@@ -10,4 +10,6 @@ export const search = {
   apply: "اعمال فیلترها",
   prev: "صفحه‌ی قبل",
   next: "صفحه‌ی بعد",
+  pages: "صفحه‌های نتایج",
+  pageOf: (p: number, n: number) => `صفحه‌ی ${toPersianDigits(p)} از ${toPersianDigits(n)}`,
 } as const;

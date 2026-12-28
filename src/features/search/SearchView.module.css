@@ -1,3 +1,0 @@
-/* While new results load, the old ones stay and dim a little — no blank state, no page change. */
-.results { display: grid; gap: var(--stack); width: 100%; transition: opacity var(--t-quick) ease; }
-.results[data-pending] { opacity: 0.55; }

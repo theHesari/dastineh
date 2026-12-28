@@ -11,7 +11,7 @@
       <div class="adm">
         <aside class="adm__side"><span class="adm__brand">${I.seal(C.name)}<span>${A.brand}</span></span>
           <nav>${nav.map((n, i) => `<a href="#screens" ${i === current ? 'aria-current="page"' : ""}>${n}</a>`).join("")}</nav>
-          <button type="button" class="btn btn--text">${A.signOut}</button></aside>
+          <button type="button" class="b b--txt">${A.signOut}</button></aside>
         <main class="adm__main">${body}</main>
       </div></div></div>`;
 
@@ -44,10 +44,10 @@
   // src/features/admin/SearchTable: one rounded search box over the row text, no button.
   const tools = `<div class="adm-search">${I.search}<input type="search" placeholder="${A.search}" aria-label="${A.search}"></div>`;
   const pill = (text, tone) => `<span class="adm-pill" ${tone ? `data-tone="${tone}"` : ""}>${text}</span>`;
-  const btns = (labels) => `<div class="adm-actions">${labels.map((l) => `<button type="button" class="btn btn--text">${l}</button>`).join("")}</div>`;
+  const btns = (labels) => `<div class="adm-actions">${labels.map((l) => `<button type="button" class="b b--txt">${l}</button>`).join("")}</div>`;
   const page = (title, body) => `<h1>${title}</h1>${body}`;
   // app/admin/{orders,works,users}: the title, CSV exports (.adminTools, at the end) above the table, AdminPager under it.
-  const listPage = (title, exports, body) => `<h1>${title}</h1><div class="adm-tools">${exports.map((l) => `<a class="btn btn--outline" href="#screens">${l}</a>`).join("")}</div>${body}`;
+  const listPage = (title, exports, body) => `<h1>${title}</h1><div class="adm-tools">${exports.map((l) => `<a class="b b--sec" href="#screens">${l}</a>`).join("")}</div>${body}`;
   // src/components/AdminPager: previous, «صفحه‌ی p از n», next (with an arrow); an empty slot where there is none.
   const pager = (n, total) => `<nav class="adm-pager" aria-label="${O.pager.label}">${n > 1 ? `<a href="#screens">${O.pager.prev}</a>` : "<span></span>"}
     <span>${O.pager.of(fa.format(n), fa.format(total))}</span>${n < total ? `<a href="#screens">${O.pager.next}${I.arrow}</a>` : "<span></span>"}</nav>`;
@@ -81,9 +81,9 @@
   // OrdersTable's Move: «ثبت پرداخت», «لغو سفارش» and «ثبت مرجوعی» ask first (ConfirmDialog, title only); every move
   // ends in a toast that names the order and its new status.
   const ordersFeedback = () => `<div class="grid-auto adm-feedback">
-    <div class="specimen sand stack"><span class="kit-label">${C.screen.states.confirm} · ${A.move.cancelled}</span>
+    <div class="specimen cream stack"><span class="kit-label">${C.screen.states.confirm} · ${A.move.cancelled}</span>
       <div class="confirm" role="dialog" aria-label="${A.confirm.cancelled(fa.format(1006).replace(/٬/g, ""))}"><h3>${A.confirm.cancelled(fa.format(1006).replace(/٬/g, ""))}</h3>
-        <div class="row"><button type="button" class="btn btn--primary">${A.confirm.yes}</button><button type="button" class="btn btn--text">${A.confirm.cancel}</button></div></div></div>
+        <div class="row"><button type="button" class="b b--pri">${A.confirm.yes}</button><button type="button" class="b b--txt">${A.confirm.cancel}</button></div></div></div>
     <div class="specimen stack"><span class="kit-label">${C.screen.states.toast} · ${A.move.shipped}</span>
       <div class="toast" role="status">${I.check}<span>${A.moved(fa.format(15), A.orderStatus.shipped)}</span><button type="button" aria-label="${A.close}">×</button></div></div></div>`;
 

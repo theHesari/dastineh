@@ -9,14 +9,14 @@
 }
 @font-face {
   font-family: "Dastineh Digits";
-  font-weight: 600 700;
+  font-weight: 600 800;
   font-display: swap;
   src: url("../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
   unicode-range: U+06F0-06F9, U+0660-0669, U+066B-066C, U+066A;
 }
 @font-face {
   font-family: "Dastineh Digits";
-  font-weight: 400 700;
+  font-weight: 400 800;
   font-display: swap;
   src: url("../../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2");
   unicode-range: U+0030-0039;

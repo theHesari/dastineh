@@ -10,25 +10,46 @@ for (const [width, height] of sizes) {
     expect(Math.abs(doors.y + doors.height - height)).toBeLessThanOrEqual(1);
   });
 
-  for (const [path, sel] of [["/shop", "main blockquote"], ["/sell", "main blockquote"], ["/search?occasion=yalda", "main h1"], ["/artists/maryam", "main h1"], ["/cart", "main h1"], ["/sign-in", "main h1"]] as const) {
-    // Landing heroes put the verse beside the photo on wide screens (F-02.R1a); they centre only when stacked.
-    if (width >= 900 && (path === "/shop" || path === "/sell")) continue;
-    test(`${path} content is centered at ${width}px`, async ({ page }) => {
+  // DESIGN-SYSTEM §3, §8: /shop's hero reads from the start edge at every width, like its /sell twin (artist-layout.spec).
+  test(`/shop hero verse starts at the start edge at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/shop");
+    const verse = page.locator("main blockquote p").first();
+    await expect(verse).toBeVisible();
+    const [text, box] = await verse.evaluate((n) => {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      return [r.getBoundingClientRect().right, n.getBoundingClientRect().right];
+    });
+    expect(Math.abs(text - box)).toBeLessThanOrEqual(2);
+  });
+
+  // DESIGN-SYSTEM §3: buyer pages read from the start edge (right in RTL); only empty states and system pages centre.
+  for (const path of ["/search?occasion=yalda", "/artists/maryam", "/works/bowl", "/occasions/yalda", "/cart", "/sign-in"]) {
+    test(`${path} title starts at the start edge at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto(path);
-      const el = page.locator(sel).first();
-      await expect(el).toBeVisible();
-      const box = (await el.boundingBox())!;
-      expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(2);
-      expect(await el.evaluate((n) => getComputedStyle(n).textAlign)).toBe("center");
+      const h1 = page.locator("main h1").first();
+      await expect(h1).toBeVisible();
+      const [text, box] = await h1.evaluate((n) => {
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        return [r.getBoundingClientRect().right, n.getBoundingClientRect().right];
+      });
+      expect(Math.abs(text - box)).toBeLessThanOrEqual(2);
+      expect(await h1.evaluate((n) => getComputedStyle(n).textAlign)).toMatch(/start|right/);
     });
   }
 }
 
-test("phone header stays on one row", async ({ page }) => {
+test("phone header: one 64px row, then the section links in one scrolling strip (DESIGN-SYSTEM §6)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/shop");
-  expect((await page.locator("header").boundingBox())!.height).toBeLessThan(90);
+  expect((await page.locator("header").boundingBox())!.height).toBeLessThanOrEqual(64 + 52 + 1);
+  const strip = page.locator("header").getByRole("navigation", { name: "بخش‌های دستینه" });
+  await expect(strip.getByRole("link").first()).toBeVisible();
+  const tops = await strip.getByRole("link").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
 });
 
 test("sell reasons never leave one alone on a row", async ({ page }) => {
@@ -58,14 +79,19 @@ for (const path of ["/shop", "/sell"]) {
 test("wide screens keep a section's title in the margin while its content scrolls (Brand §8.1)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
   await page.goto("/shop");
-  const title = page.getByRole("heading", { level: 2, name: "تازه از کارگاه‌ها" });
-  const section = page.locator("section", { has: title });
-  await section.scrollIntoViewIfNeeded();
-  const top = (await section.boundingBox())!.y;
-  await page.mouse.wheel(0, 500);
-  await expect.poll(async () => (await title.boundingBox())!.y).toBeLessThan(top + 600);
-  await expect(title).toBeInViewport();
-  await expect(section.getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
+  const title = page.getByRole("heading", { level: 2, name: "بر اساس نوع کار" });
+  expect(await title.evaluate((h) => getComputedStyle(h.parentElement!).position)).toBe("sticky");
+  await expect(page.locator("section", { has: title }).getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
+});
+
+test("/shop fresh works slide sideways in one row (DESIGN-SYSTEM §10)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/shop");
+  const row = page.getByRole("region", { name: "تازه از کارگاه‌ها" });
+  await expect(row.getByRole("link", { name: "بیشتر ببینید" })).toHaveAttribute("href", "/search");
+  const cards = row.locator('a[href^="/works/"]');
+  const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+  expect(Math.abs(a.y - b.y)).toBeLessThan(2);
 });
 
 test("/shop sections come in order: fresh works, occasions, types, an artist, tell us, the makers band", async ({ page }) => {
@@ -81,7 +107,7 @@ test("product photos zoom in slowly on hover", async ({ page }) => {
   await page.goto("/search?occasion=yalda");
   const card = page.locator('a[href="/works/bowl"]:visible');
   await card.hover();
-  await expect.poll(() => card.locator("img").evaluate((i) => new DOMMatrix(getComputedStyle(i).transform).a)).toBeGreaterThan(1.04);
+  await expect.poll(() => card.locator("img").evaluate((i) => new DOMMatrix(getComputedStyle(i).transform).a)).toBeGreaterThan(1.035); // settles at 104% (DESIGN-SYSTEM §4)
 });
 
 test("product page: photos and details side by side; the shorter column stays still while the other scrolls", async ({ page }) => {
@@ -124,9 +150,9 @@ test("system pages: illustration, title, text and actions sit close together", a
   expect(action.y - (title.y + title.height)).toBeLessThan(140);
 });
 
-test("/sell sections mirror /shop: process, reasons, terms, an artist, questions, the buyers band", async ({ page }) => {
+test("/sell sections in the owner's order (DESIGN-SYSTEM §10): process, an artist, figures, plans band, terms, questions, buyers", async ({ page }) => {
   await page.goto("/sell");
-  const titles = ["از ثبت‌نام تا انتشار", "فروش در دستینه", "قوانین و شرایط", "هنرمندانی که اینجا می‌فروشند", "سؤالی درباره‌ی فروش دارید؟", "دنبال کار دست‌ساز هستید؟"];
+  const titles = ["از ثبت‌نام تا انتشار", "هنرمندانی که اینجا می‌فروشند", "فروش در دستینه", "طرح‌ها و هزینه‌ها", "قوانین و شرایط", "سؤالی درباره‌ی فروش دارید؟", "دنبال کار دست‌ساز هستید؟"];
   const ys = await Promise.all(titles.map(async (t) => (await page.getByRole("heading", { level: 2, name: t }).boundingBox())!.y));
   expect([...ys].sort((x, y) => x - y)).toEqual(ys);
 });

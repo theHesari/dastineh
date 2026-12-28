@@ -1,6 +1,7 @@
 "use server";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getOwnAbout } from "@/api/artists";
 import { createSession, deleteSession, requestCode, verifyCode } from "@/api/auth";
 import { normalizePhone } from "@/lib/phone";
 import { SESSION_COOKIE, clientIp, getCurrentUser, safeNext } from "./session";
@@ -37,7 +38,16 @@ export async function confirmCode(prev: SignInState, form: FormData): Promise<Si
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 30, secure: process.env.NODE_ENV === "production",
   });
-  redirect(safeNext(form.get("next")));
+  redirect(await firstStop(r.userId, safeNext(form.get("next"))));
+}
+
+// F-11.R2: someone heading for the first work without a story yet goes straight to the story step. Landing on
+// /dashboard/works/new and being redirected from there would teach the browser's router that this address leads to
+// the story step, and it would replay that on the way back from it (no request is made) — the artist could never
+// reach the first-work screen without reloading.
+async function firstStop(userId: string, next: string) {
+  if (!next.startsWith("/dashboard/works/new")) return next;
+  return (await getOwnAbout(userId))?.bio ? next : "/dashboard/about";
 }
 
 export async function signOut() {

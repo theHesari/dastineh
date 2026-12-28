@@ -1,7 +1,7 @@
 /* Sample screens: one per built page, in the order a visitor meets them (BRAND-SPEC §12 maps each to its route). */
 (function () {
   const { copy: C, ui: U, screensBuyer: B, screensOrder: O, screensArtist: A, screensSystem: Y, screensFlows: F,
-    screensAccount: K, screensAdmin: M, screensAdminTeam: T, screensAdminDetail: D, screensAdminPeople: P } = window.DS;
+    screensAccount: K, screensAccountEdit: E, screensAdmin: M, screensAdminTeam: T, screensAdminDetail: D, screensAdminPeople: P } = window.DS;
   const body = `
     <div class="frames">${B.chooser()}</div>
     <div class="frames">${B.shop(false)}</div>
@@ -22,10 +22,14 @@
     <div class="frames frames--phones">${F.signName()}${F.signError()}</div>
     <div class="frames">${A.sell()}</div>
     <div class="frames frames--phones">${A.about()}${A.form()}</div>
-    <div class="frames frames--phones">${A.form(true)}</div>
+    <div class="frames frames--phones">${A.form(true)}${E.planStep()}</div>
+    <div class="frames frames--phones">${E.planStep(true)}</div>
     <div class="frames">${K.account(true)}</div>
     ${K.planConfirm()}
+    <div class="frames frames--phones">${E.aboutEdit()}${E.workEdit()}</div>
+    ${E.workRemove()}
     <div class="frames">${K.account(false)}</div>
+    <div class="frames frames--phones">${E.buyerName()}</div>
     <h3 class="kit-group">مدیریت · Admin app (port 3001)</h3>
     <div class="frames">${M.overview()}</div>
     <div class="frames">${M.orders()}</div>

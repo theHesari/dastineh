@@ -1,47 +1,24 @@
-/* Sample screens: frames, site header, shared page rhythm. Each frame pins the tokens of the window it
-   stands for (desktop ≥ 900px, phone < 600px), so spacing matches the app at that size (BRAND-SPEC §8). */
-.frames { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 860px) { .frames--phones { grid-template-columns: repeat(2, 390px); justify-content: center; align-items: start; } }
-.frame { border: var(--line); border-radius: var(--r-card); overflow: hidden; background: var(--paper); min-width: 0; }
-.frame__label { padding: var(--s-2) var(--s-4); border-bottom: var(--line); font-size: var(--text-caption); color: var(--stone); background: var(--cream); }
-.frame__screen { --vh: 8px; --section: var(--s-9); --page-top: 128px; --stack: var(--s-8); --gutter: var(--s-6); text-align: start; }
-.frame--phone { max-width: 390px; width: 100%; justify-self: center; }
-.frame--phone .frame__screen { --vh: 7.6px; --section: var(--s-8); --page-top: var(--s-8); --stack: var(--s-7); --gutter: var(--s-4); }
-.frame--phone .frame__screen { --text-h1: 1.375rem; --text-h2: 1.1875rem; --text-h3: 1.0625rem; }
-.frame--desktop .frame__screen { --text-h1: 1.75rem; --text-h2: 1.375rem; --text-h3: 1.125rem; }
+/* Sample screens in the kit: each is a v2 screen (.shot > .scr, a container with its own phone rules at < 600px).
+   Desktop screens fill the column; phone screens are pinned to 390px and sit side by side. */
+.frames { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+.frames--phones { display: flex; flex-wrap: wrap; align-items: start; gap: var(--sp-5) var(--sp-4); }
+.frames .shot__label { padding-inline: 0; }
+.frames .shot .scr { border: 1px solid var(--sand); }
 
-/* src/components/SiteHeader */
-.site-head { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; min-height: var(--header-h); padding: var(--s-3) var(--gutter); border-bottom: var(--line); }
-.site-head__brand { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
-.site-head .seal-mark { width: 36px; height: 36px; color: var(--seal); }
-.brand-line { font-size: var(--text-small); color: var(--stone); }
-.site-head__actions { display: flex; align-items: center; gap: var(--s-1) var(--s-3); }
-.switch { font-size: var(--text-small); color: var(--indigo); text-decoration: none; line-height: 1.4; padding-inline: var(--s-2); }
-.site-head--phone .switch { max-width: 9em; }
-.head-link { position: relative; display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding-inline: var(--s-2); color: var(--ink); font-weight: 600; font-size: var(--text-small); text-decoration: none; }
-.head-link svg { width: 20px; height: 20px; }
-.cart-count { min-width: 22px; height: 22px; border-radius: 999px; background: var(--seal); color: var(--paper); font-size: var(--text-caption); display: grid; place-items: center; }
+/* The admin app keeps its own desktop frame (it is not a public screen). */
+.frame { border: var(--line); overflow: hidden; background: var(--paper); min-width: 0; }
+.frame__label { padding: var(--sp-2) var(--sp-3); border-bottom: var(--line); font-size: var(--fs-caption); color: var(--stone); background: var(--cream); }
+.frame__screen { --vh: 8px; text-align: start; }
 
-/* Page rhythm: --page-top under the header, --stack between groups, --section around sections. */
-.page-pad { display: grid; gap: var(--stack); padding: var(--page-top) var(--gutter) var(--section); }
-.page-center { justify-items: center; text-align: center; }
-.page-center > * { width: 100%; }
+/* Page rhythm: the first line --top under the header (or under the breadcrumb), then groups --group apart. */
+.page { padding-top: var(--top); }
+.page-title { padding-bottom: var(--group); }
+.wrap > .crumbs, nav > .crumbs { padding-top: var(--sp-5); }
 
-/* src/components/ListingStrip */
-.strip { display: grid; gap: var(--s-5); padding: var(--section) var(--gutter); text-align: center; }
-.strip__grid { display: grid; gap: var(--s-6) var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.frame--desktop .strip__grid { grid-template-columns: repeat(auto-fit, minmax(180px, 240px)); justify-content: center; gap: var(--s-7) var(--s-5); }
-.page-pad .strip { padding: 0; }
-
-/* src/components/QuantityStepper */
-.stepper { display: inline-flex; align-items: center; border: 1px solid var(--dust); border-radius: var(--r-control); min-height: 44px; }
-.stepper button { width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font: 600 1.125rem var(--font-ui); cursor: pointer; }
-.stepper output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
-
-/* Payment not active (system pages): drawing, title, text and actions close together. */
-.notice { display: grid; gap: var(--s-4); justify-items: center; text-align: center; padding: var(--page-top) var(--gutter) var(--section); }
-.notice__art { width: 220px; height: auto; margin-bottom: var(--s-2); }
-.notice p { color: var(--stone); margin-inline: auto; }
+/* Notice (system pages: one of the centred exceptions): drawing, title, text and actions close together. */
+.notice { display: grid; gap: var(--sp-4); justify-items: center; text-align: center; padding: var(--top) var(--pm) 0; }
+.notice__art { width: min(100%, 320px); height: auto; }
+.notice__text { display: grid; gap: var(--sp-2); justify-items: center; }
+.notice__text p { max-width: 46ch; }
 .notice .row { justify-content: center; }
-.page-center > .visually-hidden { width: 1px; }
-.page-center p { margin-inline: auto; }
+@container scr (max-width: 599px) { .notice .row { width: 100%; } }

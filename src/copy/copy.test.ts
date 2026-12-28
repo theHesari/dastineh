@@ -29,4 +29,7 @@ it("gives every sample occasion its Brand §4 verse, as Ganjoor spells it", () =
 it("states two seller plans and the main policies", () => {
   expect(copy.sell.terms.plans.map((p) => [p.monthly, p.pct])).toEqual([["۴۹۰٬۰۰۰", "۱۰٪"], ["۱٬۴۹۰٬۰۰۰", "۴٪"]]);
   expect(copy.sell.terms.items.map((i) => i.title)).toEqual(["ارسال", "تسویه", "مرجوعی", "انتشار و بررسی"]);
+  // /sell's figures repeat the plans: the pro commission as the figure, the studio one in its line.
+  expect(copy.sell.figures[1].n).toBe(copy.sell.terms.plans[1].pct);
+  expect(copy.sell.figures[1].body).toContain(copy.sell.terms.plans[0].pct);
 });

@@ -1,13 +1,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dastineh UI Kit</title>
-<meta name="description" content="Dastineh brand and UI kit: logo, palette, type, components and sample screens.">
+<meta name="description" content="Dastineh UI kit: the design system rules, logo, palette, components and every sample screen, built to spec/DESIGN-SYSTEM.md.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Preview only: production self-hosts Vazirmatn (TECHNICAL-SPEC §3.3, §4.1). -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@600&display=swap">
+<!-- Preview only: production self-hosts Vazirmatn (TECHNICAL-SPEC §3.3, §4.1). 400/600 text, 800 display; Nastaliq for the wordmark concept. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Noto+Nastaliq+Urdu:wght@600&display=swap">
+<!-- The design system (spec/DESIGN-SYSTEM.md): tokens, then the v2 parts shared with v2.html, then the kit's own screens. -->
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/digits.css">
+<link rel="stylesheet" href="css/v2-base.css">
+<link rel="stylesheet" href="css/v2-components.css">
+<link rel="stylesheet" href="css/v2-buttons.css">
+<link rel="stylesheet" href="css/v2-screens.css">
+<link rel="stylesheet" href="css/v2-sell.css">
+<link rel="stylesheet" href="css/v2-row.css">
+<link rel="stylesheet" href="css/v2-rules.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/foundations.css">
 <link rel="stylesheet" href="css/controls.css">
@@ -17,7 +25,7 @@
 <link rel="stylesheet" href="css/screens-artist.css">
 <link rel="stylesheet" href="css/screens-system.css">
 <link rel="stylesheet" href="css/states.css">
-<link rel="stylesheet" href="css/screens-landing.css">
+<link rel="stylesheet" href="css/screens-account.css">
 <link rel="stylesheet" href="css/screens-flows.css">
 <link rel="stylesheet" href="css/admin.css">
 <link rel="stylesheet" href="css/admin-ops.css">
@@ -37,16 +45,26 @@
 <script src="js/copy-ops.js"></script>
 <script src="js/data.js"></script>
 <script src="js/icons.js"></script>
+<script src="js/v2-copy.js"></script>
+<script src="js/v2-live.js"></script>
+<script src="js/v2-parts.js"></script>
+<script src="js/v2-row.js"></script>
+<script src="js/v2-rules.js"></script>
+<script src="js/v2-rules-components.js"></script>
+<script src="js/v2-screens-shop.js"></script>
+<script src="js/v2-screens-work.js"></script>
+<script src="js/v2-screens-sell.js"></script>
+<script src="js/art.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/foundations.js"></script>
-<script src="js/components.js"></script>
 <script src="js/screens-shell.js"></script>
+<script src="js/components.js"></script>
 <script src="js/states.js"></script>
-<script src="js/screens-landing.js"></script>
 <script src="js/screens-buyer.js"></script>
 <script src="js/screens-order.js"></script>
 <script src="js/screens-artist.js"></script>
 <script src="js/screens-account.js"></script>
+<script src="js/screens-account-edit.js"></script>
 <script src="js/screens-system.js"></script>
 <script src="js/screens-flows.js"></script>
 <script src="js/screens-admin.js"></script>

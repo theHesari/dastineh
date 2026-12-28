@@ -1,4 +1,0 @@
-.wrap { display: grid; gap: var(--s-3); justify-items: start; }
-.row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
-.inBasket { font-size: var(--text-small); color: var(--stone); }
-.inBasket a { color: var(--seal); font-weight: 600; }

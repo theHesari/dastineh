@@ -8,7 +8,7 @@ export const home = {
     title: "دستینه، کار دست، با امضای سازنده‌اش",
     buyerVerse: "دست از طلب ندارم تا کامِ من برآید",
     buyerPoet: "حافظ",
-    searchPlaceholder: "دنبال چه می‌گردید؟ مثلاً کاسه‌ی سفالی",
+    searchPlaceholder: "دنبال چه می‌گردید؟", // BRAND-SPEC §3; no example, so phones never cut it off
     search: "جست‌وجو",
     occasionsLabel: "مناسبت‌ها",
     spacesLabel: "نوع کار",

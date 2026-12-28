@@ -19,7 +19,7 @@ export async function getOverview(days: number | null): Promise<Overview> {
     (select count(*)::int from artists) artists,
     (select count(*)::int from artists where verified) verified,
     (select count(*)::int from works where hidden_at is null) works,
-    (select count(*)::int from works where hidden_at is not null) hidden,
+    (select count(*)::int from works where hidden_at is not null and removed_at is null) hidden,
     (select count(*)::int from orders where created_at > ${since} and status <> 'cancelled') orders,
     (select count(*)::int from orders where status = 'awaiting_payment') awaiting,
     (select coalesce(sum(total), 0)::bigint from orders where created_at > ${since} and status in ${SOLD}) sales,

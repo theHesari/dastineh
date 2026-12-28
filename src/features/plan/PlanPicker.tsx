@@ -10,12 +10,14 @@ import { toPersianDigits } from "@/lib/digits";
 import { formatToman } from "@/lib/money";
 import { COMMISSION, PLAN_FEE, type Plan } from "@/lib/plans";
 import { choosePlan } from "./actions";
-import styles from "./PlanPicker.module.css";
+import { cn } from "@/lib/utils";
+import { fee, note, pct, plan as panel, plans } from "./styles";
 
 const P = copy.ops.plan;
 const PLANS: Plan[] = ["studio", "pro"];
 
-// F-17.R1 (kit «طرح من»): both plans side by side; the current one marked, the other switchable after a confirm.
+// F-17.R1 (kit «طرح من»): both plans side by side as /sell shows them; the current one under the ink rule and marked
+// in words, the other switchable after a confirm.
 export function PlanPicker({ current }: { current: Plan }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -27,20 +29,18 @@ export function PlanPicker({ current }: { current: Plan }) {
     });
   };
   return (
-    <div className={styles.wrap}>
-      <ul className={styles.plans}>
-        {PLANS.map((plan) => (
-          <li key={plan} className={styles.plan} data-current={plan === current || undefined}>
-            <strong>{P.names[plan]}</strong>
-            <span className={styles.fee}>{P.monthly(formatToman(PLAN_FEE[plan]))}</span>
-            <span className={styles.pct}>{P.commission(copy.ops.percent(toPersianDigits(COMMISSION[plan])))}</span>
-            {plan === current
-              ? <span className={styles.current}><Icon name="check" size={18} />{P.current}</span>
-              : <Button variant="artistOutline" onClick={() => pick(plan)} disabled={pending}>{P.switchTo(P.names[plan])}</Button>}
-          </li>
-        ))}
-      </ul>
-      <p className={styles.note}>{P.note}</p>
-    </div>
+    <ul className={plans}>
+      {PLANS.map((plan) => (
+        <li key={plan} className={cn(panel, "data-current:border-ink")} data-current={plan === current || undefined}>
+          <h3>{P.names[plan]}</h3>
+          <span className={fee}>{P.monthly(formatToman(PLAN_FEE[plan]))}</span>
+          <span className={pct}>{P.commission(copy.ops.percent(toPersianDigits(COMMISSION[plan])))}</span>
+          {plan === current
+            ? <span className="inline-flex min-h-12 items-center gap-2 text-small font-semibold"><Icon name="check" size={20} />{P.current}</span>
+            : <Button variant="secondary" onClick={() => pick(plan)} disabled={pending}>{P.switchTo(P.names[plan])}</Button>}
+        </li>
+      ))}
+      <li className={note}>{P.note}</li>
+    </ul>
   );
 }

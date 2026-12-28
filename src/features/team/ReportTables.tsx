@@ -8,7 +8,7 @@ import { copy } from "@/copy";
 import { toPersianDigits } from "@/lib/digits";
 import { publicUrl } from "@/lib/publicUrl";
 import { reopenReport, resolveReport, unhideWork } from "./actions";
-import styles from "./team.module.css";
+import { team } from "./styles";
 
 export type OpenReport = { workId: string; title: string; artistName: string; count: number; reasons: string[]; latest: string; at: number };
 export type HiddenWork = { workId: string; title: string; artistName: string; hidden: string; at: number };
@@ -34,7 +34,7 @@ const openColumns = open.columns([
     id: "actions",
     header: t.columns.actions,
     cell: ({ row }) => (
-      <div className={styles.actions}>
+      <div className={team.actions}>
         {act(resolveReport, row.original.workId, t.reports.dismiss, row.original.title, "dismissed")}
         {act(resolveReport, row.original.workId, t.reports.hide, row.original.title, "hidden")}
       </div>
@@ -67,16 +67,16 @@ type Props = { reports: OpenReport[]; hiddenWorks: HiddenWork[]; resolved: Resol
 export function ReportTables({ reports, hiddenWorks, resolved }: Props) {
   return (
     <>
-      <section className={styles.section} aria-labelledby="open-reports"><h2 id="open-reports">{t.reports.open}</h2>
+      <section className={team.section} aria-labelledby="open-reports"><h2 id="open-reports">{t.reports.open}</h2>
         <DataTable data={reports} columns={openColumns} caption={t.reports.open} empty={t.empty} />
       </section>
       {hiddenWorks.length > 0 && (
-        <section className={styles.section} aria-labelledby="hidden-works"><h2 id="hidden-works">{t.reports.hidden}</h2>
+        <section className={team.section} aria-labelledby="hidden-works"><h2 id="hidden-works">{t.reports.hidden}</h2>
           <DataTable data={hiddenWorks} columns={hiddenColumns} caption={t.reports.hidden} empty={t.empty} />
         </section>
       )}
       {resolved.length > 0 && (
-        <section className={styles.section} aria-labelledby="resolved-reports"><h2 id="resolved-reports">{R.resolved}</h2>
+        <section className={team.section} aria-labelledby="resolved-reports"><h2 id="resolved-reports">{R.resolved}</h2>
           <DataTable data={resolved} columns={resolvedColumns} caption={R.resolved} empty={t.empty} />
         </section>
       )}

@@ -1,29 +1,32 @@
-/* Dastineh design tokens — the only source of color, type, space and radius.
-   Values mirror spec/BRAND-SPEC.md §5, §7, §8, §9. Light only in v1. */
+/* Dastineh design tokens — the only source of colour, type, space and radius.
+   Values follow spec/DESIGN-SYSTEM.md (v2, approved 2026-12-27); logo and colour values stay in BRAND-SPEC. Light only. */
 :root {
   color-scheme: light;
 
-  /* Surfaces */
+  /* §1 Surfaces and text */
   --paper: #FFFFFF;
-  --cream: #FAF6F0;
-  --sand: #EDE3D6;
-
-  /* Text */
+  --cream: #FAF6F0; /* photo frames, the empty-photo state, one band per page */
+  --sand: #EDE3D6; /* hairlines */
   --ink: #1F1A17;
   --stone: #6B625A;
-  --dust: #8C837A; /* borders only — never text */
+  --dust: #8C837A; /* control borders only — never text */
 
-  /* Buyer side */
-  --seal: #A8362A;
-  --seal-dark: #8A2B21;
-  --seal-tint: #F6E7E4;
+  /* Buyer accent: deep turquoise (was seal red until 2026-12-27; the name stays). 6.5:1 with white. */
+  --seal: #0B6870;
+  --seal-dark: #08525A;
+  --seal-tint: #E2F0F0;
 
-  /* Artist side */
+  /* Artist accent */
   --indigo: #2B3A67;
   --indigo-dark: #1F2B4F;
   --indigo-tint: #E8EBF3;
 
-  /* Semantic */
+  /* The accent of the side a screen belongs to; .scr--sell swaps it to indigo, the admin app to ink. */
+  --accent: var(--seal);
+  --accent-dark: var(--seal-dark);
+  --accent-tint: var(--seal-tint);
+
+  /* States: only in messages and status pills */
   --success: #2F6B3F;
   --success-bg: #E8F1EA;
   --warning: #8A5A00;
@@ -31,55 +34,47 @@
   --error: #9B2C5A;
   --error-bg: #F7E8EE;
 
-  /* Type */
-  --font-ui: "Dastineh Digits", "Vazirmatn Variable", "Tahoma", "Segoe UI", sans-serif; /* digits face first: see digits.css */
-  --font-mark: "Noto Nastaliq Urdu", "Vazirmatn Variable", serif; /* wordmark concept only */
-  /* Quieter scale (owner request: smooth and clean like the chooser); steps stay obvious. */
-  --text-display: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
-  --text-h1: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --text-h2: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
-  --text-h3: clamp(1.0625rem, 1.04rem + 0.15vw, 1.125rem);
-  --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-caption: 0.8125rem;
-  --text-verse: 0.9375rem;
+  /* §2 Type: two voices, six sizes. Display (Vazirmatn ExtraBold) for H1/H2 only. */
+  --font-text: "Dastineh Digits", "Vazirmatn", "Vazirmatn Variable", Tahoma, sans-serif; /* digits face first: digits.css */
+  --font-ui: var(--font-text);
+  --font-display: "Vazirmatn";
+  --display-weight: 800;
+  --display: "Dastineh Digits", "Vazirmatn", "Vazirmatn Variable", serif;
+  --font-mark: "Noto Nastaliq Urdu", "Vazirmatn", serif; /* wordmark concept only */
+  --fs-display: 40px; /* 28 on phones */
+  --fs-title: 28px; /* 22 on phones */
+  --fs-lead: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-caption: 13px;
 
-  /* Space (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96) */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 48px;
-  --s-8: 64px;
-  --s-9: 96px;
-  --section: var(--s-8);
-  --page-top: var(--s-8); /* air between the header and a page's first line */
-  --stack: var(--s-7); /* between groups on a page */
-  --gutter: var(--s-4);
-  --header-h: 69px; /* SiteHeader height incl. its rule: first screens fill the rest */
+  /* §3 Space: 4 · 8 · 16 · 24 · 32 · 64 · 96, nothing in between. */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 64px;
+  --sp-7: 96px;
+  --gut: 24px; /* gutter, 16 on phones */
+  --pm: 32px; /* page margin, 16 on phones */
+  --group: var(--sp-6); /* between groups: 32 phones / 64 wide */
+  --sec: var(--sp-7); /* between sections: 64 phones / 96 wide */
+  --top: var(--sp-6); /* first line under the header: 32 phones / 64 wide */
   --max: 1200px;
+  --header-h: 64px;
 
-  /* Shape */
-  --r-control: 8px;
-  --r-card: 12px;
-  --line: 1px solid var(--dust);
+  /* §5 Shape: 0 for photos, frames and panels; 6 buttons; 8 fields and chips; pill only for search and status. */
+  --r-btn: 6px;
+  --r: 8px;
+  --hair: 1px solid var(--sand);
+  --line: 1px solid var(--sand); /* hairline between rows and groups */
   --focus-dark: 2px solid var(--ink);
   --focus-light: 2px solid var(--paper);
-  --shadow-overlay: 0 8px 24px rgb(31 26 23 / 0.08);
+  --shadow-overlay: 0 8px 24px rgb(31 26 23 / 0.08); /* overlays only: menus, dialogs, toasts */
 
-  /* Motion (BRAND-SPEC §10): slow, settling curves; nothing bounces. */
+  /* §7 Motion: nothing animates on load; colour and border changes take --t-quick; photos settle over --t-calm. */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-quick: 0.2s;
   --t-calm: 0.7s;
-}
-
-@media (min-width: 900px) {
-  :root {
-    --section: var(--s-9);
-    --page-top: 128px;
-    --stack: var(--s-8);
-    --gutter: var(--s-6);
-  }
 }

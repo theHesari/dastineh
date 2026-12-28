@@ -14,7 +14,7 @@ export const listOpenReports = async (): Promise<ReportItem[]> => [
 
 export const listHiddenWorks = async (): Promise<HiddenItem[]> => [
   ...(await sql<HiddenItem[]>`select w.id "workId", w.title, a.name "artistName", w.hidden_at "hiddenAt"
-    from works w join artists a on a.id = w.artist_id where w.hidden_at is not null order by w.hidden_at desc`),
+    from works w join artists a on a.id = w.artist_id where w.hidden_at is not null and w.removed_at is null order by w.hidden_at desc`),
 ];
 
 // Closing reports and hiding happen together, so a hidden work never has open reports left behind.
@@ -25,8 +25,9 @@ export async function resolveReports(workId: string, resolution: "dismissed" | "
   });
 }
 
+// A work its artist removed (F-12.R24) stays hidden: the team cannot bring it back.
 export const setWorkHidden = (workId: string, hidden: boolean) =>
-  sql`update works set hidden_at = ${hidden ? sql`coalesce(hidden_at, now())` : null} where id = ${workId}`;
+  sql`update works set hidden_at = ${hidden ? sql`coalesce(hidden_at, now())` : null} where id = ${workId} and removed_at is null`;
 
 // F-21.R18: closed reports, newest first — how each was settled, by whom; dismissed ones can be reopened.
 export type ResolvedItem = { workId: string; title: string; resolution: "dismissed" | "hidden"; count: number; by: string | null; at: Date };

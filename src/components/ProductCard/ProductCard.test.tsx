@@ -21,10 +21,11 @@ it("shows the badge only for verified artists", () => {
 
 it("isolates the price and keeps long mixed-direction titles whole", () => {
   const title = "کاسه‌ی Studio K ".repeat(8).trim();
-  const { container } = render(<ProductCard listing={listing({ title })} href="#" />);
-  expect(container.querySelector(".price bdi")).toHaveTextContent("۴۸۰٬۰۰۰");
-  expect(screen.getByText(title)).toHaveClass("title");
-  expect(screen.getByText(title)).not.toContainElement(container.querySelector(".price bdi"));
+  render(<ProductCard listing={listing({ title })} href="#" />);
+  const price = screen.getByText("۴۸۰٬۰۰۰");
+  expect(price.tagName).toBe("BDI");
+  expect(screen.getByText(title)).toHaveClass("line-clamp-2", "wrap-anywhere"); // two lines at most, breaks anywhere
+  expect(screen.getByText(title)).not.toContainElement(price);
 });
 
 it("reveals what the badge means", async () => {
@@ -44,13 +45,13 @@ it("shows the name once when an artist has no drawn signature (no Nastaliq stand
 it("isolates maker name and city so Latin names keep their order", () => {
   const latin = { ...artist, name: "Studio K", city: "Tehran" };
   const { container } = render(<ProductCard listing={listing({ artist: latin })} href="#" />);
-  const isolated = [...container.querySelectorAll(".maker bdi")].map((b) => b.textContent);
+  const isolated = [...container.querySelectorAll("bdi")].slice(0, 2).map((b) => b.textContent); // then the price
   expect(isolated).toEqual(["Studio K", "Tehran"]);
   const card = render(<ArtistCard artist={latin} />).container;
-  expect([...card.querySelectorAll(".meta bdi")].map((b) => b.textContent)).toEqual(["سفالگر", "Tehran"]);
+  expect([...card.querySelectorAll("bdi")].map((b) => b.textContent)).toEqual(["سفالگر", "Tehran"]);
 });
 
 it("leaves out the separator when an artist has no city yet", () => {
-  const { container } = render(<ProductCard listing={listing({ artist: { ...artist, city: "" } })} href="#" />);
-  expect(container.querySelector(".who")?.textContent).toBe("مریم احمدی");
+  render(<ProductCard listing={listing({ artist: { ...artist, city: "" } })} href="#" />);
+  expect(screen.getByText("مریم احمدی").parentElement?.textContent).toBe("مریم احمدی");
 });

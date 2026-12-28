@@ -46,3 +46,5 @@ uploads/
 uploads-test/
 .shots/
 /.next-admin/
+# side builds (NEXT_DIST_DIR), e.g. screenshot comparisons
+/.next-shots*/

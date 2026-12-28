@@ -1,0 +1,50 @@
+/* Scrolling product row (src/components/ProductRail) and the scroll box for long lists (OrderList in «حساب من»).
+   A row starts on the content's start line and runs to the screen's end edge, so the cut-off card says "there is more".
+   Cards keep their 4:5 frame; the width is set so 4.5 cards show from 1024px, 3.5 / 2.5 on tablets, 1.6 on phones. */
+
+/* Section head for a row: title and lead at the start, «بیشتر ببینید» and the two arrows at the end. */
+.rs { padding-top: var(--sec); }
+.rs__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-4); padding-top: var(--sp-3); border-top: 2px solid var(--ink); }
+.rs__title { display: grid; gap: var(--sp-2); }
+.rs__ctrl { display: flex; align-items: center; gap: var(--sp-4); }
+.rs__arrows { display: flex; gap: var(--sp-2); }
+.rs__btn { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--dust); border-radius: var(--r-btn); background: var(--paper); color: var(--ink); cursor: pointer; }
+.rs__btn svg { width: 20px; height: 20px; }
+.rs__btn:not(:disabled):hover { border-color: var(--ink); }
+.rs__btn:disabled { opacity: 0.4; cursor: default; }
+.rs[data-fits] .rs__arrows { display: none; }
+
+/* The row itself. --edge = the distance from the content's end line to the screen edge. */
+.rail {
+  --n: 4.5; --gaps: 4;
+  --edge: calc((100cqi - min(100cqi, 1200px + 2 * var(--pm))) / 2 + var(--pm));
+  --cw: calc((100cqi - var(--edge) - var(--gaps) * var(--gut)) / var(--n));
+  display: flex; gap: var(--gut); margin-top: var(--sp-5);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sp-1);
+  /* 4px of room so a card's focus ring is never clipped; the end runs to the screen edge. */
+  margin-inline: calc(-1 * var(--sp-1)) calc(-1 * var(--edge)); padding: var(--sp-1) var(--sp-1) var(--sp-3); padding-inline-end: var(--edge);
+  scrollbar-width: thin; scrollbar-color: var(--sand) transparent;
+}
+.rail > * { flex: 0 0 var(--cw); min-width: 0; scroll-snap-align: start; }
+.rail::-webkit-scrollbar { height: 6px; }
+.rail::-webkit-scrollbar-thumb { background: var(--sand); }
+
+@container scr (min-width: 600px) and (max-width: 767px) { .rail { --n: 2.5; --gaps: 2; } }
+@container scr (min-width: 768px) and (max-width: 1023px) { .rail { --n: 3.5; --gaps: 3; } }
+@container scr (max-width: 599px) {
+  .rail { --n: 1.6; --gaps: 1; }
+  .rs__arrows { display: none; }
+}
+/* Touch screens swipe; the arrows are for a mouse. */
+@media (hover: none) { .rs__arrows { display: none; } }
+
+.spec-frame .rs { padding-block: var(--sp-4); }
+
+/* Scroll box: a long list scrolls inside a box at most 480px tall; its column head stays on top. */
+.sbox { width: 100%; max-height: 480px; overflow-y: auto; overscroll-behavior-y: contain; border-bottom: var(--hair); scrollbar-width: thin; scrollbar-color: var(--sand) transparent; }
+.sbox:focus-visible { outline-offset: 4px; }
+.sbox::-webkit-scrollbar { width: 6px; }
+.sbox::-webkit-scrollbar-thumb { background: var(--sand); }
+.sbox__head { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: var(--hair); color: var(--stone); font-size: var(--fs-caption); line-height: 1.6; }
+.sbox .orders { border-top: 0; }
+.sbox .orders__row:last-child { border-bottom: 0; }

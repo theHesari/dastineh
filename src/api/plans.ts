@@ -5,11 +5,12 @@ import { logActivity } from "./activity";
 
 // F-17.R1 (owner, 2026-12-27): the artist chooses Studio or Pro and may change it; the change counts from now for new
 // sales (each order line keeps its commission) and the monthly fee is charged by the day.
+// F-17.R14: a new artist's first choice is recorded even when it is the column's default (Studio).
 export async function changePlan(userId: string, plan: Plan): Promise<boolean> {
-  const [a] = await sql<{ id: string; plan: Plan }[]>`select id, plan from artists where user_id = ${userId}`;
-  if (!a || a.plan === plan) return false;
+  const [a] = await sql<{ id: string; plan: Plan; chosen: boolean }[]>`select id, plan, plan_chosen chosen from artists where user_id = ${userId}`;
+  if (!a || (a.chosen && a.plan === plan)) return false;
   await sql.begin(async (tx) => {
-    await tx`update artists set plan = ${plan} where id = ${a.id}`;
+    await tx`update artists set plan = ${plan}, plan_chosen = true where id = ${a.id}`;
     await tx`insert into plan_changes ${sql({ artist_id: a.id, plan, changed_by: userId })}`;
   });
   await logActivity(userId, "plan", plan, a.id);
@@ -33,7 +34,8 @@ export async function subscriptionIncome(days: number | null, artistId?: string)
   return Number(total);
 }
 
+// null until the artist has chosen (F-17.R14): no plan is ever shown as theirs by default.
 export async function getOwnPlan(userId: string): Promise<Plan | null> {
-  const [a] = await sql<{ plan: Plan }[]>`select plan from artists where user_id = ${userId}`;
-  return a?.plan ?? null;
+  const [a] = await sql<{ plan: Plan; chosen: boolean }[]>`select plan, plan_chosen chosen from artists where user_id = ${userId}`;
+  return a?.chosen ? a.plan : null;
 }

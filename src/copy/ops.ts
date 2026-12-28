@@ -13,6 +13,13 @@ export const ops = {
     confirm: (name: string) => `طرح شما به ${name} تغییر کند؟`,
     confirmYes: "بله، تغییر کند",
     changed: (name: string) => `طرح شما به ${name} تغییر کرد.`,
+    // F-17.R14: the plan step a new artist takes before their first work.
+    stepTitle: "طرحتان را انتخاب کنید",
+    stepSub: "فرق دو طرح فقط در هزینه‌ی ماهانه و کارمزد هر فروش است. بعداً هم می‌توانید در «حساب من» تغییرش دهید.",
+    chosen: "انتخاب شما",
+    continue: "ادامه",
+    required: "یکی از دو طرح را انتخاب کنید.",
+    picked: (name: string) => `طرح ${name} برایتان ثبت شد.`,
   },
   income: { split: (commission: string, subscription: string) => `کارمزد ${commission} + اشتراک ${subscription}` },
   back: { orders: "همه‌ی سفارش‌ها", artists: "همه‌ی هنرمندان", users: "همه‌ی کاربران" },

@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { afterAll, expect, it } from "vitest";
 import { sql } from "@/db/client";
-import { changePlan, listPlanHistory, subscriptionIncome } from "./plans";
+import { ensureArtist } from "./artists";
+import { changePlan, getOwnPlan, listPlanHistory, subscriptionIncome } from "./plans";
 
 afterAll(() => sql.end());
 
@@ -25,4 +26,19 @@ it("an artist switches plan; the change is recorded and the same plan again chan
   expect(log).toMatchObject({ kind: "plan", action: "pro" });
   await sql`delete from artists where id = ${u.id}`;
   await sql`delete from users where id = ${u.id}`;
+});
+
+it("F-17.R14: a new artist has no plan until they choose one — even Studio, the column default, is recorded as their choice", async () => {
+  await sql`insert into users (id, phone, name) values ('u-plan-new', '09139990004', 'هنرمند تازه') on conflict do nothing`;
+  await ensureArtist({ id: "u-plan-new", name: "هنرمند تازه" });
+  expect(await getOwnPlan("u-plan-new")).toBeNull();
+  expect(await listPlanHistory("u-plan-new")).toEqual([]);
+  expect(await changePlan("u-plan-new", "studio")).toBe(true);
+  expect(await getOwnPlan("u-plan-new")).toBe("studio");
+  expect((await listPlanHistory("u-plan-new")).map((p) => p.plan)).toEqual(["studio"]);
+  expect(await changePlan("u-plan-new", "studio")).toBe(false);
+  // Existing artists (sample data, before the plan step) keep their plan.
+  expect((await sql`select bool_and(plan_chosen) ok from artists where id <> 'u-plan-new'`)[0].ok).toBe(true);
+  await sql`delete from artists where id = 'u-plan-new'`;
+  await sql`delete from users where id = 'u-plan-new'`;
 });

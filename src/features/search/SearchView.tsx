@@ -12,10 +12,12 @@ import { searchHref, type SearchParams } from "@/lib/searchHref";
 import { cleanSearchParams } from "@/lib/searchParams";
 import type { Term } from "@/types/listing";
 import { loadSearch } from "./actions";
-import styles from "./SearchView.module.css";
 
 type Result = Awaited<ReturnType<typeof loadSearch>>;
 type Props = { initial: Result; initialParams: SearchParams; occasions: Term[]; categories: Term[] };
+
+// The count over a sand hairline; with no results the empty state brings its own lines, so the (still announced) count draws none.
+const count = "caption mb-6 max-w-none border-b border-sand pt-8 pb-4 max-sm:pt-6 empty:mb-0 empty:border-b-0 empty:pb-0";
 
 const key = (p: SearchParams) => new URLSearchParams(p as Record<string, string>).toString();
 
@@ -33,10 +35,12 @@ export function SearchView({ initial, initialParams, occasions, categories }: Pr
   const suggestions = occasions.map((o) => ({ name: o.name, href: searchHref({}, { occasion: o.slug }) }));
   return (
     <>
-      <SearchBar key={params.q ?? ""} id="search-q" action="/search" keep={{ occasion: params.occasion, category: params.category, min: params.min, max: params.max }} defaultValue={params.q} clearable onSearch={(q) => go(searchHref(params, { q }, false))} />
-      <FilterBar params={params} occasions={occasions} categories={categories} onNavigate={go} />
-      <p aria-live="polite" className="caption">{data.works.length ? copy.search.results(data.total) : ""}</p>
-      <div className={styles.results} aria-busy={isPlaceholderData} data-pending={isPlaceholderData || undefined}>
+      <div className="max-w-[calc(50%+var(--gutter)/2)] pt-4 max-md:max-w-none">
+        <SearchBar key={params.q ?? ""} id="search-q" primary={false} action="/search" keep={{ occasion: params.occasion, category: params.category, min: params.min, max: params.max }} defaultValue={params.q} clearable onSearch={(q) => go(searchHref(params, { q }, false))} />
+      </div>
+      <div className="pt-6"><FilterBar params={params} occasions={occasions} categories={categories} onNavigate={go} /></div>
+      <p aria-live="polite" className={count}>{data.works.length ? copy.search.results(data.total) : ""}</p>
+      <div className="grid w-full gap-8 transition-opacity duration-(--t-quick) ease-[ease] data-pending:opacity-55" aria-busy={isPlaceholderData} data-pending={isPlaceholderData || undefined}>
         {data.works.length ? (
           <>
             <ResultsGrid works={data.works} />

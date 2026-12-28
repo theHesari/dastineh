@@ -13,5 +13,5 @@ async function Artist({ params }: { params: Promise<{ id: string }> }) {
 
 // F-21.R14: one artist.
 export default function ArtistOpsPage({ params }: { params: Promise<{ id: string }> }) {
-  return <Suspense fallback={<div aria-busy="true" style={{ minHeight: 240 }} />}><Artist params={params} /></Suspense>;
+  return <Suspense fallback={<div aria-busy="true" className="min-h-60" />}><Artist params={params} /></Suspense>;
 }

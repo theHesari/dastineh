@@ -1,15 +1,10 @@
-/* System screens — values from OccasionArt, EmptyState and Notice. */
-.occasion-art { width: 140px; height: 140px; stroke: var(--ink); justify-self: center; }
-.page-center > .occasion-art { width: 140px; }
-.occasion-art__seeds { fill: var(--seal); stroke: none; }
-.occasion-art__accent { stroke: var(--seal); }
-.page-pad .strip__grid { width: 100%; }
-
-.empty-state { display: grid; gap: var(--s-3); justify-items: center; text-align: center; padding: var(--s-7) var(--s-6); border-radius: var(--r-card); background: var(--sand); }
-.empty-state img { width: min(100%, 240px); height: auto; }
-
-.notice { gap: var(--s-5); }
-.notice__art { width: min(100%, 360px); }
-.notice__text { display: grid; gap: var(--s-2); justify-items: center; }
-.notice__text p { max-width: 46ch; color: var(--stone); }
-
+/* System screens — the occasion head with its two-colour drawing (OccasionArt, js/art.js). */
+.occ { padding-top: var(--top); row-gap: var(--sp-4); align-items: center; }
+.occ__text { display: grid; gap: var(--sp-2); align-content: center; }
+.occ__verse { white-space: pre-line; }
+.occ__art { display: flex; justify-content: flex-end; }
+.occasion-art { width: 160px; height: 160px; }
+@container scr (max-width: 599px) {
+  .occ__art { justify-content: flex-start; order: -1; }
+  .occasion-art { width: 96px; height: 96px; }
+}

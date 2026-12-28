@@ -1,5 +1,0 @@
-.alert { padding-top: var(--s-6); }
-.hidden { display: grid; gap: var(--s-2); }
-.later { color: var(--stone); font-size: var(--text-small); }
-.hiddenList { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
-.end { padding-bottom: var(--section); }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { DirectionProvider } from "@/components/ui/direction";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { copy } from "@/copy";
 import { Providers } from "@/features/app/Providers";
 // Self-hosted fonts (TECHNICAL-SPEC §3.3): bundled from npm, font-display: swap.
@@ -18,7 +20,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <Providers>{children}</Providers>
+        {/* Radix parts (shadcn/ui) read the reading direction from here; one tooltip provider for the app. */}
+        <DirectionProvider dir="rtl">
+          <TooltipProvider>
+            <Providers>{children}</Providers>
+          </TooltipProvider>
+        </DirectionProvider>
       </body>
     </html>
   );

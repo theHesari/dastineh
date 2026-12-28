@@ -47,11 +47,22 @@ export async function signIn(page: Page, phone: string, opts: { name?: string; n
     await page.getByRole("button", { name: "ساختن حساب" }).click();
   }
   await page.waitForURL((url) => !url.pathname.startsWith("/sign-in"));
-  // F-11.R14: a new artist tells their story before the first work (the redirect may land after the URL wait).
+  // F-11.R14, F-17.R14: a new artist tells their story and picks a plan before the first work (the redirect may land
+  // after the URL wait).
   if (opts.next?.startsWith("/dashboard/works/new")) {
-    await page.getByRole("heading", { level: 1, name: /از هنرتان بگویید|اولین کارتان را بگذارید/ }).waitFor();
+    const h1 = page.locator("main:visible h1");
+    await h1.filter({ hasText: /از هنرتان بگویید|طرحتان را انتخاب کنید|اولین کارتان را بگذارید/ }).waitFor();
     if (new URL(page.url()).pathname === "/dashboard/about") await tellStory(page);
+    else if ((await h1.innerText()) === "طرحتان را انتخاب کنید") await pickPlan(page);
   }
+}
+
+// F-17.R14: the plan step, shown in place on the first-work screen (and «حساب من») until a plan is chosen.
+export async function pickPlan(page: Page, plan: "استودیو" | "حرفه‌ای" = "استودیو") {
+  const main = page.locator("main:visible");
+  await main.getByLabel(plan).check();
+  await main.getByRole("button", { name: "ادامه", exact: true }).click();
+  await main.getByRole("heading", { level: 1, name: "طرحتان را انتخاب کنید" }).waitFor({ state: "detached" });
 }
 
 export async function tellStory(page: Page, story = { craft: "سفالگر", bio: "کاسه و بشقاب سفالی می‌سازم و لعابشان را خودم درست می‌کنم." }) {
@@ -59,6 +70,9 @@ export async function tellStory(page: Page, story = { craft: "سفالگر", bio
   await page.getByLabel("داستان کارتان").fill(story.bio);
   await page.getByRole("button", { name: "ذخیره و ادامه" }).click();
   await page.waitForURL((url) => url.pathname !== "/dashboard/about");
+  const h1 = page.locator("main:visible h1").first();
+  await h1.waitFor();
+  if ((await h1.innerText()) === "طرحتان را انتخاب کنید") await pickPlan(page);
 }
 
 export async function makeTeam(phone: string) {

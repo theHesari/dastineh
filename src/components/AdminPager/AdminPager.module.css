@@ -1,5 +1,0 @@
-.pager { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
-.pager a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 44px; color: var(--ink); font-weight: 600; font-size: var(--text-small); text-decoration: none; }
-.pager a:hover { text-decoration: underline; text-underline-offset: 6px; }
-.pager a:focus-visible { outline: var(--focus-dark); outline-offset: 2px; }
-.of { font-size: var(--text-small); color: var(--stone); }

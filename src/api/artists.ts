@@ -13,12 +13,11 @@ export async function getArtist(id: string): Promise<ArtistDetail | null> {
   return { ...artist, bio: rows[0].bio, works: rows.filter((r) => r.id).map(toListing) };
 }
 
-// F-11: a signed-in user who starts selling gets an artist profile (craft and city come later).
+// F-11: a signed-in user who starts selling gets an artist profile (craft and city come later). F-17.R14: no plan is
+// chosen for them — the plan step records the artist's own choice (and its first plan_changes row).
 export async function ensureArtist(user: { id: string; name: string }): Promise<string> {
-  const [row] = await sql<{ id: string }[]>`insert into artists (id, user_id, name) values (${user.id}, ${user.id}, ${user.name})
-    on conflict (user_id) do update set user_id = excluded.user_id returning id, (xmax = 0) created`;
-  // A new artist starts on Studio from today (F-17.R1); the plan history drives subscription income.
-  if ((row as { created?: boolean }).created) await sql`insert into plan_changes (artist_id, plan) values (${row.id}, 'studio')`;
+  const [row] = await sql<{ id: string }[]>`insert into artists (id, user_id, name, plan_chosen) values (${user.id}, ${user.id}, ${user.name}, false)
+    on conflict (user_id) do update set user_id = excluded.user_id returning id`;
   return row.id;
 }
 
@@ -30,14 +29,16 @@ export async function getArtistForUser(userId: string): Promise<ArtistDetail | n
   if (!artist) return null;
   const hidden = await sql<(WorkRow & { bio: string | null })[]>`select a.id artist_id, a.name artist_name, a.craft, a.city, a.verified,
     a.signature_url, a.photo_url, w.id, w.title, w.price, w.image_url, w.image_alt, w.placeholder_icon
-    from works w join artists a on a.id = w.artist_id where a.id = ${row.id} and w.hidden_at is not null order by w.published_at desc`;
+    from works w join artists a on a.id = w.artist_id where a.id = ${row.id} and w.hidden_at is not null and w.removed_at is null order by w.published_at desc`;
   return { ...artist, works: [...artist.works, ...hidden.map((r) => ({ ...toListing(r), hidden: true }))] };
 }
 
-// The signed-in artist's own story, for the about step and the dashboard (F-11.R14).
-export async function getOwnAbout(userId: string): Promise<{ id: string; craft: string | null; city: string | null; bio: string | null } | null> {
-  const [row] = await sql<{ id: string; craft: string | null; city: string | null; bio: string | null }[]>`
-    select id, craft, city, bio from artists where user_id = ${userId}`;
+export type OwnAbout = { id: string; name: string; photoUrl: string | null; craft: string | null; city: string | null; bio: string | null; planChosen: boolean };
+
+// The signed-in artist's own profile, for the about step, its edit and the dashboard (F-11.R14, F-12.R23).
+export async function getOwnAbout(userId: string): Promise<OwnAbout | null> {
+  const [row] = await sql<OwnAbout[]>`select id, name, photo_url "photoUrl", craft, city, bio, plan_chosen "planChosen"
+    from artists where user_id = ${userId}`;
   return row ?? null;
 }
 

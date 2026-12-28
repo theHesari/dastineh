@@ -1,7 +1,8 @@
 "use client";
-import { Icon } from "../Icon/Icon";
 import { useId } from "react";
-import styles from "./ChipGroup.module.css";
+import { cn } from "@/lib/utils";
+import { Icon } from "../Icon/Icon";
+import { chipStyles as s } from "./chip-styles";
 
 type Props = {
   label: string;
@@ -14,11 +15,11 @@ type Props = {
 export function ChipGroup({ label, items, selected = [], onToggle, surface = "paper" }: Props) {
   const labelId = useId();
   return (
-    <div role="group" aria-labelledby={labelId} className={`${styles.group} ${surface === "sand" ? styles.sand : ""}`}>
-      <span id={labelId} className={styles.label}>{label}</span>
-      <div className={styles.chips}>
+    <div role="group" aria-labelledby={labelId} className={s.group}>
+      <span id={labelId} className={s.label}>{label}</span>
+      <div className={s.chips}>
       {items.map((item) =>
-        <button key={item} type="button" className={styles.chip} aria-pressed={selected.includes(item)} onClick={() => onToggle?.(item)}>
+        <button key={item} type="button" className={cn(s.chip, surface === "sand" && s.sand)} aria-pressed={selected.includes(item)} onClick={() => onToggle?.(item)}>
           {selected.includes(item) && <Icon name="check" size={16} />}{item}
         </button>
       )}

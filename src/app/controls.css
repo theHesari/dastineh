@@ -21,7 +21,7 @@ select {
 select:invalid, select:has(option[value=""]:checked) { color: var(--stone); }
 select option { color: var(--ink); }
 
-/* Where the browser allows it, the open list matches too: paper card, soft shadow, tinted choice. */
+/* Where the browser allows it, the open list matches too: paper panel, soft shadow, the choice on sand (never the accent). */
 @supports (appearance: base-select) {
   select, ::picker(select) { appearance: base-select; }
   select { background-image: none; display: flex; align-items: center; }
@@ -36,7 +36,7 @@ select option { color: var(--ink); }
   ::picker(select) {
     margin-block: var(--s-1); padding: var(--s-1);
     max-height: min(320px, 50svh);
-    border: 1px solid var(--dust); border-radius: var(--r-card);
+    border: 1px solid var(--dust); border-radius: var(--r-control);
     background: var(--paper); box-shadow: var(--shadow-overlay);
   }
   select option {
@@ -45,6 +45,9 @@ select option { color: var(--ink); }
   }
   select option::checkmark { display: none; }
   select option:hover, select option:focus-visible { background: var(--cream); outline: none; }
-  select option:checked { background: var(--seal-tint); font-weight: 600; }
+  select option:checked { background: var(--sand); font-weight: 600; }
   select option:disabled { display: none; }
 }
+
+/* Checkboxes and radios: no browser margin; their label's gap spaces them (DESIGN-SYSTEM §3, scale only). */
+input:is([type="checkbox"], [type="radio"]) { margin: 0; }

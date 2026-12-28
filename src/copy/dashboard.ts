@@ -11,6 +11,9 @@ export const dashboard = {
   myOrders: "سفارش‌های من",
   myOrdersSub: "آنچه خریده‌اید و اینکه به کجا رسیده است.",
   orderLine: (n: string, date: string) => `سفارش ${n}، ${date}`,
+  // DESIGN-SYSTEM §10: more than four orders scroll inside a box; its column head stays on top (kit «حساب من»).
+  ordersBox: "فهرست سفارش‌ها",
+  ordersHead: ["سفارش", "مبلغ", "وضعیت"],
   basket: "سبد خرید",
   basketSub: "کارهایی که برای خرید برداشته‌اید.",
   newWork: "کار تازه بگذارید",
@@ -20,4 +23,12 @@ export const dashboard = {
   toSell: "فروش در دستینه",
   allHidden: "فعلاً هیچ کارتان دیده نمی‌شود؛ تیم دستینه همه را پنهان کرده است. می‌توانید کار تازه بگذارید.",
   hidden: "تیم دستینه این کارها را پنهان کرده است. فعلاً خریدارها آن‌ها را نمی‌بینند.",
+  // F-12.R23–R24: editing the name (buyers; artists edit it with their story) and each work.
+  editName: "ویرایش نام",
+  nameTitle: "نام شما",
+  nameSub: "این نام در حساب و سفارش‌هایتان می‌آید.",
+  saveName: "ذخیره‌ی نام",
+  nameSaved: "نامتان ذخیره شد.",
+  editWork: "ویرایش",
+  editWorkOf: (title: string) => `ویرایش ${title}`,
 } as const;

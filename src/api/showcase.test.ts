@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterAll, expect, it } from "vitest";
 import { sql } from "@/db/client";
-import { listCategoryCovers, listMakers } from "./showcase";
+import { listCategoryCovers, listMakers, listOccasionCovers } from "./showcase";
 
 afterAll(() => sql.end());
 
@@ -21,4 +21,10 @@ it("every type of work has its count and a cover photo", async () => {
   expect(covers.map((c) => c.slug)).toEqual(["decor", "jewelry", "kitchen"]);
   expect(covers.reduce((n, c) => n + c.count, 0)).toBe(21);
   expect(covers.every((c) => c.image?.src)).toBe(true);
+});
+
+it("occasion tiles carry their counts and no photo (they show the occasion's drawing)", async () => {
+  const covers = await listOccasionCovers();
+  expect(covers.map((c) => c.slug)).toEqual(["yalda", "nowruz", "gift"]);
+  expect(covers.every((c) => c.image === undefined && c.count >= 0)).toBe(true);
 });

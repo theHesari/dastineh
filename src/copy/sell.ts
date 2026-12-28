@@ -1,14 +1,25 @@
 export const sell = {
   switchToShop: "خرید از دستینه",
-  // F-03 mirrors /shop (owner, 2026-12-27): hands hero, margin sections, a maker who sells here, questions, the buyer band.
+  // DESIGN-SYSTEM v2 (kit /sell): the line under the verse, and the leads under each margin-section title.
+  heroLine: "صفحه‌تان را بسازید و اولین کارتان را بگذارید؛ ثبت‌نام چند دقیقه بیشتر طول نمی‌کشد.",
+  plansLink: "طرح‌ها و هزینه‌ها",
+  processLead: "سه قدم، از ساختن صفحه تا انتشار کار.",
+  outcomesLabel: "بعد از بررسی",
+  whyLead: "سه عددی که خوب است پیش از شروع بدانید.",
+  plansLead: "همه‌ی کارها بدون تبلیغ پولی دیده می‌شوند؛ طرحی را انتخاب کنید که به کارتان می‌آید.",
+  choosePlan: "انتخاب این طرح",
+  rulesLead: "ارسال، تسویه، مرجوعی و بررسی کارها.",
+  // F-03 mirrors /shop (owner, 2026-12-27): hands hero, margin sections, a maker who sells here, questions; it closes on a
+  // plain section inviting buyers, since the plans band is the page's one band (DESIGN-SYSTEM §10).
   makers: "هنرمندانی که اینجا می‌فروشند",
   makersSub: "کسانی که پیش از شما به دستینه پیوسته‌اند.",
   buyerBand: { title: "دنبال کار دست‌ساز هستید؟", body: "هر کار، امضای هنرمندش را دارد.", action: "کارها را ببینید" },
   whyTitle: "فروش در دستینه",
-  why: [
-    { title: "بدون تبلیغ پولی", body: "برای دیده‌شدن کارتان لازم نیست پولی بابت تبلیغ بدهید." },
-    { title: "دست‌ساز تأییدشده", body: "اگر بخواهید، پیک دستینه نمونه‌ای از کارتان را می‌برد و بعد از بررسی تیم دستینه به شما برمی‌گرداند." },
-    { title: "ارسال با دستینه", body: "شما فقط کار را بسته‌بندی می‌کنید؛ گرفتن و رساندنش به خریدار با ماست." },
+  // DESIGN-SYSTEM §10 (owner's pick «الف», kit /sell): the reasons as three large figures — the figure, its unit, one line.
+  figures: [
+    { n: "۰", unit: "تومان برای تبلیغ", body: "همه‌ی کارها بی‌هزینه‌ی تبلیغ به خریداران نشان داده می‌شوند." },
+    { n: "۴٪", unit: "کارمزد در طرح حرفه‌ای", body: "در طرح استودیو، کارمزد هر فروش ۱۰٪ است." },
+    { n: "۱", unit: "واریز درآمد در ماه", body: "لازم نیست درخواست بدهید؛ درآمدتان ماهی یک بار به حساب بانکی‌تان واریز می‌شود." },
   ],
   // The seller journey as it will work (owner, 2026-12-26). The automatic check is not built yet: marked «به‌زودی».
   process: {

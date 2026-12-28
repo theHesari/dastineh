@@ -1,69 +1,27 @@
-/* Content components: badge, product card, artist card, alerts, empty state, verse. */
+/* Content pieces beyond v2-components.css (cards, badge line and pills live there): alerts, the empty state, the verse,
+   the signature stroke. Corners are square (§5: panels 0); state colours only in messages. */
 
-/* Verified handmade (F-13.R14): a rosette-tick icon, never the logo. Pages: icon + words on a white chip. */
-.badge {
-  display: inline-flex; align-items: center; gap: var(--s-2);
-  padding: 2px var(--s-3) 2px var(--s-2); border: 1px solid var(--sand);
-  border-radius: 999px; background: var(--paper); color: var(--ink);
-  font-size: var(--text-caption); font-weight: 600; line-height: 1.6;
-}
-.badge svg { width: 20px; height: 20px; flex: none; color: var(--seal); }
-/* Cards: the icon alone right after the maker's name. */
-.verified { display: inline-grid; margin-inline-start: var(--s-1); color: var(--seal); vertical-align: -4px; }
-.verified svg { width: 18px; height: 18px; }
-.badge-note { font-size: var(--text-caption); color: var(--stone); max-width: 34ch; }
-
-/* Product card */
-.card { display: grid; gap: var(--s-1); min-width: 0; color: inherit; text-decoration: none; text-align: start; }
-.card__media {
-  aspect-ratio: 4 / 5; max-width: 100%; border-radius: var(--r-card);
-  background: var(--cream); display: grid; place-items: center; overflow: hidden; position: relative; margin-bottom: var(--s-2);
-}
-.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-calm) var(--ease-out); }
-/* F-05.R14 (approved): the photo zooms in slowly on hover and focus. */
-.card:hover .card__media img, .card:focus-visible .card__media img { transform: scale(1.06); }
-/* Verified badge on the photo's top corner, inline-end (left in RTL) — as the app's ProductCard. */
-.card__media > svg { width: 42%; height: auto; color: var(--stone); }
-.card__body { display: grid; gap: var(--s-1); }
-.card__title { font-size: var(--text-body); font-weight: 600; line-height: 1.6; }
-.card__maker { font-size: var(--text-small); color: var(--stone); display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
-.card__price { font-size: var(--text-body); font-variant-numeric: tabular-nums; }
-.card__price small { font-size: var(--text-caption); color: var(--stone); }
-.card:hover .card__title { color: var(--seal); }
-
-/* Artist card */
-.artist { display: flex; gap: var(--s-4); align-items: center; min-width: 0; }
-.artist__photo {
-  width: 64px; height: 64px; border-radius: 50%; flex: none;
-  background: var(--sand); display: grid; place-items: center; color: var(--stone);
-}
-.artist__photo svg { width: 28px; height: 28px; }
-.artist__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.artist__info { display: grid; gap: 2px; min-width: 0; }
-.artist__name { font-weight: 600; }
-.artist__meta { font-size: var(--text-small); color: var(--stone); }
-
-/* Alerts — never color alone: icon + message */
-.alert {
-  display: flex; gap: var(--s-3); align-items: flex-start;
-  padding: var(--s-4); border-radius: var(--r-control); font-size: var(--text-small);
-}
-.alert svg { width: 20px; height: 20px; flex: none; margin-top: 3px; }
+/* Alerts — never colour alone: icon + message */
+.alert { display: flex; gap: var(--sp-2); align-items: flex-start; padding: var(--sp-3); font-size: var(--fs-small); line-height: 1.7; }
+.alert svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 .alert--success { background: var(--success-bg); color: var(--success); }
 .alert--warning { background: var(--warning-bg); color: var(--warning); }
 .alert--error { background: var(--error-bg); color: var(--error); }
-.alert strong { display: block; }
+.alert strong { display: block; font-weight: 600; }
 
-/* Empty state */
-.empty { display: grid; gap: var(--s-4); justify-items: start; padding: var(--s-6); border-radius: var(--r-card); background: var(--sand); }
-.empty p { color: var(--ink); }
+/* src/components/EmptyState: one of the centred exceptions (§3) — drawing, one line, one quiet action. No box. */
+.empty-state { display: grid; gap: var(--sp-3); justify-items: center; text-align: center; padding-block: var(--group); border-top: var(--hair); }
+.empty-state img { width: min(100%, 240px); height: auto; }
+.empty-state .chip-group { justify-items: center; }
+.empty-state .chips { justify-content: center; }
+.chip-group { display: grid; gap: var(--sp-2); }
 
-/* Verse — hero headline or quiet accent (BRAND-SPEC §4 rule 6) */
-.verse { margin: 0; display: grid; gap: var(--s-2); }
-.verse q { quotes: none; }
-.verse--hero q { white-space: pre-line; font-size: var(--text-h1); font-weight: 600; line-height: 1.6; color: var(--ink); text-wrap: balance; }
-.verse--quiet q { font-size: var(--text-verse); line-height: 2; color: var(--stone); }
-.verse cite { font-style: normal; font-size: var(--text-small); color: var(--stone); }
+/* Verse — a hero line or a quiet accent (BRAND-SPEC §4 rule 6). Lead size, text voice. */
+.verse { margin: 0; display: grid; gap: var(--sp-2); }
+.verse q { quotes: none; white-space: pre-line; }
+.verse--hero q { font-size: var(--fs-lead); font-weight: 600; line-height: 1.6; color: var(--ink); text-wrap: balance; }
+.verse--quiet q { font-size: var(--fs-lead); line-height: 1.6; color: var(--stone); }
+.verse cite { font-style: normal; font-size: var(--fs-caption); line-height: 1.6; color: var(--stone); }
 
 /* Signature stroke divider */
 .stroke { display: block; width: 120px; height: 14px; color: var(--dust); }

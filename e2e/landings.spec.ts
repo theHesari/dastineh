@@ -42,12 +42,12 @@ for (const [path, seal, indigo] of [["/", 0, 0], ["/shop", 1, 0], ["/sell", 0, 1
   });
 }
 
-test("/sell shows the seller process as a flow with two outcomes, and terms instead of a price box", async ({ page }) => {
+test("/sell shows the seller process as numbered steps with two outcomes, and terms instead of a price box", async ({ page }) => {
   await page.goto("/sell");
   const flow = page.getByRole("list", { name: copy.sell.process.title });
   await expect(flow.getByRole("listitem")).toHaveCount(copy.sell.process.steps.length);
   for (const o of copy.sell.process.outcomes) await expect(page.getByText(o.title, { exact: true })).toBeVisible();
-  await expect(flow).not.toContainText(/[۱۲۳1-3]/); // a process with icons, not numbered steps
+  await expect(flow.getByRole("listitem").first()).toContainText("۱"); // numbered steps on column lines (DESIGN-SYSTEM v2)
   await expect(page.getByRole("heading", { name: copy.sell.terms.title })).toBeVisible();
   for (const plan of copy.sell.terms.plans) await expect(page.getByText(plan.name, { exact: true })).toBeVisible();
   for (const item of copy.sell.terms.items) await expect(page.getByRole("heading", { name: item.title, exact: true })).toBeVisible();

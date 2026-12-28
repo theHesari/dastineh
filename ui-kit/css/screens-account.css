@@ -1,0 +1,40 @@
+/* «حساب من» (/dashboard, owner's pick 2026-12-27): the account head, then margin sections (v2 .ms). */
+.acc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4); padding-block: var(--top) var(--sp-5); border-bottom: var(--hair); }
+.acc-head__who { display: flex; align-items: center; gap: var(--sp-3); }
+.acc-head__who > div { display: grid; gap: var(--sp-1); justify-items: start; }
+.acc-head__photo { width: 96px; flex: none; }
+.acc-head__photo .ph--empty svg { width: 40px; height: 40px; }
+.acc-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+.acc-body { display: grid; gap: var(--sp-3); justify-items: start; min-width: 0; }
+.acc-body > * { max-width: 100%; }
+.acc-body > .orders, .acc-body > .my-plans, .acc-body > .adm-ledger { width: 100%; }
+.acc-story { max-width: 60ch; }
+
+/* VerificationPanel: one status with an icon and words, in ink (the accent is never a badge); the reason under it. */
+.acc-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--ink); font-size: var(--fs-body); font-weight: 600; }
+.acc-status svg { width: 20px; height: 20px; }
+.acc-status__reason { width: 100%; font-weight: 400; font-size: var(--fs-small); }
+.acc-verify { display: grid; gap: var(--sp-3); justify-items: start; }
+.acc-verify > p:not(.acc-status) { color: var(--stone); max-width: 60ch; }
+
+/* OrderList: number and date, the titles, the total, a status pill (§6: caption, 24px, state pairs). */
+.orders { display: grid; width: 100%; border-top: var(--hair); }
+.orders__row { display: grid; grid-template-columns: minmax(0, 1fr) 10rem 9rem; gap: var(--sp-2) var(--sp-3); align-items: center; padding-block: var(--sp-3); border-bottom: var(--hair); font-size: var(--fs-small); line-height: 1.7; }
+.orders__what { display: grid; gap: var(--sp-1); min-width: 0; }
+.orders__what span { color: var(--stone); font-size: var(--fs-caption); overflow-wrap: anywhere; }
+.orders__total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.orders__pill { justify-self: end; display: inline-flex; align-items: center; height: 24px; padding-inline: var(--sp-2); border-radius: 999px; background: var(--sand); color: var(--ink); font-size: var(--fs-caption); line-height: 1; white-space: nowrap; }
+.orders__pill[data-tone="warn"] { background: var(--warning-bg); color: var(--warning); }
+.orders__pill[data-tone="ok"] { background: var(--success-bg); color: var(--success); }
+.orders__pill[data-tone="off"] { background: var(--cream); color: var(--stone); }
+.orders__row.sbox__head { padding-block: var(--sp-2); font-size: var(--fs-caption); }
+.sbox__head > :last-child { justify-self: end; }
+@container scr (max-width: 599px) {
+  .orders__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .orders__pill { justify-self: start; }
+  .orders__row.sbox__head > :last-child { display: none; }
+  .acc-head__actions { width: 100%; }
+}
+.acc-card { display: grid; justify-items: start; gap: var(--sp-1); }
+.acc-card > .card { width: 100%; }
+fieldset.my-plans { border: 0; margin: 0; padding: 0; min-width: 0; }

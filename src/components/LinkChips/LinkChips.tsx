@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "../Icon/Icon";
-import styles from "../ChipGroup/ChipGroup.module.css";
+import { chipStyles as styles } from "../ChipGroup/chip-styles";
 
 export type LinkChip = { name: string; href: string; current?: boolean };
 type Props = { label: string; id: string; chips: LinkChip[]; compact?: boolean; onNavigate?: (href: string) => void };
@@ -17,7 +17,7 @@ export const inPlace = (onNavigate?: (href: string) => void) => onNavigate && ((
 // compact: label read by screen readers only and smaller chips, so several groups share one row.
 export function LinkChips({ label, id, chips, compact, onNavigate }: Props) {
   return (
-    <div role="group" aria-labelledby={id} className={compact ? styles.compactGroup : styles.group}>
+    <div role="group" aria-labelledby={id} className={compact ? "contents" : styles.group}>
       <span id={id} className={compact ? "visually-hidden" : styles.label}>{label}</span>
       <div className={styles.chips}>
         {chips.map((c) => (

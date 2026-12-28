@@ -8,11 +8,12 @@ import { formatToman } from "@/lib/money";
 import Link from "next/link";
 import { OrderMove } from "./OrderMove";
 import { SearchTable } from "./SearchTable";
-import styles from "./admin.module.css";
+import { Pill, type Tone } from "./Pill";
+import { ui } from "./styles";
 
 type Row = Omit<OrderRow, "createdAt"> & { date: string; at: number; next: OrderStatus[] };
 const o = copy.admin.orders;
-const tone: Record<OrderStatus, string> = { awaiting_payment: "warn", paid: "seal", shipped: "seal", delivered: "ok", cancelled: "off", returned: "off" };
+const tone: Record<OrderStatus, Tone> = { awaiting_payment: "warn", paid: "seal", shipped: "seal", delivered: "ok", cancelled: "off", returned: "off" };
 
 const col = createColumnHelper<SortedFeatures, Row>();
 const columns = col.columns([
@@ -21,11 +22,11 @@ const columns = col.columns([
   col.accessor("city", { header: o.cols.city }),
   col.accessor("items", { header: o.cols.items, cell: ({ row }) => toPersianDigits(row.original.items) }),
   col.accessor("total", { header: o.cols.total, cell: ({ row }) => <bdi>{formatToman(row.original.total)}</bdi> }),
-  col.accessor("status", { header: o.cols.status, cell: ({ row }) => <span className={styles.pill} data-tone={tone[row.original.status]}>{o.status[row.original.status]}</span> }),
+  col.accessor("status", { header: o.cols.status, cell: ({ row }) => <Pill tone={tone[row.original.status]}>{o.status[row.original.status]}</Pill> }),
   col.accessor("at", { header: o.cols.date, cell: ({ row }) => row.original.date }),
   col.display({
     id: "actions", header: copy.team.columns.actions,
-    cell: ({ row }) => <div className={styles.rowActions}>{row.original.next.map((to) => <OrderMove key={to} id={row.original.id} from={row.original.status} to={to} />)}</div>,
+    cell: ({ row }) => <div className={ui.rowActions}>{row.original.next.map((to) => <OrderMove key={to} id={row.original.id} from={row.original.status} to={to} />)}</div>,
   }),
 ]);
 

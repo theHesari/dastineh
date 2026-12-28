@@ -1,4 +1,4 @@
-/* Foundations sections: logo, color, contrast, type, space. */
+/* Foundations sections: logo, palette, contrast. Type, space and shape are in the rules sheet (v2-rules.js). */
 (function () {
   const { icons: I, copy: C, data: D, ui: U } = window.DS;
   const K = C.kit;
@@ -41,18 +41,5 @@
       <tbody>${D.pairs.map(pairRow).join("")}</tbody>
     </table></div>`);
 
-  const type = () => U.section("type", K.type, `
-    <div>${D.typeScale.map((t) => `
-      <div class="type-row"><span class="${t.cls}">${t.sample}</span><span class="meta">${t.name} · ${t.spec}</span></div>`).join("")}
-    </div>`);
-
-  const space = () => U.section("space", K.space, `
-    <div class="stack">${D.space.map((v) => `
-      <div class="space-row"><span class="kit-code">${v}px</span><span class="space-bar" style="width:${v * 3}px;max-width:100%"></span></div>`).join("")}
-    </div>
-    <div class="row">${D.radii.map((r) => `
-      <div class="radius-demo" style="border-radius:${r.v}px"><span>${r.label} · <span class="kit-code">${r.v}px</span></span></div>`).join("")}
-    </div>`);
-
-  window.DS.foundations = () => [logo(), color(), contrast(), type(), space()].join("");
+  window.DS.foundations = () => [logo(), color(), contrast()].join("");
 })();

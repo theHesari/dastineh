@@ -19,13 +19,34 @@ export async function listMakers(limit: number): Promise<{ artist: Artist; line:
 
 export type CategoryCover = Term & { count: number; image?: { src: string; alt: string } };
 
-// Shop by type: every category with its number of works and a stable cover photo (hashed order, not the newest work).
+type CoverRow = { slug: string; name: string; count: number; images: { src: string; alt: string }[] | null };
+
+// A stable cover per tile (hashed order, not the newest work), never a photo another tile already shows.
+function pickCovers(rows: CoverRow[], used = new Set<string>()): CategoryCover[] {
+  return rows.map((r) => {
+    const image = r.images?.find((i) => !used.has(i.src)) ?? r.images?.[0];
+    if (image) used.add(image.src);
+    return { slug: r.slug, name: r.name, count: r.count, image };
+  });
+}
+
+const images = sql`json_agg(json_build_object('src', w.image_url, 'alt', coalesce(w.image_alt, w.title)) order by md5(w.id))
+  filter (where w.image_url is not null) images`;
+
+// Shop by type: every category with its number of works and a cover photo.
 export async function listCategoryCovers(): Promise<CategoryCover[]> {
-  const rows = await sql<{ slug: string; name: string; count: number; image_url: string | null; image_alt: string | null }[]>`
-    select c.slug, c.name, count(w.id)::int count,
-      (array_agg(w.image_url order by md5(w.id)) filter (where w.image_url is not null))[1] image_url,
-      (array_agg(coalesce(w.image_alt, w.title) order by md5(w.id)) filter (where w.image_url is not null))[1] image_alt
+  const rows = await sql<CoverRow[]>`select c.slug, c.name, count(w.id)::int count, ${images}
     from categories c left join works w on w.category_slug = c.slug and w.hidden_at is null
     group by c.slug, c.name, c.position order by c.position`;
-  return rows.map((r) => ({ slug: r.slug, name: r.name, count: r.count, image: r.image_url ? { src: r.image_url, alt: r.image_alt ?? r.name } : undefined }));
+  return pickCovers([...rows]);
+}
+
+// Shop by occasion (kit: the same 4:5 tile as a type, DESIGN-SYSTEM §10): each active occasion with its number of works.
+// No cover photo: an occasion tile shows the occasion's drawing.
+export async function listOccasionCovers(): Promise<CategoryCover[]> {
+  const rows = await sql<CategoryCover[]>`select o.slug, o.name, count(w.id)::int count
+    from occasions o left join work_occasions wo on wo.occasion_slug = o.slug
+      left join works w on w.id = wo.work_id and w.hidden_at is null
+    where o.active group by o.slug, o.name, o.position order by o.position`;
+  return [...rows];
 }

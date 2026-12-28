@@ -1,0 +1,28 @@
+/* Buttons (§6, chosen 2026-12-27): solid primary, dust-outline secondary, ink text button. 48px tall, 6px corners,
+   body 600, padding 0 32px, the width fits the label (min 160px); full width only on phones (< 600px).
+   Focus = 2px ink ring 2px off; disabled = 40% opacity. Accent only through --accent (buyer ↔ indigo ↔ admin ink). */
+.b { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: 0 var(--sp-5); border: 1px solid transparent; border-radius: var(--r-btn); background: none; color: var(--ink); font-size: var(--fs-body); font-weight: 600; line-height: 1; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.b svg { width: 20px; height: 20px; }
+.b:focus-visible, .b.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.b:disabled, .b[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+.b--full { width: 100%; }
+
+.b--pri, .b--sec { min-width: 160px; }
+.b--pri { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.b--pri:not(:disabled):hover, .b--pri.is-hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.b--sec { border-color: var(--dust); background: var(--paper); }
+.b--sec:not(:disabled):hover, .b--sec.is-hover { border-color: var(--ink); }
+.b--txt { min-height: 48px; padding: 0; border: 0; }
+.b--txt:not(:disabled):hover, .b--txt.is-hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* On a dark specimen the focus ring turns paper. */
+.on-dark .b:focus-visible, .on-dark .b.is-focus { outline-color: var(--paper); }
+
+/* Phones: primary and secondary take the full width; text buttons keep their own. */
+@container scr (max-width: 599px) {
+  .scr-in .b--pri, .scr-in .b--sec { width: 100%; }
+}
+
+/* The search button keeps the pill (owner's pick) and its own width; it nests inside the pill box. */
+.srch .b { border-radius: 999px; min-width: 0; padding-inline: var(--sp-4); }
+@container scr (max-width: 599px) { .scr-in .srch .b { width: auto; } }

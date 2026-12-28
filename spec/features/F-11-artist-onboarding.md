@@ -19,7 +19,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 
 ## 4. Requirements
 - **F-11.R1** Sign-up MUST ask only for mobile number, verification code and name; the name is asked only after a correct code for a new number (Product Spec §C.2).
-- **F-11.R2** After a correct code, a new artist MUST land on the story step (R14) and then the first-work screen, with no other step between (changed 2026-12-26: owner request; replaces "directly on the first-work screen").
+- **F-11.R2** After a correct code, a new artist MUST land on the story step (R14), then the plan step (F-17.R14), then the first-work screen, with no other step between (changed 2026-12-26: owner request; replaces "directly on the first-work screen") (changed 2026-12-28: plan step added, shown on the first-work screen until chosen; sign-in sends a new artist straight to `/dashboard/about` instead of redirecting from `/dashboard/works/new`, see F-17 §10).
 - **F-11.R3** The first-work screen MUST be titled «اولین کارتان را بگذارید» (sub «فقط چهار مورد لازم است…»); once the artist has a work, the same screen is titled «کار تازه بگذارید» (sub `artist.form.subMore`). (changed 2026-12-27: second title for later works)
 - **F-11.R4** Required fields MUST be one photo, a title, a price and a category chosen from the fixed category list; with these present the artist MUST be able to publish.
 - **F-11.R5** All other fields MUST be optional, marked «(اختیاری)», and fillable later.
@@ -32,7 +32,7 @@ From «فروش را شروع کنید» to a published work in as few steps as 
 - **F-11.R12** After publishing, the artist lands on the dashboard with the success message «کارتان منتشر شد.»; the work appears in F-04/F-05 and on their artist page (F-07).
 - **F-11.R13** Errors use icon + message and are tied to their field (`aria-invalid`, `aria-describedby`).
 - **F-11.R14** The story step «از هنرتان بگویید» (`/dashboard/about`) MUST ask craft (required, ≤ 40 characters), city (optional, ≤ 60) and the story of their work (required, ≤ 1,200; paragraphs kept, runs of blank lines collapsed). One `indigo` primary («ذخیره و ادامه» the first time, «ذخیره‌ی معرفی» when editing); no verse. An artist without a story who opens the first-work screen is sent to the story step; an artist with a story is never sent back to it; they edit it from the dashboard (F-12.R11). Saving only ever changes the signed-in artist's own profile.
-- **F-11.R15** Saving the story MUST show «معرفی‌تان ذخیره شد.» and lead to the first-work screen if the artist has no works yet, otherwise to the dashboard.
+- **F-11.R15** Saving the story MUST show «معرفی‌تان ذخیره شد.»; the first time it leads to the first-work screen (where the plan step shows first, F-17.R14); when editing it always returns to the dashboard (F-12.R23). (changed 2026-12-28: editing no longer leads to the first-work screen when the artist has no works.)
 - **F-11.R16** When publishing fails on any field, the form MUST keep what the artist entered, including an already accepted photo, so nothing is typed or uploaded twice.
 - **F-11.R17** A photo over 8 MB MUST be refused in the browser, before upload, with the size error.
 - **F-11.R18** Field limits: title ≤ 120 characters, description ≤ 2,000, materials, dimensions and alt text ≤ 200. Stock is 1 when left empty. Occasions are checkboxes from the occasion list, including occasions the team has switched off (F-18).

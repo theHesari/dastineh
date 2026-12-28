@@ -17,7 +17,7 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      style={{ flex: "none" }}
+      className="flex-none"
       // Static, trusted path data from ./paths.
       dangerouslySetInnerHTML={{ __html: paths[name] }}
     />
